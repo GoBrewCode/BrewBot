@@ -20,6 +20,7 @@ import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarne
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
+import { createSlpcAutoAccept } from "./slpc-auto-accept";
 import { createSlpcBoardColumns } from "./slpc-board-columns";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
@@ -90,6 +91,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     () => props.host,
     () => board.filter().channelId ?? undefined,
   );
+  const autoAccept = createSlpcAutoAccept(props.host, () => board.filter().channelId);
   const columns = createSlpcBoardColumns(
     props.host,
     () => board.filter(),
@@ -123,6 +125,11 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     const leads = await leadGroups(props.host, groups());
     if (leads.length === 0) {
       setGoalStatus(t("slpcBoard.goal.noLead"));
+      return;
+    }
+    const channelId = board.filter().channelId;
+    if (channelId !== null && !leads.some((group) => group.id === channelId)) {
+      setGoalStatus(t("slpcBoard.goal.noLeadHere"));
       return;
     }
     setGoalGroups(leads);
@@ -224,6 +231,10 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         onMove={moveItem}
         onDelete={(item) => void openDelete(item)}
         onFilterChange={(next) => {
+          if (next.channelId !== board.filter().channelId) {
+            board.select(null);
+            setGoalStatus(null);
+          }
           board.setFilter(next);
           void columns.reload();
         }}
@@ -236,6 +247,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
             <SlpcChannelTeam
               roles={team.roles()}
               agents={props.agents}
+              autoAccept={autoAccept()}
               onOpen={
                 props.onOpenGroup === undefined
                   ? undefined

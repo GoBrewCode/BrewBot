@@ -1,4 +1,4 @@
-import type { SlpcChannelRole, SlpcItemPage, SlpcOverview } from "@brewbot/contracts/ipc";
+import type { SlpcBoardSettings, SlpcChannelRole, SlpcItemPage, SlpcOverview } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
@@ -178,5 +178,45 @@ describe("R-UI-06 channel team line on the Harness page", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(teamText()).not.toContain("QC bot");
     expect(screen.getByText("No QC: finished work waits for you")).toBeTruthy();
+  });
+});
+
+describe("auto accept on the Harness page", () => {
+  it("turns on for the open channel and keeps the other channels", async () => {
+    const { host } = fakeHost(async () => FULL_TEAM);
+    let saved: SlpcBoardSettings = { enabled: true, autoAcceptChannels: ["channel-b"] };
+    host.settings = vi.fn(async () => saved);
+    host.setSettings = vi.fn(async (input) => {
+      saved = input;
+      return saved;
+    });
+    renderScreen(host);
+    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+
+    const toggle = await screen.findByRole("switch", { name: "Auto accept" });
+    fireEvent.click(toggle);
+
+    await waitFor(() => expect(saved).toEqual({ enabled: true, autoAcceptChannels: ["channel-b", "channel-a"] }));
+    await waitFor(() => expect(screen.getByRole("switch", { name: "Auto accept" })).toHaveProperty("checked", true));
+  });
+
+  it("shows one line and no switch for a channel without a team", async () => {
+    const { host } = fakeHost(async () => []);
+    renderScreen(host);
+    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+
+    await waitFor(() => expect(teamText()).toContain("This channel has no SLPC team yet."));
+    expect(teamText()).not.toContain("No Lead");
+    expect(screen.queryByRole("switch", { name: "Auto accept" })).toBeNull();
+  });
+
+  it("does not offer another channel for a goal when the open channel has no Lead", async () => {
+    const { host } = fakeHost(async (channelId) => (channelId === "channel-b" ? FULL_TEAM : []));
+    renderScreen(host);
+    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    fireEvent.click(await screen.findByRole("button", { name: "New goal" }));
+
+    expect(await screen.findByText(/This channel has no Lead yet/)).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

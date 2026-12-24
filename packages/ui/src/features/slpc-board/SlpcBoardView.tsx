@@ -142,7 +142,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </div>
               </div>
             </Match>
-            <Match when={viewMode() === "board"}>
+            <Match when={viewMode() === "board" && !props.plan}>
               <Show when={props.boardError !== undefined}>
                 <p class="slpc-sheet-error" role="alert">
                   {errorMessage(props.boardError, t("slpcBoard.error.title"))}

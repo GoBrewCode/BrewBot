@@ -1102,7 +1102,6 @@ function ServerSettings() {
           hostSignalHome={{}}
           hostTurnLimits={{}}
           hostAgentLimit={{}}
-          mediaApprovalCredits={{}}
           googleApps={{}}
           hostPersonality={{}}
           hostSharedInstructions={{}}

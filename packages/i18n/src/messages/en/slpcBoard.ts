@@ -146,7 +146,12 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.goal.details": "Details",
   "slpcBoard.goal.splitting":
     'The lead is splitting "{title}". The items appear in Plan to approve when they are ready.',
+  "slpcBoard.goal.noLeadHere": "This channel has no Lead yet. Give one of its bots the Lead role first.",
   "slpcBoard.goal.noLead": "No channel has an SLPC lead yet. Give a channel a lead role first.",
+  "slpcBoard.autoAccept.label": "Auto accept",
+  "slpcBoard.autoAccept.hint":
+    "On: new and waiting work in this channel starts without your approval. QC and the Lead still check it.",
+  "slpcBoard.autoAccept.failed": "Auto accept could not be changed.",
   "slpcBoard.plan.title": "Plan to approve",
   "slpcBoard.plan.open": "Plan to approve ({count})",
   "slpcBoard.plan.approveAll": "Approve all ({count})",
@@ -197,6 +202,7 @@ export const messages = defineMessages("slpcBoard", {
 
   "slpcBoard.team.label": "Channel team",
   "slpcBoard.team.peers": "Peers",
+  "slpcBoard.team.none": "This channel has no SLPC team yet. Open the channel settings to give its bots a role.",
   "slpcBoard.team.noSupervisor": "No Supervisor: nobody directs this channel",
   "slpcBoard.team.noLead": "No Lead: goals cannot be split",
   "slpcBoard.team.noPeer": "No Peer: planned work has no one to take it",

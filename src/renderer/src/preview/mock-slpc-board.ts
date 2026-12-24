@@ -79,7 +79,7 @@ function seed(): SlpcWorkItem[] {
 }
 
 export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] {
-  let enabled = DEFAULT_SLPC_BOARD_SETTINGS.enabled;
+  let settings = DEFAULT_SLPC_BOARD_SETTINGS;
   let items = seed();
   let nextId = 7;
   let roles: SlpcChannelRole[] = [{ agentId: "demo-lead", role: "lead" }];
@@ -222,13 +222,11 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       emit();
       return roles;
     },
-    enabled: async () => ({ enabled }),
+    enabled: async () => settings,
     setEnabled: async (input) => {
-      if (input.enabled !== enabled) {
-        enabled = input.enabled;
-        emit();
-      }
-      return { enabled };
+      settings = { ...settings, ...input };
+      emit();
+      return settings;
     },
   };
 }

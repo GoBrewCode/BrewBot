@@ -60,6 +60,7 @@ export interface SlpcFlowDependencies {
   readonly store: SlpcStore;
   readonly port: SlpcGroupPort | null;
   readonly enabled: () => boolean;
+  readonly autoAccept: (channelId: string) => boolean;
   readonly changed: () => void;
   readonly onError: (error: unknown) => void;
 }
@@ -86,6 +87,8 @@ export interface SlpcFlow {
   ): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   verdict(change: VerdictChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
+  /** Approves the item without a person when its channel has auto accept on. */
+  acceptWaiting(itemId: number | null): Effect.Effect<void>;
   reconcile(channelId: string): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
 }
@@ -115,6 +118,10 @@ function pathTo(type: SlpcType, from: SlpcState, to: SlpcState): SlpcState[] | n
   return null;
 }
 
+function taskName(item: SlpcWorkItem): string {
+  return `#${item.id} ${item.title}`;
+}
+
 function itemInstruction(item: SlpcWorkItem, goalTitle: string | null): string {
   return [
     `Work item #${item.id} (${item.type}): ${item.title}`,
@@ -135,7 +142,7 @@ function goalInstruction(
   return [
     `Goal #${goal.id}: ${goal.title}`,
     goal.description ? `Description: ${goal.description}` : null,
-    `Split this goal into work items with slpc_create (parentId ${goal.id}). Give each item a title, acceptance criteria and an assignee from the members below. New items wait for a person to approve them; do not start them yourself.`,
+    `Split this goal into work items with slpc_create (parentId ${goal.id}). Give each item a title, acceptance criteria and an assignee from the members below. New items wait for approval in the app; do not start them yourself.`,
     "Members:",
     ...lines,
   ]
@@ -251,7 +258,13 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       inFlight.add(itemId);
       try {
         const failure = yield* port
-          .open(item.channelId, { operationId, requestMessageId: operationId, text, recipientAgentId: assignee })
+          .open(item.channelId, {
+            operationId,
+            requestMessageId: operationId,
+            name: taskName(item),
+            text,
+            recipientAgentId: assignee,
+          })
           .pipe(
             Effect.as(null),
             Effect.catch((cause) => Effect.succeed(cause instanceof Error ? cause.message : String(cause))),
@@ -410,6 +423,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           .open(channelId, {
             operationId,
             requestMessageId: operationId,
+            name: `QC ${taskName(item)}`,
             text: qcInstruction(item, yield* attempt(() => store.lastActivityDetail(item.id, COMPLETED))),
             recipientAgentId: reviewer.agentId,
           })
@@ -473,6 +487,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         port.open(channelId, {
           operationId,
           requestMessageId: operationId,
+          name: `Lead ${taskName(item)}`,
           text: leadInstruction(item, verdict.evidence),
           recipientAgentId: lead.agentId,
         }),
@@ -492,6 +507,9 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
   const reconcile = (channelId: string): Effect.Effect<void> =>
     Effect.gen(function* () {
       if (!deps.enabled() || port === null || port.group(channelId) === null) return;
+      if (deps.autoAccept(channelId)) {
+        for (const item of yield* attempt(() => store.groupItems(channelId))) yield* acceptWaiting(item.id);
+      }
       const items = yield* attempt(() => store.groupItems(channelId));
       for (const item of items) {
         if (item.approvedAt !== null && item.rootTaskId === null) yield* dispatch(item.id);
@@ -511,6 +529,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     channelId: string | null,
     entry: { itemId: number; updatedAt: string },
     actor: string,
+    automatic = false,
   ): SlpcWorkItem => {
     const current = read(entry.itemId);
     if (current === null) throw new SlpcStoreError("error.slpc.missing", `Work item ${entry.itemId} does not exist.`);
@@ -540,11 +559,44 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
     }
     store.addIntervention(
-      { workItemId: current.id, type: "approval", source: "human", description: "Approved" },
+      automatic
+        ? { workItemId: current.id, type: "approval", source: "agent", description: "Accepted automatically" }
+        : { workItemId: current.id, type: "approval", source: "human", description: "Approved" },
       actor,
     );
     return read(current.id) ?? current;
   };
+
+  const splitStillRuns = (item: SlpcWorkItem): boolean => {
+    for (let parent = read(item.parentId ?? 0); parent !== null; parent = read(parent.parentId ?? 0)) {
+      if (!parent.goal) continue;
+      const task = port?.task(parent.channelId ?? "", parent.rootTaskId ?? "");
+      return OPEN_TASK_STATES.includes(task?.state ?? "");
+    }
+    return false;
+  };
+
+  const acceptWaiting: SlpcFlow["acceptWaiting"] = (itemId) =>
+    Effect.gen(function* () {
+      const item = itemId === null ? null : yield* attempt(() => read(itemId));
+      if (item === null || item.channelId === null || item.goal || item.approvedAt !== null) return;
+      if (!deps.enabled() || port === null || !deps.autoAccept(item.channelId)) return;
+      if (item.state === "Blocked" || !PENDING_STATES.includes(item.state)) return;
+      if (port.group(item.channelId)?.archived !== false || (yield* attempt(() => splitStillRuns(item)))) return;
+      const refusal = yield* attempt(() =>
+        withTransaction(deps.db, () =>
+          approveOne(item.channelId, { itemId: item.id, updatedAt: item.updatedAt }, SYSTEM_ACTOR, true),
+        ),
+      ).pipe(
+        Effect.as(null),
+        Effect.catch((error) => Effect.succeed(error.message)),
+      );
+      if (refusal === null) return yield* dispatch(item.id);
+      const detail = `auto accept stopped: ${refusal}`;
+      if ((yield* attempt(() => store.lastActivityDetail(item.id))) === detail) return;
+      yield* attempt(() => store.note(item.id, SYSTEM_ACTOR, "updated", detail));
+      deps.changed();
+    }).pipe(report);
 
   const approveItems: SlpcFlow["approveItems"] = (input, actor) =>
     Effect.gen(function* () {
@@ -873,6 +925,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     askForChanges,
     verdict,
     afterWrite,
+    acceptWaiting,
     reconcile,
     reconcileAll,
   };

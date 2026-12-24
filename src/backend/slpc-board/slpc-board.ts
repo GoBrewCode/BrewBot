@@ -65,6 +65,7 @@ class SlpcBoard extends Context.Service<
           store,
           port: dependencies.group ?? null,
           enabled: () => settings.get().enabled,
+          autoAccept: (channelId) => settings.get().autoAcceptChannels?.includes(channelId) === true,
           changed: () => dependencies.changed(),
           onError: dependencies.onError ?? (() => {}),
         });
@@ -77,6 +78,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, writer);
             }
+            yield* flow.acceptWaiting(result.itemId);
             yield* changed;
             return result;
           });
@@ -124,6 +126,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, { name: caller.name, bot: true });
             }
+            yield* flow.acceptWaiting(result.itemId);
             yield* changed;
             return result;
           }),
@@ -137,10 +140,12 @@ class SlpcBoard extends Context.Service<
           }),
           settings: () => Effect.sync(() => settings.get()),
           setSettings: Effect.fn("SlpcBoard.setSettings")(function* (input) {
-            const before = settings.get().enabled;
-            const next = yield* settings.set({ enabled: input.enabled });
-            if (before !== next.enabled) yield* changed;
-            if (!before && next.enabled) yield* flow.reconcileAll();
+            const before = settings.get();
+            const next = yield* settings.set({ ...before, ...input });
+            const accepting = (next.autoAcceptChannels ?? []).filter((id) => !before.autoAcceptChannels?.includes(id));
+            if (!before.enabled && next.enabled) yield* flow.reconcileAll();
+            else for (const channelId of accepting) yield* flow.reconcile(channelId);
+            yield* changed;
             return next;
           }),
           newGoal: Effect.fn("SlpcBoard.newGoal")(function* (input: SlpcNewGoalInput, actor: string) {

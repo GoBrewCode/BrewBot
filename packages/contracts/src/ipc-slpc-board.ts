@@ -277,8 +277,10 @@ export interface SlpcApplyResult {
   item: SlpcWorkItem | null;
 }
 
+/** `autoAcceptChannels`: channels where new work starts without the approval of a person. Left out keeps the list. */
 export interface SlpcBoardSettings {
   enabled: boolean;
+  autoAcceptChannels?: readonly string[];
 }
 
 export const DEFAULT_SLPC_BOARD_SETTINGS: SlpcBoardSettings = { enabled: true };
@@ -495,7 +497,15 @@ export function isSlpcChange(value: unknown): value is SlpcChange {
 }
 
 export function isSlpcBoardSettings(value: unknown): value is SlpcBoardSettings {
-  return isDynamicRecord(value) && hasOnly(value, ["enabled"]) && isBoolean(value.enabled);
+  return (
+    isDynamicRecord(value) &&
+    hasOnly(value, ["enabled", "autoAcceptChannels"]) &&
+    isBoolean(value.enabled) &&
+    isOptional(
+      value.autoAcceptChannels,
+      (list): list is string[] => Array.isArray(list) && list.length <= 1_000 && list.every(isChannelId),
+    )
+  );
 }
 
 // ---- response guards (the preload checks what main sends back) -------------------------------

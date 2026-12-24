@@ -25,7 +25,7 @@ You do not split a goal into child items. That is the Lead's work. You do not wr
    - normal for most work;
    - high_risk for security, data, money or a public release.
 5. Record the intake with `slpc_intake`. Give the work type, a short summary, the lane, and `createItem` set to true when the goal needs its own item.
-6. Tell the person the item ID, the state, and the next step. The next step is that the Lead proposes the split, and a person approves it in the app.
+6. Tell the person the item ID, the state, and the next step. The next step is that the Lead proposes the split, and a person approves it in the app. With auto accept on in the channel, the app approves it.
 
 ## Keeping the goal clear
 

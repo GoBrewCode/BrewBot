@@ -624,6 +624,7 @@
     "./features/crm/crm-state": "./src/features/crm/crm-state.ts",
     "./features/crm/crm.css": "./src/features/crm/crm.css",
     "./features/slpc-team/SlpcHarnessBlock": "./src/features/slpc-team/SlpcHarnessBlock.tsx",
+    "./features/slpc-board/SlpcAutoAccept": "./src/features/slpc-board/SlpcAutoAccept.tsx",
     "./features/slpc-board/SlpcBoardView": "./src/features/slpc-board/SlpcBoardView.tsx",
     "./features/slpc-board/SlpcChannelTeam": "./src/features/slpc-board/SlpcChannelTeam.tsx",
     "./features/slpc-board/SlpcDeleteDialog": "./src/features/slpc-board/SlpcDeleteDialog.tsx",
