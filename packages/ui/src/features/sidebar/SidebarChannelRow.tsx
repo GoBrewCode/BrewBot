@@ -41,7 +41,10 @@ export function SidebarChannelRow(rowProps: { channel: ChannelSummary; waiting?:
       : "";
   const draggable = () => !rowProps.channel.archived && chatsDraggable() && !props.compact && !rowProps.waiting;
   const [menuOpen, setMenuOpen] = createSignal(false);
-  const title = () => rowProps.channel.title.trim();
+  const title = () => {
+    const label = rowProps.channel.title.trim();
+    return label === rowProps.channel.name.trim() ? "" : label;
+  };
   const previewPending = () => props.channelPreviewsPending === true && !rowProps.channel.lastMessage;
   const time = () =>
     previewPending() ? "" : sidebarMessageTime(rowProps.channel.lastMessage?.at ?? rowProps.channel.createdAt, format);

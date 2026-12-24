@@ -6,6 +6,7 @@ import type { SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-
 import { useText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, Show } from "solid-js";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
+import { createSlpcAutoAccept } from "./slpc-auto-accept";
 import type { SlpcBoardHost } from "./slpc-board-port";
 import { useActiveHarnessHost } from "./slpc-harness-access";
 
@@ -43,6 +44,7 @@ function GroupHarnessBar(props: {
   const [planOpen, setPlanOpen] = createSignal(false);
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
+  const autoAccept = createSlpcAutoAccept(props.host, () => props.channelId);
   let disposed = false;
   function refresh(): void {
     props.host.roles(props.channelId).then(
@@ -87,6 +89,7 @@ function GroupHarnessBar(props: {
       <SlpcGroupBar
         pendingApproval={pending()}
         status={status()}
+        autoAccept={autoAccept()}
         onNewGoal={() => setGoalOpen(true)}
         onOpenPlan={() => setPlanOpen(true)}
       />

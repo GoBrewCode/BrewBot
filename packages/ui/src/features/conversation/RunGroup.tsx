@@ -109,6 +109,12 @@ export function useDuration() {
   return (ms: number) => {
     const total = Math.max(0, Math.floor(ms / 1_000));
     if (total < 60) return t("chat.subagents.seconds", { seconds: total });
+    if (total >= 3_600) {
+      return t("chat.subagents.hours", {
+        hours: Math.floor(total / 3_600),
+        minutes: String(Math.floor((total % 3_600) / 60)).padStart(2, "0"),
+      });
+    }
     return t("chat.subagents.minutes", {
       minutes: Math.floor(total / 60),
       seconds: String(total % 60).padStart(2, "0"),

@@ -1,3 +1,4 @@
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { ChannelTaskState } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import type { ChannelActor, ChannelService } from "../channels/channel-service";
@@ -27,6 +28,7 @@ export interface SlpcGroupTask {
 export interface SlpcGroupRequest {
   readonly operationId: string;
   readonly requestMessageId: string;
+  readonly name: string;
   readonly text: string;
   readonly recipientAgentId: string | null;
 }
@@ -108,7 +110,7 @@ export function slpcGroupPort(channels: ChannelService, person: () => ChannelAct
             origin: {
               kind: "routine",
               routineId: SLPC_ROUTINE_ID,
-              routineName: SLPC_ROUTINE_NAME,
+              routineName: request.name.slice(0, INPUT_LIMITS.routineName).replace(/[\uD800-\uDBFF]$/, ""),
               runId: request.operationId,
             },
           },

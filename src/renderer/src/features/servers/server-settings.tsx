@@ -42,7 +42,7 @@ const ServerSettings = createSimpleContext({
   name: "Server settings",
   init: () => {
     const { servers, setServers, hostStatus, setHostStatus, setHostUpdateOpener } = useServers();
-    const { signedInAccount } = useAuth();
+    const { signedInAccount, localAccount } = useAuth();
     const [serverSettingsTargetId, setServerSettingsTargetId] = createSignal<string | null>(null);
     const [serverSettingsSection, setServerSettingsSection] = createSignal<ServerSettingsSection | null>(null);
     const [serverSettingsShownSection, setServerSettingsShownSection] = createSignal<ServerSettingsSection | null>(
@@ -119,7 +119,8 @@ const ServerSettings = createSimpleContext({
             identityError = text.errorMessage(error, text.t("server.settings.identityRefreshFailed"));
           }
         }
-        const canManage = server.kind === "local" ? hostStatus().configured : serverRoleCanAdminister(server);
+        const canManage =
+          server.kind === "local" ? hostStatus().configured && !localAccount() : serverRoleCanAdminister(server);
         const canUseNetwork = server.kind === "local" || server.state === "online";
         const admin = serverAdminPort(server);
         const [presence, members, invites] = await Promise.all([

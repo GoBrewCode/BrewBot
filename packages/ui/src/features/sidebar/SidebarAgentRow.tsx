@@ -26,7 +26,10 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
     userHiddenSince,
   } = useSidebarScope();
   const { t, format, sourceText } = useText();
-  const title = () => rowProps.agent.title.trim();
+  const title = () => {
+    const label = rowProps.agent.title.trim();
+    return label === rowProps.agent.name.trim() ? "" : label;
+  };
   const lockLabel = () => agentAccessLockLabel(rowProps.agent, t);
   const accessLabel = () => (lockLabel() ? `. ${lockLabel()}` : "");
   const inWindow = () => props.windowAgentIds?.has(rowProps.agent.id) ?? false;

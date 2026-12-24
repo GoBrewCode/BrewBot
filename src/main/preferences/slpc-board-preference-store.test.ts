@@ -54,4 +54,18 @@ describe("R-SB-07 SLPC board preference file", () => {
     await Effect.runPromise(second.load());
     expect(second.get()).toEqual({ enabled: false });
   });
+
+  it("keeps the channels with auto accept, and refuses a damaged list", async () => {
+    const path = join(root, "brewbot-slpc-board-v1.json");
+    const first = createSlpcBoardPreferenceStore(path);
+    const settings = { enabled: true, autoAcceptChannels: ["channel-a"] };
+    await Effect.runPromise(slpcBoardSettingsStore(first).set(settings));
+    const second = createSlpcBoardPreferenceStore(path);
+    await Effect.runPromise(second.load());
+    expect(second.get()).toEqual(settings);
+
+    expect(await loadWith(JSON.stringify({ version: 1, enabled: true, autoAcceptChannels: [7] }))).toEqual({
+      enabled: false,
+    });
+  });
 });

@@ -20,7 +20,7 @@ The item type gives the role. Epic belongs to the supervisor. Feature, User Stor
 
 1. Intake. The person writes a goal. The supervisor records an intake with `slpc_intake`, with the work type, the summary and the lane (tiny, normal or high_risk).
 2. Split. The app asks the Lead to split the goal. The Lead creates child items with `slpc_create`. Each child item has state New, a `parentId` that points to the goal, acceptance criteria, and an assignee from the group members. Then the Lead stops.
-3. Approve. Only a person approves, in the app. No tool can approve an item. Do not try to approve, accept or move an item to Accepted yourself.
+3. Approve. Only a person approves, in the app. A person can turn on auto accept for a channel, and then the app approves new items by itself. No tool can approve an item. Do not try to approve, accept or move an item to Accepted yourself.
 4. Work. After approval the app opens one task in the group for the assignee, and it moves the item to Active. The peer works on the task.
 5. Resolve. When the task ends, the app moves the item to Resolved, or to Blocked if the task failed. You do not have to move it yourself.
 6. Review. A Resolved item goes to the QC member. QC checks it and gives the verdict with `slpc_verdict`: pass or fail.

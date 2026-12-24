@@ -1710,3 +1710,81 @@ describe("R-FLOW-08 end to end with escalation", () => {
     expect(groups.tasksFor("bot-lead")).toHaveLength(3);
   });
 });
+
+describe("auto accept of a channel", () => {
+  const create = (board: SlpcBoardHandle, title: string, caller: SlpcAgentCaller, parentId?: number) =>
+    Effect.runPromise(
+      board.applyAsAgent(
+        { kind: "create", type: "Task", title, ...(parentId === undefined ? {} : { parentId }) },
+        caller,
+      ),
+    );
+  const turnOn = (board: SlpcBoardHandle) =>
+    Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
+
+  it("waits for a person while it is off, and starts the waiting work when it is turned on", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const { itemId } = await create(board, "Write the page", bot("bot-lead"));
+    expect((await itemOf(board, itemId ?? 0)).approvedAt).toBeNull();
+
+    await turnOn(board);
+
+    const item = await itemOf(board, itemId ?? 0);
+    expect(item).toMatchObject({ state: "Active", approvedBy: "BrewBot", assigneeAgentId: "bot-peer" });
+    expect(groups.tasksFor("bot-peer")).toHaveLength(1);
+  });
+
+  it("starts the split of a goal only when the task of the Lead has ended", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    await turnOn(board);
+    const goal = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Demo goal" }, "you"));
+    const child = await create(board, "Child", bot("bot-lead"), goal.itemId ?? 0);
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, child.itemId ?? 0)).approvedAt).toBeNull();
+
+    groups.finish(goal.item?.rootTaskId ?? "", "completed", "Split done");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, child.itemId ?? 0)).state).toBe("Active");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(1);
+  });
+
+  it("starts a request of a person at once, and leaves other channels waiting", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    await turnOn(board);
+    const request = (channelId: string) =>
+      Effect.runPromise(
+        board.apply(
+          { kind: "intake", workType: "Task", summary: "Do it", lane: "normal", createItem: true, channelId },
+          "you",
+        ),
+      );
+    addChannel("other", ["bot-peer"]);
+    groups.groups.set("other", group("other", null, ["bot-peer"]));
+
+    const here = await request(GROUP);
+    const there = await request("other");
+
+    expect((await itemOf(board, here.itemId ?? 0)).state).toBe("Active");
+    expect((await itemOf(board, there.itemId ?? 0)).approvedAt).toBeNull();
+  });
+
+  it("does not restart blocked work, and notes once why an item cannot start", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const blocked = task("Task", "Blocked one");
+    for (const state of ["Active", "Blocked"] as const) store().transition(blocked.id, state, "you");
+    await setRole(board, "bot-peer", null);
+    const lonely = task("Task", "No peer");
+    await turnOn(board);
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, blocked.id)).approvedAt).toBeNull();
+    expect((await itemOf(board, lonely.id)).approvedAt).toBeNull();
+    const notes = (await activityOf(board, lonely.id)).filter((detail) => detail.startsWith("auto accept stopped: "));
+    expect(notes).toHaveLength(1);
+  });
+});
