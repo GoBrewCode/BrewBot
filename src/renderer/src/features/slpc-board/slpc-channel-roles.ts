@@ -44,9 +44,16 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
       const current = host();
       const channel = channelId();
       if (!current || !channel) return;
-      await current.setRole({ channelId: channel, agentId, role });
-      const next = await current.roles(channel);
-      setRoles(next);
+      setRoles((list) => {
+        const rest = list.filter((entry) => entry.agentId !== agentId);
+        return role === null ? rest : [...rest, { agentId, role }];
+      });
+      try {
+        setRoles(await current.setRole({ channelId: channel, agentId, role }));
+      } catch (error) {
+        setRoles(await current.roles(channel));
+        throw error;
+      }
     },
   };
 }

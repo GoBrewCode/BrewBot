@@ -19,4 +19,13 @@ describe("R-SW-09 role of a group member", () => {
     fireEvent.change(select, { target: { value: "" } });
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
+
+  it("R-SW-09 keeps the chosen value shown after a change instead of flashing the old role", async () => {
+    const onChange = vi.fn();
+    render(() => SlpcRoleSelect({ agentName: "Agent demo", value: "peer", onChange }));
+    const select = screen.getByRole("combobox", { name: "SLPC role of Agent demo" });
+    fireEvent.change(select, { target: { value: "lead" } });
+    expect(onChange).toHaveBeenLastCalledWith("lead");
+    expect(select).toHaveProperty("value", "lead");
+  });
 });

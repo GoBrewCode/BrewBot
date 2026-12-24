@@ -38,7 +38,7 @@ describe("R-SW-09 channel roles controller", () => {
     });
   });
 
-  it("R-SW-09 setRole sends the role for the group and reads the roles again", async () => {
+  it("R-SW-09 setRole sends the role for the group and keeps the chosen role shown", async () => {
     const { host } = fakeHost([]);
     await createRoot(async (dispose) => {
       const roles = createSlpcChannelRoles(
@@ -46,14 +46,56 @@ describe("R-SW-09 channel roles controller", () => {
         () => "group-1",
       );
       await settle();
-      await roles.setRole("agent-2", "peer");
+      const applied = roles.setRole("agent-2", "peer");
+      expect(roles.roleOf("agent-2")).toBe("peer");
+      await applied;
       expect(host.setRole).toHaveBeenCalledWith({ channelId: "group-1", agentId: "agent-2", role: "peer" });
       expect(roles.roleOf("agent-2")).toBe("peer");
       dispose();
     });
   });
 
-  it("R-SW-09 clearing a role sends null", async () => {
+  it("R-SW-09 setRole shows the chosen role before the backend answers, with no old-value flash", async () => {
+    const { host } = fakeHost([]);
+    let release: (() => void) | null = null;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    host.setRole.mockImplementation(async () => {
+      await gate;
+      return [];
+    });
+    await createRoot(async (dispose) => {
+      const roles = createSlpcChannelRoles(
+        () => host,
+        () => "group-1",
+      );
+      await settle();
+      const applied = roles.setRole("agent-2", "lead");
+      expect(roles.roleOf("agent-2")).toBe("lead");
+      release?.();
+      await applied;
+      expect(roles.roleOf("agent-2")).toBeNull();
+      dispose();
+    });
+  });
+
+  it("R-SW-09 setRole reads the saved roles again when the save fails", async () => {
+    const { host } = fakeHost([{ agentId: "agent-2", role: "qc" }]);
+    host.setRole.mockRejectedValue(new Error("save failed"));
+    await createRoot(async (dispose) => {
+      const roles = createSlpcChannelRoles(
+        () => host,
+        () => "group-1",
+      );
+      await settle();
+      await expect(roles.setRole("agent-2", "lead")).rejects.toThrow("save failed");
+      expect(roles.roleOf("agent-2")).toBe("qc");
+      dispose();
+    });
+  });
+
+  it("R-SW-09 clearing a role sends null and clears the shown role at once", async () => {
     const { host } = fakeHost([{ agentId: "agent-2", role: "qc" }]);
     await createRoot(async (dispose) => {
       const roles = createSlpcChannelRoles(
@@ -61,7 +103,9 @@ describe("R-SW-09 channel roles controller", () => {
         () => "group-1",
       );
       await settle();
-      await roles.setRole("agent-2", null);
+      const applied = roles.setRole("agent-2", null);
+      expect(roles.roleOf("agent-2")).toBeNull();
+      await applied;
       expect(host.setRole).toHaveBeenCalledWith({ channelId: "group-1", agentId: "agent-2", role: null });
       expect(roles.roleOf("agent-2")).toBeNull();
       dispose();
