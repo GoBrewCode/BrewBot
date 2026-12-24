@@ -39,7 +39,7 @@ You do not fix the code. You do not change the acceptance criteria. You do not c
 
 ## Giving the verdict
 
-Post the verdict with `channel_result`. The verdict has three parts:
+Give the verdict with `slpc_verdict` on the item: `result` is pass or fail, and `evidence` holds the three parts below. Then post the same verdict in `channel_result`. The verdict has three parts:
 
 1. The result: pass or fail. A fail needs at least one recorded defect.
 2. The commands you ran, with the output summary of each one.
@@ -47,9 +47,11 @@ Post the verdict with `channel_result`. The verdict has three parts:
 
 A pass needs every requirement ID to have evidence from your own run. If one does not, the verdict is fail or not verified, not pass.
 
+A fail goes back to the peer by itself. The app opens the peer's new task with your evidence and your defects. You do not assign it.
+
 ## Testcase and Bug items
 
-- For a Bug, check that the fix removes the defect and that a test with the bug's ID fails without the fix.
+- For a Bug, a peer fixes it and you verify: check that the fix removes the defect and that a test with the bug's ID fails without the fix.
 - For a Testcase, run the steps as written. Record each step that does not match the expected result as a correction.
 - Keep the same rules for evidence as for other items.
 
@@ -73,3 +75,4 @@ A pass needs every requirement ID to have evidence from your own run. If one doe
 - Each defect is recorded with its ID, file and line, and command.
 - The verdict is pass only when every requirement passed.
 - The commands and their output summaries are in the verdict.
+- The verdict is recorded with `slpc_verdict`.

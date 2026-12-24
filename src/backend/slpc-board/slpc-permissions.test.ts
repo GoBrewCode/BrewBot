@@ -439,3 +439,72 @@ describe("R-SW-09 approval and locks on an item in a group", () => {
     ).toBe(null);
   });
 });
+
+describe("R-FLOW-01 a bot records a verdict only as QC and not on its own item", () => {
+  const verdict = { kind: "verdict" as const, itemId: 7, result: "pass" as const, evidence: "R-A-01 PASS" };
+
+  it("R-FLOW-01 a QC bot that is not the assignee may record a verdict", () => {
+    expect(
+      slpcBotRefusal({
+        caller: caller("qc"),
+        action: verdict,
+        item: item({ state: "Resolved", assigneeAgentId: "bot-other" }),
+      }),
+    ).toBeNull();
+  });
+
+  it("R-FLOW-01 a bot that is not QC may not record a verdict, also in a group without roles", () => {
+    for (const role of ["supervisor", "lead", "peer", null] as const) {
+      expect(slpcBotRefusal({ caller: caller(role, false), action: verdict, item: item({ state: "Resolved" }) })).toBe(
+        ROLE_REFUSAL,
+      );
+    }
+  });
+
+  it("R-FLOW-01 the assignee of the item may not record a verdict on it", () => {
+    expect(
+      slpcBotRefusal({
+        caller: caller("qc"),
+        action: verdict,
+        item: item({ state: "Resolved", assigneeAgentId: "bot-own" }),
+      }),
+    ).toBe(ROLE_REFUSAL);
+  });
+});
+
+describe("R-FLOW-07 a bot closes an item only after QC passed it", () => {
+  const close = { kind: "transition" as const, itemId: 7, state: "Closed" as const };
+
+  it("R-FLOW-07 a bot lead cannot close when a QC member other than the assignee has not passed the round", () => {
+    expect(
+      slpcBotRefusal({
+        caller: caller("lead"),
+        action: close,
+        item: item({ state: "Resolved" }),
+        closeGate: { qcMember: true, passed: false },
+      }),
+    ).toBe("error.slpc.notVerified");
+  });
+
+  it("R-FLOW-07 a bot lead can close once the round has a pass", () => {
+    expect(
+      slpcBotRefusal({
+        caller: caller("lead"),
+        action: close,
+        item: item({ state: "Resolved" }),
+        closeGate: { qcMember: true, passed: true },
+      }),
+    ).toBeNull();
+  });
+
+  it("R-FLOW-07 without a QC member other than the assignee the close does not wait for a pass", () => {
+    expect(
+      slpcBotRefusal({
+        caller: caller("lead"),
+        action: close,
+        item: item({ state: "Resolved" }),
+        closeGate: { qcMember: false, passed: false },
+      }),
+    ).toBeNull();
+  });
+});

@@ -20,7 +20,8 @@ const EXPECTED: Record<SlpcType, Partial<Record<SlpcState, SlpcState[]>>> = {
   },
   Bug: {
     New: ["Active", "Removed"],
-    Active: ["Resolved", "Removed"],
+    Active: ["Resolved", "Blocked", "Removed"],
+    Blocked: ["Active"],
     Resolved: ["Closed", "New"],
   },
   Epic: {
@@ -33,18 +34,19 @@ const EXPECTED: Record<SlpcType, Partial<Record<SlpcState, SlpcState[]>>> = {
     New: ["Active"],
     Active: ["Resolved", "Blocked", "Removed"],
     Blocked: ["Active"],
-    Resolved: ["Closed"],
+    Resolved: ["Closed", "Active"],
   },
   "Technical Story": {
     New: ["Active"],
     Active: ["Resolved", "Blocked"],
     Blocked: ["Active"],
-    Resolved: ["Closed"],
+    Resolved: ["Closed", "Active"],
   },
   Testcase: {
     New: ["Active"],
-    Active: ["Resolved"],
-    Resolved: ["Closed"],
+    Active: ["Resolved", "Blocked"],
+    Blocked: ["Active"],
+    Resolved: ["Closed", "Active"],
   },
 };
 

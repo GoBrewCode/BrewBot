@@ -1,5 +1,14 @@
-import type { SlpcItemDetail, SlpcListItem } from "@brewbot/contracts/ipc";
+import type {
+  SlpcItemDetail,
+  SlpcListItem,
+  SlpcRequirement,
+  SlpcReview,
+  SlpcStage,
+  SlpcState,
+  SlpcWorkItem,
+} from "@brewbot/contracts/ipc";
 import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   EMPTY_SLPC_FILTER,
@@ -134,6 +143,79 @@ export const WithDetail: Story = {
           onApply={() => undefined}
           onOpenGroup={() => undefined}
           onOpenTask={() => undefined}
+        />
+      }
+    />
+  ),
+};
+
+const REVIEW_REQUIREMENTS: readonly SlpcRequirement[] = [
+  { id: "R-1", text: "The form saves the title", covered: true },
+  { id: "R-2", text: "The error message names the field", covered: false },
+  { id: "R-3", text: "The list refreshes after a save", covered: true },
+];
+
+function reviewDetail(stage: SlpcStage, state: SlpcState, review: Partial<SlpcReview> = {}): SlpcItemDetail {
+  const base = SLPC_DEMO_ITEMS[1];
+  if (base === undefined) throw new Error("no demo item");
+  const item: SlpcWorkItem = {
+    ...base,
+    state,
+    approvedAt: stage === "approve" ? null : base.approvedAt,
+  };
+  return {
+    item,
+    activity: [],
+    interventions: [],
+    children: [],
+    allowedNextStates: [],
+    review: { stage, round: 1, maxRounds: 3, verdict: null, requirements: REVIEW_REQUIREMENTS, ...review },
+  };
+}
+
+function ReviewSheet(props: { detail: SlpcItemDetail }) {
+  return (
+    <BoardStory
+      detail={
+        <SlpcSheet
+          detail={props.detail}
+          agents={SLPC_STORY_AGENTS}
+          parents={[]}
+          groups={SLPC_STORY_GROUPS}
+          busy={false}
+          onClose={() => undefined}
+          onApply={() => undefined}
+          onOpenGroup={() => undefined}
+          onOpenTask={() => undefined}
+        />
+      }
+    />
+  );
+}
+
+export const ReviewApprove: Story = { render: () => <ReviewSheet detail={reviewDetail("approve", "New")} /> };
+export const ReviewWork: Story = { render: () => <ReviewSheet detail={reviewDetail("work", "Active")} /> };
+export const ReviewBlocked: Story = { render: () => <ReviewSheet detail={reviewDetail("blocked", "Blocked")} /> };
+export const ReviewQc: Story = { render: () => <ReviewSheet detail={reviewDetail("qc", "Active")} /> };
+export const ReviewLead: Story = { render: () => <ReviewSheet detail={reviewDetail("lead", "Active")} /> };
+export const ReviewDone: Story = {
+  render: () => <ReviewSheet detail={reviewDetail("done", "Closed", { verdict: "pass" })} />,
+};
+export const ReviewRoundTwoMixed: Story = {
+  render: () => <ReviewSheet detail={reviewDetail("work", "Resolved", { round: 2, verdict: "fail" })} />,
+};
+export const TeamWithoutQc: Story = {
+  render: () => (
+    <BoardStory
+      filter={{ ...EMPTY_SLPC_FILTER, channelId: SLPC_STORY_GROUPS[0]?.id ?? null }}
+      team={
+        <SlpcChannelTeam
+          roles={[
+            { agentId: SLPC_STORY_AGENTS[0]?.id ?? "", role: "supervisor" },
+            { agentId: SLPC_STORY_AGENTS[1]?.id ?? "", role: "lead" },
+          ]}
+          agents={SLPC_STORY_AGENTS}
+          onOpen={() => undefined}
         />
       }
     />

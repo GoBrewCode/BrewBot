@@ -308,6 +308,7 @@ describe("R-SW-09 a bot's change in a group is refused by its role", () => {
 
   it("R-SW-09 an approval written by a person records the person as approver", async () => {
     const board = await openBoard();
+    await setRole(board, "bot-peer", "peer");
     await setRole(board, "bot-qc", "qc");
     const task = await personCreates("Bug", "Approve me", "group-a");
     const result = await approve(board, task.id);

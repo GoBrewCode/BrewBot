@@ -88,3 +88,34 @@ describe("R-SW-01 built-in SLPC plugin", () => {
     expect(plugins[0]?.skills.map((skill) => skill.slug).sort()).toEqual(SKILL_NAMES);
   });
 });
+
+describe("R-FLOW-12 the skills describe the verdict flow", () => {
+  it("R-FLOW-12 QC gives the verdict with slpc_verdict and not with slpc_intervention", async () => {
+    const qc = await readSkill("slpc-qc");
+    expect(qc).toContain("`slpc_verdict`");
+    expect(qc).not.toMatch(/verdict with `slpc_intervention`/);
+  });
+
+  it("R-FLOW-12 the protocol says a fail goes back to the peer by itself and a pass opens the lead's task", async () => {
+    const protocol = await readSkill("slpc-protocol");
+    expect(protocol).toContain("sends the item back to its peer by itself");
+    expect(protocol).toContain("A pass opens one task for the lead");
+  });
+
+  it("R-FLOW-12 the protocol names the three rounds and the person's decision after the third", async () => {
+    expect(await readSkill("slpc-protocol")).toMatch(/at most three rounds[\s\S]*a person decides/);
+  });
+
+  it("R-FLOW-12 the lead closes a passed item with slpc_transition, and a result must name every requirement ID", async () => {
+    const lead = await readSkill("slpc-lead");
+    expect(lead).toContain("the app opens one task for you");
+    expect(lead).toContain("refused until QC has passed");
+    expect(await readSkill("slpc-protocol")).toContain("A result must name every ID of the criteria");
+  });
+
+  it("R-FLOW-12 the peer names every requirement ID, and a fail opens a new task for it", async () => {
+    const peer = await readSkill("slpc-peer");
+    expect(peer).toContain("Name every requirement ID of the criteria in the result");
+    expect(peer).toContain("opens a new task for you with the QC evidence");
+  });
+});

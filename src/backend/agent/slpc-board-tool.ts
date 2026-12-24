@@ -6,6 +6,7 @@ import {
   SLPC_SEVERITIES,
   SLPC_STATES,
   SLPC_TYPES,
+  SLPC_VERDICTS,
   type SlpcChange,
   type SlpcState,
 } from "@brewbot/contracts/ipc";
@@ -72,6 +73,11 @@ const interventionSchema = z.strictObject({
   description: z.string().trim().min(1).max(SLPC_LIMITS.text),
   impact: body.optional(),
 });
+const verdictSchema = z.strictObject({
+  itemId,
+  result: z.enum(SLPC_VERDICTS),
+  evidence: z.string().trim().min(1).max(SLPC_LIMITS.text),
+});
 const intakeSchema = z.strictObject({
   workType: z.enum(SLPC_TYPES),
   summary: z.string().trim().min(1).max(SLPC_LIMITS.text),
@@ -117,6 +123,12 @@ export const SLPC_TOOL_DEFINITIONS = [
     description:
       "Record a correction, override or escalation on an item or on the board. Only a person approves an item, so approval is not available here.",
     shape: interventionSchema.shape,
+  },
+  {
+    name: "slpc_verdict",
+    description:
+      "Record the QC verdict on a Resolved item: result pass or fail, with the evidence for each requirement ID. A fail sends the item back to its peer. A pass sends it to the lead, who closes it.",
+    shape: verdictSchema.shape,
   },
   {
     name: "slpc_intake",
@@ -202,6 +214,8 @@ function changeFor(tool: string, args: unknown): Effect.Effect<SlpcChange, SlpcT
       return parse(interventionSchema, args).pipe(
         Effect.map((input): SlpcChange => ({ kind: "intervention", ...input, itemId: input.itemId ?? null })),
       );
+    case "slpc_verdict":
+      return parse(verdictSchema, args).pipe(Effect.map((input): SlpcChange => ({ kind: "verdict", ...input })));
     default:
       return parse(intakeSchema, args).pipe(Effect.map((input): SlpcChange => ({ kind: "intake", ...input })));
   }

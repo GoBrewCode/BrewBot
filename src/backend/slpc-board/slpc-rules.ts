@@ -23,7 +23,8 @@ const TRANSITIONS: Readonly<Record<SlpcType, TransitionTable>> = {
   },
   Bug: {
     New: ["Active", "Removed"],
-    Active: ["Resolved", "Removed"],
+    Active: ["Resolved", "Blocked", "Removed"],
+    Blocked: ["Active"],
     Resolved: ["Closed", "New"],
   },
   Epic: {
@@ -36,18 +37,19 @@ const TRANSITIONS: Readonly<Record<SlpcType, TransitionTable>> = {
     New: ["Active"],
     Active: ["Resolved", "Blocked", "Removed"],
     Blocked: ["Active"],
-    Resolved: ["Closed"],
+    Resolved: ["Closed", "Active"],
   },
   "Technical Story": {
     New: ["Active"],
     Active: ["Resolved", "Blocked"],
     Blocked: ["Active"],
-    Resolved: ["Closed"],
+    Resolved: ["Closed", "Active"],
   },
   Testcase: {
     New: ["Active"],
-    Active: ["Resolved"],
-    Resolved: ["Closed"],
+    Active: ["Resolved", "Blocked"],
+    Blocked: ["Active"],
+    Resolved: ["Closed", "Active"],
   },
 };
 
@@ -67,6 +69,10 @@ export function allowedNextStates(type: SlpcType, state: SlpcState): readonly Sl
 
 export function slpcRole(type: SlpcType): SlpcRole {
   return ROLES[type];
+}
+
+export function defaultAssigneeRole(type: SlpcType): SlpcRole {
+  return type === "Bug" ? "peer" : ROLES[type];
 }
 
 export type TransitionResult =

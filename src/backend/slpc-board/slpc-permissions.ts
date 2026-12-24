@@ -5,7 +5,9 @@ export type SlpcRefusalCode =
   | "error.slpc.approval"
   | "error.slpc.notApproved"
   | "error.slpc.locked"
-  | "error.slpc.role";
+  | "error.slpc.role"
+  | "error.slpc.notVerified"
+  | "error.slpc.needsPerson";
 
 export interface SlpcBotCaller {
   readonly agentId: string;
@@ -13,10 +15,16 @@ export interface SlpcBotCaller {
   readonly groupHasRoles: boolean;
 }
 
+export interface SlpcCloseGate {
+  readonly qcMember: boolean;
+  readonly passed: boolean;
+}
+
 export interface SlpcBotCheck {
   readonly caller: SlpcBotCaller;
   readonly action: SlpcChange;
   readonly item: SlpcWorkItem | null;
+  readonly closeGate?: SlpcCloseGate;
 }
 
 const LOCKED_STATES: readonly SlpcState[] = ["Active", "Blocked", "Resolved"];
@@ -36,18 +44,32 @@ const CREATE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   qc: ["Bug", "Testcase"],
 };
 
-export function slpcBotRefusal({ caller, action, item }: SlpcBotCheck): SlpcRefusalCode | null {
+export function slpcBotRefusal({ caller, action, item, closeGate }: SlpcBotCheck): SlpcRefusalCode | null {
   if (action.kind === "intervention" && (action.type === "approval" || action.source === "human")) {
     return "error.slpc.approval";
   }
+  if (action.kind === "verdict" && caller.role !== "qc") return "error.slpc.role";
   if (item !== null && item.channelId !== null) {
     if (action.kind === "transition" && action.state === "Active" && item.approvedAt === null) {
       return "error.slpc.notApproved";
     }
     if (isLockedFor(action, item)) return "error.slpc.locked";
+    if (
+      action.kind === "transition" &&
+      action.state === "Active" &&
+      item.state === "Blocked" &&
+      item.taskOutcome !== null
+    ) {
+      return "error.slpc.needsPerson";
+    }
   }
   if (!caller.groupHasRoles) return null;
-  return roleRefusal(caller, action, item);
+  const refusal = roleRefusal(caller, action, item);
+  if (refusal !== null) return refusal;
+  if (action.kind === "transition" && action.state === "Closed" && closeGate?.qcMember && !closeGate.passed) {
+    return "error.slpc.notVerified";
+  }
+  return null;
 }
 
 function isLockedFor(action: SlpcChange, item: SlpcWorkItem): boolean {
@@ -92,6 +114,8 @@ function roleRefusal(caller: SlpcBotCaller, action: SlpcChange, item: SlpcWorkIt
     case "transition":
       if (item === null) return null;
       return transitionAllowed(role, action.state, item, own) ? null : "error.slpc.role";
+    case "verdict":
+      return role === "qc" && !own ? null : "error.slpc.role";
     case "intervention":
       if (action.type === "correction" || action.type === "escalation") return null;
       if (action.type === "override" && leads) return null;

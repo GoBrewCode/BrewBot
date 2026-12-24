@@ -1,6 +1,7 @@
 import type { SlpcListItem, SlpcNewGoalInput, SlpcState, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import { Button } from "@brewbot/ui";
 import { SlpcBoardView } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
+import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
 import { SlpcDeleteDialog } from "@brewbot/ui/features/slpc-board/SlpcDeleteDialog";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
@@ -23,6 +24,7 @@ import { createSlpcBoardColumns } from "./slpc-board-columns";
 import { createSlpcBoardController } from "./slpc-board-controller";
 import type { SlpcBoardHost } from "./slpc-board-port";
 import { readSlpcBoardView, writeSlpcBoardView } from "./slpc-board-view";
+import { createSlpcChannelRoles } from "./slpc-channel-roles";
 
 export interface SlpcBoardScreenProps {
   host: SlpcBoardHost;
@@ -84,6 +86,10 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
   const [deleteBusy, setDeleteBusy] = createSignal(false);
   const [deleteError, setDeleteError] = createSignal<unknown>();
   const groups = () => props.groups ?? [];
+  const team = createSlpcChannelRoles(
+    () => props.host,
+    () => board.filter().channelId ?? undefined,
+  );
   const columns = createSlpcBoardColumns(
     props.host,
     () => board.filter(),
@@ -225,6 +231,22 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         onSelectItem={(id) => board.select(id)}
         onNewRequest={() => setIntakeOpen(true)}
         onNewChannel={props.onNewChannel}
+        team={
+          board.filter().channelId === null || !team.loaded() ? undefined : (
+            <SlpcChannelTeam
+              roles={team.roles()}
+              agents={props.agents}
+              onOpen={
+                props.onOpenGroup === undefined
+                  ? undefined
+                  : () => {
+                      const channelId = board.filter().channelId;
+                      if (channelId !== null) props.onOpenGroup?.(channelId);
+                    }
+              }
+            />
+          )
+        }
         actions={
           <>
             <Button variant="outline" size="sm" onClick={() => void openGoal()}>
@@ -269,7 +291,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                 busy={board.busy()}
                 error={board.actionError() ?? approvalError()}
                 onClose={() => board.select(null)}
-                onApply={(change) => void board.apply(change)}
+                onApply={(change) => board.apply(change)}
                 onOpenGroup={props.onOpenGroup}
                 onOpenTask={props.onOpenTask}
                 onApprove={(item) => void approveOne(item)}

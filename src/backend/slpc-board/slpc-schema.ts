@@ -7,6 +7,7 @@ export {
   SLPC_INTERVENTION_SOURCES,
   SLPC_INTERVENTION_TYPES,
   SLPC_LANES,
+  SLPC_MAX_ROUNDS,
   SLPC_PRIORITIES,
   SLPC_ROLES,
   SLPC_SEVERITIES,
@@ -26,11 +27,15 @@ export {
   type SlpcListItem,
   type SlpcPage,
   type SlpcPriority,
+  type SlpcRequirement,
+  type SlpcReview,
   type SlpcRole,
   type SlpcSeverity,
+  type SlpcStage,
   type SlpcState,
   type SlpcTaskOutcome,
   type SlpcType,
+  type SlpcVerdict,
   type SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
 

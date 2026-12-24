@@ -58,7 +58,7 @@ async function createTask(board: SlpcBoardHandle, title = "Task demo") {
 }
 
 describe("R-SB-09 agent tool registry", () => {
-  it("R-SB-09 registers the eight slpc tools", () => {
+  it("R-SB-09 registers the nine slpc tools", () => {
     expect([...SLPC_TOOL_NAMES].sort()).toEqual(
       [
         "slpc_list",
@@ -68,10 +68,11 @@ describe("R-SB-09 agent tool registry", () => {
         "slpc_transition",
         "slpc_assign",
         "slpc_intervention",
+        "slpc_verdict",
         "slpc_intake",
       ].sort(),
     );
-    expect(SLPC_TOOL_DEFINITIONS).toHaveLength(8);
+    expect(SLPC_TOOL_DEFINITIONS).toHaveLength(9);
   });
 });
 
@@ -200,5 +201,47 @@ describe("R-SB-09 switch, input and actor", () => {
     const id = idOf(response.body.item);
     const detail = await Effect.runPromise(board.item(id));
     expect(detail?.activity.some((entry) => entry.actor === "agent-demo-name")).toBe(true);
+  });
+});
+
+describe("R-FLOW-01 slpc_verdict tool", () => {
+  it("R-FLOW-01 slpc_verdict refuses empty evidence and an unknown result", async () => {
+    const board = await openBoard();
+    const id = await createTask(board);
+    expect(
+      (await call("slpc_verdict", { itemId: id, result: "pass", evidence: "   " }, board, "qc-demo")).success,
+    ).toBe(false);
+    expect(
+      (await call("slpc_verdict", { itemId: id, result: "maybe", evidence: "ok" }, board, "qc-demo")).success,
+    ).toBe(false);
+  });
+
+  it("R-FLOW-01 slpc_verdict from a caller without the qc role is refused with error.slpc.role", async () => {
+    const board = await openBoard();
+    const id = await createTask(board);
+    const response = await call(
+      "slpc_verdict",
+      { itemId: id, result: "pass", evidence: "R-A-01 PASS" },
+      board,
+      "peer-demo",
+    );
+    expect(response.success).toBe(false);
+    expect(JSON.stringify(response.body)).toContain("error.slpc.role");
+  });
+
+  it("R-FLOW-01 slpc_verdict from a bot with no group role is refused and writes no verdict note", async () => {
+    const board = await openBoard();
+    const id = await createTask(board);
+    const response = await call(
+      "slpc_verdict",
+      { itemId: id, result: "pass", evidence: "R-A-01 PASS" },
+      board,
+      "qc-demo",
+    );
+    expect(response.success).toBe(false);
+    expect(JSON.stringify(response.body)).toContain("error.slpc.role");
+    expect((await Effect.runPromise(board.item(id)))?.activity.some((entry) => entry.detail.startsWith("qc "))).toBe(
+      false,
+    );
   });
 });
