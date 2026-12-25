@@ -20,9 +20,7 @@ export function SlpcRoleSelect(props: {
       value={props.value ?? NONE}
       disabled={props.disabled}
       onChange={(event) => {
-        const role = pickOption(SLPC_ROLES, event.currentTarget.value);
-        event.currentTarget.value = props.value ?? NONE;
-        props.onChange(role);
+        props.onChange(pickOption(SLPC_ROLES, event.currentTarget.value));
       }}
     >
       <option value={NONE}>{t("slpcBoard.role.none")}</option>
