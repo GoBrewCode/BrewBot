@@ -96,7 +96,7 @@ export function slpcGroupPort(channels: ChannelService, person: () => ChannelAct
       };
     },
     taskForRequest(channelId, requestMessageId) {
-      const task = tasksOf(channelId).find((item) => item.requestMessageId === requestMessageId);
+      const task = tasksOf(channelId).find((item) => item.sourceMessageIds.includes(requestMessageId));
       return task ? toTask(task) : null;
     },
     task(channelId, taskId) {

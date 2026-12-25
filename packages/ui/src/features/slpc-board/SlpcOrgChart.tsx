@@ -1,5 +1,5 @@
 import type { SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
-import { Button, NativeSelect, TriangleAlert } from "@brewbot/ui";
+import { Badge, Button, NativeSelect, TriangleAlert } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
@@ -11,6 +11,7 @@ export interface SlpcDepartment {
   name: string;
   memberIds: readonly string[];
   roles: readonly SlpcChannelRole[];
+  openItems?: Readonly<Record<string, number>>;
 }
 
 const MISSING = [
@@ -36,7 +37,7 @@ export function SlpcOrgChart(props: {
   onSetSupervisor: (agentId: string) => void;
   onOpen?: ((channelId: string) => void) | undefined;
 }) {
-  const { t } = useText();
+  const { t, format } = useText();
   const supervisor = () => props.agents.find((agent) => agent.id === props.supervisorId);
   const roleIn = (department: SlpcDepartment, agentId: string): SlpcRole | null =>
     department.roles.find((entry) => entry.agentId === agentId)?.role ?? null;
@@ -46,6 +47,13 @@ export function SlpcOrgChart(props: {
     <div class="slpc-org-person">
       <AgentAvatar agent={agent} class="slpc-avatar" motion="hover" />
       <span class="slpc-org-name">{agent.name}</span>
+      <Show when={department.openItems?.[agent.id]}>
+        {(count) => (
+          <Badge variant="secondary" title={t("slpcBoard.team.working", { count: count() })}>
+            {format.number(count())}
+          </Badge>
+        )}
+      </Show>
       <div class="slpc-org-role">
         <SlpcRoleSelect
           agentName={agent.name}

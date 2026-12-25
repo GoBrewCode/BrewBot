@@ -11,6 +11,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import {
   EMPTY_SLPC_FILTER,
+  pageCount,
   type SlpcBoardFilter,
   type SlpcBoardStatus,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
@@ -87,6 +88,8 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
         port.items(toItemsInput(filter(), page())),
       ]);
       if (disposed || run !== loadRun) return;
+      const lastPage = pageCount(result.total);
+      if (result.page > lastPage) return setPage(lastPage);
       setStateCounts(overview.stateCounts);
       setPendingApproval(overview.pendingApproval);
       setItems(result.items);
@@ -119,6 +122,7 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
   function select(id: number | null): void {
     setSelectedId(id);
     setDetail(null);
+    setActionError(undefined);
     void loadDetail(id);
   }
 

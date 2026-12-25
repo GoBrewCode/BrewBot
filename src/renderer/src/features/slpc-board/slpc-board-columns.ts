@@ -43,6 +43,7 @@ export function createSlpcBoardColumns(
         loading: true,
       })),
     );
+    let failure: unknown;
     await Promise.all(
       states.map(async (state) => {
         try {
@@ -51,11 +52,12 @@ export function createSlpcBoardColumns(
           patch(state, { items: result.items, total: result.total, page: result.page, loading: false });
         } catch (caught) {
           if (disposed || generation !== run) return;
-          setError(caught);
+          failure = caught;
           patch(state, { loading: false });
         }
       }),
     );
+    if (!disposed && generation === run) setError(failure);
   }
 
   async function loadMore(state: SlpcState): Promise<void> {

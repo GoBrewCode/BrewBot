@@ -1,6 +1,6 @@
 import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
-import { channelWorkThreads, workThreadMatches, workThreadRowId } from "./channel-work-threads";
+import { channelWorkThreads, workThreadMatches, workThreadReplyTo, workThreadRowId } from "./channel-work-threads";
 
 function task(id: string, requestMessageId: string, patch: Partial<ChannelTask> = {}): ChannelTask {
   return {
@@ -161,5 +161,46 @@ describe("tags of a work item", () => {
 
   it("shows a notice whose thread is not loaded as a normal message", () => {
     expect(channelWorkThreads([entry(done, "harness", null)], []).main.map((item) => item.id)).toEqual([done]);
+  });
+});
+
+describe("a person writes to the bot of a work item", () => {
+  const continued = [task("t1", "more", { state: "running", sourceMessageIds: [work, "more"] }), ...tasks.slice(1)];
+  const start = [entry(work, HARNESS, "t1", {}, "#26 Add the page"), entry("work-26", "tomato", "t1")];
+
+  it("keeps the thread when a person continues the task from the chat", () => {
+    const { main, threads } = channelWorkThreads(
+      [...start, entry("more", "me", "t1"), entry("again", "tomato", "t1")],
+      continued,
+    );
+
+    expect(ids(main)).toEqual([workThreadRowId(26), "more"]);
+    expect(ids(threads.get(26)?.entries ?? [])).toEqual([work, "work-26", "again"]);
+    expect(threads.get(26)?.steps).toHaveLength(1);
+  });
+
+  it("shows a reply to a step in the thread, and not in the chat", () => {
+    const { main, threads, itemOf } = channelWorkThreads(
+      [...start, entry("more", "me", "t1", { replyToMessageId: work }), entry("again", "tomato", "t1")],
+      continued,
+    );
+
+    expect(ids(main)).toEqual([workThreadRowId(26)]);
+    expect(ids(threads.get(26)?.entries ?? [])).toEqual([work, "work-26", "more", "again"]);
+    expect(itemOf("more")).toBe(26);
+  });
+
+  it("sends a reply to the step that runs, or else to the bot that does the work", () => {
+    const step = (id: string, kind: "work" | "qc", state: "running" | "completed") => ({
+      id,
+      kind,
+      state,
+      agentId: null,
+      round: null,
+    });
+
+    expect(workThreadReplyTo([step("a", "work", "completed"), step("b", "qc", "running")])).toBe("b");
+    expect(workThreadReplyTo([step("a", "work", "completed"), step("b", "qc", "completed")])).toBe("a");
+    expect(workThreadReplyTo([])).toBeNull();
   });
 });

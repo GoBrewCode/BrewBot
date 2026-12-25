@@ -1,7 +1,7 @@
 import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
 import type { AgentMessage, AgentProfile } from "@brewbot/ui/data";
-import { type WorkStep, WorkStepHeading } from "@brewbot/ui/features/channels/WorkThread";
+import { type WorkStep, WorkStepHeading, WorkThreadReply } from "@brewbot/ui/features/channels/WorkThread";
 import { AgentStepsDisclosure } from "@brewbot/ui/features/conversation/AgentSteps";
 import { ChatActionMarker } from "@brewbot/ui/features/conversation/ChatActionMarker";
 import { type ChatMessageAuthor, ChatMessageRow } from "@brewbot/ui/features/conversation/ChatMessageRow";
@@ -24,6 +24,7 @@ export function ChannelWorkThreadPane(
     tasks: readonly ChannelTask[];
     agents: AgentProfile[];
     author: (message: AgentMessage) => ChatMessageAuthor;
+    onReply: ((text: string) => Promise<string | null>) | null;
   },
 ) {
   const { t, sourceText } = useText();
@@ -134,6 +135,7 @@ export function ChannelWorkThreadPane(
           </div>
         </Show>
       </SettingsPanelContent>
+      <Show when={props.onReply}>{(reply) => <WorkThreadReply onSend={(text) => reply()(text)} />}</Show>
     </SettingsPanel>
   );
 }

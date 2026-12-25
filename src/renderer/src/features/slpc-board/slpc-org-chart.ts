@@ -4,7 +4,7 @@ import type { SlpcGroupChoice } from "@brewbot/ui/features/slpc-board/slpc-board
 import { createEffect, createSignal } from "solid-js";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
-type OrgHost = Pick<SlpcBoardHost, "roles" | "setRole" | "onChanged">;
+type OrgHost = Pick<SlpcBoardHost, "roles" | "setRole" | "items" | "onChanged">;
 
 export function createSlpcOrgChart(input: {
   host: OrgHost;
@@ -15,7 +15,18 @@ export function createSlpcOrgChart(input: {
   const [departments, setDepartments] = createSignal<readonly SlpcDepartment[]>([]);
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
+  const [readError, setReadError] = createSignal<unknown>();
   let generation = 0;
+
+  async function openItems(channelId: string): Promise<Record<string, number>> {
+    const pages = await Promise.all(
+      (["Active", "Blocked"] as const).map((state) => input.host.items({ filter: { channelId, state }, page: 1 })),
+    );
+    const counts: Record<string, number> = {};
+    for (const { assigneeAgentId } of pages.flatMap((page) => page.items))
+      if (assigneeAgentId !== null) counts[assigneeAgentId] = (counts[assigneeAgentId] ?? 0) + 1;
+    return counts;
+  }
 
   async function read(groups: readonly SlpcGroupChoice[]): Promise<void> {
     generation += 1;
@@ -27,11 +38,14 @@ export function createSlpcOrgChart(input: {
           name,
           memberIds: memberIds ?? [],
           roles: await input.host.roles(id),
+          openItems: await openItems(id),
         })),
       );
-      if (request === generation) setDepartments(next);
+      if (request !== generation) return;
+      setDepartments(next);
+      setReadError(undefined);
     } catch (caught) {
-      if (request === generation) setError(caught);
+      if (request === generation) setReadError(caught);
     }
   }
 
@@ -77,7 +91,7 @@ export function createSlpcOrgChart(input: {
   return {
     departments,
     busy,
-    error,
+    error: () => error() ?? readError(),
     setSupervisor: (agentId: string) => change(() => lead(agentId, withTeam())),
     setRole: (channelId: string, agentId: string, role: SlpcRole | null) =>
       change(async () => {

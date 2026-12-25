@@ -414,8 +414,13 @@ export class SlpcStore {
     if (filter.approval === "pending") where.push(PENDING_APPROVAL_SQL);
     const text = filter.text?.trim();
     if (text) {
-      where.push("title LIKE ? ESCAPE '\\'");
-      params.push(`%${text.replace(/[\\%_]/gu, (char) => `\\${char}`)}%`);
+      for (const word of text.split(/\s+/u)) {
+        const like = `%${word.replace(/[\\%_]/gu, (char) => `\\${char}`)}%`;
+        where.push(
+          "(title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR acceptance_criteria LIKE ? ESCAPE '\\' OR '#' || slpc_work_items.id = ?)",
+        );
+        params.push(like, like, like, word.replace(/^#?/u, "#"));
+      }
     }
     const clause = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
     const total = requiredNumberColumn(
@@ -635,7 +640,7 @@ export class SlpcStore {
   note(id: number, actor: string, event: SlpcActivityEvent, detail: string): void {
     const actorName = textLength(actor, "actor", 1, 255);
     this.#requireItem(id);
-    this.#activity(id, actorName, event, this.#now(), detail.slice(0, 2000));
+    this.#activity(id, actorName, event, this.#now(), Array.from(detail).slice(0, 2000).join(""));
   }
 
   setDispatch(id: number, rootTaskId: string | null, taskOutcome: SlpcTaskOutcome | null): void {

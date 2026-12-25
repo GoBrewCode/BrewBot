@@ -51,7 +51,7 @@ import {
   sentChannelMessageId,
   waitingChannelPrompt,
 } from "./channel-conversation-rows";
-import { channelWorkThreads, workThreadMatches, workThreadRowId } from "./channel-work-threads";
+import { channelWorkThreads, workThreadMatches, workThreadReplyTo, workThreadRowId } from "./channel-work-threads";
 import { useChannels } from "./channels-context";
 
 export interface ChannelConversationEnvironment {
@@ -295,6 +295,17 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     }
   }
 
+  const replyInThread = (itemId: number) => {
+    const stepId = workThreadReplyTo(work().threads.get(itemId)?.steps ?? []);
+    if (stepId === null || readOnly()) return null;
+    return async (text: string): Promise<string | null> => {
+      const sent = await sendMessage(text, [], stepId);
+      if ("error" in sent) return sent.error ?? t("chat.send.failed");
+      if ("messageId" in sent && sent.messageId) setThreadFocus({ messageId: sent.messageId });
+      return null;
+    };
+  };
+
   async function respond(action: () => Promise<void>, options?: PromptAnswerOptions): Promise<boolean> {
     if (!env.connectionReady() || readOnly()) return false;
     let failed = false;
@@ -326,6 +337,12 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
   }
 
   const author = (message: AgentMessage): ChatMessageAuthor => {
+    if (message.author === "you") {
+      const member = ownRow(message) ? undefined : message.senderMember;
+      return member
+        ? { kind: "member", name: member.name, avatarSeed: member.id }
+        : { kind: "you", name: t("chat.message.you") };
+    }
     const id = message.senderAgentId ?? "";
     return {
       kind: "agent",
@@ -408,6 +425,7 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
             tasks={page()?.tasks ?? []}
             agents={channels.agents()}
             author={author}
+            onReply={replyInThread(itemId())}
             maxWidth={props.maxWidth}
             onWidthChange={props.onWidthChange}
             onClose={props.onClose}

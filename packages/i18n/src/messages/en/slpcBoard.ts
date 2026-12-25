@@ -5,7 +5,7 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.page.previous": "Previous page",
   "slpcBoard.page.next": "Next page",
   "slpcBoard.page.status": "Page {page} of {pages}",
-  "slpcBoard.search": "Search work items",
+  "slpcBoard.search": "Search by words or #number",
   "slpcBoard.loading": "Loading the board…",
   "slpcBoard.retry": "Retry",
 
@@ -210,5 +210,6 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.team.noSupervisor": "No Supervisor: nobody directs this channel",
   "slpcBoard.team.noLead": "No Lead: goals cannot be split",
   "slpcBoard.team.noPeer": "No Peer: planned work has no one to take it",
+  "slpcBoard.team.working": { one: "{count} open item", other: "{count} open items" },
   "slpcBoard.team.noQc": "No QC: finished work waits for you",
 });

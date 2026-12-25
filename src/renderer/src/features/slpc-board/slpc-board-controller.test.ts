@@ -115,6 +115,41 @@ describe("R-SB-13 slpc board page controller", () => {
     board.dispose();
   });
 
+  it("shows the last page when the open page has no items any more", async () => {
+    let total = 51;
+    const { port, emitChanged } = fakePort({
+      items: async (input): Promise<SlpcItemPage> => {
+        const page = input.page ?? 1;
+        const size = Math.max(0, Math.min(50, total - (page - 1) * 50));
+        return { items: Array.from({ length: size }, (_, index) => withCounts(demoItem(index + 1))), total, page };
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    board.setPage(2);
+    await vi.waitFor(() => expect(board.items()).toHaveLength(1));
+    total = 50;
+    emitChanged();
+
+    await vi.waitFor(() => expect(board.items()).toHaveLength(50));
+    expect(board.page()).toBe(1);
+    board.dispose();
+  });
+
+  it("does not show the error of one item on the next item", async () => {
+    const { port } = fakePort({ apply: () => Promise.reject(new Error("error.slpc.transition")) });
+    const board = createSlpcBoardController(port);
+    board.select(1);
+    await board.apply({ kind: "transition", itemId: 1, state: "Closed" });
+    await flush();
+    expect(board.actionError()).toBeDefined();
+    board.select(2);
+    await flush();
+
+    expect(board.actionError()).toBeUndefined();
+    board.dispose();
+  });
+
   it("R-SB-13 loads the counts and the first page, status goes loading then ready", async () => {
     const { port, calls } = fakePort();
     const board = createSlpcBoardController(port);

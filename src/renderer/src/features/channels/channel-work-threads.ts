@@ -50,6 +50,12 @@ function workThreadRowItem(rowId: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+export function workThreadReplyTo(steps: readonly WorkStep[]): string | null {
+  const newest = steps.at(-1);
+  if (newest?.state === "queued" || newest?.state === "running") return newest.id;
+  return (steps.findLast((step) => step.kind === "work") ?? newest)?.id ?? null;
+}
+
 function writtenByPerson(entry: ChannelMessage): boolean {
   return entry.author.kind === "member" && !entry.author.id.startsWith(CHANNEL_ROUTINE_AUTHOR_PREFIX);
 }
@@ -96,9 +102,12 @@ export function channelWorkThreads(
       continue;
     }
     const root = rootOf(entry);
-    const requestId = STEP_ID.test(entry.id) ? entry.id : (root?.requestMessageId ?? "");
+    const requestId = STEP_ID.test(entry.id)
+      ? entry.id
+      : ([...(root?.sourceMessageIds ?? []), root?.requestMessageId ?? ""].find((id) => STEP_ID.test(id)) ?? "");
     const match = STEP_ID.exec(requestId);
-    if (!match || writtenByPerson(entry) || asksPerson(entry)) {
+    const inChat = writtenByPerson(entry) && !STEP_ID.test(entry.message.replyToMessageId ?? "");
+    if (!match || inChat || asksPerson(entry)) {
       plain.push(entry);
       continue;
     }

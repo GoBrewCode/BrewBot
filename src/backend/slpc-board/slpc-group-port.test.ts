@@ -150,3 +150,40 @@ describe("R-SW-14 dispatch uses the real channel command", () => {
     expect((await Effect.runPromise(board.item(id)))?.item.rootTaskId).toBeNull();
   });
 });
+
+describe("a person replies to the step of a work item", () => {
+  it("continues the same real task, and the item follows it to Resolved", async () => {
+    const id = pendingTask("Real reply");
+    await approve(id);
+    const task = realTasks()[0];
+    if (!task) throw new Error("no task");
+    const step = task.requestMessageId;
+    channels.store.update(channels.store.get(GROUP), { tasks: [{ ...task, state: "completed" }] }, "finish-first");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await Effect.runPromise(
+      channels.command(
+        {
+          type: "send",
+          operationId: "reply-in-thread",
+          channelId: GROUP,
+          text: "Use three dishes",
+          recipientAgentId: null,
+          replyToMessageId: step,
+          attachmentDraftIds: [],
+        },
+        PERSON,
+      ),
+    );
+    await Effect.runPromise(board.reconcile(GROUP));
+    const again = channels.store.tasks(GROUP).find((entry) => entry.id === task.id);
+
+    expect(again).toMatchObject({ state: "queued", ownerAgentId: "bot-peer" });
+    expect(slpcGroupPort(channels, () => PERSON).taskForRequest(GROUP, step)?.id).toBe(task.id);
+    expect((await Effect.runPromise(board.item(id)))?.item).toMatchObject({ state: "Active", rootTaskId: task.id });
+
+    if (again)
+      channels.store.update(channels.store.get(GROUP), { tasks: [{ ...again, state: "completed" }] }, "finish-again");
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await Effect.runPromise(board.item(id)))?.item.state).toBe("Resolved");
+  });
+});
