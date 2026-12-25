@@ -80,21 +80,25 @@ export function ChannelEditor(props: ChannelEditorProps) {
     try {
       const host = harness();
       const current = channel();
-      if (role === "supervisor" && host && current) {
-        const joined = await joinSupervisorChannels({
-          agentId,
-          channels: channels.state.channels,
-          exceptChannelId: current.id,
-          roles: (id) => host.roles(id),
-          save: (id, draft) =>
-            channels.command({ type: "save", operationId: crypto.randomUUID(), channelId: id, draft, update: true }),
-        });
-        if (!joined) {
-          actionToast.error(t("plugin.group.loadFailed"));
-          return;
-        }
-      }
-      await harnessRoles.setRole(agentId, role);
+      const join =
+        role === "supervisor" && host && current
+          ? () =>
+              joinSupervisorChannels({
+                agentId,
+                channels: channels.state.channels,
+                exceptChannelId: current.id,
+                roles: (id) => host.roles(id),
+                save: (id, draft) =>
+                  channels.command({
+                    type: "save",
+                    operationId: crypto.randomUUID(),
+                    channelId: id,
+                    draft,
+                    update: true,
+                  }),
+              })
+          : undefined;
+      if (!(await harnessRoles.setRole(agentId, role, join))) actionToast.error(t("plugin.group.loadFailed"));
     } catch (caught: unknown) {
       actionToast.error(errorMessage(caught, t("plugin.group.loadFailed")));
     }
