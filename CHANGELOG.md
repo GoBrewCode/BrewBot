@@ -6,6 +6,31 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.98.0] - 2026-12-25
+
+### Added
+
+- In a channel, each work item has its own thread. The chat shows one row for it, with the bot, the step, the round, the
+  state and the last result. Select the row to read all its steps, QC and rework beside the chat.
+- Show the threads and messages of one bot with the names above the chat.
+- Bots in a channel can tag and ask each other, as people do in a group chat. The tagged bot answers, and the bot that
+  asked continues with the answer.
+- When QC finds a problem, Harness records a Bug under the item and tags the Peer in the channel. Each finished step tags
+  the next bot, and a finished or blocked item tags you.
+- Harness has a Team view: a chart of the Supervisor, each channel with its Lead, and the Peers and QC, where you can
+  change each role.
+- A bot that needs an answer from you stops its item and tags you with the question. Before, Harness used all three
+  rounds first. Answer in the chat, and the finished work goes to QC by itself.
+
+### Fixed
+
+- A work item with open child items waits for them. Before, it went to QC too early and lost its rework rounds.
+- Choosing a role for a member in the SLPC board no longer flashes the old role: the dropdown keeps
+  the picked value while the change is saved.
+- Find in a channel also finds the messages inside the thread of a work item. The row of the thread shows the text that
+  matches, and opens the thread at that message.
+- A message that you open from the search of the workspace is now in view in its thread.
+
 ## [0.97.0] - 2026-12-24
 
 ### Added
