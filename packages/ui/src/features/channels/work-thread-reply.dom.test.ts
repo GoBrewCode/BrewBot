@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { WorkThreadReply } from "./WorkThread";
 
 it("sends the reply once, keeps the text when it fails, and clears it when it is sent", async () => {
-  const onSend = vi.fn(async (): Promise<string | null> => "Offline");
+  const onSend = vi.fn<(text: string) => Promise<string | null>>().mockResolvedValue("Offline");
   render(() => createComponent(WorkThreadReply, { onSend }));
   const box = screen.getByRole("textbox", { name: "Reply in this thread" });
   fireEvent.input(box, { target: { value: " Three dishes " } });
