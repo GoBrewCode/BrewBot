@@ -19,21 +19,44 @@
   <a href="docs/ARCHITECTURE.md">Architecture</a>
 </p>
 
+<p align="center"><img src="docs/store-assets/readme/harness.webp" alt="The work of a project: bots on a podium for each state, and the list of items below" width="900"></p>
+
 > [!WARNING]
 > Agents have full access to your computer: they read and change files, run commands and use the network
 > without asking each time. Run only agents and tasks you trust, and keep backups.
 
-## Features
+## What you can do
 
-- **Agents**: each agent has its own chat, model, instructions, memory and folder.
-- **Channels**: put several agents in one group chat and give the group a task.
-- **SLPC teams**: turn on "SLPC team" in a new channel to give your agents roles. A channel has one Lead,
-  any number of Peers and, if you want, QC. One Supervisor manages every channel.
-- **Harness**: the work in every SLPC channel, from plan and approval to QC and close. See it as a list or
-  as a board where you drag the cards between columns.
-- **Dashboard and Schedule**: what your agents made, and work that runs at set times.
-- **Plugins and skills**: add a plugin from a GitHub link or a folder, for one bot or for a channel.
-- **Browser and Computer Use**: agents can use a built-in browser and, if you allow it, your apps.
+### Give a team one task
+
+Each project is a group chat with several bots. Write what you need. The Lead divides the work, the Peers
+do it and QC checks the result. You approve the plan before the work starts.
+
+<p align="center"><img src="docs/store-assets/readme/channel.webp" alt="A project chat where a Lead gives a fix to one bot and the check to another" width="900"></p>
+
+### See who works for whom
+
+The **Office** shows every department and its bots. Drag a bot into a department to add it. Drag from a bot
+to a bot of another department to connect them: the result of the first is the input of the next.
+
+<p align="center"><img src="docs/store-assets/readme/office.webp" alt="The Office with a Chief of staff, two departments and their bots" width="900"></p>
+
+### Get answers on a dashboard
+
+Your bots build pages from their work, and show what needs your OK.
+
+<p align="center"><img src="docs/store-assets/readme/dashboard.webp" alt="A dashboard with numbers, charts and items that wait for approval" width="900"></p>
+
+### More
+
+- **Bots**: each bot has its own chat, model, instructions, memory and folder.
+- **Harness**: all the work of your projects, from plan and approval to QC and close, as a list or a board.
+- **Shared work**: invite people to your server. An admin can use Office, Work and Harness there.
+- **Phone chat**: use your bots from the browser of your phone, on the same Wi-Fi or through Tailscale. It is
+  off until you turn it on. See [Phone chat](docs/phone-chat.md).
+- **Workflows and Schedule**: connect steps on a canvas, and run work at set times.
+- **Plugins and skills**: add a plugin from a GitHub link or a folder. Type `/` or `@` in a chat to pick a skill.
+- **Browser and Computer Use**: bots can use a built-in browser and, if you allow it, your apps.
 
 ## Install
 
@@ -60,9 +83,10 @@ newer file over the old one. Your data stays.
 ## Start
 
 1. Open BrewBot (no sign-in needed) and connect a provider, for example Claude Code or Codex, with your own account.
-2. Create agents with **+ → New agent**.
-3. Create a team with **+ → New channel**, select the agents and turn on **SLPC team**.
-4. Write the task in the channel. Approve the plan, then follow the work on the **Harness** page.
+2. Create bots with **+ → New agent**.
+3. Create a project with **+** next to **Projects**, select the bots and turn on **SLPC team**. A team needs a
+   Supervisor, a Lead, a Peer and a QC. **Add missing bots** in the Office makes the ones you do not have.
+4. Open **Work** in the project and select **New goal**. Approve the plan, then follow the work there.
 
 ## Develop
 
