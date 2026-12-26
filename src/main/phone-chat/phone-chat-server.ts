@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isSlpcApproveInput, type SlpcApproveInput } from "@brewbot/contracts/ipc";
 import {
   isPhoneChatKind,
   PHONE_CHAT_ROUTES,
@@ -55,6 +56,7 @@ const sendSchema = z.object({
   text: z.string().trim().min(1).max(INPUT_LIMITS.messageText),
   messageId: z.string().regex(/^[a-f0-9]{32}$/u),
 });
+const approveSchema = z.custom<SlpcApproveInput>(isSlpcApproveInput);
 
 export class PhoneChatFailed extends Schema.TaggedError<PhoneChatFailed>()("PhoneChatFailed", {
   cause: Schema.Defect(),
@@ -258,6 +260,18 @@ export class PhoneChatServer {
         if (!data.has(input)) return NOT_FOUND;
         await runCauseEffect(data.send(input));
         return ok({});
+      }
+      case `GET ${PHONE_CHAT_ROUTES.work}`: {
+        const id = url.searchParams.get("id");
+        if (!id) return INVALID;
+        const items = data.has({ kind: "channel", id }) ? await Effect.runPromise(data.work(id)) : null;
+        return items ? ok(items) : NOT_FOUND;
+      }
+      case `POST ${PHONE_CHAT_ROUTES.work}`: {
+        const input = await readInput(request, approveSchema);
+        if (!input) return INVALID;
+        if (!data.has({ kind: "channel", id: input.channelId })) return NOT_FOUND;
+        return ok(await Effect.runPromise(data.approve(input)));
       }
       default:
         return NOT_FOUND;

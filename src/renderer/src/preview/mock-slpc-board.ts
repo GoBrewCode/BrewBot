@@ -7,6 +7,7 @@ import type {
   SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
 import { DEFAULT_SLPC_BOARD_SETTINGS } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { SLPC_BOARD_STATES } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 
 const GROUP = "preview-group";
@@ -120,10 +121,10 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
   };
   const approveEntry = (entry: { itemId: number; updatedAt: string }) => {
     const found = items.find((candidate) => candidate.id === entry.itemId);
-    if (!found) return { itemId: entry.itemId, approved: false, error: "error.slpc.missing", item: null };
+    if (!found) return { itemId: entry.itemId, approved: false, error: sourceText("error.slpc.missing"), item: null };
     if (found.approvedAt !== null) return { itemId: found.id, approved: true, error: null, item: found };
     if (found.updatedAt !== entry.updatedAt)
-      return { itemId: found.id, approved: false, error: "error.slpc.changed", item: found };
+      return { itemId: found.id, approved: false, error: sourceText("error.slpc.changed"), item: found };
     const next = { ...found, approvedAt: STAMP, approvedBy: "you" };
     items = items.map((candidate) => (candidate.id === found.id ? next : candidate));
     return { itemId: found.id, approved: true, error: null, item: next };

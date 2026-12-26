@@ -103,7 +103,7 @@ export function ItemFlags(props: { item: SlpcListItem }) {
   );
 }
 
-const SECTION_KEY = {
+export const SECTION_KEY = {
   needsYou: "slpcBoard.section.needsYou",
   active: "slpcBoard.section.active",
   planned: "slpcBoard.section.planned",

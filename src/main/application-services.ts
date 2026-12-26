@@ -4958,7 +4958,7 @@ export async function createApplicationServices({
     path: join(workspaceData, PHONE_CHAT_FILE),
     cipher: secretCipher,
     rendererRoot: resolve(__dirname, "../renderer"),
-    data: phoneChatData(service, host),
+    data: phoneChatData(service, host, slpcBoard),
   });
   await Effect.runPromise(phoneChat.start());
   teardown.push(TEARDOWN_ORDER.phoneChat, "the phone chat", () => Effect.runPromise(phoneChat.stop()));

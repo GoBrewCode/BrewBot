@@ -15,7 +15,7 @@ export const messages = defineMessages("phoneChat", {
   "phoneChat.settings.copy": "Copy link",
   "phoneChat.settings.copyFailed": "Could not copy the link.",
   "phoneChat.settings.privacy":
-    "Each person with this code can read your chats and give work to your bots. Do not share it. On the same Wi-Fi the page is not encrypted, so use only a network that you trust. Tailscale encrypts the connection.",
+    "Each person with this code can read your chats, give work to your bots and approve it. Do not share it. On the same Wi-Fi the page is not encrypted, so use only a network that you trust. Tailscale encrypts the connection.",
   "phoneChat.settings.awake": "This computer must be on, awake and running BrewBot.",
   "phoneChat.settings.noNetwork": "This computer is not on a network that a phone can reach.",
   "phoneChat.settings.checkAgain": "Check again",
@@ -49,5 +49,11 @@ export const messages = defineMessages("phoneChat", {
     one: "{count} file. Open it on your computer.",
     other: "{count} files. Open them on your computer.",
   },
+  "phoneChat.work.title": "Work",
+  "phoneChat.work.missing": "The Work of this project is no longer available.",
+  "phoneChat.work.failed": "The work was not approved. Try again.",
+  "phoneChat.pin.title": "Add to the home screen",
+  "phoneChat.pin.description":
+    "Open the menu of your browser (on iPhone: Share), then select Add to Home Screen. Select Done here when BrewBot is on your home screen.",
   "phoneChat.unread": { one: "{count} unread message", other: "{count} unread messages" },
 });

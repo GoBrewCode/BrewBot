@@ -173,7 +173,7 @@ class SlpcBoard extends Context.Service<
               items: outcomes.map((outcome) => ({
                 itemId: outcome.itemId,
                 approved: outcome.approved,
-                error: outcome.error?.code ?? null,
+                error: outcome.error?.message ?? null,
                 item: outcome.item,
               })),
             } satisfies SlpcApproveResult;
