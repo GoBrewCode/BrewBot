@@ -44,7 +44,7 @@ function shareRequest(hostId: string) {
 }
 
 function sendScript(hostId: string): string {
-  return `window.openbotShareSend(${JSON.stringify(shareRequest(hostId))})`;
+  return `window.brewbotShareSend(${JSON.stringify(shareRequest(hostId))})`;
 }
 
 async function main(): Promise<void> {
@@ -81,7 +81,7 @@ async function main(): Promise<void> {
     page.on("request", (request) => {
       if (!request.url().startsWith("file:")) directRequests.push(request.url());
     });
-    await page.exposeFunction("openbotBridge", (message: unknown) => {
+    await page.exposeFunction("brewbotBridge", (message: unknown) => {
       if (!isDynamicRecord(message)) return null;
       if (message.type === "file") {
         fileReads.push(Number(message.index));
@@ -112,11 +112,11 @@ async function main(): Promise<void> {
       return json(404, { error: "not_found" });
     });
     await page.addInitScript(
-      "window.webkit = { messageHandlers: { openbot: { postMessage: (message) => window.openbotBridge(message) } } };",
+      "window.webkit = { messageHandlers: { openbot: { postMessage: (message) => window.brewbotBridge(message) } } };",
     );
     await page.goto(pathToFileURL(PAGE).href);
-    const offered = await page.evaluate("typeof window.openbotShareSend");
-    check("the page offers openbotShareSend under its CSP", offered === "function", { offered, pageErrors });
+    const offered = await page.evaluate("typeof window.brewbotShareSend");
+    check("the page offers brewbotShareSend under its CSP", offered === "function", { offered, pageErrors });
 
     const refused = await page.evaluate(sendScript("host-refused"));
     check(

@@ -76,7 +76,7 @@ export async function makeGitWorkspace(workspace: string): Promise<(...args: str
   return git;
 }
 
-export function openbotConfig(read: DynamicRecord | null, promptSettings = true) {
+export function brewbotConfig(read: DynamicRecord | null, promptSettings = true) {
   return {
     tools: { update_plan: { enabled: true }, experimental_request_user_input: { enabled: false } },
     ...CODEX_FEATURES_CONFIG,

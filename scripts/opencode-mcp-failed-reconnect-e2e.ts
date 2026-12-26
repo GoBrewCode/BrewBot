@@ -167,7 +167,7 @@ async function startThread(client: AgentClient, cwd: string): Promise<string> {
   const response = await runCauseEffect(
     client.request(
       "thread/start",
-      { cwd, model: `${ENDPOINT}/${MODEL}`, openbotAgentId: "agent-e2e" },
+      { cwd, model: `${ENDPOINT}/${MODEL}`, brewbotAgentId: "agent-e2e" },
       (value) => value,
     ),
   );

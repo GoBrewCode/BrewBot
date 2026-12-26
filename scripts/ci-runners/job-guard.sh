@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-ALLOWED_REPOSITORY=openbot-hub/openbot
+ALLOWED_REPOSITORY=GoBrewCode/BrewBot
 
 refuse() {
   echo "openbot-ci refuses this job: $1" >&2

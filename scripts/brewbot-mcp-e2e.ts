@@ -15,8 +15,8 @@ import { callMcpServerTool, inspectMcpServer, type McpToolArguments } from "../s
 import { NO_MCP_TOOL_RUNTIMES } from "../src/backend/mcp/mcp-provider-shapes";
 import { listenLoopbackExact } from "../src/main/listen-loopback";
 import { digest } from "../src/main/mcp/brewbot-mcp-access";
-import { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
-import type { OpenBotMcpOptions } from "../src/main/mcp/brewbot-mcp-tools";
+import { BrewBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
+import type { BrewBotMcpOptions } from "../src/main/mcp/brewbot-mcp-tools";
 
 function checkPublishedPatterns(schema: unknown) {
   if (!schema || typeof schema !== "object") return;
@@ -30,12 +30,12 @@ function checkPublishedPatterns(schema: unknown) {
   }
 }
 
-export async function checkOpenBotMcp(
+export async function checkBrewBotMcp(
   root: string,
   agentId: string,
   otherId: string,
   specialist: string,
-  options: OpenBotMcpOptions,
+  options: BrewBotMcpOptions,
   pass: (name: string, passed: boolean) => void,
 ) {
   const socket = createServer();
@@ -46,7 +46,7 @@ export async function checkOpenBotMcp(
     promisify(execFile)("node", [cli, ...args], {
       env: { ...process.env, BREWBOT_MCP_DIR: root, BREWBOT_MCP_PORT: String(port) },
     });
-  let server = new OpenBotMcpServer(root, { ...options, publicOrigin: "https://openbot.invalid" });
+  let server = new BrewBotMcpServer(root, { ...options, publicOrigin: "https://openbot.invalid" });
   const setup = await manage("grant", "editor", agentId);
   await manage("grant", "peer", agentId, otherId);
   const credential = async (name: string) => `Bearer ${await readFile(join(root, "clients", name), "utf8")}`;
@@ -145,7 +145,7 @@ export async function checkOpenBotMcp(
     });
     const { checkMcpActions } = await import("./brewbot-mcp-actions-e2e");
     await checkMcpActions(server, agentId, call, pass, options.actions?.());
-    const manageGrant = async (input: Parameters<OpenBotMcpServer["manage"]>[0]) =>
+    const manageGrant = async (input: Parameters<BrewBotMcpServer["manage"]>[0]) =>
       decodeMcpManagementState(await Effect.runPromise(server.manage(parseMcpManagementInput(input))));
     const catalog = await manageGrant({ action: "list" });
     pass(
@@ -590,7 +590,7 @@ export async function checkOpenBotMcp(
         !JSON.stringify(oauthList).includes(oauthCode),
     );
     await Effect.runPromise(server.stop());
-    server = new OpenBotMcpServer(root, options);
+    server = new BrewBotMcpServer(root, options);
     await Effect.runPromise(server.start());
     const restarted = await manageGrant({ action: "list" });
     pass(

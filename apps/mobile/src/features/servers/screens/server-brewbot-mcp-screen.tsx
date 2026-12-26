@@ -34,7 +34,7 @@ function openMcpAccessPage(pathname: McpAccessPath, serverId: string, params: Re
   router.push({ pathname, params: { serverId, ...params } });
 }
 
-export function ServerOpenBotMcpScreen() {
+export function ServerBrewBotMcpScreen() {
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
   if (!available) return <McpAccessUnavailable serverId={serverId} />;

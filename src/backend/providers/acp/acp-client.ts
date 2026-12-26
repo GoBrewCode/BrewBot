@@ -413,7 +413,7 @@ interface AcpTurn {
   compacting?: true;
   waitingOnUser: number;
   userAnswered: Deferred.Deferred<void> | null;
-  openbotToolCalls: number;
+  brewbotToolCalls: number;
   awaitingCommands: boolean;
   commandReplyPending: boolean;
   answeredTextLength: number;
@@ -585,7 +585,7 @@ function promptSuggestionText(update: DynamicRecord | null): string | null {
 
 export const BREWBOT_ACP_CLIENT_INFO = { name: "openbot", title: "BrewBot", version: "0.1.0" } as const;
 
-const START_MODELS_PARAM = "openbotStartModels";
+const START_MODELS_PARAM = "brewbotStartModels";
 
 export function withStartModels(params: unknown): DynamicRecord {
   return { ...(isRecord(params) ? params : {}), [START_MODELS_PARAM]: true };
@@ -803,7 +803,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           dynamicTools: released.dynamicTools,
           runtimeWorkspaceRoots: released.workspaceRoots,
           computerUse: released.computerUse,
-          openbotAgentId: released.agentId ?? undefined,
+          brewbotAgentId: released.agentId ?? undefined,
         },
         true,
       ),
@@ -2051,7 +2051,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         dynamicTools: thread.dynamicTools,
         runtimeWorkspaceRoots: thread.workspaceRoots,
         computerUse: thread.computerUse,
-        openbotAgentId: thread.agentId ?? undefined,
+        brewbotAgentId: thread.agentId ?? undefined,
         model: thread.currentModelId,
       },
       true,
@@ -3258,7 +3258,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       answer: Deferred.makeUnsafe(),
       waitingOnUser: 0,
       userAnswered: null,
-      openbotToolCalls: 0,
+      brewbotToolCalls: 0,
       awaitingCommands: false,
       commandReplyPending: false,
       answeredTextLength: 0,
@@ -5172,7 +5172,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     if (turn.waitingOnUser > 0) return Number.POSITIVE_INFINITY;
     if (turn.compacting) return Math.max(limit, ACP_COMPACTION_STALL_MS);
     if (turn.toolItems.size === 0) return limit;
-    if (turn.openbotToolCalls > 0 || this.#flavor.openToolStallMs === undefined) return Number.POSITIVE_INFINITY;
+    if (turn.brewbotToolCalls > 0 || this.#flavor.openToolStallMs === undefined) return Number.POSITIVE_INFINITY;
     return Math.max(limit, this.#flavor.openToolStallMs);
   }
 
@@ -6299,7 +6299,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           ].filter((ms) => ms !== undefined)
         : [];
     const ownTurn = turn?.id === params.turnId ? turn : null;
-    if (ownTurn) ownTurn.openbotToolCalls += 1;
+    if (ownTurn) ownTurn.brewbotToolCalls += 1;
     const result = yield* this.#serverRequests
       .call(
         "item/tool/call",
@@ -6314,7 +6314,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         Effect.ensuring(
           Effect.sync(() => {
             if (!ownTurn) return;
-            ownTurn.openbotToolCalls -= 1;
+            ownTurn.brewbotToolCalls -= 1;
             ownTurn.lastActivityAt = Date.now();
           }),
         ),

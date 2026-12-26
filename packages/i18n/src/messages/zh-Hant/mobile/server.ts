@@ -1541,7 +1541,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "在 Docker 主機上，拉取新的 BrewBot 映象，並使用相同的資料卷重新建立容器。請先等進行中的工作完成。保留現有資料卷以保護你的資料。",
   "mobile.server.update.path.manual":
-    "此安裝無法自行替換。請讓主機管理員從 github.com/openbot-hub/openbot/releases 安裝相容的版本，並保留現有的 BrewBot 資料。",
+    "此安裝無法自行替換。請讓主機管理員從 github.com/GoBrewCode/BrewBot/releases 安裝相容的版本，並保留現有的 BrewBot 資料。",
   "mobile.server.update.path.unavailable": "這是開發版本。請使用已安裝的 BrewBot 正式版本來檢查更新。",
   "mobile.server.update.check": "檢查新版本",
   "mobile.server.update.start": "閒時更新",

@@ -4344,10 +4344,10 @@ try {
     customWidgets: customWidgetStore,
     store,
     agents: fakeAgents,
-    openbotMcp: {
+    brewbotMcp: {
       manage: (input) =>
         Effect.sync(() => {
-          record("manageOpenBotMcp", input.action);
+          record("manageBrewBotMcp", input.action);
           return { agents: [], actions: ["tasks"], grants: [], activity: [] };
         }),
     },
@@ -7338,7 +7338,7 @@ try {
         result.status === 200 &&
         isDeepStrictEqual(field(admin.body, "actions"), ["tasks"]) &&
         isDeepStrictEqual(field(result.body, "actions"), ["tasks"]) &&
-        isDeepStrictEqual(callsOf("manageOpenBotMcp"), [["list"], ["list"]]),
+        isDeepStrictEqual(callsOf("manageBrewBotMcp"), [["list"], ["list"]]),
       [summary(unsupported), summary(member), summary(admin), summary(malformed), summary(result)],
     );
   }

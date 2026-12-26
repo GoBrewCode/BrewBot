@@ -20,7 +20,7 @@ const recorderResultSchema = Schema.Struct({
   error: Schema.optional(Schema.NullOr(Schema.String)),
 });
 const recorderStartErrorSchema = Schema.Struct({
-  __openbotRecorderError: Schema.Literal(true),
+  __brewbotRecorderError: Schema.Literal(true),
   name: Schema.String,
   message: Schema.String,
 });
@@ -487,19 +487,19 @@ function startScript(sourceId: string, maxRecordingMs: number, frameSize: Record
       });
       if (state.bytes >= STOP_BYTES) state.stop('size-limit');
     });
-    globalThis.__openbotRecorder = state;
+    globalThis.__brewbotRecorder = state;
     stage = 'start'; recorder.start(1000);
     setTimeout(() => state.stop('duration-limit'), MAX_MS);
     return true;
     } catch (error) {
-      return { __openbotRecorderError: true, name: String(error?.name || 'Error'), message: stage + ': ' + String(error?.message || error) };
+      return { __brewbotRecorderError: true, name: String(error?.name || 'Error'), message: stage + ': ' + String(error?.message || error) };
     }
   })()`;
 }
 
 function stopScript(reason: BrowserRecordingArtifact["stoppedReason"]): string {
   return `(async () => {
-    const state = globalThis.__openbotRecorder;
+    const state = globalThis.__brewbotRecorder;
     if (!state) throw new Error('Recorder is not initialized.');
     state.stop(${JSON.stringify(reason)});
     return state.stopped;

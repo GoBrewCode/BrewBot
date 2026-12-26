@@ -92,7 +92,7 @@ import type {
 import type { HostVoiceAudioOptions, ProviderVoiceAudioSource } from "../settings/provider-voice-audio";
 import type { SlpcBoardHost } from "../slpc-board/slpc-board-port";
 import { type ServerVaultOptions, ServerVaultPanel } from "../vault/ServerVaultPanel";
-import { type LinkServer, type OpenBotMcpCalls, OpenBotMcpPanel } from "./BrewBotMcpPanel";
+import { type BrewBotMcpCalls, BrewBotMcpPanel, type LinkServer } from "./BrewBotMcpPanel";
 import type { ServerAgentLimitOptions } from "./ServerAgentLimitSetting";
 import { createServerAgentsSection, type ServerAgentDefaultsOptions } from "./ServerAgentsSection";
 import { createServerAuditSection, type ServerAuditOptions } from "./ServerAuditSection";
@@ -204,7 +204,7 @@ export interface ServerSettingsModalProps {
   hostModelVisibility?: HostModelVisibilityOptions | undefined;
   hostDefaultProvider?: HostDefaultProviderOptions | undefined;
   agentAccess?: ServerAgentAccessOptions | undefined;
-  openbotMcp?: OpenBotMcpCalls | undefined;
+  brewbotMcp?: BrewBotMcpCalls | undefined;
   linkServers?: (() => readonly LinkServer[]) | undefined;
   serverAudit?: ServerAuditOptions | undefined;
   agentDefaults?: ServerAgentDefaultsOptions | undefined;
@@ -495,7 +495,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     return options;
   }
   const mcpAvailable = () =>
-    Boolean(props.openbotMcp) &&
+    Boolean(props.brewbotMcp) &&
     actionsAvailable() &&
     (local() ||
       (canAdministerServer(props.server.role) && serverSupportsCapability(props.server, BREWBOT_MCP_CAPABILITY)));
@@ -994,9 +994,9 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
           >
             <Show when={props.open && section() === "openbot-mcp" && props.server.id} keyed>
               {(serverId) => (
-                <Show when={props.openbotMcp}>
+                <Show when={props.brewbotMcp}>
                   {(calls) => (
-                    <OpenBotMcpPanel
+                    <BrewBotMcpPanel
                       serverId={serverId}
                       calls={calls()}
                       onCopyError={host.showCopyError}

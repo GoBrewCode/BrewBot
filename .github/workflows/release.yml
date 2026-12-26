@@ -164,7 +164,7 @@ jobs:
           installer="$(find "$RUNNER_TEMP/linux-installer" -maxdepth 1 -name '*.AppImage' -print -quit)"
           test -n "$installer"
           cp "$installer" "$context/BrewBot.AppImage"
-          cp LICENSE NOTICE "$context/"
+          cp licenses/LICENSE licenses/NOTICE "$context/"
 
       - name: Read the version and tags
         id: meta

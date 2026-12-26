@@ -8,11 +8,11 @@ import { CODEX_UNFIT_SKILLS, codexPromptSettings } from "../src/backend/agent/co
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import {
+  brewbotConfig,
   type CodexAgent,
   listsSkill,
   makeCodexHome,
   makeGitWorkspace,
-  openbotConfig,
   type PromptContents,
   promptContents,
   type RequestUsage,
@@ -102,7 +102,7 @@ async function runVariant(
   setup: RunReport["setup"],
   run: number,
 ) {
-  const config = { ...openbotConfig(agent.read, variant.promptSettings), ...variant.config };
+  const config = { ...brewbotConfig(agent.read, variant.promptSettings), ...variant.config };
   const result: RunReport = { variant: variant.name, setup, run, turns: [] };
   let contents: PromptContents | null = null;
   try {

@@ -883,7 +883,7 @@ function registerIpcHandlers({
   remoteChatContent,
   agentAccess,
   mcpAccess,
-  openbotMcp,
+  brewbotMcp,
   serverAudit,
   teamStore,
   serverTimezone,
@@ -1291,7 +1291,7 @@ function registerIpcHandlers({
     ...mcpServerIpcHandlers({
       service,
       mcpAccess,
-      openbotMcp,
+      brewbotMcp,
       remoteServers,
       startToolRuntimes: () => {
         Effect.runFork(providerRuntimes.ensureToolRuntimes());
@@ -1927,7 +1927,7 @@ if (!hasSingleInstanceLock) {
         built.eventsRuntime.setAccountPrincipal(principalId);
         if (principalId !== null) {
           built.eventsRuntime.syncRoutes({ all: true });
-          Effect.runFork(built.openbotMcp.resumePublicAddress());
+          Effect.runFork(built.brewbotMcp.resumePublicAddress());
         }
       };
       built.centralAuth.on("changed", refreshWebhookRoutes);

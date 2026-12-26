@@ -13,7 +13,6 @@ export interface AppPort {
   onAppLanguagePreference: BrewBotDesktopApi["onAppLanguagePreference"];
   onAppLogoColorPreference: BrewBotDesktopApi["onAppLogoColorPreference"];
   openExternal: BrewBotDesktopApi["openExternal"];
-  getSentMessageStats: BrewBotDesktopApi["getSentMessageStats"];
   reportRendererTiming: BrewBotDesktopApi["reportRendererTiming"];
   openUrl: BrewBotDesktopApi["openUrl"];
   openChatWindow: BrewBotDesktopApi["openChatWindow"];
@@ -28,7 +27,7 @@ export interface AppPort {
   setAppLogoColorPreference: BrewBotDesktopApi["setAppLogoColorPreference"];
   agent: Pick<
     BrewBotDesktopApi["agent"],
-    | "manageOpenBotMcp"
+    | "manageBrewBotMcp"
     | "getMemberMessageStats"
     | "readConversationPage"
     | "searchConversationMessages"

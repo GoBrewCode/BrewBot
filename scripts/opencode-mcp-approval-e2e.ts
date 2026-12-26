@@ -257,7 +257,7 @@ async function listen(server: ReturnType<typeof createServer>, port = 0): Promis
 
 async function startThread(client: AgentClient, cwd: string): Promise<string> {
   const response = await runCauseEffect(
-    client.request("thread/start", { cwd, model: `${ENDPOINT}/${MODEL}`, openbotAgentId: AGENT }, (value) => value),
+    client.request("thread/start", { cwd, model: `${ENDPOINT}/${MODEL}`, brewbotAgentId: AGENT }, (value) => value),
   );
   const id = getString(getRecord(response, "thread"), "id");
   if (!id) throw new Error("thread/start answers no thread id.");

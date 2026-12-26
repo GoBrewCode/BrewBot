@@ -409,7 +409,7 @@ function runRunner(repoDir: string, binDir: string, stepPath: string, envOverrid
       ...process.env,
       PATH: `${binDir}:${process.env.PATH ?? ""}`,
       RUNNER_TEMP: dirname(stepPath),
-      GITHUB_REPOSITORY: "openbot-hub/openbot",
+      GITHUB_REPOSITORY: "GoBrewCode/BrewBot",
       GITHUB_SERVER_URL: "https://github.com",
       GITHUB_RUN_ID: "555",
       GH_TOKEN: "test-token",

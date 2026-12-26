@@ -17,8 +17,8 @@ import {
 } from "../../backend/agent/mcp-task-access";
 import { mcpCall, mcpFailure, mcpSync, toMcpOperationError } from "../../backend/mcp/mcp-effects";
 import { writeFileAtomically } from "../../backend/storage/atomic-json-file";
-import { OpenBotMcpRemote, redeemOpenBotMcpInvite } from "./brewbot-mcp-remote";
-import type { OpenBotMcpOptions } from "./brewbot-mcp-tools";
+import { BrewBotMcpRemote, redeemBrewBotMcpInvite } from "./brewbot-mcp-remote";
+import type { BrewBotMcpOptions } from "./brewbot-mcp-tools";
 import { McpPublicAddress } from "./mcp-public-address";
 
 export const digest = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -70,17 +70,17 @@ function grantAddress(url: string | null, config: string | null) {
 export class McpAccess {
   readonly writes = Semaphore.makeUnsafe(1);
   readonly #logWrites = Semaphore.makeUnsafe(1);
-  readonly remote: OpenBotMcpRemote | undefined;
+  readonly remote: BrewBotMcpRemote | undefined;
   readonly publicAddress: McpPublicAddress | undefined;
   readonly root: string;
-  readonly options: OpenBotMcpOptions;
+  readonly options: BrewBotMcpOptions;
 
-  constructor(root: string, options: OpenBotMcpOptions) {
+  constructor(root: string, options: BrewBotMcpOptions) {
     this.root = root;
     this.options = options;
     const origin = options.publicOrigin;
     if (origin)
-      this.remote = OpenBotMcpRemote.configure(origin, (grant, current) =>
+      this.remote = BrewBotMcpRemote.configure(origin, (grant, current) =>
         this.writes.withPermit(Effect.suspend(() => (current() ? this.#exchange(grant) : Effect.fail(invalid())))),
       );
     if (!this.remote && options.publicAddress) this.publicAddress = new McpPublicAddress(root, options.publicAddress);
@@ -394,7 +394,7 @@ export class McpAccess {
       if (!redirectUri && !remoteKey) state.config = this.#stdioConfig(grant.name);
     } else if (input.action === "redeem") {
       if (!this.options.savePeer) return yield* invalid();
-      const config = yield* redeemOpenBotMcpInvite(input.invite, `peer-${randomUUID().slice(0, 8)}`);
+      const config = yield* redeemBrewBotMcpInvite(input.invite, `peer-${randomUUID().slice(0, 8)}`);
       yield* this.options.savePeer(config);
     } else if (input.action === "link" || input.action === "unlink") {
       yield* this.#setLink(input, start);

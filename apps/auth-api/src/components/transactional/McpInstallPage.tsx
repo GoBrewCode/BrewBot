@@ -1,6 +1,6 @@
 import { AppLogo } from "@brewbot/brand";
 import {
-  createOpenBotMcpInstallUrl,
+  createBrewBotMcpInstallUrl,
   createWebAppMcpInstallPath,
   type McpInstallRequest,
   type McpInstallServer,
@@ -58,7 +58,7 @@ function McpInstallReady(props: { server: McpInstallServer; text: McpInstallText
       </dl>
       <div class="join-card-actions">
         <Button
-          href={createOpenBotMcpInstallUrl(props.server)}
+          href={createBrewBotMcpInstallUrl(props.server)}
           variant="primary"
           size="lg"
           icon="open"

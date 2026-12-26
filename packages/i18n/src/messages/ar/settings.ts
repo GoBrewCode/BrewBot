@@ -668,7 +668,7 @@ export const messages = {
   "settings.profile.share.copied": "تم نسخ الصورة",
   "settings.profile.share.copyFailed": "تعذّر نسخ الصورة.",
   "settings.profile.share.createFailed": "تعذّر إنشاء الصورة.",
-  "settings.profile.share.fileName": "openbot-activity.png",
+  "settings.profile.share.fileName": "brewbot-activity.png",
   "settings.profile.share.caption": "أشهري الستة الأخيرة مع BrewBot",
   "settings.profile.activity.title": "النشاط على هذا الحاسوب",
   "settings.profile.activity.serverTitle": "النشاط على {server}",

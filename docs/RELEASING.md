@@ -29,12 +29,12 @@ Installed apps do not wait for a release to get a new provider CLI: they offer t
 release (see [Provider CLI updates](architecture/providers.md#provider-cli-updates)). The pinned version is the
 first-install fallback. To stop a broken upstream release, add its version to the provider's list in
 `provider-runtime-blocklist.json` and merge it to `main`. Apps read the list at their next check. A
-blocked version is no longer offered. An BrewBot copy that already runs a blocked version moves to the
+blocked version is no longer offered. A BrewBot copy that already runs a blocked version moves to the
 newest version that is not blocked, also when that version is older. A CLI that the user installed stays.
 
 ## One-time GitHub setup
 
-Create the `release` environment in `openbot-hub/openbot`, then add these environment secrets:
+Create the `release` environment in `GoBrewCode/BrewBot`, then add these environment secrets:
 
 - `CSC_LINK` — a base64-encoded Developer ID Application `.p12` file.
 - `MAC_PROVISIONING_PROFILE` — the base64-encoded Developer ID provisioning profile for
@@ -64,9 +64,9 @@ After the first push, a package administrator must open the
 [BrewBot package](https://github.com/orgs/openbot-hub/packages/container/package/openbot):
 
 1. Open **Package settings** and set **Change visibility** to **Public**.
-2. Check that the package is linked to `openbot-hub/openbot`. If it is not, use **Connect
+2. Check that the package is linked to `GoBrewCode/BrewBot`. If it is not, use **Connect
    repository** in the package settings: the Dockerfile label names `nightly-labs/openbot` (see below).
-3. Under **Manage Actions access**, check that `openbot-hub/openbot` has write access.
+3. Under **Manage Actions access**, check that `GoBrewCode/BrewBot` has write access.
 
 If **Public** is disabled by organization administrators, an organization owner must enable
 **Public** under **Package creation** in the
@@ -99,8 +99,8 @@ Check access with an empty Docker configuration, so a saved login cannot hide th
 
 ```sh
 anonymous_config=$(mktemp -d)
-docker --config "$anonymous_config" manifest inspect ghcr.io/openbot-hub/openbot:latest
-docker --config "$anonymous_config" manifest inspect ghcr.io/openbot-hub/openbot:0.30.0
+docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot:latest
+docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot:0.30.0
 rm -rf "$anonymous_config"
 ```
 
@@ -226,7 +226,7 @@ Use this source build only to make or reproduce a runtime version. The
 `.github/workflows/remote-desktop-runtime.yml` workflow builds macOS ARM64, macOS x64, Windows x64 and Linux x64
 when the recipe or a pinned input changes. It publishes an immutable GitHub prerelease named
 `remote-desktop-runtime-<input-digest>`. The prerelease contains the four deterministic archives, SPDX
-SBOMs, build provenance, and `remote-desktop-runtime-manifest.json`. It is not an BrewBot application
+SBOMs, build provenance, and `remote-desktop-runtime-manifest.json`. It is not a BrewBot application
 update and it must never contain `latest.yml`.
 
 PR pushes do not cancel an active runtime build. The next run reuses a successful native build
@@ -734,13 +734,13 @@ The workflow:
 10. builds a Docker image (`docker/Dockerfile`) from each Linux AppImage on a runner of that
     architecture, after it checks the AppImage against its `SHA256SUMS` file. It starts each image
     with `docker/seccomp.json`, waits for `openbot status`, and stops it, which must exit with 0;
-11. after the GitHub Release is published, pushes both images to `ghcr.io/openbot-hub/openbot`
+11. after the GitHub Release is published, pushes both images to `ghcr.io/gobrewcode/brewbot`
     with the tags `<version>-amd64` and `<version>-arm64`, joins them under `<version>`, `v<version>`,
     `latest` and `sha-<commit>`, and attests the build provenance of that image. It then checks
     anonymous access to both architectures. See [Docker](docker.md).
 
 Users can verify a downloaded artifact with
-`gh attestation verify <file> --repo openbot-hub/openbot`. Artifacts of releases from before the
+`gh attestation verify <file> --repo GoBrewCode/BrewBot`. Artifacts of releases from before the
 move to `openbot-hub` need `--repo nightly-labs/openbot`.
 
 ### When the tag run fails
@@ -938,7 +938,7 @@ To stop a bad release on each path at once, before the patch is ready, make the 
 the latest one:
 
 ```sh
-gh release edit vX.Y.(Z-1) --latest --repo openbot-hub/openbot
+gh release edit vX.Y.(Z-1) --latest --repo GoBrewCode/BrewBot
 ```
 
 electron-updater then sees an older version and offers no update. The update script of hosted and
@@ -1030,7 +1030,7 @@ service routes. Use it on a pull request that changes the extension.
 2. In the Chrome Web Store Developer Dashboard of the "Nightly" publisher, add the service account
    email in **Account**. A publisher has one service account. Copy the publisher ID from
    **Publisher > Settings**.
-3. In `openbot-hub/openbot`, create the `chrome-web-store` environment. Limit its deployments to
+3. In `GoBrewCode/BrewBot`, create the `chrome-web-store` environment. Limit its deployments to
    `v*.*.*` tags. Add the secret `CHROME_WEB_STORE_SERVICE_ACCOUNT_KEY` (the JSON key) and the
    variable `CHROME_WEB_STORE_PUBLISHER_ID`.
 4. In the dashboard, set the distribution and the rollout percentage. The API publishes with the
@@ -1102,7 +1102,7 @@ Before creating the first tag or any later release:
 0. run the Team API compatibility matrix for every protocol that remains in the adapter registry. The matrix must cover an older client with the new host, the new client with an older host, matching versions, no shared protocol, capability omission, unknown optional events, and malformed known events. Do not reduce this matrix because a protocol is old or because many application versions separate the peers. Confirm that each supported protocol still has unchanged client and host fixtures;
 
 1. run `bun run release:preflight` and resolve every reported release-secret or repository gate.
-   In a checkout with more than one GitHub remote, set `GH_REPO=openbot-hub/openbot`: without it,
+   In a checkout with more than one GitHub remote, set `GH_REPO=GoBrewCode/BrewBot`: without it,
    `gh` cannot select a repository, and the preflight reports every secret as missing.
    It also stops when the live Marketplace does not have the catalog of `main`: publish it as
    [the catalog README](../marketplace/production-catalog/README.md#prepare-and-publish) says;
@@ -1198,11 +1198,11 @@ Expected macOS assets:
 ```text
 BrewBot-<VERSION>-arm64.dmg
 BrewBot-<VERSION>-arm64.zip
-OpenBot-Host-<VERSION>-arm64.pkg
+BrewBot-Host-<VERSION>-arm64.pkg
 latest-mac.yml
 SHA256SUMS-macos.txt
 BrewBot-<VERSION>-macos.spdx.json
-OpenBot-Host-<VERSION>-macos.spdx.json
+BrewBot-Host-<VERSION>-macos.spdx.json
 BrewBot-<VERSION>-macos.sigstore.json
 BrewBot-<VERSION>-x64.dmg
 BrewBot-<VERSION>-x64.zip

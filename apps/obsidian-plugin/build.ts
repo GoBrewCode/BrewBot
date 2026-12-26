@@ -31,7 +31,7 @@ const reactionPattern = readFileSync(
   "utf8",
 ).trim();
 const licenses = [
-  "LICENSE",
+  "licenses/LICENSE",
   "node_modules/effect/LICENSE",
   "node_modules/@noble/ciphers/LICENSE",
   "node_modules/@noble/curves/LICENSE",

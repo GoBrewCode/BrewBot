@@ -9,7 +9,7 @@ import { estimateUsageCost } from "../src/backend/agent/usage-pricing";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import { makeCodexHome, type RequestUsage, removeRun } from "./codex-agent-harness";
-import { apiBenchConfig, openbotAttempt } from "./codex-api-brewbot";
+import { apiBenchConfig, brewbotAttempt } from "./codex-api-brewbot";
 import { holdoutTasks, tasks as originalTasks, unseenTasks } from "./codex-api-tasks";
 import { LIVE_MODELS } from "./provider-live/targets";
 
@@ -204,7 +204,7 @@ async function runBrewBot(report: Report) {
     }
     for (const task of tasks.slice(report.rows.length)) {
       const direct = report.mode === "openbot-direct";
-      const { source, referenceMs, ...result } = await openbotAttempt(
+      const { source, referenceMs, ...result } = await brewbotAttempt(
         temp,
         report.provider,
         model,

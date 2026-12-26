@@ -91,7 +91,7 @@ The host download does not use or change a tenant's `autoDownload` preference.
 ## Production installation
 
 Normal desktop users need only `BrewBot-<VERSION>-arm64.dmg`. Managed multi-tenant hosts also
-need `OpenBot-Host-<VERSION>-arm64.pkg` from the same GitHub Release. The Host package contains
+need `BrewBot-Host-<VERSION>-arm64.pkg` from the same GitHub Release. The Host package contains
 standalone ARM64 executables, the global Aqua LaunchAgent, the root LaunchDaemon, and the
 `/usr/local/bin/brewbot-host` administrator command. The target Mac needs no Git checkout, Bun,
 Node, Xcode, or compilation.
@@ -105,7 +105,7 @@ Node, Xcode, or compilation.
 7. Run verification as the host administrator.
 
 ```sh
-sudo installer -pkg "$HOME/Downloads/OpenBot-Host-<VERSION>-arm64.pkg" -target /
+sudo installer -pkg "$HOME/Downloads/BrewBot-Host-<VERSION>-arm64.pkg" -target /
 sudo /usr/local/bin/brewbot-host setup --create-user client-acme --create-user client-bravo
 sudo /usr/local/bin/brewbot-host verify
 ```
@@ -209,7 +209,7 @@ A staged version is named only while one is pending, because the host keeps its 
 a finished update. A failed process scan makes `status` fail and `watch` report the reading as
 unavailable; it never becomes an empty process list. A tenant gets a blocker only in `waiting`,
 `stopping`, and `released`, the phases whose rules read that information; in every other phase its
-report is still shown, but it blocks nothing. An BrewBot process under an unregistered UID is always
+report is still shown, but it blocks nothing. A BrewBot process under an unregistered UID is always
 listed on its own line, helpers included, because a helper alone still holds the bundle during
 `stopping`. That process becomes the summary only in `waiting`, and only for a main process,
 the one case the host treats as a blocker. When a `waiting` or `stopping` state stops

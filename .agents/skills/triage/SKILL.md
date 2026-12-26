@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Triage an BrewBot issue number, GitHub URL, or pasted report. Check and fix confirmed bugs. Judge how important a change is for people who use the app. Give one short verdict in plain language.
+description: Triage a BrewBot issue number, GitHub URL, or pasted report. Check and fix confirmed bugs. Judge how important a change is for people who use the app. Give one short verdict in plain language.
 ---
 
 # Triage

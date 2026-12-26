@@ -182,9 +182,9 @@ const modelServer = createServer((request: IncomingMessage, response: ServerResp
     const turn: TurnRecord = { suggestion: null, toolSearch: null, ghConfigDirectory: null };
     for (const [index, called] of calls.entries()) recordToolResult(turn, called, results[index] ?? "");
     report.turns[turnName] = turn;
-    const openbotToolCall = names.find((name) => /^mcp__openbot_[0-9a-f]+__tool_call$/u.test(name));
-    const suggestGitHub: PlannedCall[] = openbotToolCall
-      ? [[openbotToolCall, { name: "openbot.suggest_marketplace_app", arguments: { app: "github" } }]]
+    const brewbotToolCall = names.find((name) => /^mcp__openbot_[0-9a-f]+__tool_call$/u.test(name));
+    const suggestGitHub: PlannedCall[] = brewbotToolCall
+      ? [[brewbotToolCall, { name: "openbot.suggest_marketplace_app", arguments: { app: "github" } }]]
       : [];
     const searchGitHub: PlannedCall[] = names.includes("tool_search") ? [["tool_search", { query: "github" }]] : [];
     const readSignIn: PlannedCall = ["bash", { command: "echo GH_CONFIG_DIR=$(printenv GH_CONFIG_DIR || echo unset)" }];

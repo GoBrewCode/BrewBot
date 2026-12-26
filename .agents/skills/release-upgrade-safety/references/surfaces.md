@@ -15,7 +15,7 @@ any of them before an upgrade. A renamed constant means the old file is never re
 | `openbot-setup-v2.json` | `SETUP_FILE`, `src/main/application-services.ts` | `src/main/app-settings/setup-store.ts` accepts only `version === 2`, silent default otherwise |
 | `openbot-analytics-preference-v1.json` | `ANALYTICS_PREFERENCE_FILE`, `src/main/application-services.ts` | `src/main/analytics/analytics-preference-store.ts` |
 | `openbot-update-preference-v1.json` | `UPDATE_PREFERENCE_FILE`, `src/main/application-services.ts` | `src/main/updates/update-preference-store.ts` |
-| `openbot-dynamic-island-preference-v1.json` | `DYNAMIC_ISLAND_PREFERENCE_FILE`, `src/main/application-services.ts` | `src/main/app-windows/dynamic-island-preference-store.ts` reads `version` 1 and 2 forward into 3 |
+| `brewbot-dynamic-island-preference-v1.json` | `DYNAMIC_ISLAND_PREFERENCE_FILE`, `src/main/application-services.ts` | `src/main/app-windows/dynamic-island-preference-store.ts` reads `version` 1 and 2 forward into 3 |
 | `openbot-main-window-state-v1.json` | `MAIN_WINDOW_STATE_FILE`, `src/main/index.ts` | `src/main/app-windows/main-window-state.ts` accepts only `version === 1` |
 | `openbot-browser-state-v1.json` | `BROWSER_STATE_FILE`, `src/main/application-services.ts` | `readBrowserState` in `src/backend/browser/browser-state.ts` reads `version` 1 and 2 forward into 2 |
 | `openbot-sidebar-layout-v1.json` | `SIDEBAR_LAYOUT_FILE`, `src/main/application-services.ts` | `src/backend/sidebar-layout-store.ts` |

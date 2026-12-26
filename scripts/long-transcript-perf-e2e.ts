@@ -64,7 +64,7 @@ async function memory(session: CDPSession): Promise<{ heapMb: number; nodes: num
 }
 
 async function olderCalls(page: Page): Promise<number> {
-  const calls = await page.evaluate("({ ...globalThis.openbotWebBench.calls })");
+  const calls = await page.evaluate("({ ...globalThis.brewbotWebBench.calls })");
   assert.ok(isDynamicRecord(calls), "The bench call counts are not an object.");
   return isNumber(calls.conversationOlder) ? calls.conversationOlder : 0;
 }
@@ -73,7 +73,7 @@ const renderedMessages = (page: Page) =>
   page.evaluate<number, string>((selector) => document.querySelectorAll(selector).length, RENDERED_MESSAGE);
 
 async function idle(page: Page): Promise<void> {
-  await page.evaluate("globalThis.openbotWebBench.idle()");
+  await page.evaluate("globalThis.brewbotWebBench.idle()");
   await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
 }
 
@@ -153,7 +153,7 @@ async function stream(page: Page, samples: Samples, prefix: string, marker: stri
   await idle(page);
   const stop = await startRenderRecording(page, { frames: true, callCounts: false });
   const started = performance.now();
-  await page.evaluate(([tokens, text]) => globalThis.openbotWebBench.stream(tokens, text), [
+  await page.evaluate(([tokens, text]) => globalThis.brewbotWebBench.stream(tokens, text), [
     streamTokens,
     marker,
   ] as const);
@@ -173,8 +173,8 @@ async function measureSize(browser: Browser, size: number, samples: Samples): Pr
     try {
       const prefix = `n${size}`;
       await page.goto(url);
-      await page.waitForFunction("globalThis.openbotWebBench !== undefined", undefined, { timeout: 120_000 });
-      await page.evaluate("globalThis.openbotWebBench.ready");
+      await page.waitForFunction("globalThis.brewbotWebBench !== undefined", undefined, { timeout: 120_000 });
+      await page.evaluate("globalThis.brewbotWebBench.ready");
       await page.getByText(lastQuestion).first().waitFor({ timeout: 120_000 });
       await idle(page);
       record(samples, `${prefix}.open.ms`, await page.evaluate<number>("performance.now()"));
@@ -204,7 +204,7 @@ async function measureSize(browser: Browser, size: number, samples: Samples): Pr
 }
 
 declare global {
-  var openbotWebBench: { stream(tokens: number, marker: string, other?: boolean): Promise<void> };
+  var brewbotWebBench: { stream(tokens: number, marker: string, other?: boolean): Promise<void> };
 }
 
 const samples: Samples = {};

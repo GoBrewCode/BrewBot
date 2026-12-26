@@ -7,7 +7,7 @@ credentials stay valid until you revoke them. A client can start paid work if it
 
 ## Cloud servers
 
-An BrewBot Cloud server has a public HTTPS address and needs no proxy or domain.
+A BrewBot Cloud server has a public HTTPS address and needs no proxy or domain.
 
 1. In **Server Settings → MCP access**, select **New connection**. Choose the permissions and targets.
 2. Select **Use the public HTTPS address for this key**, then **Create**.

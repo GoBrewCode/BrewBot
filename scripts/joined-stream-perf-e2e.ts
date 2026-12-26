@@ -225,14 +225,14 @@ interface Recording {
 async function startRecording(surface: Recording["surface"], page: Page): Promise<Recording> {
   const stop = await startRenderRecording(page, { frames: false, callCounts: false });
   const probesPresent = await page.evaluate(
-    "typeof window.__openbotPerfProbes?.start === 'function' ? (window.__openbotPerfProbes.start(), true) : false",
+    "typeof window.__brewbotPerfProbes?.start === 'function' ? (window.__brewbotPerfProbes.start(), true) : false",
   );
   return { surface, page, stop, probesPresent: probesPresent === true };
 }
 
 async function finishRecording(recording: Recording, reply: Reply | null): Promise<SurfaceResult> {
   const visibleTextCharacters = await settledText(recording.page);
-  const probes = recording.probesPresent ? await recording.page.evaluate("window.__openbotPerfProbes.stop()") : null;
+  const probes = recording.probesPresent ? await recording.page.evaluate("window.__brewbotPerfProbes.stop()") : null;
   const { values } = await recording.stop();
   return {
     surface: recording.surface,
@@ -316,7 +316,7 @@ async function run(): Promise<void> {
     const report = {
       generatedAt: new Date().toISOString(),
       method:
-        "Counts only. CDP Performance.getMetrics deltas and longtasks per page, from before the send until the reply is complete and the conversation text is stable. Probes come from window.__openbotPerfProbes when the page has them.",
+        "Counts only. CDP Performance.getMetrics deltas and longtasks per page, from before the send until the reply is complete and the conversation text is stable. Probes come from window.__brewbotPerfProbes when the page has them.",
       options: { agentId, deltas, deltaMs, corpus, model: CODEX_MODEL, api },
       fakeTurn: turn,
       streamMs,

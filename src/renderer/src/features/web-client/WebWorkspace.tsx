@@ -198,7 +198,7 @@ import {
   getStorageUsage,
   listHostBackgroundProcesses,
   listHostedSites,
-  manageOpenBotMcp,
+  manageBrewBotMcp,
   meetModelSettings,
   requestHostRestart,
   setHostAgentAccess,
@@ -4549,11 +4549,11 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                           folders: () => workspace.state.sidebarLayout,
                         }}
                         linkServers={servers}
-                        openbotMcp={{
+                        brewbotMcp={{
                           listAgents: () => workspace.listShownAgents(),
-                          manageOpenBotMcp: (input, serverId) =>
+                          manageBrewBotMcp: (input, serverId) =>
                             runTeamEffect(
-                              manageOpenBotMcp(hostRequest(serverId), input).pipe(
+                              manageBrewBotMcp(hostRequest(serverId), input).pipe(
                                 Effect.mapError((error) => error.cause),
                               ),
                             ),

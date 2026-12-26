@@ -186,11 +186,11 @@ try {
   assert.ok(first.includes("tool_search"), `The first request has no tool_search: ${first.join(", ")}`);
   assert.ok(bridge(first).length > 0, `The first request declares no BrewBot tool: ${first.join(", ")}`);
   assert.equal(external(second).length, 1, `tool_search did not load the user's tool: ${second.join(", ")}`);
-  const openbotSearch = bridge(first).find((name) => name.endsWith("__tool_search"));
-  assert.ok(openbotSearch, `The first request has no BrewBot tool_search: ${first.join(", ")}`);
+  const brewbotSearch = bridge(first).find((name) => name.endsWith("__tool_search"));
+  assert.ok(brewbotSearch, `The first request has no BrewBot tool_search: ${first.join(", ")}`);
   assert.ok(
-    report.toolResults?.includes(`find them with ${openbotSearch},`),
-    `Pi's tool_search result does not name ${openbotSearch}: ${report.toolResults}`,
+    report.toolResults?.includes(`find them with ${brewbotSearch},`),
+    `Pi's tool_search result does not name ${brewbotSearch}: ${report.toolResults}`,
   );
   report.servers = systems[0]?.match(/<mcp_servers>[\s\S]*?<\/mcp_servers>/u)?.[0] ?? "";
   assert.match(report.servers, /\(tool_search\): fixture$/mu, "The system prompt does not name the server.");
@@ -217,8 +217,8 @@ try {
     `The empty tool_search result does not say that loaded tools stay loaded: ${report.secondToolResult}`,
   );
   assert.ok(
-    report.secondToolResult?.includes(`find them with ${openbotSearch},`),
-    `The empty tool_search result does not name ${openbotSearch}: ${report.secondToolResult}`,
+    report.secondToolResult?.includes(`find them with ${brewbotSearch},`),
+    `The empty tool_search result does not name ${brewbotSearch}: ${report.secondToolResult}`,
   );
   report.passed = true;
 } catch (error) {

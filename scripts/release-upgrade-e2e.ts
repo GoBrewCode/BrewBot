@@ -34,7 +34,7 @@ declare global {
 }
 
 const logger = createBrewBotLogger("release-upgrade-e2e");
-const REPOSITORY = "openbot-hub/openbot";
+const REPOSITORY = "GoBrewCode/BrewBot";
 const OUT = resolve(import.meta.dirname, "../.brewbot-build/release-upgrade-e2e");
 const LAUNCH_LIMIT_MS = 5 * 60_000;
 const TURN_LIMIT_MS = 2 * 60_000;

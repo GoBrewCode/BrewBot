@@ -2,7 +2,7 @@ import type { AgentProviderId } from "./agent-providers";
 import type { ConversationMessage } from "./ipc-conversation-messages";
 import { isDynamicRecord, isOneOf, isString } from "./runtime-values";
 
-const ISSUE_FORM = "https://github.com/openbot-hub/openbot/issues/new?template=";
+const ISSUE_FORM = "https://github.com/GoBrewCode/BrewBot/issues/new?template=";
 
 export const FEEDBACK_CHECK_CAPABILITY = "feedback-check-v1";
 

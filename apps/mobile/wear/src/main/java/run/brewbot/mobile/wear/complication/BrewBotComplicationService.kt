@@ -38,7 +38,7 @@ class BrewBotComplicationService : SuspendingComplicationDataSourceService() {
   override suspend fun onComplicationRequest(request: ComplicationRequest): WearComplication? =
     withContext(Dispatchers.Default) {
       val data = ComplicationData.load(SurfaceServers.complicationServer(request.complicationInstanceId))
-      ComplicationContent(this@OpenBotComplicationService, data, tappable = true).build(request.complicationType)
+      ComplicationContent(this@BrewBotComplicationService, data, tappable = true).build(request.complicationType)
     }
 
   override fun onComplicationDeactivated(complicationInstanceId: Int) {

@@ -46,7 +46,7 @@ async function readFootprints(rows: ProcessTableRow[]): Promise<Map<number, numb
   }
 }
 
-const READ_PROCESS_KINDS = "globalThis.__openbotPerfProbes?.processKinds() ?? null";
+const READ_PROCESS_KINDS = "globalThis.__brewbotPerfProbes?.processKinds() ?? null";
 const KIND_REFRESH_TICKS = 10;
 
 export async function readAppProcessKinds(inspector: InspectorClient | null): Promise<Map<number, string>> {

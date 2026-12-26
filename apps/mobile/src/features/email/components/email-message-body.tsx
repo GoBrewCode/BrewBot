@@ -219,7 +219,7 @@ function FormattedBody({
       const id = data.slice(7);
       void onInline(id).then((uri) => {
         webView.current?.injectJavaScript(
-          `window.openbotEmail?.receivePicture(${JSON.stringify(id)},${JSON.stringify(uri)});true;`,
+          `window.brewbotEmail?.receivePicture(${JSON.stringify(id)},${JSON.stringify(uri)});true;`,
         );
       });
       return;

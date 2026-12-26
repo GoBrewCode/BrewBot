@@ -35,21 +35,21 @@ const TURN_TIMEOUT_MS = 240_000;
 
 interface Variant {
   name: string;
-  openbotSettings: boolean;
+  brewbotSettings: boolean;
   userAgent?: HermesAgentSettings;
 }
 
 const REFERENCE_TOOLSETS = ["web", "code_execution", "delegation", "memory", "skills"] as const;
 
 const VARIANTS: Variant[] = [
-  { name: "current", openbotSettings: true },
-  { name: "without-openbot-settings", openbotSettings: false },
-  { name: "coding-context-focus", openbotSettings: false, userAgent: { coding_context: "focus" } },
-  { name: "browser-off", openbotSettings: false, userAgent: { disabled_toolsets: ["browser"] } },
-  { name: "user-keys-win", openbotSettings: true, userAgent: { coding_context: "auto", disabled_toolsets: [] } },
+  { name: "current", brewbotSettings: true },
+  { name: "without-openbot-settings", brewbotSettings: false },
+  { name: "coding-context-focus", brewbotSettings: false, userAgent: { coding_context: "focus" } },
+  { name: "browser-off", brewbotSettings: false, userAgent: { disabled_toolsets: ["browser"] } },
+  { name: "user-keys-win", brewbotSettings: true, userAgent: { coding_context: "auto", disabled_toolsets: [] } },
   ...REFERENCE_TOOLSETS.map((toolset) => ({
     name: `without-${toolset.replaceAll("_", "-")}`,
-    openbotSettings: true,
+    brewbotSettings: true,
     userAgent: { disabled_toolsets: ["browser", toolset] },
   })),
 ];
@@ -251,7 +251,7 @@ const report = {
   hermesVersion: cli.version,
   model,
   runs,
-  openbotSettings: HERMES_AGENT_SETTINGS,
+  brewbotSettings: HERMES_AGENT_SETTINGS,
   variants: variantReports,
 };
 
@@ -309,7 +309,7 @@ try {
     );
     const client = driver.createClient(cli, 120_000, {
       ...NO_PROVIDER_CREDENTIALS,
-      ...(variant.openbotSettings ? { providerStateDirectory: join(scratch, "provider-state") } : {}),
+      ...(variant.brewbotSettings ? { providerStateDirectory: join(scratch, "provider-state") } : {}),
     });
     const diagnostics: string[] = [];
     client.on("diagnostic", (message: string) => {

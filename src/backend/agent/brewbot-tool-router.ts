@@ -2189,7 +2189,7 @@ export class BrewBotToolRouter {
     if (!feedback) return brewBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return brewBotToolFailure(
-        "Only a person's message, in your BrewBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an BrewBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
+        "Only a person's message, in your BrewBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a BrewBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/GoBrewCode/BrewBot/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const searchKey = `${senderAgentId}\n${params.threadId}\n${params.turnId}\n${feedback.kind}\n${feedbackFingerprint(title)}`;

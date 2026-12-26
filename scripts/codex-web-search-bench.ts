@@ -8,9 +8,9 @@ import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import {
   answerCatalogTool,
+  brewbotConfig,
   makeCodexHome,
   makeGitWorkspace,
-  openbotConfig,
   promptContents,
   type RequestUsage,
   removeRun,
@@ -157,7 +157,7 @@ async function runChat(variant: Variant, run: number) {
   const turns: TurnLog[] = [];
   let webRun = false;
   try {
-    const base = openbotConfig(agent.read);
+    const base = brewbotConfig(agent.read);
     const config = variant === "inline" ? base : { ...base, web_search: "disabled" };
     const thread = await agent.startThread(workspace, MODEL, config, catalog);
     const prompts = [

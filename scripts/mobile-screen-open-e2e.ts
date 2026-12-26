@@ -9,7 +9,7 @@ import WebSocket from "ws";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "mobile-screen-open");
 const APP_ID = "run.brewbot.mobile";
-const PROBE = "__openbotScreenOpen";
+const PROBE = "__brewbotScreenOpen";
 const DEFAULT_RUNS = 10;
 const PROBE_TIMEOUT_MS = 120_000;
 const EVALUATE_TIMEOUT_MS = 30_000;

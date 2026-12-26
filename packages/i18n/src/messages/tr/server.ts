@@ -730,7 +730,7 @@ export const messages = {
   "server.update.path.container":
     "Docker ana makinesinde yeni BrewBot görüntüsünü çekin ve kapsayıcıyı aynı veri birimleriyle yeniden oluşturun. Önce etkin çalışmanın bitmesini bekleyin. Verilerinizi korumak için mevcut birimleri saklayın.",
   "server.update.path.manual":
-    "Bu kurulum kendini değiştiremez. Ana makine yöneticisinden uyumlu sürümü github.com/openbot-hub/openbot/releases adresinden yüklemesini isteyin. Mevcut BrewBot verilerini saklayın.",
+    "Bu kurulum kendini değiştiremez. Ana makine yöneticisinden uyumlu sürümü github.com/GoBrewCode/BrewBot/releases adresinden yüklemesini isteyin. Mevcut BrewBot verilerini saklayın.",
   "server.update.path.unavailable":
     "Bu bir geliştirme derlemesidir. Güncellemeleri denetlemek için yüklü bir BrewBot sürümü kullanın.",
   "server.update.check": "Güncellemeleri denetle",

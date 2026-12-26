@@ -34,11 +34,11 @@ import type { BrewBotIcon } from "@/shared/ui/icons";
 const SUMMARY_AGENT_NAMES = 3;
 
 export function useMcpAccessGate(serverId: string) {
-  return useMobileWorkspaceSelector((workspace) => workspace.canManageOpenBotMcp(serverId));
+  return useMobileWorkspaceSelector((workspace) => workspace.canManageBrewBotMcp(serverId));
 }
 
 export function McpAccessUnavailable({ serverId }: { serverId: string }) {
-  return <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageOpenBotMcp(serverId)} />;
+  return <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageBrewBotMcp(serverId)} />;
 }
 
 export function ActionRow({

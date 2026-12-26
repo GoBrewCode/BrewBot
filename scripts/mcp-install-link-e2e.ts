@@ -3,8 +3,8 @@ import { spawnSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
+  createBrewBotMcpInstallUrl,
   createMcpInstallShareUrl,
-  createOpenBotMcpInstallUrl,
   createWebAppMcpInstallPath,
   isMcpInstallRequest,
   type McpInstallRefusal,
@@ -52,7 +52,7 @@ const refused = (reason: McpInstallRefusal, name: string | null): McpInstallRequ
 });
 
 const share = createMcpInstallShareUrl(EXAMPLE);
-const scheme = createOpenBotMcpInstallUrl(EXAMPLE);
+const scheme = createBrewBotMcpInstallUrl(EXAMPLE);
 assert.equal(
   share,
   "https://openbot.run/mcp/install?name=t3code&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbWNwIn0%3D",
@@ -213,7 +213,7 @@ function openInApp(link: string): void {
 }
 
 const liveServer = { name: "mcp-link-e2e", url: "https://mcp.example.com/mcp" };
-openInApp(createOpenBotMcpInstallUrl(liveServer));
+openInApp(createBrewBotMcpInstallUrl(liveServer));
 const note = page.getByRole("note", { name: "These values came from a link" });
 const choice = page.getByRole("dialog", { name: "Add an MCP server from a link" });
 await note.or(choice).first().waitFor({ timeout: 60_000 });
@@ -226,7 +226,7 @@ const prefilled = {
 };
 results.push({
   name: "app opens the filled-in form",
-  input: createOpenBotMcpInstallUrl(liveServer),
+  input: createBrewBotMcpInstallUrl(liveServer),
   result: prefilled,
 });
 assert.deepEqual(prefilled, { ...liveServer, transport: "true" });

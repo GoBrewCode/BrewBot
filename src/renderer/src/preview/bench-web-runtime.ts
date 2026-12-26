@@ -298,6 +298,6 @@ export const createBenchWebRuntime: WebRuntimeFactory = (_accountId, events) => 
     stream,
     append,
   };
-  Object.assign(globalThis, { openbotWebBench: bench });
+  Object.assign(globalThis, { brewbotWebBench: bench });
   return runtime;
 };

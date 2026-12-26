@@ -114,7 +114,7 @@ if (parsed.values.manifests) {
     "download",
     RELEASE_TAG,
     "--repo",
-    "openbot-hub/openbot",
+    "GoBrewCode/BrewBot",
     "--pattern",
     "*.yml",
     "--dir",

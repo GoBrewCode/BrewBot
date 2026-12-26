@@ -409,7 +409,7 @@ import {
 } from "./local-servers/local-server-child";
 import { LOCAL_SERVERS_FILE } from "./local-servers/local-server-registry";
 import { LocalServers, sandboxArguments } from "./local-servers/local-servers";
-import { OpenBotMcpServer } from "./mcp/brewbot-mcp-server";
+import { BrewBotMcpServer } from "./mcp/brewbot-mcp-server";
 import { GoogleAppsAllowance, type GoogleAppsUsageControl, googleAppsCreditsClient } from "./mcp/google-apps-allowance";
 import { googleSignIn } from "./mcp/google-token-broker";
 import {
@@ -755,7 +755,7 @@ const MODEL_VISIBILITY_PREFERENCE_FILE = "openbot-model-visibility-v1.json";
 const EXTERNAL_LINK_PREFERENCE_FILE = "openbot-external-link-preference-v1.json";
 const REMOTE_NETWORK_ROUTE_PREFERENCE_FILE = "openbot-remote-network-route-v1.json";
 const REMOTE_CONTROL_POLICY_FILE = "openbot-remote-control-policy-v1.json";
-const DYNAMIC_ISLAND_PREFERENCE_FILE = "openbot-dynamic-island-preference-v1.json";
+const DYNAMIC_ISLAND_PREFERENCE_FILE = "brewbot-dynamic-island-preference-v1.json";
 const BROWSER_STATE_FILE = "openbot-browser-state-v1.json";
 const SIDEBAR_LAYOUT_FILE = "openbot-sidebar-layout-v1.json";
 const REMOTE_SERVERS_FILE = "openbot-remote-servers-v1.json";
@@ -851,7 +851,7 @@ const TEARDOWN_ORDER = {
   githubConnector: 107,
   linkAccount: 107.5,
   nearWallet: 107.6,
-  openbotMcp: 107.75,
+  brewbotMcp: 107.75,
   automation: 108,
   storageUsage: 109,
   service: 110,
@@ -980,7 +980,7 @@ export interface ApplicationServices extends RemoteSessionServices {
   sidebarPins: SidebarPinStore;
   agentAccess: AgentAccessStore;
   mcpAccess: McpAccessControl;
-  openbotMcp: OpenBotMcpServer;
+  brewbotMcp: BrewBotMcpServer;
   serverAudit: ServerAuditStore;
   serverTimezone: ServerTimezonePreferenceStore;
   hostSignalHome: HostSignalHomeService;
@@ -3242,7 +3242,7 @@ export async function createApplicationServices({
       }),
     );
   };
-  const openbotMcp = new OpenBotMcpServer(store.mcpRoot, {
+  const brewbotMcp = new BrewBotMcpServer(store.mcpRoot, {
     agents: service,
     mailbox,
     ...turnHistory,
@@ -3314,7 +3314,7 @@ export async function createApplicationServices({
       instructions: agentInstructions,
     }),
   });
-  teardown.push(TEARDOWN_ORDER.openbotMcp, "the BrewBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
+  teardown.push(TEARDOWN_ORDER.brewbotMcp, "the BrewBot MCP server", () => Effect.runPromise(brewbotMcp.stop()));
   const automation = new AutomationServer({
     root: store.automationRoot,
     listAgents: () => service.listAgents(),
@@ -3942,7 +3942,7 @@ export async function createApplicationServices({
   });
   const eventsRuntime = new HostEventsRuntime(events);
   signalIngress.handleWebhooks((input) => events.receive(input));
-  signalIngress.handleMcp((delivery) => openbotMcp.handlePublicRequest(delivery));
+  signalIngress.handleMcp((delivery) => brewbotMcp.handlePublicRequest(delivery));
   githubRelay.handle({
     deliver: (delivery) => receiveGitHubDelivery(workflowRuntime, delivery),
     offline: (from, to) =>
@@ -4563,7 +4563,7 @@ export async function createApplicationServices({
     },
     mcpServerOwners,
     mcpAccess,
-    openbotMcp,
+    brewbotMcp,
     mcpSignIns: mcpHostSignIns,
     signInRelay: signInRelayHost,
     connectors: { github: githubConnector, messaging },
@@ -4862,8 +4862,8 @@ export async function createApplicationServices({
     },
     verifyRemoteSessionTicket: (ticket) => centralAuth.verifyRemoteSessionTicket(ticket).pipe(toRemoteWorkflowError),
     teamHostLink: {
-      allowed: (peerHostId) => openbotMcp.linkAllowed(peerHostId),
-      handle: (peerHostId, body) => openbotMcp.handleLink(peerHostId, body),
+      allowed: (peerHostId) => brewbotMcp.linkAllowed(peerHostId),
+      handle: (peerHostId, body) => brewbotMcp.handleLink(peerHostId, body),
     },
     endRemoteSession: (sessionId) => centralAuth.endRemoteSession(sessionId).pipe(toRemoteWorkflowError),
     remoteControlPlaneUrl: centralAuth.resolveApiUrl("/"),
@@ -5854,8 +5854,8 @@ export async function createApplicationServices({
       if (quitting()) return;
       yield* eventsRuntime.start();
       yield* automation.sync();
-      yield* openbotMcp.start();
-      yield* Effect.forkDetach(openbotMcp.resumePublicAddress());
+      yield* brewbotMcp.start();
+      yield* Effect.forkDetach(brewbotMcp.resumePublicAddress());
       yield* routineFlowRuntime.sweep();
       yield* workflowRuntime.sweep();
       yield* routineResultRuntime.recover();
@@ -6162,7 +6162,7 @@ export async function createApplicationServices({
     sidebarPins,
     agentAccess,
     mcpAccess,
-    openbotMcp,
+    brewbotMcp,
     serverAudit,
     serverTimezone,
     hostSignalHome,

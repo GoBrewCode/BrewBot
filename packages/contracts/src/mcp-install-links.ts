@@ -58,7 +58,7 @@ export function createMcpInstallShareUrl(server: McpInstallServer): string {
   return `${BREWBOT_MCP_INSTALL_ORIGIN}${BREWBOT_MCP_INSTALL_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
 }
 
-export function createOpenBotMcpInstallUrl(server: McpInstallServer): string {
+export function createBrewBotMcpInstallUrl(server: McpInstallServer): string {
   return `openbot://${BREWBOT_MCP_INSTALL_HOST}${BREWBOT_MCP_INSTALL_CUSTOM_PATH}?${installQuery(server, MCP_INSTALL_NAME_PARAM, MCP_INSTALL_CONFIG_PARAM)}`;
 }
 

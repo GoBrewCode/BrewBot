@@ -1,6 +1,6 @@
 services:
   openbot:
-    image: ghcr.io/openbot-hub/openbot:latest
+    image: ghcr.io/gobrewcode/brewbot:latest
     restart: unless-stopped
     security_opt:
       - seccomp=./seccomp.json

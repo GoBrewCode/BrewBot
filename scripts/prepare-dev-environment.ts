@@ -196,7 +196,7 @@ export function assertSupportedBunVersion(version: string): void {
   if (version === supportedBunVersion) return;
 
   throw new Error(
-    `Unsupported Bun ${version}. BrewBot development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/openbot-hub/openbot#development, then retry.`,
+    `Unsupported Bun ${version}. BrewBot development requires stable Bun ${supportedBunVersion}. Install the exact version with the command in https://github.com/GoBrewCode/BrewBot#development, then retry.`,
   );
 }
 

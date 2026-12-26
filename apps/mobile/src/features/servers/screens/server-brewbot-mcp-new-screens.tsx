@@ -26,7 +26,7 @@ import {
   useConnectionFlow,
 } from "@/features/servers/model/brewbot-mcp-connection";
 import { roleFolderGroups } from "@/features/servers/model/role-folders";
-import { useOpenBotMcp } from "@/features/servers/model/use-brewbot-mcp";
+import { useBrewBotMcp } from "@/features/servers/model/use-brewbot-mcp";
 import { useLockedAction } from "@/features/servers/model/use-locked-action";
 import {
   SettingsContent,
@@ -48,11 +48,11 @@ function backToMcpAccess(serverId: string) {
   router.dismissTo({ pathname: "/server-settings/brewbot-mcp", params: { serverId } });
 }
 
-export function ServerOpenBotMcpNewScreen() {
+export function ServerBrewBotMcpNewScreen() {
   const { t } = useText();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useBrewBotMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   useDiscardGuard(Boolean(draft?.name));
@@ -106,12 +106,12 @@ export function ServerOpenBotMcpNewScreen() {
   );
 }
 
-export function ServerOpenBotMcpAgentsScreen() {
+export function ServerBrewBotMcpAgentsScreen() {
   const { t } = useText();
   const accent = String(useCSSVariable("--brewbot-accent"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useBrewBotMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   const layout = useMobileWorkspaceSelector(({ sidebarByServer }) => sidebarByServer[serverId]?.layout);
@@ -216,13 +216,13 @@ export function ServerOpenBotMcpAgentsScreen() {
   );
 }
 
-export function ServerOpenBotMcpPermissionsScreen() {
+export function ServerBrewBotMcpPermissionsScreen() {
   const { t, errorMessage } = useText();
   const { theme } = useUniwind();
   const dark = theme === "dark";
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state, manage } = useOpenBotMcp(serverId);
+  const { state, manage } = useBrewBotMcp(serverId);
   const draft = useConnectionFlow((flow) => (flow.draft?.serverId === serverId ? flow.draft : null));
   const update = useConnectionFlow((flow) => flow.update);
   const finish = useConnectionFlow((flow) => flow.finish);
@@ -359,7 +359,7 @@ export function ServerOpenBotMcpPermissionsScreen() {
   );
 }
 
-export function ServerOpenBotMcpCreatedScreen() {
+export function ServerBrewBotMcpCreatedScreen() {
   const { t } = useText();
   const success = String(useCSSVariable("--brewbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();

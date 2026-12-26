@@ -84,7 +84,7 @@ function xContentScript(development: boolean): Plugin {
           emptyOutDir: false,
           minify: !development,
           sourcemap: development ? "inline" : false,
-          lib: { entry: "src/x-content.ts", formats: ["iife"], name: "openbotX", fileName: () => X_CONTENT_SCRIPT },
+          lib: { entry: "src/x-content.ts", formats: ["iife"], name: "brewbotX", fileName: () => X_CONTENT_SCRIPT },
         },
       });
     },

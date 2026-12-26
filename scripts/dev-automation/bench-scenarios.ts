@@ -325,13 +325,13 @@ const MAIN_WINDOW_START = `(() => {
   const { monitorEventLoopDelay } = require("node:perf_hooks");
   const histogram = monitorEventLoopDelay({ resolution: 10 });
   histogram.enable();
-  globalThis.__openbotBenchWindow = { histogram, cpu: process.cpuUsage(), at: performance.now() };
+  globalThis.__brewbotBenchWindow = { histogram, cpu: process.cpuUsage(), at: performance.now() };
   return true;
 })()`;
 
 const MAIN_WINDOW_STOP = `(() => {
-  const reading = globalThis.__openbotBenchWindow;
-  delete globalThis.__openbotBenchWindow;
+  const reading = globalThis.__brewbotBenchWindow;
+  delete globalThis.__brewbotBenchWindow;
   reading.histogram.disable();
   const cpu = process.cpuUsage(reading.cpu);
   const elapsed = performance.now() - reading.at;
@@ -351,13 +351,13 @@ const WINDOW_LAG_START = `(() => {
     lags.push(Math.max(0, now - last - 50));
     last = now;
   }, 50);
-  window.__openbotBenchLag = { timer, lags };
+  window.__brewbotBenchLag = { timer, lags };
   return true;
 })()`;
 
 const WINDOW_LAG_STOP = `(() => {
-  const { timer, lags } = window.__openbotBenchLag;
-  delete window.__openbotBenchLag;
+  const { timer, lags } = window.__brewbotBenchLag;
+  delete window.__brewbotBenchLag;
   clearInterval(timer);
   const sorted = lags.slice().sort((left, right) => left - right);
   const at = (share) => sorted[Math.min(sorted.length - 1, Math.floor(share * sorted.length))] ?? 0;
@@ -692,10 +692,10 @@ const SWITCH_LONG_TASKS_START = `(() => {
     }
   });
   observer.observe({ type: "longtask" });
-  window.__openbotSwitchLongTasks = { state, observer };
+  window.__brewbotSwitchLongTasks = { state, observer };
 })()`;
 const SWITCH_LONG_TASKS_STOP = `(() => {
-  const probe = window.__openbotSwitchLongTasks;
+  const probe = window.__brewbotSwitchLongTasks;
   if (!probe) return { count: 0, ms: 0 };
   for (const entry of probe.observer.takeRecords()) {
     probe.state.count += 1;
@@ -1377,14 +1377,14 @@ const RETURN_FRAMES_START = `(() => {
     for (const entry of list.getEntries()) frames.push(entry.duration);
   });
   observer.observe({ type: "long-animation-frame", buffered: false });
-  window.__openbotBenchReturnFrames = { frames, observer };
+  window.__brewbotBenchReturnFrames = { frames, observer };
   return true;
 })()`;
 
 const RETURN_FRAMES_STOP = `(() => {
-  const { frames, observer } = window.__openbotBenchReturnFrames;
+  const { frames, observer } = window.__brewbotBenchReturnFrames;
   observer.disconnect();
-  delete window.__openbotBenchReturnFrames;
+  delete window.__brewbotBenchReturnFrames;
   return { count: frames.length, ms: frames.reduce((sum, one) => sum + one, 0) };
 })()`;
 
@@ -1420,7 +1420,7 @@ function releaseFrames(deepHeight: number): string {
 
 function watchSentRow(token: string): string {
   return `(() => {
-    window.__openbotBenchSentRow = new Promise((resolve) => {
+    window.__brewbotBenchSentRow = new Promise((resolve) => {
     let pressedAt = 0;
     const onKey = (event) => { if (event.key === "Enter") pressedAt = event.timeStamp; };
     window.addEventListener("keydown", onKey, true);
@@ -1438,7 +1438,7 @@ function watchSentRow(token: string): string {
   })()`;
 }
 
-const SENT_ROW_SHOWN = "window.__openbotBenchSentRow";
+const SENT_ROW_SHOWN = "window.__brewbotBenchSentRow";
 
 async function chatSettled(context: ScenarioContext): Promise<ChatScrollState> {
   let previous: ChatScrollState = { height: -1, remaining: -1 };
@@ -1641,8 +1641,8 @@ export const SCENARIOS: Scenario[] = [
     corpus: "markdown",
     after: async (context, agents) => {
       await context.wait(2 * SECOND);
-      await context.evaluate("window.__openbotPerfProbes?.reset()");
-      if (context.inspector) await context.inspector.evaluate("globalThis.__openbotPerfProbes?.reset()");
+      await context.evaluate("window.__brewbotPerfProbes?.reset()");
+      if (context.inspector) await context.inspector.evaluate("globalThis.__brewbotPerfProbes?.reset()");
       await context.evaluate(SWITCH_LONG_TASKS_START);
       const started = Date.now();
       for (let index = 0; index < SWITCH_COUNT; index += 1) {

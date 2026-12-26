@@ -53,7 +53,7 @@ const MAX_DESCRIPTION_LENGTH = 4_000;
 const MAX_REASON_LENGTH = 300;
 const SAMPLE_RATE = VOICE_AUDIO_LIMITS.sampleRate;
 
-const DECODER_SCRIPT = `window.openbotVideo = {
+const DECODER_SCRIPT = `window.brewbotVideo = {
   async frames(url, count, knownDuration, longSide) {
     const response = await fetch(url);
     if (!response.ok) throw new Error("The video file did not load.");
@@ -696,7 +696,7 @@ export class VideoReader implements VideoReaderHost {
     let framesNote: string | null = null;
     if (media.video && frameCount > 0) {
       const result = yield* script(
-        `openbotVideo.frames(${JSON.stringify(`${origin}/video`)}, ${frameCount}, ${knownDuration ?? 0}, ${FRAME_LONG_SIDE})`,
+        `brewbotVideo.frames(${JSON.stringify(`${origin}/video`)}, ${frameCount}, ${knownDuration ?? 0}, ${FRAME_LONG_SIDE})`,
         FramesResult,
         "BrewBot cannot decode the picture of this video.",
       ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));
@@ -713,7 +713,7 @@ export class VideoReader implements VideoReaderHost {
       transcriptNote = "The video has no sound.";
     } else {
       const decoded = yield* script(
-        `openbotVideo.sound(${JSON.stringify(`${origin}/audio`)}, ${SAMPLE_RATE}, ${MAX_TRANSCRIPT_SECONDS})`,
+        `brewbotVideo.sound(${JSON.stringify(`${origin}/audio`)}, ${SAMPLE_RATE}, ${MAX_TRANSCRIPT_SECONDS})`,
         Schema.Number,
         "BrewBot cannot decode the sound of this video.",
       ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));
@@ -729,7 +729,7 @@ export class VideoReader implements VideoReaderHost {
       let speechNotUnderstood = false;
       for (let start = 0; start < heard; start += partLength) {
         const encoded = yield* script(
-          `openbotVideo.part(${start}, ${partLength})`,
+          `brewbotVideo.part(${start}, ${partLength})`,
           Schema.String,
           "BrewBot cannot decode the sound of this video.",
         ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));

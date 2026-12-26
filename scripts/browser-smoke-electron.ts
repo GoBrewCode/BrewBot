@@ -1492,7 +1492,7 @@ async function main(): Promise<void> {
       throw new Error("V2 ref wait matched an element after it was removed.");
     }
     await v2Contents.executeJavaScript(
-      "globalThis.__openbotSlowNoise = setInterval(() => document.body.toggleAttribute('data-slow-noise'), 10); setTimeout(() => { clearInterval(globalThis.__openbotSlowNoise); delete globalThis.__openbotSlowNoise; }, 1200); true",
+      "globalThis.__brewbotSlowNoise = setInterval(() => document.body.toggleAttribute('data-slow-noise'), 10); setTimeout(() => { clearInterval(globalThis.__brewbotSlowNoise); delete globalThis.__brewbotSlowNoise; }, 1200); true",
       true,
     );
     const patientQuietWait = await callBrowserTool(browser, "wait_for", {
@@ -1504,7 +1504,7 @@ async function main(): Promise<void> {
       throw new Error(`V2 DOM-quiet wait ignored the requested timeout: ${toolError(patientQuietWait)}`);
     }
     await v2Contents.executeJavaScript(
-      "globalThis.__openbotTransient = document.body.appendChild(Object.assign(document.createElement('span'), { textContent: 'transient quiet condition' })); setTimeout(() => { globalThis.__openbotTransient.remove(); delete globalThis.__openbotTransient; }, 100); true",
+      "globalThis.__brewbotTransient = document.body.appendChild(Object.assign(document.createElement('span'), { textContent: 'transient quiet condition' })); setTimeout(() => { globalThis.__brewbotTransient.remove(); delete globalThis.__brewbotTransient; }, 100); true",
       true,
     );
     const invalidatedQuietWait = await callBrowserTool(browser, "wait_for", {
@@ -2966,7 +2966,7 @@ async function runWaitDeadlines(browser: BrowserHost, tabId: string, v2Contents:
     throw new Error("V2 bounded action point fixture was not available.");
   }
   await v2Contents.executeJavaScript(
-    "globalThis.__openbotNoise = setInterval(() => document.querySelector('output').toggleAttribute('data-noise'), 10); true",
+    "globalThis.__brewbotNoise = setInterval(() => document.querySelector('output').toggleAttribute('data-noise'), 10); true",
     true,
   );
   const actionTimeoutStarted = Date.now();
@@ -2996,7 +2996,7 @@ async function runWaitDeadlines(browser: BrowserHost, tabId: string, v2Contents:
     throw new Error("V2 DOM-quiet wait suppressed its timeout.");
   }
   await v2Contents.executeJavaScript(
-    "clearInterval(globalThis.__openbotNoise); delete globalThis.__openbotNoise; true",
+    "clearInterval(globalThis.__brewbotNoise); delete globalThis.__brewbotNoise; true",
     true,
   );
   const address = server.address();
@@ -4542,7 +4542,7 @@ async function runCookieBannerScenario(browser: BrowserHost, origin: string): Pr
     const output = (contents: WebContents) =>
       contents.executeJavaScript("document.querySelector('output')?.textContent ?? ''", true);
     const consentScript = (contents: WebContents) =>
-      contents.executeJavaScriptInIsolatedWorld(CONSENT_WORLD, [{ code: "globalThis.__openbotConsent ?? null" }]);
+      contents.executeJavaScriptInIsolatedWorld(CONSENT_WORLD, [{ code: "globalThis.__brewbotConsent ?? null" }]);
     await waitFor(async () => (await output(agent.contents)) === "rejected", "the agent tab to refuse cookies");
     await waitFor(async () => (await output(shadow.contents)) === "rejected", "the shadow banner to be refused");
     await waitFor(async () => (await consentScript(acceptOnly.contents)) !== null, "the script in the accept-only tab");

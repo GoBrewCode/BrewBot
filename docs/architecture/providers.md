@@ -81,7 +81,7 @@ later add context and can add model steps. Provider prompts, external plugins, c
 native model serialization are outside this measurement.
 
 Claude Code adds its own system prompt, tools, and skill listing to each Claude request.
-`claude-client.ts` turns off the bundled skills that cannot work in an BrewBot agent, lists the
+`claude-client.ts` turns off the bundled skills that cannot work in a BrewBot agent, lists the
 bundled coding skills by name only, and turns off Remote Control, commit attribution, and the tools and
 agent types made for a Claude Code host (`CLAUDE_HOST_TOOLS`). These flag settings come before the
 user, project and local settings, so the client leaves out a skill override for a user or project skill
@@ -101,7 +101,7 @@ When the user sets `ENABLE_TOOL_SEARCH=auto` and Claude uses the first-party API
 `true`. Below its token threshold, `auto` turns tool search off, and each request then carries all
 tool schemas. Claude Code can also defer the tools of an SDK MCP server, the direct BrewBot tools
 included, behind its own `ToolSearch`. Then the model needs one more request to find a tool, or it
-does not find it. When a feature depends on an agent that calls an BrewBot tool, make the tool direct
+does not find it. When a feature depends on an agent that calls a BrewBot tool, make the tool direct
 (`DIRECT_NAMES` in `agent/tool-catalog.ts`), set `alwaysLoad` on it for Claude, and give the exact
 argument names in the instructions, because the model guesses them. Agents seldom search for a tool
 that is only behind `tool_call`. To check, count the `ToolSearch` calls in the bench transcripts.
@@ -136,7 +136,7 @@ also when the user's `config.toml` turns them on: their `list_available_plugins_
 `request_plugin_install` offer Codex plugins and ChatGPT apps that BrewBot cannot install, and the agent
 then tells the user about a prompt that never shows (#8515). It also turns off the skills about the Codex
 app (`CODEX_UNFIT_SKILLS`). This includes `visualize:visualize` of the `visualize` plugin: its chart
-reference (`visualize{"path":…}`) shows only in the Codex apps, so an BrewBot agent shows a chart in
+reference (`visualize{"path":…}`) shows only in the Codex apps, so a BrewBot agent shows a chart in
 the ways that BrewBot draws, such as `html_render` (#17594). The thread value of `skills.config`
 replaces the whole list, so the user's own entries go first and BrewBot adds only the skills that no
 entry names. On Codex 0.166 and GPT-6 Luna these settings remove about 1,050 input tokens from each
@@ -705,7 +705,7 @@ Cognition did for Devin CLI 3000.11.234 (#13549), so the pin alone can be a dead
 Gemini (`antigravity`) does not update automatically from upstream GitHub releases, and BrewBot
 does not show unsolicited update toasts for it. A newer upstream release stays available for manual
 update in Settings > Providers. On each update check, BrewBot also reads `native-runtime.lock.json`
-from `openbot-hub/openbot` `main`; when the pinned `antigravity` version in the lock advances (on
+from `GoBrewCode/BrewBot` `main`; when the pinned `antigravity` version in the lock advances (on
 `main` or in the bundled lock), BrewBot automatically updates managed Gemini installs to that
 pinned version, and first-time Gemini downloads install that pinned version.
 
@@ -718,7 +718,7 @@ file it installed, and every start verifies that record and the binary's `--vers
 install is used. The newest version in the store that verifies is the one that runs.
 
 `provider-runtime-blocklist.json` on `main` names versions no installation may offer. It stops a
-broken upstream release without an BrewBot release. When the BrewBot copy of a provider runs a blocked
+broken upstream release without a BrewBot release. When the BrewBot copy of a provider runs a blocked
 version, the automatic update installs the version that the check offers, also when it is older, and then
 removes the blocked copy. Each update check also removes a blocked copy that is not active. A copy that
 another BrewBot process stamped in the retention time stays. A CLI that the user installed or configured stays. A list
@@ -1058,7 +1058,7 @@ stdio MCP servers of these agents also see this `SHELL`; GNU make on Windows rea
 when an OpenCode release ships anomalyco/opencode#64901.
 
 OpenCode adds its own system prompt, tools, skill listing and Code Mode catalog to each request of an
-agent. `opencode-agent-defaults.ts` denies the parts that an BrewBot agent does not use: the
+agent. `opencode-agent-defaults.ts` denies the parts that a BrewBot agent does not use: the
 `question` tool (BrewBot has `ask_user`), the `opencode_list_mcp_resources` and
 `opencode_read_mcp_resource` tools (each request is smaller without them; the Computer Use driver
 serves its guide as a resource, so the instructions send an OpenCode agent to its `get_guide` tool
@@ -1074,7 +1074,7 @@ a one-reply request goes from 5,987 to 5,288 o200k tokens (−11.7%), and a read
 12,130 to 10,732. `bun run bench:opencode-prompt-settings` runs the real driver and CLI against a fake
 model on loopback in temporary XDG folders and reports the tokens, tools, skills and catalog of each
 variant in `.brewbot-build/opencode-prompt-settings-bench/report.json`. `bun run smoke:opencode-agent`
-runs one agent turn with the core tools, a subagent and an BrewBot tool through `execute`, then checks
+runs one agent turn with the core tools, a subagent and a BrewBot tool through `execute`, then checks
 that global and project rules of the user win, in `.brewbot-build/opencode-agent-smoke/report.json`.
 
 Grok `agent stdio` ignores `--tools` and `--disallowed-tools`, so only environment and `config.toml`
@@ -1341,7 +1341,7 @@ command that runs in the background does the same when it ends (#7713). The flag
   (`AcpFlavor.openToolStallMs`, 30 minutes for OpenCode). At that limit BrewBot sends
   `session/cancel` and ends the turn as failed ("stopped responding"), and the open tool calls end as
   failed. Thus a stuck step does not show as completed work (#34872). A flavor with no open-step
-  limit, or a turn with an BrewBot tool call in progress, still ends as completed after the stall
+  limit, or a turn with a BrewBot tool call in progress, still ends as completed after the stall
   limit. A step that writes for longer can split one turn in two; nothing is lost. A stop cancels the turn and marks its open tool calls as stopped. For 30 seconds
   after any turn that does not complete, a replay marks new entries as shown and does not show
   them, because OpenCode can go on with a stopped turn (#2858).

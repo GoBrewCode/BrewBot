@@ -25,7 +25,7 @@ const roster = z.object({
 
 const failed = () => brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
 
-export const delegateMcpTask = Effect.fn("OpenBotMcp.delegate")(function* (
+export const delegateMcpTask = Effect.fn("BrewBotMcp.delegate")(function* (
   store: AgentStore,
   mailbox: MailboxStore,
   servers: AgentMcpServers,

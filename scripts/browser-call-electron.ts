@@ -177,7 +177,7 @@ async function playFixture(organizer: WebContents, text: string) {
   });
   const data = await readFile(path, "base64");
   await Effect.runPromise(
-    Effect.promise(() => organizer.executeJavaScript(`openbotCallTest.playFixture("${data}")`, true)).pipe(
+    Effect.promise(() => organizer.executeJavaScript(`brewbotCallTest.playFixture("${data}")`, true)).pipe(
       Effect.timeout(12000),
     ),
   );
@@ -187,7 +187,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
   phase("ask another question during the first reply");
   const heard = async (phrase: string) => {
     await playFixture(organizer, phrase);
-    const audio = await waitFor(() => guest.executeJavaScript("openbotListener.next()"));
+    const audio = await waitFor(() => guest.executeJavaScript("brewbotListener.next()"));
     const text = await transcribe(audio.pcm);
     await chat.append(text);
     return text;
@@ -215,11 +215,11 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
     status: () => {},
     thinking: (active) =>
       Effect.gen(function* () {
-        yield* Effect.promise(() => guest.executeJavaScript(`openbotListener.thinking(${active})`));
+        yield* Effect.promise(() => guest.executeJavaScript(`brewbotListener.thinking(${active})`));
         if (!active) yield* Deferred.succeed(finished, undefined);
       }),
   });
-  await guest.executeJavaScript("openbotListener.start()");
+  await guest.executeJavaScript("brewbotListener.start()");
   await Effect.runPromise(
     Effect.scoped(
       Effect.gen(function* () {
@@ -243,7 +243,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
       }),
     ).pipe(Effect.timeout(30000)),
   );
-  await guest.executeJavaScript("openbotListener.stop()");
+  await guest.executeJavaScript("brewbotListener.stop()");
   assert.equal(prompts.length, 2);
   for (const prompt of prompts) {
     const context = JSON.parse(prompt.split("\n").at(-1) ?? "{}");
@@ -417,7 +417,7 @@ function words(value: string) {
 async function checkCall(chat: TestChat, organizer: WebContents, guest: WebContents) {
   for (const page of [organizer, guest]) assert(page.isAudioMuted() && !page.getBackgroundThrottling());
   const { messages } = chat;
-  if (!live) await guest.executeJavaScript("openbotListener.start()", true);
+  if (!live) await guest.executeJavaScript("brewbotListener.start()", true);
   for (const [phrase, expected] of [
     ["Hello Alex. Are you taking notes for this meeting?", /taking notes for this meeting/iu],
     ["We agreed to launch the project on Friday.", /launch the project on friday/iu],
@@ -436,7 +436,7 @@ async function checkCall(chat: TestChat, organizer: WebContents, guest: WebConte
     if (live) assert(name);
     const line = await waitFor(async () => {
       if (!live) {
-        const audio = await guest.executeJavaScript("openbotListener.next()");
+        const audio = await guest.executeJavaScript("brewbotListener.next()");
         if (audio) {
           assert.equal(audio.speaker, null);
           await chat.append(await transcribe(audio.pcm));
@@ -455,21 +455,21 @@ async function checkCall(chat: TestChat, organizer: WebContents, guest: WebConte
     const delayMs = Date.now() - ended;
     const normalized = words(line);
     phase("verify silent guest during call");
-    assert(await guest.executeJavaScript("openbotListener.connected() && openbotListener.silent()"));
+    assert(await guest.executeJavaScript("brewbotListener.connected() && brewbotListener.silent()"));
     const matchesFixture = /^[a-zA-Z ,.?!]+$/u.test(line) && words(phrase).endsWith(normalized);
     if (matchesFixture) process.stdout.write(`Test transcript  ${line}\n`);
     checks.push({ delayMs, wordsVerified: true, ...(matchesFixture ? { fixtureTranscript: line } : {}) });
   }
-  if (!live) await guest.executeJavaScript("openbotListener.stop()");
+  if (!live) await guest.executeJavaScript("brewbotListener.stop()");
   assert(messages.length >= checks.length);
   if (live) report.speakerVerified = true;
   phase("verify agent avatar video");
-  await waitFor(() => guest.executeJavaScript("openbotListener.avatarVisible()"));
-  report.video = await waitFor(() => organizer.executeJavaScript("openbotCallTest.receivedVideo()"));
+  await waitFor(() => guest.executeJavaScript("brewbotListener.avatarVisible()"));
+  report.video = await waitFor(() => organizer.executeJavaScript("brewbotCallTest.receivedVideo()"));
   report.avatarVerified = true;
   phase("verify moving agent avatar");
   const receivedFrame = async () => {
-    const frame = await organizer.executeJavaScript("openbotCallTest.receivedFrame()");
+    const frame = await organizer.executeJavaScript("brewbotCallTest.receivedFrame()");
     return typeof frame === "string" ? frame : null;
   };
   const first = await waitFor(receivedFrame);
@@ -543,7 +543,7 @@ async function checkCall(chat: TestChat, organizer: WebContents, guest: WebConte
     assert(chat.statuses.includes(sourceText("status.agent.meetMakingSheet")));
     await chat.verifyWork(taskId);
     report.spreadsheetVerified = true;
-    assert(await guest.executeJavaScript("openbotListener.silent()"));
+    assert(await guest.executeJavaScript("brewbotListener.silent()"));
     report.chatReplyVerified = true;
   }
   report.silentGuest = true;
@@ -615,7 +615,7 @@ async function retryInvite(chat: TestChat, link: string, setLimit: (limit: numbe
 
 async function joinOrganizer(host: BrowserHost, first: Awaited<ReturnType<typeof open>>, path: string) {
   await runCauseEffect(host.loadUrl(first.id, `${meet + path}?hl=en`, "ready"));
-  await first.page.executeJavaScript("openbotCallTest.resume()", true);
+  await first.page.executeJavaScript("brewbotCallTest.resume()", true);
   await runCauseEffect(host.activate(first.id));
   await waitFor(
     async () =>
@@ -770,8 +770,8 @@ async function reconnectGuest(
   await waitFor(async () => previous.isDestroyed());
   const current = await admitGuest(host, first, chat, start, before, path, chat.name);
   phase("check that the new connection is silent and has two participants");
-  assert(await current.executeJavaScript("openbotListener.connected() && openbotListener.silent()"));
-  await waitFor(() => current.executeJavaScript("openbotListener.participantCount() === 2"));
+  assert(await current.executeJavaScript("brewbotListener.connected() && brewbotListener.silent()"));
+  await waitFor(() => current.executeJavaScript("brewbotListener.participantCount() === 2"));
   phase("check new speech after reconnect");
   await playFixture(first.page, "This is the next part of our meeting.");
   await waitFor(async () =>
@@ -874,8 +874,8 @@ async function connectLocalGuest(organizer: WebContents, guest: WebContents) {
   const answer = await guest.executeJavaScript(`(${connectLocalPeer})(${JSON.stringify(offer)})`, true);
   await organizer.executeJavaScript(`answerCallTest(${JSON.stringify(answer)})`, true);
   for (const [page, api] of [
-    [organizer, "openbotCallTest"],
-    [guest, "openbotListener"],
+    [organizer, "brewbotCallTest"],
+    [guest, "brewbotListener"],
   ] as const) {
     await page.executeJavaScript(`${api}.resume()`, true);
     await waitFor(() => page.executeJavaScript(`${api}.connected()`));
@@ -988,7 +988,7 @@ async function checkCorrections(chat: TestChat, first: WebContents, connect: () 
   const writing = sourceText("status.agent.meetWritingDocument");
   await waitFor(() => first.executeJavaScript(`document.querySelector("textarea").value===${JSON.stringify(writing)}`));
   const speech = playFixture(first, "Never mind.");
-  await waitFor(() => first.executeJavaScript('openbotListener.pendingSpeech("Alex")'));
+  await waitFor(() => first.executeJavaScript('brewbotListener.pendingSpeech("Alex")'));
   await first.executeJavaScript('document.querySelector("#send").disabled=false');
   await speech;
   await waitFor(async () => (await posted()).filter((text) => text === cancelled).length === 3);
@@ -1087,7 +1087,7 @@ async function checkCorrections(chat: TestChat, first: WebContents, connect: () 
   await addChat("Alex", "@Chief when is the launch?");
   await waitFor(() => first.executeJavaScript('document.querySelector("textarea").value==="The launch is on Friday."'));
   const cancelDraft = playFixture(first, "Never mind.");
-  await waitFor(() => first.executeJavaScript('openbotListener.pendingSpeech("Alex")'));
+  await waitFor(() => first.executeJavaScript('brewbotListener.pendingSpeech("Alex")'));
   await first.executeJavaScript('document.querySelector("#send").disabled=false');
   await cancelDraft;
   await waitFor(async () => (await cancelCount()) === previousCancels + 3);
@@ -1148,7 +1148,7 @@ async function checkCorrections(chat: TestChat, first: WebContents, connect: () 
     await playFixture(third, "The budget is approved.");
     await waitFor(async () => chat.transcribedBy.length > priorRequests);
     await playFixture(third, "The project update is ready for review.");
-    assert.equal(await third.executeJavaScript('openbotListener.pendingSpeech("Alex")'), true);
+    assert.equal(await third.executeJavaScript('brewbotListener.pendingSpeech("Alex")'), true);
     await chat.models({ callId: fresh, modelId: "groq-whisper-large-v3-turbo" });
   } finally {
     release();
@@ -1169,7 +1169,7 @@ async function checkCorrections(chat: TestChat, first: WebContents, connect: () 
     await waitFor(async () => chat.transcribedBy.length > queued);
     for (let index = 1; index <= 9; index++) {
       await playFixture(third, "Hello.");
-      assert.equal(await third.executeJavaScript("openbotListener.switchModel()"), Math.min(index, 8));
+      assert.equal(await third.executeJavaScript("brewbotListener.switchModel()"), Math.min(index, 8));
     }
   } finally {
     resume();
@@ -1296,12 +1296,12 @@ async function checkLocalWorkThread(chat: TestChat, organizer: WebContents) {
       };
       const peer = add("organizer", false);
       const both = add("local", true);
-      const first = openbotListener.participantCount();
+      const first = brewbotListener.participantCount();
       both.remove();
-      const onlyPeer = openbotListener.participantCount();
+      const onlyPeer = brewbotListener.participantCount();
       document.body.append(both);
       peer.remove();
-      return [first,onlyPeer,openbotListener.participantCount()];
+      return [first,onlyPeer,brewbotListener.participantCount()];
     })()`);
     assert.deepEqual(counts, [2, null, 1]);
     report.fallbackCountVerified = true;
@@ -1469,12 +1469,12 @@ async function main() {
           await chat.command("/meet leave");
         } else {
           phase("keep the call open when the organizer returns");
-          assert.equal(await guest.executeJavaScript("openbotListener.participantCount()"), 2);
+          assert.equal(await guest.executeJavaScript("brewbotListener.participantCount()"), 2);
           window.show();
           await runCauseEffect(host.activate(a.id));
           await runCauseEffect(host.setVisible({ visible: true, bounds: { x: 0, y: 0, width: 1200, height: 750 } }));
           await waitFor(() => clickButton(a.page, ["Leave call"]));
-          await waitFor(() => guest.executeJavaScript("openbotListener.participantCount() === 1"));
+          await waitFor(() => guest.executeJavaScript("brewbotListener.participantCount() === 1"));
           phase("return to the private meeting");
           await waitFor(() =>
             a.page.executeJavaScript(
@@ -1493,18 +1493,18 @@ async function main() {
               (await a.page.executeJavaScript(`!!document.querySelector('[aria-label="Leave call"]')`)) ||
               (await clickButton(a.page, ["Join now without camera", "Join now", "Rejoin now"])),
           );
-          await a.page.executeJavaScript("openbotCallTest.resume()", true);
+          await a.page.executeJavaScript("brewbotCallTest.resume()", true);
           phase("confirm the agent sees two participants");
-          await waitFor(() => guest.executeJavaScript("openbotListener.participantCount() === 2"));
+          await waitFor(() => guest.executeJavaScript("brewbotListener.participantCount() === 2"));
           phase("check speech after the organizer returns");
-          await waitFor(() => a.page.executeJavaScript("openbotCallTest.connected()"));
+          await waitFor(() => a.page.executeJavaScript("brewbotCallTest.connected()"));
           const before = chat.messages.length;
           await playFixture(a.page, "Everyone is back in the meeting.");
           await waitFor(async () => chat.messages.slice(before).some((line) => /back in the meeting/iu.test(line)));
           report.rejoinVerified = true;
           phase("leave when the organizer goes");
           await waitFor(() => clickButton(a.page, ["Leave call"]));
-          await waitFor(() => guest.executeJavaScript("openbotListener.participantCount() === 1"));
+          await waitFor(() => guest.executeJavaScript("brewbotListener.participantCount() === 1"));
           phase("confirm the remaining tile belongs to the guest with the participant count hidden");
           await waitFor(
             () =>
@@ -1512,7 +1512,7 @@ async function main() {
             const style = document.createElement("style");
             style.textContent = 'button[aria-label], [role="button"][aria-expanded] {display: none !important;}';
             document.head.append(style);
-            try { return openbotListener.participantCount() === 1; } finally { style.remove(); }
+            try { return brewbotListener.participantCount() === 1; } finally { style.remove(); }
           })()`),
             6500,
           );

@@ -652,7 +652,7 @@ import { routeAttentionQueue } from "./route-attention-queue";
 import { routeBackgroundCompaction } from "./route-background-compaction";
 import { routeBackgroundProcesses } from "./route-background-processes";
 import { routeBitwardenConnector } from "./route-bitwarden-connector";
-import { routeOpenBotMcp } from "./route-brewbot-mcp";
+import { routeBrewBotMcp } from "./route-brewbot-mcp";
 import { hiddenTabTest, routeBrowser, teamBrowserTabs, visibleControlState } from "./route-browser";
 import { routeBrowserProfiles } from "./route-browser-profiles";
 import { routeBrowserProxies } from "./route-browser-proxies";
@@ -1791,7 +1791,7 @@ export class TeamApiServer {
       if ((await this.#routeFiles(context)) === "handled") return;
       const { channels, agents } = this.#options;
       if ((await routeChannels(context, channels, agents, hidden)) === "handled") return;
-      if ((await routeOpenBotMcp(context, this.#options.openbotMcp)) === "handled") return;
+      if ((await routeBrewBotMcp(context, this.#options.brewbotMcp)) === "handled") return;
       const { mcpServers } = this.#options;
       const mcpServerOwners = this.#mcpServerOwners();
       if (
@@ -4049,7 +4049,7 @@ export class TeamApiServer {
           return this.#options.mcpServers !== undefined && this.#options.mcpSignIns !== undefined;
         if (capability === MCP_MEMBER_ACCESS_CAPABILITY)
           return this.#options.mcpServers !== undefined && this.#options.mcpServerOwners !== undefined;
-        if (capability === BREWBOT_MCP_CAPABILITY) return this.#options.openbotMcp !== undefined;
+        if (capability === BREWBOT_MCP_CAPABILITY) return this.#options.brewbotMcp !== undefined;
         if (capability === MCP_ACCESS_CAPABILITY)
           return this.#options.mcpServers !== undefined && this.#options.mcpAccess !== undefined;
         if (capability === MCP_SIGN_IN_APP_CAPABILITY)

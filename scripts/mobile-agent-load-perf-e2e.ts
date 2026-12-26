@@ -11,7 +11,7 @@ import { ControlChannel } from "./mobile-probe-control";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "mobile-agent-load-perf");
 const APP_IDS = new Set(["run.brewbot.mobile", "run.brewbot.mobile.dev"]);
-const PROBE = "__openbotWorkload";
+const PROBE = "__brewbotWorkload";
 const READY_TIMEOUT_MS = 180_000;
 const CALL_TIMEOUT_MS = 300_000;
 const POLL_MS = 500;
@@ -110,7 +110,7 @@ class Inspector {
   }
 
   async json(expression: string): Promise<DynamicRecord> {
-    const slot = `__openbotPerfResult${this.nextId}`;
+    const slot = `__brewbotPerfResult${this.nextId}`;
     await this.evaluate(
       `(globalThis.${slot} = null, Promise.resolve(${expression}).then((value) => { globalThis.${slot} = { value }; }, (error) => { globalThis.${slot} = { error: String(error) }; }), 0)`,
     );

@@ -8,7 +8,7 @@ import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 export const PICKER_WORLD = 1_020;
 export const PICKER_POLL_TIMEOUT_MS = 25_000;
 const PICKER_WAIT_MS = 20_000;
-const PICKER_GLOBAL = "__openbotPicker";
+const PICKER_GLOBAL = "__brewbotPicker";
 
 export type BrowserElementPin = { id: string; number: number; text: string; selector: string };
 

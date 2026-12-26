@@ -803,7 +803,7 @@ export const messages = {
   "server.update.path.container":
     "במארח Docker, יש למשוך את תמונת BrewBot החדשה וליצור את הקונטיינר מחדש עם אותם כרכי נתונים. יש להמתין קודם לסיום עבודה פעילה. יש לשמור את הכרכים הקיימים כדי לשמור על הנתונים.",
   "server.update.path.manual":
-    "ההתקנה הזו אינה יכולה להחליף את עצמה. יש לבקש ממנהל המארח להתקין את הגרסה התואמת מ-github.com/openbot-hub/openbot/releases. יש לשמור על נתוני BrewBot הקיימים.",
+    "ההתקנה הזו אינה יכולה להחליף את עצמה. יש לבקש ממנהל המארח להתקין את הגרסה התואמת מ-github.com/GoBrewCode/BrewBot/releases. יש לשמור על נתוני BrewBot הקיימים.",
   "server.update.path.unavailable": "זוהי מהדורת פיתוח. יש להשתמש במהדורה מותקנת של BrewBot כדי לבדוק עדכונים.",
   "server.update.check": "בדיקת עדכונים",
   "server.update.start": "עדכון כשאין פעילות",

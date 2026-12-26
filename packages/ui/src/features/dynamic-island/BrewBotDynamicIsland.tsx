@@ -590,7 +590,7 @@ export function BrewBotDynamicIsland(props: BrewBotDynamicIslandProps): JSX.Elem
   return (
     <div
       ref={transitionRoot}
-      class="openbot-dynamic-island-transition-root"
+      class="brewbot-dynamic-island-transition-root"
       data-mode-transitioning={modeTransitioning() ? "true" : undefined}
     >
       <AmbientMotion when={ambientMotion()}>
@@ -619,7 +619,7 @@ export function BrewBotDynamicIsland(props: BrewBotDynamicIslandProps): JSX.Elem
           onHoverChange={setHovered}
           pointerToggle={config().badge ? false : undefined}
           class={[
-            "openbot-dynamic-island",
+            "brewbot-dynamic-island",
             `dynamic-island-${visiblePresentation().mode === "message" ? "message-first" : visiblePresentation().mode}`,
             config().badge ? "dynamic-island-status" : undefined,
             idleFoldedIntoNotch() ? "dynamic-island-idle-in-notch" : undefined,

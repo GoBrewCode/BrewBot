@@ -61,7 +61,7 @@ mail_rejects() { nft list chain inet openbot_egress output | sed -n 's/.*tcp dpo
 monotonic() { systemctl show "$1" -p "$2" --value; }
 echo "bootId=$(</proc/sys/kernel/random/boot_id)"
 echo "serviceUser=$user"
-echo "openbotPid=$(systemctl show openbot.service -p MainPID --value)"
+echo "brewbotPid=$(systemctl show openbot.service -p MainPID --value)"
 echo "openbot=$(systemctl is-active openbot.service)"
 echo "rules=$(systemctl is-active openbot-egress-firewall.service)"
 echo "updates=$(systemctl is-active unattended-upgrades.service)"
@@ -153,7 +153,7 @@ async function main(): Promise<void> {
       if (result.code !== 0) logger.error("The bootstrap failed.", { stderr: result.stderr.slice(-2000) });
     }
     const hardened = await probe(options.host);
-    expect("BrewBot keeps its process through the bootstrap", hardened.openbotPid, start.openbotPid ?? "");
+    expect("BrewBot keeps its process through the bootstrap", hardened.brewbotPid, start.brewbotPid ?? "");
     expectHardened(expect, "bootstrap", hardened, server);
     expect("SSH offers keys only", await offeredLoginMethods(options.host), "publickey");
     expect("an operator key signs in as root", await signIn(`root@${address}`, operator.path), "root");

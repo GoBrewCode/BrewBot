@@ -9,10 +9,10 @@ import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { resolveCodexCli } from "../src/backend/providers/cli";
 import {
   answerCatalogTool,
+  brewbotConfig,
   listsSkill,
   makeCodexHome,
   makeGitWorkspace,
-  openbotConfig,
   promptContents,
   removeRun,
   startCodexAgent,
@@ -169,7 +169,7 @@ const prompt: {
   skillCreatorListed: false,
 };
 try {
-  thread = await agent.startThread(workspace, MODEL, openbotConfig(agent.read));
+  thread = await agent.startThread(workspace, MODEL, brewbotConfig(agent.read));
   for (const turn of TURNS) {
     current = { step: turn.step, items: [], reply: "", expectMissing: [], requests: 0, input: 0 };
     try {

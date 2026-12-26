@@ -1061,7 +1061,6 @@ export const IPC_ENDPOINTS = {
     openSettings: event<undefined>()("app:open-settings"),
     openUpdateSettings: event<undefined>()("app:open-update-settings"),
     openExternal: request<ExternalDestination, void>()("app:open-external"),
-    getSentMessageStats: request<undefined, SentMessageStats>()("app:get-sent-message-stats"),
     openUrl: request<string, void>()("app:open-url"),
     getExternalLinkPreference: request<undefined, ExternalLinkPreference>()("app:get-external-link-preference"),
     setExternalLinkPreference: request<ExternalLinkPreference, ExternalLinkPreference>()(
@@ -2479,7 +2478,7 @@ export const IPC_ENDPOINTS = {
     ),
   },
   mcpServers: {
-    manageOpenBotMcp: scopedRequest<McpManagementInput, McpManagementState, "required">()("servers:openbot-mcp:manage"),
+    manageBrewBotMcp: scopedRequest<McpManagementInput, McpManagementState, "required">()("servers:openbot-mcp:manage"),
     listMcpServers: scopedQuery<McpServerConfig[], "required">()("servers:mcp:list"),
     saveMcpServer: scopedRequest<SaveMcpServerInput, McpServerConfig[], "required">()("servers:mcp:save"),
     removeMcpServer: scopedRequest<RemoveMcpServerInput, McpServerConfig[], "required">()("servers:mcp:remove"),

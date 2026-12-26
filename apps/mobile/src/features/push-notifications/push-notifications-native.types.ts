@@ -2,7 +2,7 @@ import type { NotificationSound } from "@brewbot/contracts/notification-relay";
 import type { NotificationPermission } from "@/features/settings/model/push-notifications";
 import type { OutsideTarget } from "@/features/workspace/model/outside-target";
 
-export const SOUND_PREVIEW_KEY = "openbotSoundPreview";
+export const SOUND_PREVIEW_KEY = "brewbotSoundPreview";
 
 export interface UnopenedNotification {
   time: number;

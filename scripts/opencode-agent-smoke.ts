@@ -32,14 +32,14 @@ interface Report {
   firstRequest?: { tools: string[]; skills: string[]; catalog: ReturnType<typeof codeModeCatalog> };
   steps: StepReport[];
   hostRequests: string[];
-  openbotToolCalls: string[];
+  brewbotToolCalls: string[];
   subagentRequests: number;
   file?: string;
   userRules?: { tools: string[]; skills: string[]; catalog: ReturnType<typeof codeModeCatalog>; defaults: Json };
   error?: string;
 }
 
-const report: Report = { passed: false, steps: [], hostRequests: [], openbotToolCalls: [], subagentRequests: 0 };
+const report: Report = { passed: false, steps: [], hostRequests: [], brewbotToolCalls: [], subagentRequests: 0 };
 const harness = await startOpenCodeHarness("opencode-agent-smoke");
 const { workspace } = harness;
 const file = join(workspace, "a.txt");
@@ -76,7 +76,7 @@ function answerHost(client: AgentClient): void {
     report.hostRequests.push(request.method);
     if (request.method === "item/tool/call") {
       const tool = getString(request.params, "tool") ?? "";
-      report.openbotToolCalls.push(`${getString(request.params, "namespace") ?? ""}.${tool}`);
+      report.brewbotToolCalls.push(`${getString(request.params, "namespace") ?? ""}.${tool}`);
       client.respond(request.id, { success: true, contentItems: [{ type: "inputText", text: ANSWER }] });
       return;
     }
@@ -170,7 +170,7 @@ try {
   } else {
     assert.match(child, /done/u);
   }
-  assert.deepEqual(report.openbotToolCalls, ["openbot.ask_user"]);
+  assert.deepEqual(report.brewbotToolCalls, ["openbot.ask_user"]);
   assert.ok(result("execute").includes(ANSWER), `execute did not return the answer: ${result("execute")}`);
   await runCauseEffect(client.stop());
 

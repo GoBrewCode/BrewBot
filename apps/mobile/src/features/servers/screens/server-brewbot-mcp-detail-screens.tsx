@@ -14,7 +14,7 @@ import {
 } from "@/features/servers/components/brewbot-mcp-parts";
 import { PasteButton } from "@/features/servers/components/paste-button";
 import { canInviteServer } from "@/features/servers/model/brewbot-mcp-connection";
-import { useOpenBotMcp } from "@/features/servers/model/use-brewbot-mcp";
+import { useBrewBotMcp } from "@/features/servers/model/use-brewbot-mcp";
 import { useLockedAction } from "@/features/servers/model/use-locked-action";
 import {
   SettingsContent,
@@ -34,11 +34,11 @@ function useActivityDate() {
   return (value: string) => format.date(new Date(value), { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function ServerOpenBotMcpConnectionScreen() {
+export function ServerBrewBotMcpConnectionScreen() {
   const { t, errorMessage } = useText();
   const { serverId, name } = useLocalSearchParams<{ serverId: string; name: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state, manage } = useOpenBotMcp(serverId);
+  const { state, manage } = useBrewBotMcp(serverId);
   const summary = useGrantSummary(state);
   const date = useActivityDate();
   const action = useLockedAction();
@@ -158,7 +158,7 @@ export function ServerOpenBotMcpConnectionScreen() {
   );
 }
 
-export function ServerOpenBotMcpConnectScreen() {
+export function ServerBrewBotMcpConnectScreen() {
   const { t, errorMessage } = useText();
   const success = String(useCSSVariable("--brewbot-success"));
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
@@ -166,7 +166,7 @@ export function ServerOpenBotMcpConnectScreen() {
   const serverName = useMobileWorkspaceSelector(
     (workspace) => workspace.servers.find((server) => server.id === serverId)?.name ?? "",
   );
-  const { manage } = useOpenBotMcp(serverId);
+  const { manage } = useBrewBotMcp(serverId);
   const action = useLockedAction();
   const [invite, setInvite] = useState("");
   const [connected, setConnected] = useState(false);
@@ -232,11 +232,11 @@ export function ServerOpenBotMcpConnectScreen() {
   );
 }
 
-export function ServerOpenBotMcpActivityScreen() {
+export function ServerBrewBotMcpActivityScreen() {
   const { t } = useText();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
-  const { state } = useOpenBotMcp(serverId);
+  const { state } = useBrewBotMcp(serverId);
   const date = useActivityDate();
   if (!available) return <McpAccessUnavailable serverId={serverId} />;
   return (

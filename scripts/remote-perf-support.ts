@@ -45,7 +45,7 @@ export async function instrumentRemotePeer(context: BrowserContext, latencyMs: n
   await context.addInitScript((halfTrip: number) => {
     const collected: NonNullable<Window["__syncPerfSink"]> = { records: [], open: 0 };
     window.__syncPerfSink = collected;
-    globalThis.__openbotSyncProfile = {
+    globalThis.__brewbotSyncProfile = {
       started() {
         collected.open += 1;
       },

@@ -7,9 +7,9 @@ interface ImportMetaEnv {
 
 declare const __BREWBOT_X_NOTES__: boolean;
 
-declare var openbotRefs: Map<string, WeakRef<Element>> | undefined;
-declare var openbotOverlayHost: HTMLElement | undefined;
-declare var openbotControlQueue: string[] | undefined;
-declare var openbotControlWake: (() => void) | undefined;
-declare var openbotControlListening: boolean | undefined;
-declare var openbotAgentPress: { x: number; y: number; until: number } | undefined;
+declare var brewbotRefs: Map<string, WeakRef<Element>> | undefined;
+declare var brewbotOverlayHost: HTMLElement | undefined;
+declare var brewbotControlQueue: string[] | undefined;
+declare var brewbotControlWake: (() => void) | undefined;
+declare var brewbotControlListening: boolean | undefined;
+declare var brewbotAgentPress: { x: number; y: number; until: number } | undefined;

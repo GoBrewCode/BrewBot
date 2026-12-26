@@ -265,7 +265,7 @@ async function rootPassword(machine: Vps) {
 
 async function newestRelease() {
   const body = JSON.parse(
-    execFileSync("gh", ["api", "repos/openbot-hub/openbot/releases/latest"], {
+    execFileSync("gh", ["api", "repos/GoBrewCode/BrewBot/releases/latest"], {
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,
     }),

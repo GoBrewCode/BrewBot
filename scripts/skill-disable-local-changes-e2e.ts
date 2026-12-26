@@ -207,11 +207,11 @@ await scenario(
 await scenario("I A failed lock write puts the changed copy back and keeps the skill on", async (context) => {
   const edited = skillMarkdown("Edited by Claude.");
   await writeFile(copyPath(context, CLAUDE_COPY), edited);
-  const openbotFolder = join(context.workspace, ".brewbot");
-  await mkdir(join(openbotFolder, "skills-disabled"), { recursive: true });
-  await mkdir(join(openbotFolder, "skills-removing"), { recursive: true });
-  await chmod(openbotFolder, 0o500);
-  const disable = await setEnabled(context, false).finally(() => chmod(openbotFolder, 0o700));
+  const brewbotFolder = join(context.workspace, ".brewbot");
+  await mkdir(join(brewbotFolder, "skills-disabled"), { recursive: true });
+  await mkdir(join(brewbotFolder, "skills-removing"), { recursive: true });
+  await chmod(brewbotFolder, 0o500);
+  const disable = await setEnabled(context, false).finally(() => chmod(brewbotFolder, 0o700));
   assert.ok(disable, "The lock write fails.");
   const state = await skillState(context);
   assert.equal(state, "on:modified");

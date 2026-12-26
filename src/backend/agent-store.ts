@@ -276,14 +276,14 @@ export class AgentStore {
     homePath: string,
     database: BrewBotDatabase,
     agentDefaults: () => AgentDefaults = () => DEFAULT_AGENT_DEFAULTS,
-    openbotRoot = join(homePath, "BrewBot"),
+    brewbotRoot = join(homePath, "BrewBot"),
     agentLimit: () => number = () => HOST_AGENT_LIMIT_DEFAULT,
   ) {
     this.#statePath = join(userDataPath, LEGACY_AGENTS_STATE_FILE);
-    this.#agentsRoot = join(openbotRoot, "Agents");
-    this.#legacyAgentsRoot = join(openbotRoot, "Bots");
-    this.#sharedRoot = join(openbotRoot, "Shared");
-    this.#downloadsRoot = join(openbotRoot, "Downloads");
+    this.#agentsRoot = join(brewbotRoot, "Agents");
+    this.#legacyAgentsRoot = join(brewbotRoot, "Bots");
+    this.#sharedRoot = join(brewbotRoot, "Shared");
+    this.#downloadsRoot = join(brewbotRoot, "Downloads");
     this.#avatarsRoot = join(userDataPath, "avatars", "agents");
     this.channelImagesRoot = join(userDataPath, "avatars", "channels");
     this.#duplicationsRoot = join(userDataPath, "agent-duplications");

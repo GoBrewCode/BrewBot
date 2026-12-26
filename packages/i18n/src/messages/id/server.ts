@@ -864,7 +864,7 @@ export const messages = {
   "server.update.path.container":
     "Di host Docker, unduh image BrewBot baru dan buat ulang kontainer dengan volume data yang sama. Tunggu hingga pekerjaan yang sedang berjalan selesai. Pertahankan volume yang ada agar data Anda tetap tersimpan.",
   "server.update.path.manual":
-    "Instalasi ini tidak dapat memperbarui dirinya sendiri. Minta administrator host memasang rilis yang kompatibel dari github.com/openbot-hub/openbot/releases. Pertahankan data BrewBot yang ada.",
+    "Instalasi ini tidak dapat memperbarui dirinya sendiri. Minta administrator host memasang rilis yang kompatibel dari github.com/GoBrewCode/BrewBot/releases. Pertahankan data BrewBot yang ada.",
   "server.update.path.unavailable":
     "Ini adalah build pengembangan. Gunakan rilis BrewBot yang terpasang untuk memeriksa pembaruan.",
   "server.update.check": "Periksa pembaruan",

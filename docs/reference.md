@@ -1,6 +1,6 @@
 # BrewBot reference
 
-The long documentation that came with OpenBot: every feature, setup path and command. For a short start,
+The long documentation that came with BrewBot: every feature, setup path and command. For a short start,
 read the [README](../README.md). Download links, `openbot.run` addresses and signing details here describe
 the original project, not BrewBot releases.
 
@@ -65,17 +65,17 @@ or arm64 Linux as an AppImage.
 
 ### macOS
 
-1. Download the latest `BrewBot-*-arm64.dmg` (or `BrewBot-*-x64.dmg` on an Intel Mac) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+1. Download the latest `BrewBot-*-arm64.dmg` (or `BrewBot-*-x64.dmg` on an Intel Mac) from [GitHub Releases](https://github.com/GoBrewCode/BrewBot/releases).
 2. Drag BrewBot to Applications and open it.
 
 ### Windows
 
-1. Download the latest `BrewBot-*-x64.exe` from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+1. Download the latest `BrewBot-*-x64.exe` from [GitHub Releases](https://github.com/GoBrewCode/BrewBot/releases).
 2. Run the installer and open BrewBot.
 
 ### Linux
 
-1. Download the latest `BrewBot-*-x86_64.AppImage` (or `BrewBot-*-arm64.AppImage` on arm64) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
+1. Download the latest `BrewBot-*-x86_64.AppImage` (or `BrewBot-*-arm64.AppImage` on arm64) from [GitHub Releases](https://github.com/GoBrewCode/BrewBot/releases).
 2. Make it executable with `chmod +x BrewBot-*.AppImage`, then run it.
 
 The AppImage does not need libfuse2, so it also runs on Arch Linux and Omarchy. It mounts itself
@@ -151,7 +151,7 @@ To run BrewBot as an always-on server of your account on a VPS or home server (U
 26.04 with systemd), install it from a terminal and sign in with an email code:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/GoBrewCode/BrewBot/main/scripts/install-server.sh | sudo bash
 sudo openbot login
 ```
 
@@ -164,11 +164,11 @@ The same server runs as a container (`linux/amd64` and `linux/arm64`). The secco
 Electron sandbox stay on:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/openbot-hub/openbot/main/docker/seccomp.json
+curl -fsSLO https://raw.githubusercontent.com/GoBrewCode/BrewBot/main/docker/seccomp.json
 docker run -d --name openbot --restart unless-stopped \
   --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
   --shm-size 1g --stop-timeout 60 -v brewbot-data:/data \
-  ghcr.io/openbot-hub/openbot:latest
+  ghcr.io/gobrewcode/brewbot:latest
 docker exec -it openbot openbot login
 ```
 
@@ -180,8 +180,8 @@ see [AWS ECS](aws-ecs.md). For an Umbrel home server, see [Umbrel](umbrel.md).
 The flake installs the desktop app from the latest release on x64 or arm64 Linux and on Apple silicon:
 
 ```bash
-nix run github:openbot-hub/openbot
-nix profile install github:openbot-hub/openbot
+nix run github:GoBrewCode/BrewBot
+nix profile install github:GoBrewCode/BrewBot
 ```
 
 `overlays.default` adds `pkgs.openbot`. BrewBot is not free software, so your nixpkgs must allow it,
@@ -331,7 +331,7 @@ Run **BrewBot: Open chat** in the Obsidian command palette. Sign in with an emai
 Choose a server and an agent. Type a message. Use **Attach note** or **Attach selection** to
 add text from the open Markdown note. Review the attachment before you select **Send**.
 
-You need an BrewBot account and access to a server. You can run the server on your computer
+You need a BrewBot account and access to a server. You can run the server on your computer
 or a VPS. Hosting and model providers can charge for use. You do not need Obsidian Sync or
 a vault API plugin.
 
@@ -339,11 +339,11 @@ The plugin uses the account service for sign-in and server access. Signal sets u
 or an encrypted relay connection to the server. Your agent and its provider receive the message
 and any text you attach. The plugin sends no analytics. See the [privacy notice](../PRIVACY.md#obsidian-plugin)
 for server data use and the [plugin guide](../apps/obsidian-plugin/README.md) for installation,
-self-hosting and testing. The [PolyForm Noncommercial License 1.0.0](../LICENSE) applies.
+self-hosting and testing. The [PolyForm Noncommercial License 1.0.0](../licenses/LICENSE) applies.
 
 ## Development
 
-[![CI](https://github.com/openbot-hub/openbot/actions/workflows/ci.yml/badge.svg)](https://github.com/openbot-hub/openbot/actions/workflows/ci.yml)
+[![CI](https://github.com/GoBrewCode/BrewBot/actions/workflows/ci.yml/badge.svg)](https://github.com/GoBrewCode/BrewBot/actions/workflows/ci.yml)
 
 Development requires stable [Bun](https://bun.sh/) 1.4.2, Node.js 24 (the version in `.nvmrc`, matching
 the Node that Electron bundles - run `nvm use`), and at least one supported agent CLI.
@@ -361,8 +361,8 @@ iex "& {$(irm https://bun.com/install.ps1)} -Version 1.4.2"
 ```
 
 ```bash
-git clone https://github.com/openbot-hub/openbot.git
-cd openbot
+git clone https://github.com/GoBrewCode/BrewBot.git
+cd BrewBot
 bun install --frozen-lockfile
 bun run codex:doctor
 bun run dev
@@ -780,30 +780,28 @@ Releases are tag-driven. `bun run release:patch`, `release:minor`, or `release:m
 version and changelog. After review, commit, preflight, and tag the release; pushing the tag builds a
 signed and notarized macOS ARM64 and x64 release, a signed Windows x64 release, and unsigned Linux x64
 and arm64 AppImages in GitHub Actions. After the release is published, the workflow pushes the Docker
-image to `ghcr.io/openbot-hub/openbot`.
+image to `ghcr.io/gobrewcode/brewbot`.
 Installed builds check GitHub Releases for updates and expose download/restart controls in the account
 popover. Release signing secrets and the complete procedure are documented in
 [docs/RELEASING.md](RELEASING.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Before we merge a contribution, each
-author from outside the organization signs the [Contributor License Agreement](../CLA.md), which
-gives Synthetify Labs a license to use the contribution. Community behavior is governed by the
+See [CONTRIBUTING.md](../CONTRIBUTING.md). Community behavior is governed by the
 [Code of Conduct](../CODE_OF_CONDUCT.md).
 
 ## License and attribution
 
-[![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue.svg)](../licenses/LICENSE)
 
 Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością.
 
-Licensed under the [PolyForm Noncommercial License 1.0.0](../LICENSE). You may use, modify, and
+Licensed under the [PolyForm Noncommercial License 1.0.0](../licenses/LICENSE). You may use, modify, and
 distribute the code for permitted noncommercial purposes. Commercial use requires a separate license
 from the copyright owner. Buy a commercial license in Settings → Billing (Starter for 1 user, or
 Team for 2 to 25 users), or contact [licenses@openbot.run](mailto:licenses@openbot.run). Versions up to and including 0.1.11 remain
 available under Apache-2.0.
-See [NOTICE](../NOTICE) for attribution and third-party notices.
+See [NOTICE](../licenses/NOTICE) for attribution and third-party notices.
 
 BrewBot is an independent source-available project and is not affiliated with, endorsed by, or
 sponsored by OpenAI. OpenAI, ChatGPT, and Codex are used only to describe compatibility with their
@@ -812,7 +810,7 @@ respective products and services.
 ### Shared macOS hosts
 
 For one native Standard user per tenant, install the normal BrewBot DMG and the optional
-`OpenBot-Host-<VERSION>-arm64.pkg` from the same release. The Host package provides
+`BrewBot-Host-<VERSION>-arm64.pkg` from the same release. The Host package provides
 `sudo openbot-host setup --create-user client-acme --create-user client-bravo` and
 `sudo openbot-host verify`. `sudo openbot-host status [--json]` and `sudo openbot-host watch`
 show the update phase, the staged version, and each tenant's work state. No Git checkout, Bun,

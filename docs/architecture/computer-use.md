@@ -273,7 +273,7 @@ named in the past 60 s: the `window_id` of its last call, or the top window unde
 point (a desktop-scope click), which is the window that the driver clicks. When
 that window is too small to mark, such as a menu, or the call named only a `pid`, the rim marks the
 only window of that app, or the window that it marked before when the app has more windows. A
-desktop point over no window, or over an BrewBot window, takes the rim down, as does a call that
+desktop point over no window, or over a BrewBot window, takes the rim down, as does a call that
 names its window only by `app` or `window` title, because only the driver resolves it. When the agent names
 nothing, as with the driver's `browser_*`
 tools, which name only a tab, the rim stays on the window that it marked before, while the driver
@@ -790,7 +790,7 @@ and `browser@openai-curated-remote` (the Browser connector `connector_openai_bro
 
 Every Codex session sets `plugins.<id>.enabled = false` for all of them in the thread configuration,
 also for an agent with Computer Use on. The browser part of these plugins needs a browser access host
-that only the ChatGPT desktop app gives to the sessions that it starts. In an BrewBot session, each
+that only the ChatGPT desktop app gives to the sessions that it starts. In a BrewBot session, each
 browser call fails with "The browser access host is unavailable" (openai/codex#57641), also through
 `cua_repl`. Their skills can also tell the model to write a `::browser-complete{title="…"}` line, which
 only the Codex apps read. Agents use the BrewBot browser, the user's Chrome through the BrewBot

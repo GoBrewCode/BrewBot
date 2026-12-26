@@ -27,5 +27,5 @@ export function preparedEmailReaderDocument(data: string, title: string) {
 }
 
 export function showEmailPictures(source: string) {
-  return `window.openbotEmail?.showPictures(${JSON.stringify(source)});true;`;
+  return `window.brewbotEmail?.showPictures(${JSON.stringify(source)});true;`;
 }

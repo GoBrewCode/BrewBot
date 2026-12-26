@@ -15,7 +15,7 @@ import { SunshineMoonlightRuntime } from "../src/main/remote-desktop/sunshine-mo
 
 declare global {
   interface Window {
-    openbotNoPictureE2eReport?: (data: unknown) => void;
+    brewbotNoPictureE2eReport?: (data: unknown) => void;
   }
 }
 
@@ -38,7 +38,7 @@ window.RTCPeerConnection = class {
   connectionState = "connected";
   async getStats() { return new Map([["video", { type: "inbound-rtp", kind: "video", framesDecoded: 0 }]]); }
 };
-</script></head><body><script>addEventListener("load", () => { window.openbotE2ePeer = new RTCPeerConnection(); });</script></body></html>`;
+</script></head><body><script>addEventListener("load", () => { window.brewbotE2ePeer = new RTCPeerConnection(); });</script></body></html>`;
 
 const viewerReportSchema = z.object({
   source: z.literal("openbot-moonlight"),
@@ -165,12 +165,12 @@ async function watchUntilError(viewerUrl: string): Promise<ViewerReport> {
   try {
     await page.clock.install();
     const errorReport = Promise.withResolvers<ViewerReport>();
-    await page.exposeBinding("openbotNoPictureE2eReport", (_source, data: unknown) => {
+    await page.exposeBinding("brewbotNoPictureE2eReport", (_source, data: unknown) => {
       const report = viewerReportSchema.safeParse(data);
       if (report.success && report.data.state === "error") errorReport.resolve(report.data);
     });
     await page.addInitScript(() => {
-      addEventListener("message", (event) => window.openbotNoPictureE2eReport?.(event.data));
+      addEventListener("message", (event) => window.brewbotNoPictureE2eReport?.(event.data));
     });
     const hostHandledError = page.waitForResponse(
       (response) =>

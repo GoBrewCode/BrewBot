@@ -979,13 +979,13 @@ async function proxyCases(auth: Awaited<ReturnType<typeof startAuthorizationServ
     assert.ok(upstream.every((hit) => hit.authorization === "Bearer access-on-file" && hit.rowKey === "row-secret"));
     const echo = { text: "through", upstreamToken: "access-on-file", rowHeaderUpstream: true };
 
-    const openbotClient = (title: string) => ({
+    const brewbotClient = (title: string) => ({
       name: "openbot",
       title,
       version: "9.9.9-e2e",
       websiteUrl: "https://openbot.run",
     });
-    assert.deepEqual(resource.clients.at(-1), openbotClient("BrewBot"));
+    assert.deepEqual(resource.clients.at(-1), brewbotClient("BrewBot"));
     assert.ok(upstream.every((hit) => !/bot/iu.test(hit.userAgent ?? "")));
     const titleOf = async (route: { url: string; bearer: string }) => {
       const before = resource.clients.length;
@@ -993,7 +993,7 @@ async function proxyCases(auth: Awaited<ReturnType<typeof startAuthorizationServ
       assert.equal(textOf(await named.callTool({ name: "echo", arguments: { text: "named" } })), "named");
       assert.equal(resource.clients.length, before + 1);
       const info = resource.clients.at(-1);
-      assert.deepEqual(info, openbotClient(info?.title ?? ""));
+      assert.deepEqual(info, brewbotClient(info?.title ?? ""));
       return info?.title;
     };
     const researchRoute = await endpointOf(gateway, direct, "agent-research");

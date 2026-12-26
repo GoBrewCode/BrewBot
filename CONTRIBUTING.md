@@ -5,9 +5,8 @@ review.
 
 ## What you can send
 
-These rules apply to people outside the `openbot-hub` organization. Organization members and
-users with write access to this repository skip them. So do their agents, which act as
-`openbotgit[bot]` through the OpenBot GitHub App.
+These rules apply to people outside the `GoBrewCode` organization. Organization members and
+users with write access to this repository skip them.
 
 You can open a pull request without an issue for:
 
@@ -25,7 +24,7 @@ These need an issue with the `approved` label before you write code:
 - Large refactors, new dependencies, and changes to migrations, IPC contracts, the Team API,
   security boundaries, or CI.
 
-To propose one, open a [feature request](https://github.com/openbot-hub/openbot/issues/new?template=feature_request.yml)
+To propose one, open a [feature request](https://github.com/GoBrewCode/BrewBot/issues/new?template=feature_request.yml)
 and wait. A maintainer adds `approved` when the change fits BrewBot. Then link the issue in your
 pull request with `Closes #<number>`.
 
@@ -45,7 +44,6 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 - Use an issue form. The workflow closes an issue from outside the organization that does not
   come from a form or that has an empty required answer.
 - Search existing issues first.
-- Use Discussions for questions and for ideas that are not yet a specific request.
 - Use the security process in `SECURITY.md` for vulnerabilities.
 - Remove credentials, private file paths, conversation contents, and personal data from diagnostics.
 - For a bug, give the platform, the BrewBot version, the operating system, the provider and its CLI
@@ -54,8 +52,8 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 ## Development setup
 
 ```bash
-git clone https://github.com/openbot-hub/openbot.git
-cd openbot
+git clone https://github.com/GoBrewCode/BrewBot.git
+cd BrewBot
 bun install --frozen-lockfile
 bun run check
 bun run dev
@@ -85,7 +83,7 @@ Type-only imports (`import type`) are erased by the compiler and stay allowed in
 1. Make sure that the change is one you can send: see [What you can send](#what-you-can-send).
 2. Start a new branch from the current `main`. If `origin` points to this repository, run
    `git fetch origin main` and `git switch -c my-change origin/main`. For a fork, use the
-   remote that points to `openbot-hub/openbot` in both commands.
+   remote that points to `GoBrewCode/BrewBot` in both commands.
 3. Test behavior changes and reproduced bugs as [AGENTS.md, Tests](AGENTS.md#tests) describes.
 4. Run `bun run check`. Coding agents do not: see [AGENTS.md, Checks](AGENTS.md#checks).
 5. Describe user-visible changes, risks, and manual verification in the pull request. Link the
@@ -267,19 +265,8 @@ reason in the pull request. `bun pm untrusted` shows the blocked scripts.
 
 ## Licensing
 
-Each author of a pull request must sign the
-[BrewBot Contributor License Agreement](CLA.md). You keep the copyright in your contributions and
-give Synthetify Labs sp. z o.o. a copyright and patent license to use them. Organization members,
-users with write access to this repository and bots do not sign.
-
-To sign, download the agreement as a PDF from [openbot.run/cla](https://openbot.run/cla). Fill it
-in, sign it, and send it to licenses@openbot.run with your GitHub login and the link to your pull
-request. A coding agent never signs or sends the agreement for you. You sign one time. When you
-must sign, the `CLA` workflow adds a comment to your pull request and sets the `CLA` status to
-failed. A maintainer records your signature with `bun scripts/cla.ts record <login> <pull request>`,
-which adds it to the `cla-signatures` branch and sets the status again. If you signed the BrewBot
-Contributor Assignment Agreement 1.0, you do not sign again. The rules are in `scripts/cla.ts`. Each
-commit author email must be linked to a GitHub account, so that the workflow can find who must sign.
+BrewBot is a modified version of OpenBot under the
+[PolyForm Noncommercial License 1.0.0](licenses/LICENSE). Your contribution is under the same license.
 
 A contribution must be your original work, or you must identify the source and the license of the
 material that you did not write. Do not submit copied UI assets, proprietary code, private plugin

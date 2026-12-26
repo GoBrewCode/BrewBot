@@ -68,7 +68,7 @@ class BrewBotTileService : TileService() {
     fun add(start: Long, build: TileLayout.() -> LayoutElementBuilders.LayoutElement) {
       val element =
         materialScopeWithResources(this, request.scope, configuration) {
-          TileLayout(this@OpenBotTileService, this, content).let { layout -> layout.build().also { ids += layout.imageIds } }
+          TileLayout(this@BrewBotTileService, this, content).let { layout -> layout.build().also { ids += layout.imageIds } }
         }
       entries += start to element
     }

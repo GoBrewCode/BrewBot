@@ -155,7 +155,7 @@ their boundaries.
   A block inside a clay block is flat or small. Dense tables, code, menus and page headers stay flat.
 - Focus is neutral: `--brewbot-border-focus` and `--brewbot-focus-ring`, never an accent colour or a
   3px halo. A focused text field changes only its border colour. An invalid field keeps its danger ring.
-- Do not size an BrewBot icon in a text `Button` with feature CSS or a `size` prop. The default
+- Do not size a BrewBot icon in a text `Button` with feature CSS or a `size` prop. The default
   `.ui-button > svg[width="24"]` rule in `packages/ui/src/styles/primitives.css` makes it 16px
   (14px for `xs` and `sm`).
 - When a primitive looks wrong in one feature, fix its base rule in `packages/ui/src/styles/` and

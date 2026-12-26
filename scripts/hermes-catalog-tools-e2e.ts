@@ -168,12 +168,12 @@ try {
     tools[server] = (await client.listTools()).tools;
   }
   report.listed = Object.fromEntries(Object.entries(tools).map(([server, list]) => [server, list.length]));
-  const openbotNames = (tools.openbot ?? []).map((tool) => tool.name);
+  const brewbotNames = (tools.openbot ?? []).map((tool) => tool.name);
   for (const name of ["channel_result", "channel_reply", "edit_workflow", "tool_call"])
-    assert.ok(openbotNames.includes(name), `The openbot server lists ${name}.`);
+    assert.ok(brewbotNames.includes(name), `The openbot server lists ${name}.`);
   for (const name of ["tool_search", "tool_describe"])
-    assert.ok(!openbotNames.includes(name), `Hermes searches with its own tool, not with BrewBot's ${name}.`);
-  assert.ok(!openbotNames.includes("web_search"), "Hermes keeps its own web search.");
+    assert.ok(!brewbotNames.includes(name), `Hermes searches with its own tool, not with BrewBot's ${name}.`);
+  assert.ok(!brewbotNames.includes("web_search"), "Hermes keeps its own web search.");
 
   await mkdir(OUT, { recursive: true });
   const toolsPath = join(OUT, "listed-tools.json");

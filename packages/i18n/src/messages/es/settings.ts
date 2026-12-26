@@ -655,7 +655,7 @@ export const messages = {
   "settings.profile.share.copied": "Imagen copiada",
   "settings.profile.share.copyFailed": "No se pudo copiar la imagen.",
   "settings.profile.share.createFailed": "No se pudo crear la imagen.",
-  "settings.profile.share.fileName": "openbot-activity.png",
+  "settings.profile.share.fileName": "brewbot-activity.png",
   "settings.profile.share.caption": "Mis últimos seis meses con BrewBot",
   "settings.profile.activity.title": "Actividad en este equipo",
   "settings.profile.activity.serverTitle": "Actividad en {server}",

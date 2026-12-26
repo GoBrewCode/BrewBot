@@ -4,7 +4,7 @@ import { createShortcut, useShortcutOverrides } from "../../keyboard-shortcut-pr
 
 export type WebChatHistoryEntry = { hostId: string; kind: "agent" | "channel"; id: string };
 
-const CHAT_STATE_KEY = "openbotChat";
+const CHAT_STATE_KEY = "brewbotChat";
 const ROUTER_INDEX_KEY = "__TSR_index";
 
 function sameEntry(a: WebChatHistoryEntry | null, b: WebChatHistoryEntry | null): boolean {

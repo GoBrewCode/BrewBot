@@ -22,7 +22,7 @@ import { readBodyWithin } from "../http-body";
 import { listenLoopbackExact } from "../listen-loopback";
 import type { McpIngressAnswer, McpIngressDelivery } from "../signal/signal-ingress";
 import { digest, McpAccess } from "./brewbot-mcp-access";
-import { type McpLinkResponse, type OpenBotMcpOptions, OpenBotMcpTools } from "./brewbot-mcp-tools";
+import { type BrewBotMcpOptions, BrewBotMcpTools, type McpLinkResponse } from "./brewbot-mcp-tools";
 
 const logger = createBrewBotLogger("openbot-mcp");
 const LINK_PATH = /^\/link\/([A-Za-z0-9-]{1,64})\/mcp$/;
@@ -46,7 +46,7 @@ function reject(response: ServerResponse, status: number): void {
   response.end();
 }
 
-const answerJson = Effect.fn("OpenBotMcpServer.answerJson")(function* (
+const answerJson = Effect.fn("BrewBotMcpServer.answerJson")(function* (
   mcp: McpServer,
   body: string,
   message: DynamicRecord,
@@ -64,30 +64,30 @@ const answerJson = Effect.fn("OpenBotMcpServer.answerJson")(function* (
   );
 });
 
-export class OpenBotMcpServer {
+export class BrewBotMcpServer {
   readonly #root: string;
   readonly #access: McpAccess;
-  readonly #tools: OpenBotMcpTools;
+  readonly #tools: BrewBotMcpTools;
   readonly #scope = Scope.makeUnsafe();
   #server: Server | null = null;
   #port = 0;
   #stopped = false;
 
-  readonly #options: OpenBotMcpOptions;
+  readonly #options: BrewBotMcpOptions;
 
-  constructor(root: string, options: OpenBotMcpOptions) {
+  constructor(root: string, options: BrewBotMcpOptions) {
     this.#root = root;
     this.#options = options;
     this.#access = new McpAccess(root, options);
-    this.#tools = new OpenBotMcpTools(this.#access);
+    this.#tools = new BrewBotMcpTools(this.#access);
   }
 
   linkAllowed(peerHostId: string): Effect.Effect<boolean> {
     return this.#access.linkGrant(peerHostId).pipe(Effect.map((entry) => !this.#stopped && entry !== null));
   }
 
-  readonly handleLink = Effect.fn("OpenBotMcpServer.handleLink")(function* (
-    this: OpenBotMcpServer,
+  readonly handleLink = Effect.fn("BrewBotMcpServer.handleLink")(function* (
+    this: BrewBotMcpServer,
     peerHostId: string,
     body: string,
   ): Effect.fn.Return<McpLinkResponse, unknown> {
@@ -106,8 +106,8 @@ export class OpenBotMcpServer {
     return response.body.length > MCP_LINK_RESPONSE_LIMIT ? { status: 502, body: "" } : response;
   }).bind(this);
 
-  readonly handlePublicRequest = Effect.fn("OpenBotMcpServer.handlePublicRequest")(function* (
-    this: OpenBotMcpServer,
+  readonly handlePublicRequest = Effect.fn("BrewBotMcpServer.handlePublicRequest")(function* (
+    this: BrewBotMcpServer,
     delivery: McpIngressDelivery,
   ): Effect.fn.Return<McpIngressAnswer, unknown> {
     if (this.#stopped) return { status: 503, body: "" };
@@ -136,8 +136,8 @@ export class OpenBotMcpServer {
       );
   }
 
-  readonly #forwardLink = Effect.fn("OpenBotMcpServer.forwardLink")(function* (
-    this: OpenBotMcpServer,
+  readonly #forwardLink = Effect.fn("BrewBotMcpServer.forwardLink")(function* (
+    this: BrewBotMcpServer,
     hostId: string,
     request: IncomingMessage,
     response: ServerResponse,
@@ -172,7 +172,7 @@ export class OpenBotMcpServer {
     );
   }
 
-  readonly start = Effect.fn("OpenBotMcpServer.start")(function* (this: OpenBotMcpServer) {
+  readonly start = Effect.fn("BrewBotMcpServer.start")(function* (this: BrewBotMcpServer) {
     if (this.#stopped || this.#server) return;
     const portText = yield* mcpCall(() => readFile(join(this.#root, "port"), "utf8")).pipe(
       Effect.orElseSucceed(() => null),
@@ -212,7 +212,7 @@ export class OpenBotMcpServer {
     logger.info(`BrewBot MCP listens on loopback port ${bound}.`);
   }).bind(this);
 
-  readonly stop = Effect.fn("OpenBotMcpServer.stop")(function* (this: OpenBotMcpServer) {
+  readonly stop = Effect.fn("BrewBotMcpServer.stop")(function* (this: BrewBotMcpServer) {
     this.#stopped = true;
     this.#access.publicAddress?.stop();
     const server = this.#server;
@@ -226,8 +226,8 @@ export class OpenBotMcpServer {
     yield* Scope.close(this.#scope, Exit.void);
   }).bind(this);
 
-  readonly #handle = Effect.fn("OpenBotMcpServer.handle")(function* (
-    this: OpenBotMcpServer,
+  readonly #handle = Effect.fn("BrewBotMcpServer.handle")(function* (
+    this: BrewBotMcpServer,
     request: IncomingMessage,
     response: ServerResponse,
   ) {

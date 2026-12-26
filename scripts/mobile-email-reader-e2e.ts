@@ -29,7 +29,7 @@ const newsletter = `</script><script>parent.document.title="unsafe"</script><for
 declare global {
   interface Window {
     readerEvents: string[];
-    openbotEmail: {
+    brewbotEmail: {
       receivePicture(id: string, data: string): void;
       showPictures(source: string): void;
     };
@@ -73,7 +73,7 @@ try {
   assert(events.includes(`link:${link}`));
   assert(events.includes("link:mailto:test@example.invalid?subject=Feedback"));
   assert(events.includes("inline:test"));
-  await page.evaluate((uri) => window.openbotEmail.receivePicture("test", uri), `data:image/png;base64,${pixel}`);
+  await page.evaluate((uri) => window.brewbotEmail.receivePicture("test", uri), `data:image/png;base64,${pixel}`);
   await frame.locator('img[src^="data:"]').last().waitFor();
   await page.setViewportSize({ width: 375, height: 640 });
   await page.waitForFunction(() => document.querySelector("iframe")?.clientWidth === 375);

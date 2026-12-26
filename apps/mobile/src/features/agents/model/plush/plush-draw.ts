@@ -55,7 +55,7 @@ interface PlushDrawKit {
 }
 
 declare global {
-  var openbotPlushDrawKit: PlushDrawKit | undefined;
+  var brewbotPlushDrawKit: PlushDrawKit | undefined;
 }
 
 function makeDrawKit(): PlushDrawKit {
@@ -100,10 +100,10 @@ function makeDrawKit(): PlushDrawKit {
 
 function drawKit(): PlushDrawKit {
   "worklet";
-  let kit = globalThis.openbotPlushDrawKit;
+  let kit = globalThis.brewbotPlushDrawKit;
   if (!kit) {
     kit = makeDrawKit();
-    globalThis.openbotPlushDrawKit = kit;
+    globalThis.brewbotPlushDrawKit = kit;
   }
   return kit;
 }

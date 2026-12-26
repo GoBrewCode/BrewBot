@@ -1122,7 +1122,7 @@ function ServerSettings() {
             listAgents: () => appPort().agent.listAgents(server().id),
             folders: () => (server().id === activeServer()?.id ? sidebarLayout() : undefined),
           }}
-          openbotMcp={appPort().agent}
+          brewbotMcp={appPort().agent}
           linkServers={servers}
           serverAudit={{ listAgents: () => appPort().agent.listAgents(server().id) }}
           agentDefaults={{

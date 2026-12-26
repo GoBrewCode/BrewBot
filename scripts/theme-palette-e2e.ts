@@ -125,7 +125,7 @@ function shownColors(page: Page) {
     const root = document.documentElement;
     const style = getComputedStyle(root);
     return {
-      attribute: root.dataset.openbotColorScheme ?? null,
+      attribute: root.dataset.brewbotColorScheme ?? null,
       canvas: style.getPropertyValue("--brewbot-bg-canvas").trim(),
       accent: style.getPropertyValue("--brewbot-accent").trim(),
       inlineCanvas: root.style.getPropertyValue("--brewbot-bg-canvas"),
@@ -170,7 +170,7 @@ try {
 
   publishPalette("light", CATPPUCCIN_LATTE);
   shown = await waitForCanvas(page, CATPPUCCIN_LATTE.canvas);
-  await page.waitForFunction(() => document.documentElement.dataset.openbotColorScheme === "light");
+  await page.waitForFunction(() => document.documentElement.dataset.brewbotColorScheme === "light");
   shown = await shownColors(page);
   assert.equal(shown.accent, CATPPUCCIN_LATTE.accent, "The rewritten accent is not on the window.");
   await page.screenshot({ path: resolve(OUT, "workspace-catppuccin-latte.png") });

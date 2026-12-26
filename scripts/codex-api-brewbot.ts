@@ -67,7 +67,7 @@ const launchGrok: ProcessLaunch = ({ command, args, env, cwd }) =>
     { env, cwd, stdio: "pipe" },
   );
 
-export async function openbotAttempt(
+export async function brewbotAttempt(
   root: string,
   target: LiveProvider,
   model: string,

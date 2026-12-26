@@ -1,6 +1,6 @@
 services:
   openbot:
-    image: ghcr.io/openbot-hub/openbot:${BREWBOT_TAG:-latest}
+    image: ghcr.io/gobrewcode/brewbot:${BREWBOT_TAG:-latest}
     container_name: openbot-${BREWBOT_NAME:?}
     restart: unless-stopped
     security_opt:

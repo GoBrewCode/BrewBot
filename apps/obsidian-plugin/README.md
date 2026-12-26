@@ -113,5 +113,5 @@ The report is in `.brewbot-build/obsidian-plugin-e2e/report.json`.
 
 ## License
 
-[PolyForm Noncommercial License 1.0.0](../../LICENSE). The bundle includes the licenses
+[PolyForm Noncommercial License 1.0.0](../../licenses/LICENSE). The bundle includes the licenses
 of its dependencies.

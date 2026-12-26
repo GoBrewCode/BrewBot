@@ -19,7 +19,7 @@ const TAP_CHARTS = ["line", "bar", "funnel", "pie", "waterfall", "boxplot", "com
 const VISIBLE_TOOLTIP = ".brewbot-chart-tooltip.is-visible";
 const SCROLLED_TYPES = new Set(["heatmap", "gantt"]);
 const MESSAGE_SHIM =
-  "<script>window.openbotTestMessages=[];window.ReactNativeWebView={postMessage:(message)=>window.openbotTestMessages.push(message)};</script>";
+  "<script>window.brewbotTestMessages=[];window.ReactNativeWebView={postMessage:(message)=>window.brewbotTestMessages.push(message)};</script>";
 
 type Scheme = "dark" | "light";
 
@@ -36,10 +36,10 @@ interface ChartViewTestInput {
 
 declare global {
   interface Window {
-    openbotChartView?: { show: (value: unknown) => void; clear: () => void };
-    openbotTestMessages?: string[];
-    openbotStillMarkup?: string;
-    openbotStillFrames?: number;
+    brewbotChartView?: { show: (value: unknown) => void; clear: () => void };
+    brewbotTestMessages?: string[];
+    brewbotStillMarkup?: string;
+    brewbotStillFrames?: number;
   }
 }
 type ChartResult = { id: string; scheme: Scheme; messages: string[]; width: number; height: number; marks: number };
@@ -61,19 +61,19 @@ function chartType(source: string): string {
 
 async function openDocument(page: Page, document: string): Promise<() => Promise<string[]>> {
   await page.setContent(document.replace("<head>", `<head>${MESSAGE_SHIM}`), { waitUntil: "load" });
-  await page.waitForFunction(() => "openbotChartView" in window);
-  return () => page.evaluate(() => [...(window.openbotTestMessages ?? [])]);
+  await page.waitForFunction(() => "brewbotChartView" in window);
+  return () => page.evaluate(() => [...(window.brewbotTestMessages ?? [])]);
 }
 
 async function waitForMessage(page: Page, message: string): Promise<void> {
-  await page.waitForFunction((expected) => window.openbotTestMessages?.includes(expected) === true, message, {
+  await page.waitForFunction((expected) => window.brewbotTestMessages?.includes(expected) === true, message, {
     timeout: 15_000,
   });
 }
 
 async function showChart(page: Page, input: ChartViewTestInput): Promise<void> {
   await page.evaluate((value) => {
-    window.openbotChartView?.show(value);
+    window.brewbotChartView?.show(value);
   }, input);
 }
 
@@ -87,13 +87,13 @@ async function waitForStillChart(page: Page): Promise<void> {
   await page.waitForFunction(
     (frames) => {
       const markup = globalThis.document.querySelector(".chart-view")?.innerHTML ?? "";
-      if (markup !== "" && markup === window.openbotStillMarkup)
-        window.openbotStillFrames = (window.openbotStillFrames ?? 0) + 1;
+      if (markup !== "" && markup === window.brewbotStillMarkup)
+        window.brewbotStillFrames = (window.brewbotStillFrames ?? 0) + 1;
       else {
-        window.openbotStillMarkup = markup;
-        window.openbotStillFrames = 0;
+        window.brewbotStillMarkup = markup;
+        window.brewbotStillFrames = 0;
       }
-      return window.openbotStillFrames >= frames;
+      return window.brewbotStillFrames >= frames;
     },
     STILL_FRAMES,
     { polling: "raf", timeout: WAIT_MS },
@@ -104,8 +104,8 @@ async function setCardWidth(page: Page, width: string): Promise<void> {
   await page.evaluate((value) => {
     const card = globalThis.document.getElementById("chart");
     if (card) card.style.width = value;
-    window.openbotStillMarkup = "";
-    window.openbotStillFrames = 0;
+    window.brewbotStillMarkup = "";
+    window.brewbotStillFrames = 0;
   }, width);
   await waitForStillChart(page);
 }
@@ -389,7 +389,7 @@ async function main(): Promise<void> {
           assert.ok((await date.boundingBox())?.width, "the date label has no width");
         }
         await page.screenshot({ path: join(OUT, `${id}-tap.png`), animations: "disabled" });
-        await page.evaluate(() => window.openbotChartView?.clear());
+        await page.evaluate(() => window.brewbotChartView?.clear());
         const cleared = await tooltip.waitFor({ state: "detached", timeout: WAIT_MS }).then(
           () => true,
           () => false,
@@ -410,7 +410,7 @@ async function main(): Promise<void> {
       await showChart(page, { source: card.body.source, title: card.title, height: CHART_HEIGHT, scheme: "dark" });
       await waitForMessage(page, "shown");
       await waitForStillChart(page);
-      const messages = await page.evaluate(() => [...(window.openbotTestMessages ?? [])]);
+      const messages = await page.evaluate(() => [...(window.brewbotTestMessages ?? [])]);
       const legendBottom = await page.evaluate(() => {
         const legend = globalThis.document.querySelector(".brewbot-chart-radial-legend");
         return legend ? Math.ceil(legend.getBoundingClientRect().bottom) : 0;

@@ -32,7 +32,7 @@ interface ShownChart {
 
 declare global {
   interface Window {
-    openbotChartView?: { show: (value: unknown) => void; clear: () => void };
+    brewbotChartView?: { show: (value: unknown) => void; clear: () => void };
     ReactNativeWebView?: { postMessage: (message: string) => void };
   }
 }
@@ -196,7 +196,7 @@ async function mount(root: HTMLElement): Promise<void> {
   await loadFont();
   const [chart, setChart] = createSignal<ShownChart | null>(null);
   const touchPin = createTouchPin();
-  window.openbotChartView = {
+  window.brewbotChartView = {
     clear: touchPin.clear,
     show: (value) => {
       const input = decodeInput(value);

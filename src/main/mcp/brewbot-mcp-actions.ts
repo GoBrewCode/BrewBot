@@ -817,7 +817,7 @@ export function registerMcpActions(host: McpActionHost, { grant, sender, registe
         return { cardId, revision: updated.revision };
       }),
   );
-  const allCustomers = Effect.fn("OpenBotMcp.allCustomers")(function* () {
+  const allCustomers = Effect.fn("BrewBotMcp.allCustomers")(function* () {
     const customers: CrmCustomer[] = [];
     let after: number | null = null;
     do {

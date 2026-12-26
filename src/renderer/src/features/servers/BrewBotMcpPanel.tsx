@@ -28,9 +28,9 @@ import {
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
-import { type LinkServer, OpenBotMcpLinks } from "./BrewBotMcpLinks";
+import { BrewBotMcpLinks, type LinkServer } from "./BrewBotMcpLinks";
 
-export type OpenBotMcpCalls = Pick<BrewBotDesktopApi["agent"], "manageOpenBotMcp" | "listAgents">;
+export type BrewBotMcpCalls = Pick<BrewBotDesktopApi["agent"], "manageBrewBotMcp" | "listAgents">;
 export type { LinkServer } from "./BrewBotMcpLinks";
 
 const ACTION_LABELS = new Map<string, AppTextKey>([
@@ -80,9 +80,9 @@ function initialGrant() {
   };
 }
 
-export function OpenBotMcpPanel(props: {
+export function BrewBotMcpPanel(props: {
   serverId: string;
-  calls: OpenBotMcpCalls;
+  calls: BrewBotMcpCalls;
   onCopyError: () => void;
   servers?: readonly LinkServer[] | undefined;
 }) {
@@ -153,7 +153,7 @@ export function OpenBotMcpPanel(props: {
       s.revoke = "";
     });
     try {
-      const state = await props.calls.manageOpenBotMcp(input, props.serverId);
+      const state = await props.calls.manageBrewBotMcp(input, props.serverId);
       setPanel((s) => {
         s.state = state;
         if (input.action === "redeem") s.invite = "";
@@ -252,7 +252,7 @@ export function OpenBotMcpPanel(props: {
       </Show>
       <Show when={!panel.creating && props.servers && panel.state?.hostId} keyed>
         {(hostId) => (
-          <OpenBotMcpLinks
+          <BrewBotMcpLinks
             serverId={props.serverId}
             hostId={hostId}
             links={panel.state?.links?.map((link) => link.hostId) ?? []}

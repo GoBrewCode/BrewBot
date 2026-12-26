@@ -36,7 +36,7 @@ For a slower question, the agent can post short progress messages in Meet chat b
 The agent keeps the current call’s speech, speaker names, visible Meet chat and its own replies in order.
 It sends the question and up to 64,000 characters of meeting context to the model provider.
 For longer calls it selects recent lines, relevant earlier exchanges and samples from across the meeting.
-The first direct request starts a separate provider session and an BrewBot work thread. Each chat reply is at most 300 characters.
+The first direct request starts a separate provider session and a BrewBot work thread. Each chat reply is at most 300 characters.
 A live reconnect keeps this thread open. BrewBot resumes queued questions after admission.
 For an interrupted request, select **Retry** in the new transcript to continue. Only the local user and server administrators can do this.
 Close the tab at any time. You cannot archive or delete the thread during a call.

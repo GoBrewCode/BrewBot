@@ -1,6 +1,6 @@
 > **BrewBot** is a modified version of [OpenBot](https://github.com/openbot-hub/openbot),
 > Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością, under the
-> [PolyForm Noncommercial License 1.0.0](LICENSE). It is not made or endorsed by the OpenBot team.
+> [PolyForm Noncommercial License 1.0.0](licenses/LICENSE). It is not made or endorsed by the OpenBot team.
 
 <p align="center"><img src="build/icon-production.png" alt="BrewBot" width="128"></p>
 
@@ -124,5 +124,5 @@ the installers and publishes them.
 
 ## License
 
-[PolyForm Noncommercial License 1.0.0](LICENSE): personal and other noncommercial use only. See
-[NOTICE](NOTICE) for attribution and third-party notices.
+[PolyForm Noncommercial License 1.0.0](licenses/LICENSE): personal and other noncommercial use only. See
+[NOTICE](licenses/NOTICE) for attribution and third-party notices.

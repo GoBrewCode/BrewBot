@@ -25,9 +25,9 @@ not come.
 
 A pull request from a fork runs the workflow files of the fork, so it can ask for `openbot-ci`
 itself. The Default runner group, which has these runners and the Macs, accepts only
-`openbot-hub/openbot` (organization settings, Actions, Runner groups). Each VM also checks each
+`GoBrewCode/BrewBot` (organization settings, Actions, Runner groups). Each VM also checks each
 job before it starts: the runner calls
-`job-guard.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`), which accepts only `openbot-hub/openbot` and
+`job-guard.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`), which accepts only `GoBrewCode/BrewBot` and
 only a push, a manual run, or a pull request from a branch of this repository that Dependabot did
 not open. For all other jobs it stops the job before the first step. Keep the repository setting
 "Require approval for all external contributors" for fork pull request workflows too.
@@ -103,7 +103,7 @@ Macs.
 - **Warm image.** The image has Node from `.nvmrc` in `/opt/hostedtoolcache`, the Bun version of
   `setup-bun`, a Bun package cache and the Electron cache from a `bun install` of `main`, Google
   Chrome, the Docker CLI with the compose plugin, and a clone of the repository at
-  `/home/runner/work/openbot/openbot`, so `actions/checkout` fetches only new objects. It also
+  `/home/runner/work/BrewBot/BrewBot`, so `actions/checkout` fetches only new objects. It also
   has the archive of each action that `.github` pins (`/opt/actionarchivecache`,
   `ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE`), so the runner does not download them.
 

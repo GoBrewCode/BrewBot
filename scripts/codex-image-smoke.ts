@@ -6,7 +6,7 @@ import { decodeGeneratedImage, generatedImageName } from "../src/backend/agent/i
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 import { resolveCodexCli } from "../src/backend/providers/cli";
-import { makeCodexHome, makeGitWorkspace, openbotConfig, removeRun, startCodexAgent } from "./codex-agent-harness";
+import { brewbotConfig, makeCodexHome, makeGitWorkspace, removeRun, startCodexAgent } from "./codex-agent-harness";
 
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const MODEL = argument("model") ?? "gpt-6-luna";
@@ -55,7 +55,7 @@ agent.client.on("notification", (notification) => {
 });
 
 try {
-  const thread = await agent.startThread(workspace, MODEL, openbotConfig(agent.read));
+  const thread = await agent.startThread(workspace, MODEL, brewbotConfig(agent.read));
   await agent.runTurn(thread.id, PROMPT, 300_000);
   const done = completed.image;
   if (!done) throw new Error("Codex sent no completed imageGeneration item.");

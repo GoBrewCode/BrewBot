@@ -3678,7 +3678,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
         canDeleteHostedSites: (serverId) => administers(serverId, HOSTED_SITES_CAPABILITY),
         canManageEmail: (serverId) => administers(serverId, EMAIL_CAPABILITY),
         canManageProviders: (serverId) => administers(serverId, PROVIDERS_ADMIN_CAPABILITY),
-        canManageOpenBotMcp: (serverId) => administers(serverId, BREWBOT_MCP_CAPABILITY),
+        canManageBrewBotMcp: (serverId) => administers(serverId, BREWBOT_MCP_CAPABILITY),
         canManageMcpServers: managesMcp,
         canRelayMcpSignIn: (serverId) =>
           managesMcp(serverId) && hasCapability(capabilities, serverId, SIGN_IN_RELAY_CAPABILITY),

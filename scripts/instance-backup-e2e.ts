@@ -248,7 +248,7 @@ async function main(): Promise<void> {
       if (transfer.status) throw new Error(`Cannot copy the input to ${target}. ${transfer.stderr}`);
     }
     must(`mkdir -p /stand-in && cat >/stand-in/Dockerfile <<'EOF'\n${standIn}EOF`);
-    must("docker build --quiet --tag ghcr.io/openbot-hub/openbot:latest /stand-in >/dev/null");
+    must("docker build --quiet --tag ghcr.io/gobrewcode/brewbot:latest /stand-in >/dev/null");
 
     must(`mkdir -p /srv/openbot/main/data /backups
       fallocate --length 256M /srv/openbot/main/data.img
@@ -256,7 +256,7 @@ async function main(): Promise<void> {
       mount -o loop /srv/openbot/main/data.img ${data}
       cp -a /fixture/. ${data}/ && chown -R 1000:1000 ${data} && chmod 0700 ${data}
       printf 'BREWBOT_NAME=main\\nBREWBOT_CPUS=1\\nBREWBOT_MEM=1g\\nBREWBOT_DISK=256M\\nBREWBOT_BACKUP_DIR=/backups\\nBREWBOT_BACKUP_KEEP=2\\nBREWBOT_BACKUP_MAX_AGE=24\\n' >/opt/openbot-docker/instances/main.env
-      docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/openbot-hub/openbot:latest >/dev/null`);
+      docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/gobrewcode/brewbot:latest >/dev/null`);
     const dataHash = must(`sha256sum ${data}/.config/BrewBot/openbot.db | cut -d ' ' -f 1`);
 
     let result = instance("backups", "main");
@@ -430,7 +430,7 @@ async function main(): Promise<void> {
       `sed -n 's/^  "openbotVersion": "\\(.*\\)",$/\\1/p' /backups/main/${removedBackup}/manifest.json`,
     );
     must(
-      `docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/openbot-hub/openbot:latest >/dev/null`,
+      `docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/gobrewcode/brewbot:latest >/dev/null`,
     );
     check(
       "a backup without a container has the version of the image",

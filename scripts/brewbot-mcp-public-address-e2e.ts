@@ -20,7 +20,7 @@ import { Effect } from "effect";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 import WebSocket from "ws";
 import { WebhookRelay } from "../src/main/host-events/webhook-relay";
-import { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
+import { BrewBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
 import { RemoteWorkflowError } from "../src/main/remote-servers/remote-service-effects";
 import { SignalIngress } from "../src/main/signal/signal-ingress";
 
@@ -247,7 +247,7 @@ function startHost() {
     connectAgain: () => Effect.void,
     domain: () => null,
   });
-  const server = new OpenBotMcpServer(root, {
+  const server = new BrewBotMcpServer(root, {
     agents: stub({
       listAgents: () => Array.from({ length: 60 }, (_, index) => agent(index)),
       taskWaitsForPerson: () => false,

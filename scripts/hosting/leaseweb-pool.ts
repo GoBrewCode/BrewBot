@@ -2682,14 +2682,14 @@ ${compress ? INSTALL_ZSTD : ""}
     let body: unknown;
     try {
       body = JSON.parse(
-        execFileSync("gh", ["api", "repos/openbot-hub/openbot/releases/latest"], {
+        execFileSync("gh", ["api", "repos/GoBrewCode/BrewBot/releases/latest"], {
           encoding: "utf8",
           maxBuffer: 16 * 1024 * 1024,
           stdio: ["ignore", "pipe", "ignore"],
         }),
       );
     } catch {
-      const response = await fetch("https://api.github.com/repos/openbot-hub/openbot/releases/latest", {
+      const response = await fetch("https://api.github.com/repos/GoBrewCode/BrewBot/releases/latest", {
         headers: { accept: "application/vnd.github+json" },
         signal: AbortSignal.timeout(30_000),
       });
@@ -2703,7 +2703,7 @@ ${compress ? INSTALL_ZSTD : ""}
     if (!VERSION_PATTERN.test(version) || !asset || !/^[0-9a-f]{64}$/u.test(sha256)) {
       throw new Error(`Release ${release.tag_name} has no x86_64 AppImage with a SHA-256.`);
     }
-    if (!asset.browser_download_url.startsWith("https://github.com/openbot-hub/openbot/releases/download/")) {
+    if (!asset.browser_download_url.startsWith("https://github.com/GoBrewCode/BrewBot/releases/download/")) {
       throw new Error(`The AppImage of release ${version} is not on the releases of the repository.`);
     }
     return { version, url: asset.browser_download_url, sha256 };

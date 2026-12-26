@@ -149,7 +149,7 @@ function shownPalette(page: Page) {
     const root = document.documentElement;
     const style = getComputedStyle(root);
     return {
-      attribute: root.dataset.openbotColorScheme ?? null,
+      attribute: root.dataset.brewbotColorScheme ?? null,
       canvas: style.getPropertyValue("--brewbot-bg-canvas").trim(),
       colorScheme: style.colorScheme,
       bodyBackground: getComputedStyle(document.body).backgroundColor,
@@ -159,7 +159,7 @@ function shownPalette(page: Page) {
 }
 
 async function waitForScheme(page: Page, scheme: "light" | "dark") {
-  await page.waitForFunction((expected) => document.documentElement.dataset.openbotColorScheme === expected, scheme);
+  await page.waitForFunction((expected) => document.documentElement.dataset.brewbotColorScheme === expected, scheme);
   const shown = await shownPalette(page);
   assert.equal(shown.canvas, CANVAS[scheme], `The canvas token is not the ${scheme} canvas.`);
   assert.equal(shown.colorScheme, scheme, `The root color-scheme is not ${scheme}.`);

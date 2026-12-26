@@ -941,7 +941,7 @@ function selectJoinedServer(server: ServerSummary): ServerSummary {
   return server;
 }
 
-const openbotApi: BrewBotDesktopApi = {
+const brewbotApi: BrewBotDesktopApi = {
   ...bridgeGroup(IPC_ENDPOINTS.app, {
     getAppInfo: decodeAppInfo,
     getSetupState: decodeAppSetupState,
@@ -982,7 +982,6 @@ const openbotApi: BrewBotDesktopApi = {
     openSettings: decodeVoid,
     openUpdateSettings: decodeVoid,
     openExternal: decodeVoid,
-    getSentMessageStats: decodeSentMessageStats,
     openUrl: decodeVoid,
     getExternalLinkPreference: decodeExternalLinkPreference,
     setExternalLinkPreference: decodeExternalLinkPreference,
@@ -1814,7 +1813,7 @@ const openbotApi: BrewBotDesktopApi = {
       listChannelRoutineRuns: decodeChannelRoutineRuns,
     }),
     ...bridgeGroup(IPC_ENDPOINTS.mcpServers, {
-      manageOpenBotMcp: decodeMcpManagementState,
+      manageBrewBotMcp: decodeMcpManagementState,
       listMcpServers: decodeMcpServerConfigs,
       saveMcpServer: decodeMcpServerConfigs,
       removeMcpServer: decodeMcpServerConfigs,
@@ -2149,4 +2148,4 @@ const openbotApi: BrewBotDesktopApi = {
   }),
 };
 
-contextBridge.exposeInMainWorld("brewbot", openbotApi);
+contextBridge.exposeInMainWorld("brewbot", brewbotApi);

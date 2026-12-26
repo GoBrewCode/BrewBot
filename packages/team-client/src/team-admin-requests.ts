@@ -1528,7 +1528,7 @@ export function setMcpServerEnabled(
   return adminCall(() => request("POST", MCP_ROUTES.toggle, decodeMcpServerConfigs, { ...input }));
 }
 
-export function manageOpenBotMcp(
+export function manageBrewBotMcp(
   request: TeamApiRequest,
   input: McpManagementInput,
 ): Effect.Effect<McpManagementState, TeamAdminRequestError> {

@@ -426,7 +426,7 @@ import {
   listProviderAccountsWithModels,
   listRoutineResultOptions,
   listSharedTables,
-  manageOpenBotMcp,
+  manageBrewBotMcp,
   meetModelSettings,
   messagingConnectorAddOrchestrator,
   messagingConnectorComplete,
@@ -867,7 +867,7 @@ type HostRequestActions = Pick<
   | "emailHost"
   | "deleteHostedSite"
   | "providerAdmin"
-  | "manageOpenBotMcp"
+  | "manageBrewBotMcp"
   | "listMcpServers"
   | "saveMcpServer"
   | "removeMcpServer"
@@ -1644,9 +1644,9 @@ export function createHostRequestActions({
         capabilityApi(serverId, PROVIDERS_ADMIN_CAPABILITY, "mobile.server.providers.unsupported"),
         capabilities.get(serverId) ?? [],
       ),
-    manageOpenBotMcp: async (input, serverId) =>
+    manageBrewBotMcp: async (input, serverId) =>
       runTeamRequest(
-        manageOpenBotMcp(capabilityApi(serverId, BREWBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
+        manageBrewBotMcp(capabilityApi(serverId, BREWBOT_MCP_CAPABILITY, "mobile.server.mcp.unsupported"), input),
       ),
     listMcpServers: async (serverId) => runTeamRequest(listMcpServers(mcpAdmin(serverId))),
     saveMcpServer: async (config, serverId) => runTeamRequest(saveMcpServer(mcpAdmin(serverId), { config })),

@@ -119,7 +119,7 @@ adding a module or moving ownership between workspaces.
 - Cloudflare holds accounts, avatars, host configuration, memberships, invitations, and logical
   sessions; it does not hold chats, files, or commands. It also holds the signed JavaScript bundles
   of mobile over-the-air updates (`apps/mobile-updates`), which are public code and have no user data.
-  Exception: a workflow step with an BrewBot credits model sends its prompt and input pictures through
+  Exception: a workflow step with a BrewBot credits model sends its prompt and input pictures through
   the account service (`/v1/media/*`) and the private media gateway Worker (`openbot-media-gateway`,
   service binding `MEDIA_GATEWAY`) to the media generation processor, and the result file comes back
   the same way. Both pass them through in transit only: they do not store or log them, and the

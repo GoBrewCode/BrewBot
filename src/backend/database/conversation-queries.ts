@@ -10,7 +10,6 @@ import type {
   ConversationPageInfo,
   ConversationSearchPage,
   ConversationSnapshot,
-  SentMessageStats,
 } from "@brewbot/contracts/ipc";
 import {
   AGENT_WELCOME_ITEM_TYPE,
@@ -326,21 +325,6 @@ export class ConversationQueries {
       turns.set(threadId, [...(turns.get(threadId) ?? []), requiredStringColumn(row, "turn_id")]);
     }
     return turns;
-  }
-
-  readSentMessageStats(): SentMessageStats {
-    const row = databaseRow(
-      this.#core.connection
-        .prepare(
-          "SELECT MIN(created_at) AS first_sent_at, COUNT(*) AS sent_count FROM projection_thread_messages WHERE author = 'user' AND item_type IS NOT 'routine'",
-        )
-        .get(),
-    );
-    if (!row) return { firstSentAt: null, sentCount: 0 };
-    return {
-      firstSentAt: optionalStringColumn(row, "first_sent_at"),
-      sentCount: requiredNumberColumn(row, "sent_count"),
-    };
   }
 
   readConversationRevision(agentId: string, threadId: string | null): number {

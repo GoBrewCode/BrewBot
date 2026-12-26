@@ -11,7 +11,6 @@ import type {
   ConversationSnapshot,
   HostedSiteConversationEventStatus,
   MessagePinner,
-  SentMessageStats,
 } from "@brewbot/contracts/ipc";
 import { AgentHistoryQueries, type AgentHistorySelection } from "./database/agent-history-queries";
 import { type AgentModelChange, AgentRoster } from "./database/agent-roster";
@@ -401,10 +400,6 @@ export class BrewBotDatabase {
     excludedAgentIds: ReadonlySet<string> = new Set(),
   ): ConversationFileSearchPage {
     return this.#conversations.searchConversationFiles(query, cursor, requestedLimit, excludedAgentIds);
-  }
-
-  readSentMessageStats(): SentMessageStats {
-    return this.#conversations.readSentMessageStats();
   }
 
   persistConversation(

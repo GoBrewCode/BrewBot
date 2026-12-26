@@ -39,13 +39,13 @@ import { runCauseEffect } from "../../backend/effect-boundary";
 import { MCP_STDIO_PROBE_TIMEOUT_MS } from "../../backend/mcp/mcp-probe";
 import { type McpToolRuntimes, needsManagedRuntime } from "../../backend/mcp/mcp-provider-shapes";
 import { type McpAccessControl, mcpAccessSnapshot } from "../mcp/mcp-access-store";
-import { manageOpenBotMcp } from "../mcp/mcp-management";
+import { manageBrewBotMcp } from "../mcp/mcp-management";
 import type { ProviderRuntimeManager } from "../providers/provider-runtime-manager";
 import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
 import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { type SignInRelayClient, type SignInRelayRemote, signInRelayRemote } from "../sign-in/sign-in-relay-client";
-import type { TeamApiOpenBotMcp } from "../team-api/dependencies";
+import type { TeamApiBrewBotMcp } from "../team-api/dependencies";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { LOCAL_OWNER } from "./host-admin-handlers";
 import {
@@ -112,7 +112,7 @@ export const prepareToolRuntimeForTest = Effect.fn("Mcp.prepareToolRuntimeForTes
 interface McpServerIpcDependencies {
   service: McpServerService;
   mcpAccess: McpAccessControl;
-  openbotMcp: TeamApiOpenBotMcp;
+  brewbotMcp: TeamApiBrewBotMcp;
   remoteServers: McpRemoteServers;
   startToolRuntimes: () => void;
   ensureToolRuntimesReady: OmitThisParameter<ProviderRuntimeManager["ensureToolRuntimesReady"]>;
@@ -128,7 +128,7 @@ const REMOTE_TEST_TIMEOUT_MS = TOOL_RUNTIME_TEST_WAIT_MS + MCP_STDIO_PROBE_TIMEO
 export function mcpServerIpcHandlers({
   service,
   mcpAccess,
-  openbotMcp,
+  brewbotMcp,
   remoteServers,
   startToolRuntimes,
   ensureToolRuntimesReady,
@@ -229,8 +229,8 @@ export function mcpServerIpcHandlers({
 
   return {
     mcpServers: {
-      manageOpenBotMcp: scopedHandler(parseMcpManagementInput, {
-        local: (input) => manageOpenBotMcp(openbotMcp, input),
+      manageBrewBotMcp: scopedHandler(parseMcpManagementInput, {
+        local: (input) => manageBrewBotMcp(brewbotMcp, input),
         remote: (input, serverId) => {
           if (!remoteServers.supportsCapability(serverId, BREWBOT_MCP_CAPABILITY))
             throw new Error(sourceText("error.mcp.unsupported"));

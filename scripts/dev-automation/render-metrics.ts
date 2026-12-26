@@ -25,7 +25,7 @@ const PERFORMANCE_METRICS: readonly [string, string, number][] = [
   ["TaskDuration", "render.taskMs", 1000],
 ];
 const TOP_CALLS = 25;
-const PAGE_STATE = "__openbotBenchRender";
+const PAGE_STATE = "__brewbotBenchRender";
 
 function installObservers(frames: boolean): string {
   return `(() => {

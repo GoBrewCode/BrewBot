@@ -630,7 +630,7 @@ export const messages = {
   "settings.profile.share.copied": "Gambar disalin",
   "settings.profile.share.copyFailed": "Gagal menyalin gambar.",
   "settings.profile.share.createFailed": "Gagal membuat gambar.",
-  "settings.profile.share.fileName": "openbot-activity.png",
+  "settings.profile.share.fileName": "brewbot-activity.png",
   "settings.profile.share.caption": "Enam bulan terakhir saya bersama BrewBot",
   "settings.profile.activity.title": "Aktivitas di komputer ini",
   "settings.profile.activity.serverTitle": "Aktivitas di {server}",

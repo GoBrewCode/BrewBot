@@ -193,15 +193,15 @@ async function codexRequest(root: string) {
     }
     const request = model.requests.sort((a, b) => b.body.length - a.body.length)[0];
     assert(request, "Codex sent no model request.");
-    const openbotTools = request.tools.filter((tool) => BREWBOT_NAMES.has(tool.name ?? ""));
-    assert(openbotTools.length > 0, "Codex sent no openbot tools.");
+    const brewbotTools = request.tools.filter((tool) => BREWBOT_NAMES.has(tool.name ?? ""));
+    assert(brewbotTools.length > 0, "Codex sent no openbot tools.");
     const ownInstructions = request.developer.filter((part) => part.includes("persistent local BrewBot teammate"));
     assert(ownInstructions.length > 0, "Codex sent no BrewBot instructions.");
-    await writeFile(join(OUT, "codex-openbot-tools.json"), `${JSON.stringify(openbotTools, null, 2)}${NL}`);
+    await writeFile(join(OUT, "codex-openbot-tools.json"), `${JSON.stringify(brewbotTools, null, 2)}${NL}`);
     return {
       codexVersion: cli.version,
       request: count(request.body),
-      openbotTools: count(openbotTools),
+      brewbotTools: count(brewbotTools),
       instructions: count(ownInstructions.join(NL)),
     };
   } finally {

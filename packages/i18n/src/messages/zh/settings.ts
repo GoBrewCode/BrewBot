@@ -589,7 +589,7 @@ export const messages = {
   "settings.profile.share.copied": "已复制这张图片",
   "settings.profile.share.copyFailed": "图片复制失败。",
   "settings.profile.share.createFailed": "图片生成失败。",
-  "settings.profile.share.fileName": "openbot-activity.png",
+  "settings.profile.share.fileName": "brewbot-activity.png",
   "settings.profile.share.caption": "我与 BrewBot 的最近六个月",
   "settings.profile.activity.title": "这台电脑上的活动",
   "settings.profile.activity.serverTitle": "{server} 上的活动",

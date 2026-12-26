@@ -66,7 +66,7 @@ declare global {
   /** The page's globals: the handler that `ShareSender.swift` registers, and the function it calls. */
   interface Window {
     webkit?: { messageHandlers?: { openbot?: { postMessage(message: NativeMessage): Promise<unknown> } } };
-    openbotShareSend?: (request: ShareSendRequest) => Promise<ShareSendResult>;
+    brewbotShareSend?: (request: ShareSendRequest) => Promise<ShareSendResult>;
   }
 }
 
@@ -344,7 +344,7 @@ async function send(request: ShareSendRequest): Promise<void> {
   }
 }
 
-async function openbotShareSend(request: ShareSendRequest): Promise<ShareSendResult> {
+async function brewbotShareSend(request: ShareSendRequest): Promise<ShareSendResult> {
   try {
     await send(request);
     return { ok: true };
@@ -353,4 +353,4 @@ async function openbotShareSend(request: ShareSendRequest): Promise<ShareSendRes
   }
 }
 
-window.openbotShareSend = openbotShareSend;
+window.brewbotShareSend = brewbotShareSend;

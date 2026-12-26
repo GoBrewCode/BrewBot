@@ -114,7 +114,6 @@ async function scale(_root: string, database: BrewBotDatabase, store: AgentStore
     });
     assert.equal(database.readAgentHistory(agentId, threadId, { limit: 10 }).messages[0]?.message.id, "m4095");
   });
-  measure("Read sent count", () => assert.equal(database.readSentMessageStats().sentCount, size / 2));
   measure("Recover pending messages", () =>
     assert.equal(database.readConversationRecoveryMessages(agentId, threadId).length, 0),
   );

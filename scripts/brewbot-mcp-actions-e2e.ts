@@ -10,7 +10,7 @@ import type { AgentService } from "../src/backend/agent-service";
 import type { McpToolCallResult } from "../src/backend/mcp/mcp-probe";
 import { createAgentInstructionsFiles } from "../src/main/agents/agent-instructions-files";
 import type { McpActionHost } from "../src/main/mcp/brewbot-mcp-actions";
-import type { OpenBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
+import type { BrewBotMcpServer } from "../src/main/mcp/brewbot-mcp-server";
 
 export function mcpTables(sharedRoot: string) {
   return new AgentTables({
@@ -63,7 +63,7 @@ export function actionFixture(agents: AgentService, tables: AgentTables): McpAct
 }
 
 export async function checkMcpActions(
-  server: OpenBotMcpServer,
+  server: BrewBotMcpServer,
   agentId: string,
   call: (name: string, args: Record<string, string>, authorization: string) => Promise<McpToolCallResult>,
   pass: (name: string, test: boolean) => void,

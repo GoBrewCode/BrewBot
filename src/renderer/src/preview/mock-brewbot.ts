@@ -1829,7 +1829,6 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
       onHighlightPlacement: () => () => undefined,
     },
     openExternal: async () => undefined,
-    getSentMessageStats: async () => ({ firstSentAt: "2026-10-01T09:00:00.000Z", sentCount: 40 }),
     connectProvider: async () => clone(agentStatus),
     connectProviderInMainlandChina: async () => clone(agentStatus),
     updateProviderCli: async () => clone(agentStatus),
@@ -3113,7 +3112,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
         const { agent } = await api.agentTemplates.install(input);
         return { id: agent.id, name: agent.name };
       },
-      manageOpenBotMcp: async () => ({
+      manageBrewBotMcp: async () => ({
         grants: [],
         agents: [],
         activity: [],

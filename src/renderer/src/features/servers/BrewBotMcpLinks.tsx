@@ -3,7 +3,7 @@ import { Alert, AlertContent, AlertDescription } from "@brewbot/ui";
 import { type ServerLinkNode, type ServerLinkState, ServerLinks } from "@brewbot/ui/features/servers/ServerLinks";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createStore, onSettled, Show, untrack } from "solid-js";
-import type { OpenBotMcpCalls } from "./BrewBotMcpPanel";
+import type { BrewBotMcpCalls } from "./BrewBotMcpPanel";
 
 export type LinkServer = Pick<ServerSummary, "id" | "name" | "logoUrl" | "appearance" | "state" | "kind" | "role">;
 
@@ -17,12 +17,12 @@ function managedServer(server: LinkServer) {
   return server.kind === "local" || canAdministerServer(server.role);
 }
 
-export function OpenBotMcpLinks(props: {
+export function BrewBotMcpLinks(props: {
   serverId: string;
   hostId: string;
   links: string[];
   servers: readonly LinkServer[];
-  calls: OpenBotMcpCalls;
+  calls: BrewBotMcpCalls;
 }) {
   const { t } = useText();
   const [view, setView] = createStore<{
@@ -51,7 +51,7 @@ export function OpenBotMcpLinks(props: {
   };
 
   const read = (serverId: string) =>
-    props.calls.manageOpenBotMcp({ action: "list" }, serverId).then(
+    props.calls.manageBrewBotMcp({ action: "list" }, serverId).then(
       (state): HostLinks | "none" =>
         state.hostId ? { hostId: state.hostId, links: (state.links ?? []).map((link) => link.hostId) } : "none",
       (): "none" => "none",
@@ -124,7 +124,7 @@ export function OpenBotMcpLinks(props: {
       const input = on
         ? ({ action: "link", peerHostId: peerHost, peerName: peer.name } as const)
         : ({ action: "unlink", peerHostId: peerHost } as const);
-      await props.calls.manageOpenBotMcp(input, side.id).catch(() => failed.push(side.name));
+      await props.calls.manageBrewBotMcp(input, side.id).catch(() => failed.push(side.name));
     }
     await refresh([a, b].filter((server) => server.id !== props.serverId));
     if (first === props.serverId || second === props.serverId) {

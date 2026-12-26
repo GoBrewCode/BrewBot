@@ -570,7 +570,7 @@ whichever comes first. For a short plan, the minimum wait is ten minutes or half
 left when the person sent the message, whichever is shorter. The host waits for active
 and queued chats with the same agent and for review of later messages. It stops at the deadline.
 An early deadline can use the last alert hour of the previous day. The usual workflow
-notification rules apply. See [Privacy](../../PRIVACY.md#data-stored-on-the-openbot-computer)
+notification rules apply. See [Privacy](../../PRIVACY.md#data-stored-on-the-brewbot-computer)
 for data sent to providers and retention periods.
 
 ### Primary agent
@@ -1843,7 +1843,7 @@ for a sub-agent result. The later answer stays in the chat. A turn whose results
 (`restartedResult`, #12039) ends quietly too (#14330) when each result was `running` in a provider turn
 before the restart (`restartedTurnId`): the requester can have taken them in that turn, and the turn note tells it
 to check its earlier work. A result that was only `starting`, also a steer that the provider did not confirm, keeps the retry and
-the error. An BrewBot note for a failed request does
+the error. A BrewBot note for a failed request does
 not count as an earlier answer, so the first real result after it still fails as above. The error waits for the end
 of the turn, also with no backup model. A backup model then runs the turn again, as for a provider
 error. With no backup, a turn that only teammate results started runs once more on the same model.
@@ -2227,7 +2227,7 @@ stop, clears the list. When the thread closes with a steer that is still unread,
 the message back in the queue: through `unreadSteers` of `turn/completed` when the closing turn holds the
 steer, so the failed turn does not mark it failed, otherwise through `openbot/unread-steers`.
 `scripts/claude-steer-idle-release-e2e.ts` checks both paths. When the turn ends as interrupted before a reply (a
-stop, or an exit of the provider process), the sender gets an BrewBot note (`MailboxStore.answerFailedRequest`), and does not wait for a result that
+stop, or an exit of the provider process), the sender gets a BrewBot note (`MailboxStore.answerFailedRequest`), and does not wait for a result that
 never comes. Routine runs, channel work and messages from Slack, Telegram or
 WhatsApp do not steer automatically: each starts a turn of its own. A question back (a reply that
 expects a reply) asks for no `send_message` reply, so it stays queued and its own turn's answer goes

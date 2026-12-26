@@ -1,1 +1,1 @@
-export { ServerOpenBotMcpAgentsScreen as default } from "@/features/servers/screens/server-brewbot-mcp-new-screens";
+export { ServerBrewBotMcpAgentsScreen as default } from "@/features/servers/screens/server-brewbot-mcp-new-screens";

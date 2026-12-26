@@ -869,7 +869,7 @@ export const messages = defineMessages("server", {
   "server.update.path.container":
     "On the Docker host, pull the new BrewBot image and create the container again with the same data volumes. Wait for active work to finish first. Keep the existing volumes to preserve your data.",
   "server.update.path.manual":
-    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/openbot-hub/openbot/releases. Keep the existing BrewBot data.",
+    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/GoBrewCode/BrewBot/releases. Keep the existing BrewBot data.",
   "server.update.path.unavailable":
     "This is a development build. Use an installed BrewBot release to check for updates.",
   "server.update.check": "Check for updates",

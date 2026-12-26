@@ -62,7 +62,7 @@ function consent(response: ServerResponse, grant: McpTaskGrant, redirect: string
   return true;
 }
 
-export class OpenBotMcpRemote {
+export class BrewBotMcpRemote {
   readonly origin: string;
   readonly challenge: string;
   readonly #issue: Issue;
@@ -74,7 +74,7 @@ export class OpenBotMcpRemote {
       createBrewBotLogger("openbot-mcp").warn("The BrewBot MCP HTTPS origin is invalid. Remote access stays off.");
       return undefined;
     }
-    return new OpenBotMcpRemote(origin, issue);
+    return new BrewBotMcpRemote(origin, issue);
   }
 
   private constructor(origin: string, issue: Issue) {
@@ -115,8 +115,8 @@ export class OpenBotMcpRemote {
     return secret;
   }
 
-  readonly handle = Effect.fn("OpenBotMcpRemote.handle")(function* (
-    this: OpenBotMcpRemote,
+  readonly handle = Effect.fn("BrewBotMcpRemote.handle")(function* (
+    this: BrewBotMcpRemote,
     request: IncomingMessage,
     response: ServerResponse,
   ) {
@@ -241,7 +241,7 @@ export class OpenBotMcpRemote {
   }).bind(this);
 }
 
-export const redeemOpenBotMcpInvite = Effect.fn("redeemOpenBotMcpInvite")(function* (
+export const redeemBrewBotMcpInvite = Effect.fn("redeemBrewBotMcpInvite")(function* (
   link: string,
   name: string,
 ): Effect.fn.Return<SaveMcpServerInput, McpOperationError> {

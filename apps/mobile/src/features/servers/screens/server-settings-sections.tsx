@@ -129,7 +129,7 @@ interface LinkRowProps {
 
 export function ServerPeopleSection({ server }: { server: MobileServer }) {
   const { t } = useText();
-  const incoming = useServerRowShown(server.id, "canManageOpenBotMcp");
+  const incoming = useServerRowShown(server.id, "canManageBrewBotMcp");
   const memberCount = useMobileWorkspaceSelector((workspace) => workspace.memberCountByServer[server.id]);
   return (
     <SettingsSection title={t("mobile.server.settings.peopleSection")}>

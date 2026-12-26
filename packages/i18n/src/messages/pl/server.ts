@@ -777,7 +777,7 @@ export const messages = {
   "server.update.path.container":
     "Na hoście Docker pobierz nowy obraz BrewBot i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
   "server.update.path.manual":
-    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/openbot-hub/openbot/releases. Zachowaj istniejące dane BrewBot.",
+    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/GoBrewCode/BrewBot/releases. Zachowaj istniejące dane BrewBot.",
   "server.update.path.unavailable":
     "To jest kompilacja deweloperska. Użyj zainstalowanego wydania BrewBot, aby sprawdzać aktualizacje.",
   "server.update.check": "Sprawdź aktualizacje",

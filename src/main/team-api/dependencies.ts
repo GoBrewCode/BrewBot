@@ -259,7 +259,7 @@ export type TeamApiAgents = TeamApiAgentMethods & {
   off: (event: "event", listener: (event: AgentEvent, memberId?: string) => void) => void;
 };
 
-export interface TeamApiOpenBotMcp {
+export interface TeamApiBrewBotMcp {
   manage(input: McpManagementInput): Effect.Effect<McpManagementState, unknown>;
 }
 
@@ -825,7 +825,7 @@ export interface TeamApiOptions {
   onClientMessage?: ((client: TeamClientUseKind) => void) | undefined;
   events?: HostEventsApi | undefined;
   channels?: ChannelService | undefined;
-  openbotMcp?: TeamApiOpenBotMcp | undefined;
+  brewbotMcp?: TeamApiBrewBotMcp | undefined;
   mcpServers?: TeamApiMcpServers | undefined;
   mcpServerOwners?: TeamApiMcpServerOwners | undefined;
   mcpAccess?: TeamApiMcpAccess | undefined;

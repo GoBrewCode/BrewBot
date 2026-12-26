@@ -38,11 +38,11 @@ export function installRemoteSyncProfileSink(sink: RemoteSyncProfileSink | null)
 }
 
 declare global {
-  var __openbotSyncProfile: RemoteSyncProfileSink | undefined;
+  var __brewbotSyncProfile: RemoteSyncProfileSink | undefined;
 }
 
 function activeSink(): RemoteSyncProfileSink | null {
-  return installed ?? clientRuntime.__openbotSyncProfile ?? null;
+  return installed ?? clientRuntime.__brewbotSyncProfile ?? null;
 }
 
 function now(): number {

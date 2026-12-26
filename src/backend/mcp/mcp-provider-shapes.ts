@@ -131,7 +131,7 @@ export function computerUseParam(params: unknown): boolean {
 }
 
 export function mcpAgentParam(params: unknown): string | null {
-  return isDynamicRecord(params) && typeof params.openbotAgentId === "string" ? params.openbotAgentId : null;
+  return isDynamicRecord(params) && typeof params.brewbotAgentId === "string" ? params.brewbotAgentId : null;
 }
 
 export const usableMcpServers = Effect.fnUntraced(function* (

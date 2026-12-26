@@ -55,7 +55,7 @@ async function build(): Promise<void> {
   const temp = await mkdtemp(join(tmpdir(), "openbot-host-build-"));
   const payload = join(temp, "payload");
   const installerScripts = join(temp, "scripts");
-  const destination = resolve(`dist/OpenBot-Host-${version}-arm64.pkg`);
+  const destination = resolve(`dist/BrewBot-Host-${version}-arm64.pkg`);
   try {
     await mkdir(join(payload, HOST_MANAGER_DIRECTORY), { recursive: true });
     for (const name of ["host-manager", "openbot-host"]) {

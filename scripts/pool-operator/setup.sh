@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 022
 
-readonly REPOSITORY=https://github.com/openbot-hub/openbot.git
+readonly REPOSITORY=https://github.com/GoBrewCode/BrewBot.git
 readonly NODE_VERSION=24.24.0
 readonly NODE_SHA256=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 readonly BUN_VERSION=1.4.2

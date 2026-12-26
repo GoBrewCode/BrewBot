@@ -474,7 +474,7 @@ secret is only in Signal. So the code exchange and the refresh go to Signal
 (`POST /v1/google/oauth/token`, with the host's remote ticket), which adds the secret and returns
 Google's answer. The tokens stay on the host, and the MCP traffic goes to Google directly. Before
 the Google page opens, the host must have a registered host identity. A desktop that is signed in to
-an BrewBot account but was never published gets one then, through `host.register()`, as for
+a BrewBot account but was never published gets one then, through `host.register()`, as for
 webhooks. A host with no BrewBot account gets the "sign in to your BrewBot account" text and no
 Google page; it can still save its own sign-in app. To add a
 Google server, add its URL and scopes to `GOOGLE_MCP_SCOPES` and its scopes to the OAuth consent
@@ -840,7 +840,7 @@ Each allowed contact and group has a mode: “Can give work” (`reply`, the def
 (`read`), in the `mode` column of `projection_messaging_allowed_senders` (migration 69). A message
 from a read-only chat gets the `save` sender decision (`whatsapp-senders.ts`): BrewBot saves it, with
 its author and files, for `messaging_history`, and starts no turn, also for a mention or a reply to
-an BrewBot post. `WhatsAppSession` refuses each send to a read-only chat (`place_read_only`) right
+a BrewBot post. `WhatsAppSession` refuses each send to a read-only chat (`place_read_only`) right
 before the socket sends it, so a reply, a reaction, a “Working on it…” line, a deletion, a
 `messaging_post` and a send that waited in the chat queue when the mode changed all stay out of the
 chat. `messaging_list_places` marks the place with `readOnly`, and `messaging_post` tells the agent
@@ -855,7 +855,7 @@ mode only while the host has the capability. Only protocol 10 peers get it.
 An allowed group can also be set to “Every message”, in the `every_message` column of
 `projection_messaging_allowed_senders` (migration 76). Read only wins: setting a group read only
 clears `every_message`, and setting a group to every message sets its mode to `reply`. Each message of
-such a group starts the orchestrator, also without a mention or a reply to an BrewBot post
+such a group starts the orchestrator, also without a mention or a reply to a BrewBot post
 (`answersEveryMessage` in `whatsapp-senders.ts`, `whatsapp-events.ts`). A message that quotes an
 BrewBot post continues that thread; all other messages of the group share one conversation, as a
 direct chat does. The owner's own messages in the group still get the `save` decision, because on a

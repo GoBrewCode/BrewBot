@@ -14,9 +14,9 @@ const HELD_TEXT_FUNCTION = `(element) => {
 }`;
 
 const WATCH_EDITS_SCRIPT = `(() => {
-  if (globalThis.openbotUserEdits) return;
+  if (globalThis.brewbotUserEdits) return;
   const edited = new Set();
-  globalThis.openbotUserEdits = edited;
+  globalThis.brewbotUserEdits = edited;
   addEventListener("input", (event) => {
     if (event.isTrusted) edited.add(event.composedPath()[0]);
   }, true);
@@ -31,7 +31,7 @@ const WATCH_EDITS_SCRIPT = `(() => {
 
 const EDITED_TEXT_SCRIPT = `(() => {
   const heldText = ${HELD_TEXT_FUNCTION};
-  const edited = globalThis.openbotUserEdits;
+  const edited = globalThis.brewbotUserEdits;
   if (!edited) return false;
   for (const element of edited) {
     if (!element.isConnected) {

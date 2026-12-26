@@ -23,9 +23,9 @@ import { listSiblingBrewBotInstances } from "../updates/update-sibling-instances
 const logger = createBrewBotLogger("update");
 const STALLED_INSTALL_DIALOG_MS = 10 * 60_000;
 const GUIDE_URL =
-  "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
+  "https://github.com/GoBrewCode/BrewBot/blob/main/docs/TROUBLESHOOTING.md#brewbot-says-a-newer-version-saved-your-data";
 const BLOCKED_WINDOW_GUIDE_URL =
-  "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#security-software-stops-openbot-on-windows";
+  "https://github.com/GoBrewCode/BrewBot/blob/main/docs/TROUBLESHOOTING.md#security-software-stops-brewbot-on-windows";
 
 interface NewerDatabaseRecoveryOptions {
   window: BrowserWindow | null;

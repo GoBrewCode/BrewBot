@@ -3,7 +3,7 @@ import { type Href, router, unstable_enablePerformanceIntegration, unstable_Perf
 import { Platform } from "react-native";
 import type { MobileWorkspaceContextValue } from "@/features/workspace/model/workspace-types";
 
-const PROBE_GLOBAL = "__openbotScreenOpen";
+const PROBE_GLOBAL = "__brewbotScreenOpen";
 const PAGE_FOCUSED = "expo-router:page-focused";
 const PAINT_FRAMES = 2;
 const SETTLE_FRAMES = 30;

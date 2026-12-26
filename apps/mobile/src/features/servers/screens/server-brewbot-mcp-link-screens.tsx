@@ -23,7 +23,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import { CircleCheck, CircleX, Clock } from "@/shared/ui/icons";
 
-export function ServerOpenBotMcpLinkScreen() {
+export function ServerBrewBotMcpLinkScreen() {
   const { t } = useText();
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMcpAccessGate(serverId);
@@ -66,7 +66,7 @@ function phaseOf(result: { self: LinkSideResult; peer: LinkSideResult }) {
   return "linked";
 }
 
-export function ServerOpenBotMcpLinkConfirmScreen() {
+export function ServerBrewBotMcpLinkConfirmScreen() {
   const { t } = useText();
   const { serverId, peerId } = useLocalSearchParams<{ serverId: string; peerId: string }>();
   const available = useMcpAccessGate(serverId);

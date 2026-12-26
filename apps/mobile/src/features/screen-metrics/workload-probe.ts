@@ -2,7 +2,7 @@ import type { ClientAgentSummary } from "@brewbot/contracts/ipc";
 import type { RemoteTeamEvent } from "@brewbot/team-client/remote-peer";
 import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 
-const PROBE_GLOBAL = "__openbotWorkload";
+const PROBE_GLOBAL = "__brewbotWorkload";
 const CONTROL_URL = process.env.EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL ?? "";
 const CONTROL_AT_BOOT = process.env.EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL_AT_BOOT === "1";
 const CONTROL_RETRY_MS = 1_000;

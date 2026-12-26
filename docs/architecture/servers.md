@@ -586,7 +586,7 @@ handle. A client sends v1 to an older host, and refuses a file over 100 MB there
 
 ### Instance transfer with a joined server
 
-`instance-transfer-v1` moves a server's agents and server settings to or from an BrewBot transfer file
+`instance-transfer-v1` moves a server's agents and server settings to or from a BrewBot transfer file
 (see [Instance transfer](agents.md#instance-transfer)). Only an owner or admin can use it: the file holds
 every agent's memories and files, and an import adds server settings. It is protocol 7 only. Every file
 that crosses the connection is at most 100 MB, the size of one WebRTC file transfer; a computer's own
@@ -2797,7 +2797,7 @@ the time until the workspace can be used, and the host requests that block that 
   `TeamWebRtcClientTransport` and of the HTTPS arm `requestJson` (desktop main): route template,
   method, transport, times, bytes and the requests in flight. The dev test client uses the HTTPS arm
   when its account has no WebRTC membership of the host, so the report names the transport. It records only when a sink is installed. The web harness installs
-  `globalThis.__openbotSyncProfile` before the page loads. Desktop main installs a file sink only in an
+  `globalThis.__brewbotSyncProfile` before the page loads. Desktop main installs a file sink only in an
   unpackaged build with `BREWBOT_DEV_SYNC_PROFILE=1`; it writes `dev-sync-profile.ndjson` in the profile
   root, which no export reads. A route keeps its words and `v<n>` segments; every other segment becomes
   `:id`, and query values are dropped. Records never go to the trace file, the logs or analytics.

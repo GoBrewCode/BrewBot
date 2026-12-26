@@ -1303,7 +1303,7 @@ function pageSnapshot(input: { text: number; elements: number; interactive: stri
     return text.length > max ? `${text.slice(0, max - 1)}…` : text;
   };
   const refs = new Map<string, WeakRef<Element>>();
-  globalThis.openbotRefs = refs;
+  globalThis.brewbotRefs = refs;
   const lines: string[] = [];
   let count = 0;
   for (const element of document.querySelectorAll(input.interactive)) {
@@ -1386,30 +1386,30 @@ function pageOverlay(input: {
     host?.remove();
     return { done: true };
   }
-  if (host && globalThis.openbotOverlayHost !== host) {
+  if (host && globalThis.brewbotOverlayHost !== host) {
     host.remove();
     host = null;
   }
-  const queue = globalThis.openbotControlQueue ?? [];
-  globalThis.openbotControlQueue = queue;
+  const queue = globalThis.brewbotControlQueue ?? [];
+  globalThis.brewbotControlQueue = queue;
   const ask = (action: "take" | "release") => {
     queue.push(action);
-    globalThis.openbotControlWake?.();
+    globalThis.brewbotControlWake?.();
   };
-  if (!globalThis.openbotControlListening) {
-    globalThis.openbotControlListening = true;
+  if (!globalThis.brewbotControlListening) {
+    globalThis.brewbotControlListening = true;
     window.addEventListener(
       "pointerdown",
       (event) => {
-        const current = globalThis.openbotOverlayHost;
+        const current = globalThis.brewbotOverlayHost;
         if (!event.isTrusted || !current?.isConnected || current.dataset.control !== "agent") return;
         if (current.style.display === "none" || event.composedPath().includes(current)) return;
         if (current.getAnimations().some((animation) => animation.id === "life" && animation.playState === "finished"))
           return;
-        const press = globalThis.openbotAgentPress;
+        const press = globalThis.brewbotAgentPress;
         const near = (a: number, b: number) => Math.abs(a - b) <= PRESS_SLOP_PX;
         if (press && Date.now() < press.until && near(event.clientX, press.x) && near(event.clientY, press.y)) {
-          globalThis.openbotAgentPress = undefined;
+          globalThis.brewbotAgentPress = undefined;
           return;
         }
         ask("take");
@@ -1420,7 +1420,7 @@ function pageOverlay(input: {
   if (!host) {
     const created = document.createElement(TAG);
     host = created;
-    globalThis.openbotOverlayHost = created;
+    globalThis.brewbotOverlayHost = created;
     Object.assign(created.style, { position: "fixed", inset: "0", zIndex: "2147483647", pointerEvents: "none" });
     const root = created.attachShadow({ mode: "open" });
     const glow = document.createElement("div");
@@ -1595,7 +1595,7 @@ function pageOverlay(input: {
     return { done: true };
   }
   if (input.step === "show") return { done: true };
-  if (input.step === "click") globalThis.openbotAgentPress = { x: input.x, y: input.y, until: Date.now() + PRESS_MS };
+  if (input.step === "click") globalThis.brewbotAgentPress = { x: input.x, y: input.y, until: Date.now() + PRESS_MS };
   const to = `translate(${input.x - 3}px, ${input.y - 2}px)`;
   const from =
     cursor.style.display === "none"
@@ -1642,13 +1642,13 @@ function pageOverlay(input: {
 }
 
 function pageControlNext(_input: null) {
-  const queue = globalThis.openbotControlQueue ?? [];
-  globalThis.openbotControlQueue = queue;
+  const queue = globalThis.brewbotControlQueue ?? [];
+  globalThis.brewbotControlQueue = queue;
   const next = () => ({ action: queue.shift() ?? "" });
   if (queue.length) return Promise.resolve(next());
   return new Promise<{ action: string }>((resolve) => {
-    globalThis.openbotControlWake = () => {
-      globalThis.openbotControlWake = undefined;
+    globalThis.brewbotControlWake = () => {
+      globalThis.brewbotControlWake = undefined;
       resolve(next());
     };
   });
@@ -1691,7 +1691,7 @@ function pageLocate(input: { target: ClientBrowserTarget; focus: boolean; intera
       .trim();
   let element: Element | null = null;
   if ("ref" in target) {
-    const found = globalThis.openbotRefs?.get(target.ref)?.deref();
+    const found = globalThis.brewbotRefs?.get(target.ref)?.deref();
     element = found?.isConnected ? found : null;
   } else if ("css" in target) {
     try {

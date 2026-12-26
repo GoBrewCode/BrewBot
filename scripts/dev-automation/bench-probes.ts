@@ -8,8 +8,8 @@ import type { InspectorClient } from "./inspector-client";
 
 export const PROBES_ENVIRONMENT = { BREWBOT_PERF_PROBES: "1" } as const;
 
-const MAIN_API = "globalThis.__openbotPerfProbes";
-const RENDERER_API = "window.__openbotPerfProbes";
+const MAIN_API = "globalThis.__brewbotPerfProbes";
+const RENDERER_API = "window.__brewbotPerfProbes";
 const RENDERER_READY_MS = 15_000;
 const PER_THOUSAND = 1_000;
 

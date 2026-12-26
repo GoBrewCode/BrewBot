@@ -27,7 +27,7 @@ export function toolGuidance(
   options: ToolGuidanceOptions = { passwordVault: true },
 ): string[] {
   if (namespace === BREWBOT_BROWSER_NAMESPACE) return browserGuidance(tool, options);
-  const guidance = openbotGuidance(namespace, tool);
+  const guidance = brewbotGuidance(namespace, tool);
   return guidance ? [guidance] : [];
 }
 
@@ -79,7 +79,7 @@ function browserGuidance(tool: string, options: ToolGuidanceOptions): string[] {
   ];
 }
 
-function openbotGuidance(namespace: string, tool: string): string {
+function brewbotGuidance(namespace: string, tool: string): string {
   if (namespace !== "openbot") return "";
   switch (tool) {
     case "list_tables":

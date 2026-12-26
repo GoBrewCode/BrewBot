@@ -249,23 +249,23 @@ const MAX_FOCUSED_FRAME_DEPTH = 8;
 const CLICK_PRESS_ATTEMPTS = 3;
 
 const COUNT_TYPED_KEYS = `
-  globalThis.openbotTypedKeys?.view.removeEventListener('keydown', globalThis.openbotTypedKeys.listener, true);
+  globalThis.brewbotTypedKeys?.view.removeEventListener('keydown', globalThis.brewbotTypedKeys.listener, true);
   const typedKeys = {
     view: this.ownerDocument.defaultView, count: 0, text: 'value' in this ? String(this.value) : this.textContent,
     listener: () => { typedKeys.count += 1; },
   };
   typedKeys.view.addEventListener('keydown', typedKeys.listener, true);
-  globalThis.openbotTypedKeys = typedKeys;`;
+  globalThis.brewbotTypedKeys = typedKeys;`;
 const TYPED_KEY_ARRIVED_FUNCTION = `function(expected) {
-  const typedKeys = globalThis.openbotTypedKeys;
+  const typedKeys = globalThis.brewbotTypedKeys;
   if (!typedKeys) return true;
   typedKeys.view.removeEventListener('keydown', typedKeys.listener, true);
-  globalThis.openbotTypedKeys = undefined;
+  globalThis.brewbotTypedKeys = undefined;
   const text = 'value' in this ? String(this.value) : this.textContent;
   return typedKeys.count >= expected || text !== typedKeys.text;
 }`;
 const SAVE_TYPED_TEXT_FUNCTION = `function() {
-  if (globalThis.openbotTypedKeys) globalThis.openbotTypedKeys.text = 'value' in this ? String(this.value) : this.textContent;
+  if (globalThis.brewbotTypedKeys) globalThis.brewbotTypedKeys.text = 'value' in this ? String(this.value) : this.textContent;
 }`;
 const PASTE_APPLY_WAIT_MS = 1000;
 const PASTE_HANDLER_WAIT_MS = 50;

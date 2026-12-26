@@ -7987,10 +7987,6 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#reader.searchFiles(query, cursor, limit, excludedAgentIds);
   }
 
-  readSentMessageStats(): SentMessageStats {
-    return this.#store.database.readSentMessageStats();
-  }
-
   listConversationReads(
     memberId: string,
     options?: ConversationMarkerExclusions,

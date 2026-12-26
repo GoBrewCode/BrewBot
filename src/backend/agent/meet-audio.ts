@@ -278,7 +278,7 @@ export function installMeetListener(
     return { pcm, speaker, gap: segment.gap === true };
   }
 
-  Object.defineProperty(window, "openbotListener", {
+  Object.defineProperty(window, "brewbotListener", {
     value: {
       resume: async () => {
         await audio.resume();

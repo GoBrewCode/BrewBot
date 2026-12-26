@@ -1,7 +1,7 @@
 import { BREWBOT_LINKS } from "../../lib/landing-links";
 import { BENCHMARK_SOURCES, type RoundupComparison } from "./comparison";
 
-const OPENBOT = "https://github.com/openbot-hub/openbot";
+const OPENBOT = "https://github.com/GoBrewCode/BrewBot";
 
 export const BEST_AI_AGENT_APPS: RoundupComparison = {
   kind: "roundup",

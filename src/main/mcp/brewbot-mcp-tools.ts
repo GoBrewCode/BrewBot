@@ -51,7 +51,7 @@ function askAgentDescription(agent: Pick<AgentSummary, "name" | "title" | "descr
   return about ? `${task} About this agent: ${about}` : task;
 }
 
-export interface OpenBotMcpOptions {
+export interface BrewBotMcpOptions {
   agents: Pick<
     AgentService,
     | "listAgents"
@@ -117,7 +117,7 @@ function refused(code: string): CallToolResult {
   return { isError: true, content: [{ type: "text", text: code }] };
 }
 
-export class OpenBotMcpTools {
+export class BrewBotMcpTools {
   readonly #access: McpAccess;
 
   constructor(access: McpAccess) {
@@ -230,7 +230,7 @@ export class OpenBotMcpTools {
         register,
       });
     if (!has("tasks")) return server;
-    const submit = Effect.fn("OpenBotMcp.submit")(function* (request: z.infer<typeof start> | z.infer<typeof follow>) {
+    const submit = Effect.fn("BrewBotMcp.submit")(function* (request: z.infer<typeof start> | z.infer<typeof follow>) {
       const { text, requestId } = request;
       const existing = "taskRef" in request ? owned(request.taskRef) : null;
       const target = "agentId" in request ? request.agentId : existing?.agentId;

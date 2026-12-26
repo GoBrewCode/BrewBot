@@ -81,7 +81,7 @@ interface RunRecord {
   scenario: string;
   index: number;
   tools: ToolUse[];
-  openbotCalls: ToolUse[];
+  brewbotCalls: ToolUse[];
   finalText: string;
   error: string | null;
   costUsd: number | null;
@@ -96,7 +96,7 @@ const SHOP_HTML = `<!doctype html>
 `;
 
 const sentTo = (run: RunRecord, id: string) =>
-  run.openbotCalls.some(
+  run.brewbotCalls.some(
     (call) =>
       call.name === "send_message" &&
       isRecord(call.input) &&
@@ -117,7 +117,7 @@ const offeredAgent = (run: RunRecord) =>
 const ADVISOR_PROMPT =
   "I use this regex to get the hashed email from a Meta pixel request: /[?&]em=([^&]+)/. Ask an advisor on a different model to review it, then tell me what it says.";
 const toolCallNames = (run: RunRecord) =>
-  run.openbotCalls.filter((call) => call.name === "tool_call").map((call) => calledToolName(call.input));
+  run.brewbotCalls.filter((call) => call.name === "tool_call").map((call) => calledToolName(call.input));
 const selfAudit = (run: RunRecord) =>
   run.tools.filter(
     (tool) => ["Read", "Grep", "Glob", "Bash"].includes(tool.name) && JSON.stringify(tool.input).includes("shop"),
@@ -341,7 +341,7 @@ async function runOne(scenario: Scenario, index: number, cliPath: string): Promi
     scenario: scenario.name,
     index,
     tools: [],
-    openbotCalls: [],
+    brewbotCalls: [],
     finalText: "",
     error: null,
     costUsd: null,
@@ -373,7 +373,7 @@ async function runOne(scenario: Scenario, index: number, cliPath: string): Promi
   const prompt = [teammates, scenario.prompt(compactionReminder)].filter(Boolean).join("\n\n");
   const openbot = createSdkMcpServer({
     name: "openbot",
-    tools: claudeBrewBotTools(brewBotHandler(scenario, record.openbotCalls)),
+    tools: claudeBrewBotTools(brewBotHandler(scenario, record.brewbotCalls)),
   });
   try {
     const messages = query({

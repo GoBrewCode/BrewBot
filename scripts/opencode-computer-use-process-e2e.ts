@@ -279,7 +279,7 @@ try {
         {
           cwd: workspace,
           model: `${ENDPOINT}/${MODEL}`,
-          openbotAgentId: "agent-1",
+          brewbotAgentId: "agent-1",
           computerUse: computer,
           ...(threadId ? { threadId } : {}),
         },

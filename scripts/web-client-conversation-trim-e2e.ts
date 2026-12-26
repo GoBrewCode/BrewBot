@@ -22,18 +22,18 @@ function check(name: string, passed: boolean, detail?: unknown) {
 const report: { passed: boolean; checks: typeof checks; error?: string } = { passed: false, checks };
 
 async function idle(page: Page): Promise<void> {
-  await page.evaluate("globalThis.openbotWebBench.idle()");
+  await page.evaluate("globalThis.brewbotWebBench.idle()");
 }
 
 async function olderReads(page: Page): Promise<number> {
-  const calls = await page.evaluate("({ ...globalThis.openbotWebBench.calls })");
+  const calls = await page.evaluate("({ ...globalThis.brewbotWebBench.calls })");
   assert.ok(isDynamicRecord(calls), "The bench call counts are not an object.");
   const value = calls.conversationOlder;
   return isNumber(value) ? value : 0;
 }
 
 async function agentName(page: Page, key: "open" | "other"): Promise<string> {
-  const name = await page.evaluate(`globalThis.openbotWebBench.agentNames.${key}`);
+  const name = await page.evaluate(`globalThis.brewbotWebBench.agentNames.${key}`);
   assert.ok(isString(name) && name.length > 0, `The bench has no ${key} agent name.`);
   return name;
 }
@@ -92,7 +92,7 @@ async function searchWhileReceiving(page: Page) {
   const search = page.getByRole("search", { name: "Search conversation" });
   const field = search.getByRole("searchbox");
   await field.fill("Question 12:");
-  await page.evaluate('globalThis.openbotWebBench.stream(16, "Reply during search")');
+  await page.evaluate('globalThis.brewbotWebBench.stream(16, "Reply during search")');
   await search.getByText("1/1", { exact: true }).waitFor();
   await page.getByText("Question 12:").first().waitFor();
   check("an incoming reply keeps the search for an older message", (await field.inputValue()) === "Question 12:");
@@ -120,8 +120,8 @@ const browser = await chromium.launch(
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(`${storybook}/iframe.html?id=${STORY}&viewMode=story`);
-  await page.waitForFunction("globalThis.openbotWebBench !== undefined", undefined, { timeout: 300_000 });
-  await page.evaluate("globalThis.openbotWebBench.ready");
+  await page.waitForFunction("globalThis.brewbotWebBench !== undefined", undefined, { timeout: 300_000 });
+  await page.evaluate("globalThis.brewbotWebBench.ready");
   await page.getByText("Question 158:").first().waitFor({ timeout: 120_000 });
   await idle(page);
   const open = await agentName(page, "open");
@@ -137,7 +137,7 @@ try {
   await page.getByText("Question 158:").first().waitFor({ timeout: 60_000 });
   await idle(page);
 
-  await page.evaluate("globalThis.openbotWebBench.resetCalls()");
+  await page.evaluate("globalThis.brewbotWebBench.resetCalls()");
   const second = await scrollToTop(page, ["Question 100:"]);
   const secondOlderReads = await olderReads(page);
   mkdirSync(OUT, { recursive: true });
@@ -150,7 +150,7 @@ try {
 
   await openAgent(page, other);
   await openAgent(page, open);
-  await page.evaluate('globalThis.openbotWebBench.append(60, "Later")');
+  await page.evaluate('globalThis.brewbotWebBench.append(60, "Later")');
   await openAgent(page, other);
   await page.getByText("Later 59:").first().waitFor({ timeout: 60_000 });
   await idle(page);

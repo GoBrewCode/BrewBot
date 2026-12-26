@@ -1098,7 +1098,7 @@ the token and does the platform work for the hosts:
   Another account gets `discord_guild_taken`.
 - **Events.** Signal keeps one Gateway connection (`@discordjs/ws`) with the guilds, guild messages
   and direct messages intents, and no privileged intent. It passes on only a guild message that
-  mentions the bot or the bot's own role, and a press of an BrewBot button, which it acknowledges to
+  mentions the bot or the bot's own role, and a press of a BrewBot button, which it acknowledges to
   Discord at once. Discord makes that role, with the bot's name, when the bot joins a guild, and its
   autocomplete can choose it instead of the bot. Signal finds the role by its `tags.bot_id` in the
   guild and role events, and keeps only its ID in memory. It normalizes each message into
@@ -1130,7 +1130,7 @@ the token and does the platform work for the hosts:
   so it pings each user that it mentions, never a role or `@everyone`. Other posts and edits ping
   nobody. Attachments are signed CDN addresses, which the host downloads directly.
 - **Conversations.** A conversation is a reply chain, keyed by its first message. Every BrewBot post
-  replies to that message, so a reply to an BrewBot post names the conversation through the replied
+  replies to that message, so a reply to a BrewBot post names the conversation through the replied
   post's own reference. A direct message has no guild, so Signal answers it once with a fixed line.
 
 **WhatsApp agent.** The default WhatsApp connection (platform `whatsapp-agent`) uses the WhatsApp

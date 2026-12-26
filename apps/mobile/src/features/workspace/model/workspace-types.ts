@@ -700,8 +700,8 @@ export interface MobileWorkspaceContextValue {
   deleteHostedSite: (siteId: string, serverId: string) => Promise<void>;
   canManageProviders: (serverId: string) => boolean;
   providerAdmin: (serverId: string) => ProviderAdmin;
-  canManageOpenBotMcp: (serverId: string) => boolean;
-  manageOpenBotMcp: (input: McpManagementInput, serverId: string) => Promise<McpManagementState>;
+  canManageBrewBotMcp: (serverId: string) => boolean;
+  manageBrewBotMcp: (input: McpManagementInput, serverId: string) => Promise<McpManagementState>;
   canManageMcpServers: (serverId: string) => boolean;
   listMcpServers: (serverId: string) => Promise<McpServerConfig[]>;
   saveMcpServer: (config: McpServerConfig, serverId: string) => Promise<McpServerConfig[]>;
@@ -1204,7 +1204,7 @@ type ServerCheckKey =
   | "canDeleteHostedSites"
   | "canManageEmail"
   | "canManageProviders"
-  | "canManageOpenBotMcp"
+  | "canManageBrewBotMcp"
   | "canManageMcpServers"
   | "canRelayMcpSignIn"
   | "canReturnMcpSignInToApp"

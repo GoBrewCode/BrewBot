@@ -211,13 +211,13 @@ const waitForPage = Effect.fn("Meet.waitForPage")(function* (page: WebContents, 
 });
 
 function showThinking(page: WebContents, path: string, active: boolean) {
-  return evaluate(page, path, `openbotListener.thinking(${active})`).pipe(Effect.ignore);
+  return evaluate(page, path, `brewbotListener.thinking(${active})`).pipe(Effect.ignore);
 }
 
 const inCall = "!!document.querySelector('[aria-label=\"Leave call\"]')";
 const waitingForHost =
   "/wait until.{0,30}host|asking to join|let you in|waiting for (?:the |a )?host|request to join has been sent/is.test(document.body.innerText)";
-const connected = `${inCall} && !(${waitingForHost}) && openbotListener.connected()`;
+const connected = `${inCall} && !(${waitingForHost}) && brewbotListener.connected()`;
 const Room = Schema.Struct({
   present: Schema.Boolean,
   people: Schema.NullOr(Schema.Number),
@@ -271,7 +271,7 @@ const askToJoin = Effect.fn("Meet.askToJoin")(function* (page: WebContents, path
 
 function pendingInput(speaker: string) {
   const name = JSON.stringify(speaker);
-  return `(openbotListener.pendingSpeech(${name}) || openbotListener.pendingChat(${name}))`;
+  return `(brewbotListener.pendingSpeech(${name}) || brewbotListener.pendingChat(${name}))`;
 }
 
 const postReply = Effect.fn("Meet.postReply")(function* (
@@ -281,14 +281,14 @@ const postReply = Effect.fn("Meet.postReply")(function* (
   requester?: string,
 ) {
   const field = `document.querySelector('textarea[aria-label="Send a message"]:not([disabled]),[contenteditable="true"][role="textbox"][aria-label="Send a message"]')`;
-  const canSend = `${inCall} && openbotListener.participantCount() !== 1`;
+  const canSend = `${inCall} && brewbotListener.participantCount() !== 1`;
   const pending = requester ? pendingInput(requester) : "false";
   const ready = yield* evaluate(
     page,
     path,
     `(()=>{
     if(!(${canSend})) return false;
-    if(!${field}?.clientHeight) openbotListener.openChat();
+    if(!${field}?.clientHeight) brewbotListener.openChat();
     return true;
   })()`,
   );
@@ -677,7 +677,7 @@ export class AgentMeet {
           yield* waitForLoading(page, pageLoadMs, () => true).pipe(Effect.ignore);
           step = "form";
           yield* Effect.gen(function* () {
-            yield* evaluate(page, path, "openbotListener.resume()");
+            yield* evaluate(page, path, "brewbotListener.resume()");
             yield* waitForPage(page, path, guestForm);
           }).pipe(Effect.timeoutOrElse({ duration: joinStepMs, orElse: () => Effect.fail(new MeetFormTimeout()) }));
           step = "ask";
@@ -693,10 +693,10 @@ export class AgentMeet {
           yield* waitForPage(page, path, connected).pipe(
             Effect.timeoutOrElse({ duration: 180000, orElse: () => Effect.fail(new MeetAdmitTimeout()) }),
           );
-          if ((yield* evaluate(page, path, "openbotListener.silent()")) !== true)
+          if ((yield* evaluate(page, path, "brewbotListener.silent()")) !== true)
             return yield* browserFailure("Unexpected audio sender");
           step = "call";
-          yield* evaluate(page, path, `openbotListener.start(${JSON.stringify(guest)})`);
+          yield* evaluate(page, path, `brewbotListener.start(${JSON.stringify(guest)})`);
           const call = this.#active;
           if (call?.id !== id) return yield* browserFailure("Inactive meeting");
           const selected = call.modelId;
@@ -707,7 +707,7 @@ export class AgentMeet {
             );
             if (!ready) call.modelId = DEFAULT_VOICE_MODEL_ID;
           }
-          call.flushAudio = () => evaluate(page, path, "openbotListener.switchModel()");
+          call.flushAudio = () => evaluate(page, path, "brewbotListener.switchModel()");
           yield* progress(sourceText("status.agent.meetJoined"));
           yield* progress(
             selected === call.modelId
@@ -774,7 +774,7 @@ export class AgentMeet {
               if (now >= nextCheck) {
                 nextCheck = now + 500;
                 const room = yield* Schema.decodeUnknownEffect(Room)(
-                  yield* evaluate(page, path, "openbotListener.room()"),
+                  yield* evaluate(page, path, "brewbotListener.room()"),
                 );
                 if (!room.present) break;
                 if (room.people === 1) {
@@ -840,7 +840,7 @@ export class AgentMeet {
     replies: MeetChatReplies,
     reading: SpeechRead | undefined,
   ) {
-    if (!page.isDestroyed()) yield* evaluate(page, path, "openbotListener.stop()").pipe(Effect.ignore);
+    if (!page.isDestroyed()) yield* evaluate(page, path, "brewbotListener.stop()").pipe(Effect.ignore);
     yield* Effect.gen({ self: this }, function* () {
       let pending = reading;
       while (pending || !page.isDestroyed()) {
@@ -872,7 +872,7 @@ export class AgentMeet {
       yield* waitForPage(
         page,
         path,
-        `!(${inCall}) && (!openbotListener.connected() || /you left the meeting|rejoin|return to home screen/i.test(document.body.innerText))`,
+        `!(${inCall}) && (!brewbotListener.connected() || /you left the meeting|rejoin|return to home screen/i.test(document.body.innerText))`,
       );
     }).pipe(Effect.timeout(3500), Effect.ignore);
   });
@@ -894,7 +894,7 @@ export class AgentMeet {
     const call = this.#active;
     if (call?.id !== id) return null;
     const { raw, modelId } = yield* this.#audio.withPermit(
-      evaluate(page, path, "openbotListener.next()").pipe(
+      evaluate(page, path, "brewbotListener.next()").pipe(
         Effect.map((raw) => ({
           raw,
           modelId: raw === null ? call.modelId : (call.queuedModels.shift() ?? call.modelId),

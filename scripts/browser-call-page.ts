@@ -44,7 +44,7 @@ export function installOrganizer(origin: string, play: typeof playRoomAudio) {
     }
   };
   Object.assign(window, {
-    openbotCallTest: {
+    brewbotCallTest: {
       resume: () => audio.resume(),
       receivedVideo: async () => {
         for (const peer of peers) {
@@ -131,7 +131,7 @@ export async function playRoomAudio(wav: string, audio: AudioContext, target: Au
 
 export function localMeetingPage(play: typeof playRoomAudio) {
   const room = new AudioContext({ sampleRate: 48000 });
-  Object.assign(window, { openbotCallTest: { playFixture: (wav: string) => play(wav, room, room.destination) } });
+  Object.assign(window, { brewbotCallTest: { playFixture: (wav: string) => play(wav, room, room.destination) } });
   const field = document.querySelector("textarea");
   const send = document.querySelector<HTMLButtonElement>("#send");
   if (field && send) {

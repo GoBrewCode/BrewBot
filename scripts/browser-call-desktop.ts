@@ -56,7 +56,7 @@ export async function checkDesktopMeeting(options: DesktopMeeting) {
       return false;
     }, 65000);
     await waitFor(guest, 25000);
-    await waitFor(() => organizer.executeJavaScript("openbotCallTest.connected()"));
+    await waitFor(() => organizer.executeJavaScript("brewbotCallTest.connected()"));
   }
   phase("check the local dev profile and idle Chief chat");
   const initial = await app();

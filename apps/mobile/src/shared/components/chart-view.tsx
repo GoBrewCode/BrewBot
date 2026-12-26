@@ -9,7 +9,7 @@ import { CHART_VIEW_DOCUMENT } from "./chart-view-document.generated";
 const PAGE_ADDRESS = "about:blank";
 const ANDROID = Platform.OS === "android";
 const HEIGHT_MESSAGE = /^height:(\d+)$/u;
-const CLEAR_SCRIPT = "window.openbotChartView&&window.openbotChartView.clear();true;";
+const CLEAR_SCRIPT = "window.brewbotChartView&&window.brewbotChartView.clear();true;";
 const SCROLLED_CHART_TYPES: ReadonlySet<ChatChartType> = new Set(["heatmap", "gantt"]);
 
 export function chartScrolls(type: ChatChartType | null): boolean {
@@ -37,7 +37,7 @@ interface ChartViewInput {
 }
 
 function showScript(input: ChartViewInput): string {
-  return `window.openbotChartView&&window.openbotChartView.show(${JSON.stringify(input)});true;`;
+  return `window.brewbotChartView&&window.brewbotChartView.show(${JSON.stringify(input)});true;`;
 }
 
 export function ChartView({

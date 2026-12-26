@@ -159,7 +159,7 @@ function start() {
     element.srcdoc = emailHtmlDocument(content, showPictures);
   };
   const showPictures = (original: string) => render(cleanEmailHtml(original, true), true);
-  Object.assign(window, { openbotEmail: { receivePicture, showPictures } });
+  Object.assign(window, { brewbotEmail: { receivePicture, showPictures } });
   render(typeof input.source === "string" ? cleanEmailHtml(input.source, false) : input.source, false);
   document.body.append(element);
 }

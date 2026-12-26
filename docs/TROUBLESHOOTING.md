@@ -350,7 +350,7 @@ update fails, install the latest version from [openbot.run/download](https://ope
 When the latest version is the one that did not open several times in a row, BrewBot does not install
 it again. It says that the latest BrewBot did not open, and it keeps your data as it is. Install a
 version newer than the one it names when one is available on the
-[releases page](https://github.com/openbot-hub/openbot/releases), and report the problem with the
+[releases page](https://github.com/GoBrewCode/BrewBot/releases), and report the problem with the
 details below.
 
 Then remove the older copy. On Windows, look for a second BrewBot in Settings → Apps, and pin the
@@ -373,7 +373,7 @@ laptop lid, or a sleep that you select, still sleeps the computer, unless macOS 
 display (closed-display mode). On battery power, the computer sleeps as usual, unless you also turn
 on **Also on battery**.
 
-`pmset -g assertions` can show an BrewBot entry named `WebRTC has active PeerConnections`. It
+`pmset -g assertions` can show a BrewBot entry named `WebRTC has active PeerConnections`. It
 exists only while another device is connected to this computer, so the computer can sleep after that
 device disconnects. With the setting on, the entry is named `Electron`.
 
@@ -461,14 +461,14 @@ are independent and are not removed with BrewBot.
 
 ## Report a problem
 
-Use the [bug report form](https://github.com/openbot-hub/openbot/issues/new?template=bug_report.yml)
+Use the [bug report form](https://github.com/GoBrewCode/BrewBot/issues/new?template=bug_report.yml)
 for reproducible bugs. It asks for the platform, the BrewBot version (Settings → Updates on the
 desktop), the operating system and hardware, the provider and its CLI version, the steps, and the
 expected and actual results. When a provider row shows an error, select **Copy diagnostics** in its
 menu and paste the result into the form.
 
 For a problem in the iPhone or Android app, use the
-[mobile app bug report form](https://github.com/openbot-hub/openbot/issues/new?template=mobile_bug_report.yml).
+[mobile app bug report form](https://github.com/GoBrewCode/BrewBot/issues/new?template=mobile_bug_report.yml).
 It asks for the full app version line from Settings → About. Settings → Support → **Save log file**
 makes a log that you can attach. Attach it for a connection or network problem: we will most
 probably close such a report without it.

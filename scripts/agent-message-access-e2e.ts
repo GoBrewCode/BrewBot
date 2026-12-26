@@ -642,7 +642,7 @@ try {
   await checkDeletedPreviews();
   await checkPreviewOutsideSnapshot();
   await import("./brewbot-mcp-remote-e2e");
-  const { checkOpenBotMcp } = await import("./brewbot-mcp-e2e");
+  const { checkBrewBotMcp } = await import("./brewbot-mcp-e2e");
   const reviewer = await create("Reviewer");
   await runCauseEffect(
     store.updateAgent({ agentId: reviewer.id, access: "workspace", computerUse: false, taskLimit: 1 }),
@@ -660,7 +660,7 @@ try {
       ownerAgentId: reviewer.id,
     }),
   );
-  const revokedReceipt = await checkOpenBotMcp(
+  const revokedReceipt = await checkBrewBotMcp(
     join(userData, "mcp"),
     reviewer.id,
     secret.id,
