@@ -3,6 +3,18 @@
   "catalogVersion": "v1",
   "plugins": [
     {
+      "slug": "github",
+      "version": "1.0.0",
+      "featured": false,
+      "detailSha256": "18ed8570e819d4882d90f3f0e8813dbeb6da9f05798e3ff263fd06b793f797cc"
+    },
+    {
+      "slug": "tfs",
+      "version": "1.0.0",
+      "featured": false,
+      "detailSha256": "84f93c0a1847ab2fd8e95363beb547069f5f37eb756ab0422afa51088dbba8f8"
+    },
+    {
       "slug": "aave",
       "version": "1.0.0",
       "featured": true,

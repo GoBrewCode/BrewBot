@@ -16,6 +16,7 @@ export const messages = defineMessages("mcp", {
   "mcp.connect.connect": "Connect",
   "mcp.connect.required": "Required.",
   "mcp.connect.keptOn": "Kept on {host}.",
+  "mcp.connect.httpsAddressRequired": "Enter an address that starts with https://.",
   "mcp.connect.httpsLinkRequired": "Enter an https link from {hostname}.",
   "mcp.local.description":
     "{name} runs this server in its desktop app, on this computer. Turn it on there, then connect.",

@@ -16,6 +16,7 @@ import type { MarketplacePluginDetail } from "@brewbot/ui/features/settings/mark
 import { createSignal } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { MARKETPLACE_PLUGINS } from "./marketplace-plugin-catalog";
+import { PLUGIN_ICONS } from "./marketplace-plugin-icons";
 
 const CATALOG_LIFETIME_MS = 30 * 60 * 1000;
 
@@ -86,6 +87,7 @@ function marketplacePluginDetail(plugin: CatalogPlugin): MarketplacePluginDetail
 }
 
 function accountServiceIconUrl(slug: string, iconUrl: string | null, appId?: string): string | null {
+  if (Object.hasOwn(PLUGIN_ICONS, slug)) return PLUGIN_ICONS[slug] ?? null;
   if (!iconUrl) return null;
   const url = new URL(`${BREWBOT_PLUGIN_PATH_PREFIX}icon/${encodeURIComponent(slug)}`, BREWBOT_PLUGIN_ORIGIN);
   if (appId) url.searchParams.set("app", appId);

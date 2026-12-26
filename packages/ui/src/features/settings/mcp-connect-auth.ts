@@ -1,6 +1,6 @@
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import {
-  isListingUrl,
+  isMcpFieldLink,
   type McpAuthValues,
   type McpConnectFlow,
   mcpFlowFields,
@@ -15,8 +15,10 @@ export function mcpFlowError(
 ): string | null {
   for (const field of mcpFlowFields(flow)) {
     const value = (values[field.id] ?? "").trim();
-    if (field.url && value && !isListingUrl(value, config.url)) {
-      return t("mcp.connect.httpsLinkRequired", { hostname: new URL(config.url).hostname });
+    if (field.url && value && !isMcpFieldLink(value, config)) {
+      return config.transport === "stdio"
+        ? t("mcp.connect.httpsAddressRequired")
+        : t("mcp.connect.httpsLinkRequired", { hostname: new URL(config.url).hostname });
     }
   }
   return null;
