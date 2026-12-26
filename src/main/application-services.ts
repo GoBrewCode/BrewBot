@@ -441,6 +441,8 @@ import { routeOnePasswordFetchThroughSession } from "./password-managers/onepass
 import { PasswordManagersService } from "./password-managers/password-managers-service";
 import { managedProtonPassCli } from "./password-managers/proton-pass-cli-installer";
 import { ProtonPassDriver, protonPassRecordSchema } from "./password-managers/proton-pass-driver";
+import { phoneChatData } from "./phone-chat/phone-chat-data";
+import { PhoneChatServer } from "./phone-chat/phone-chat-server";
 import { relaunchApp } from "./platform/linux/linux-appimage-relaunch";
 import { LINUX_DESKTOP_APP_ID } from "./platform/linux/linux-desktop-entry";
 import { type HyprlandWorkAreas, watchHyprlandWorkAreas } from "./platform/linux/linux-hyprland-overlay";
@@ -712,6 +714,7 @@ const ANALYTICS_INVENTORY_FILE = "openbot-analytics-inventory-v1.json";
 const APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v3.json";
 const V2_APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v2.json";
 const ROUTINE_FEED_FILE = "openbot-routine-feed-v1.json";
+const PHONE_CHAT_FILE = "brewbot-phone-chat-v1.json";
 const LEGACY_APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v1.json";
 const LANGUAGE_PREFERENCE_FILE = "openbot-language-preference-v1.json";
 const LOGO_COLOR_PREFERENCE_FILE = "openbot-logo-color-preference-v1.json";
@@ -840,6 +843,7 @@ const TEARDOWN_ORDER = {
   customWidgetRefresh: 103.92,
   dashboardPagePublisher: 103.95,
   routineFeed: 104,
+  phoneChat: 104.5,
   mcpOAuthRedirect: 105,
   onePasswordConnector: 106,
   bitwardenConnector: 106.5,
@@ -1018,6 +1022,7 @@ export interface ApplicationServices extends RemoteSessionServices {
   credits: CreditsDesktopService;
   hostedServers: HostedServerDesktopService;
   routineFeed: RoutineFeedServer;
+  phoneChat: PhoneChatServer;
   events: HostEventsService;
   eventsRuntime: HostEventsRuntime;
   webhookPrincipal: () => string | null;
@@ -1733,6 +1738,7 @@ export async function createApplicationServices({
             SERVER_AUDIT_FILE,
             AGENT_ACCESS_FILE,
             ROUTINE_FEED_FILE,
+            PHONE_CHAT_FILE,
             MESSAGING_CREDENTIAL_FILE,
             INGRESS_QUEUE_KEY_FILE,
             "whatsapp",
@@ -4948,6 +4954,14 @@ export async function createApplicationServices({
       }),
   });
   teardown.push(TEARDOWN_ORDER.host, "the local host", () => runCauseEffect(host.shutdown()));
+  const phoneChat = new PhoneChatServer({
+    path: join(workspaceData, PHONE_CHAT_FILE),
+    cipher: secretCipher,
+    rendererRoot: resolve(__dirname, "../renderer"),
+    data: phoneChatData(service, host),
+  });
+  await Effect.runPromise(phoneChat.start());
+  teardown.push(TEARDOWN_ORDER.phoneChat, "the phone chat", () => Effect.runPromise(phoneChat.stop()));
   providerAccountsHost.watchChanges(service, () => host.providerAccountsListening());
   const hostLive = ManagedRuntime.make(
     HostLiveConnection.layer({
@@ -6196,6 +6210,7 @@ export async function createApplicationServices({
     credits,
     hostedServers,
     routineFeed,
+    phoneChat,
     events,
     eventsRuntime,
     webhookPrincipal,

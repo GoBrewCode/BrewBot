@@ -182,6 +182,7 @@ import {
   decodeNotificationRulesFromMain,
   decodeOptionalMemorySelection,
   decodePendingPrompts,
+  decodePhoneChatStatus,
   decodeProviderApiKeyState,
   decodeProviderCodeLoginStart,
   decodeProviderUsageResetOutcomeFromMain,
@@ -1447,6 +1448,11 @@ const openbotApi: BrewBotDesktopApi = {
     hostStatus: decodeOnePasswordConnectorStatus,
     hostConnectWithToken: decodeOnePasswordConnectorStatus,
     hostDisconnect: decodeOnePasswordConnectorStatus,
+  }),
+  phoneChat: bridgeGroup(IPC_ENDPOINTS.phoneChat, {
+    get: decodePhoneChatStatus,
+    create: decodePhoneChatStatus,
+    remove: decodePhoneChatStatus,
   }),
   routineFeed: bridgeGroup(IPC_ENDPOINTS.routineFeed, {
     get: decodeRoutineFeed,

@@ -319,6 +319,7 @@ import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
 import { createMockPasswordManagers } from "./mock-password-managers";
+import { createMockPhoneChat } from "./mock-phone-chat";
 import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
 import { createMockProviderRuntimes, type MockProviderRuntimeOptions } from "./mock-provider-runtimes";
 import { createMockReferral } from "./mock-referral";
@@ -2109,6 +2110,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     license: createMockLicense(),
     credits: createMockCredits(),
     routineFeed: createMockRoutineFeed(),
+    phoneChat: createMockPhoneChat(),
     hostedServers: createMockHostedServers(billingPlans),
     customProviders: {
       list: async () => clone(customProviders),
