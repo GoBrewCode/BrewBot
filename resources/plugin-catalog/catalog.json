@@ -15,6 +15,12 @@
       "detailSha256": "84f93c0a1847ab2fd8e95363beb547069f5f37eb756ab0422afa51088dbba8f8"
     },
     {
+      "slug": "outline",
+      "version": "1.0.0",
+      "featured": false,
+      "detailSha256": "7c4f1045a44ff2f8e182a59a7447c464927c86b2f44280434c91b1abce1b6fee"
+    },
+    {
       "slug": "aave",
       "version": "1.0.0",
       "featured": true,

@@ -196,6 +196,64 @@ export const MOBILE_PLUGINS: readonly MobilePlugin[] = [
     ],
   },
   {
+    slug: "outline",
+    name: "Outline",
+    tagline: "Team wiki and documents",
+    description:
+      "Outline lets agents search your team wiki, read documents, and create or update pages in your collections. You connect it with the address of your Outline and an API key, so it also works with an Outline that your team hosts. Agents reach only what your account can open. It runs a community MCP server on this computer, not one from Outline.",
+    category: "documents",
+    creatorName: "mmmeff",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-find", text: "Find the page that explains how we release this product." },
+      { id: "prompt-recent", text: "Summarize what changed in this collection recently." },
+      { id: "prompt-write", text: "Write the decisions from this chat to a new page." },
+    ],
+    websiteUrl: "https://www.getoutline.com",
+    privacyPolicyUrl: "https://www.getoutline.com/privacy",
+    termsUrl: "https://www.getoutline.com/terms",
+    featured: false,
+    apps: [
+      {
+        id: "app-outline-mcp",
+        name: "Outline",
+        description: "Documents, collections and comments, over a local MCP server with an Outline API key.",
+        server: {
+          name: "outline",
+          transport: "stdio",
+          command: "npx",
+          args: ["-y", "--package=outline-mcp-server@5.8.5", "outline-mcp-server-stdio"],
+          auth: [
+            {
+              id: "outline-key",
+              kind: "key",
+              label: "API key",
+              fields: [
+                {
+                  id: "address",
+                  label: "API address",
+                  url: true,
+                  env: "OUTLINE_API_URL",
+                  placeholder: "https://outline.example.com/api",
+                  hint: "The address of your Outline with /api at the end.",
+                },
+                {
+                  id: "api-key",
+                  label: "API key",
+                  env: "OUTLINE_API_KEY",
+                  placeholder: "ol_api_…",
+                  hint: "In Outline, open Settings > API and create a key.",
+                },
+              ],
+              docsUrl: "https://www.getoutline.com/developers",
+              docsLabel: "Read the API guide",
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
     slug: "aave",
     name: "Aave",
     tagline: "Aave data and transactions",

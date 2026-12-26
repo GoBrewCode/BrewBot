@@ -17,7 +17,7 @@ export interface PluginCatalogIndex {
 export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
   schemaVersion: 1,
   catalogVersion: "v1",
-  catalogSha256: "9d2faf24ceaac766a9aba49e7d1077405e42a40495655a1738d3a2f4affd6dd7",
+  catalogSha256: "a1da6f54d439c6a3882ad54e040a9596538fb3011e191e155b94a82a3ee4d6c9",
   updatedAt: "2026-11-10T00:00:00.000Z",
   plugins: [
     {
@@ -31,6 +31,12 @@ export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
       version: "1.0.0",
       featured: false,
       detailSha256: "84f93c0a1847ab2fd8e95363beb547069f5f37eb756ab0422afa51088dbba8f8",
+    },
+    {
+      slug: "outline",
+      version: "1.0.0",
+      featured: false,
+      detailSha256: "7c4f1045a44ff2f8e182a59a7447c464927c86b2f44280434c91b1abce1b6fee",
     },
     {
       slug: "aave",
@@ -1793,6 +1799,68 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     websiteUrl: "https://azure.microsoft.com/products/devops/server/",
     privacyPolicyUrl: "https://privacy.microsoft.com/privacystatement",
     termsUrl: null,
+    skills: [],
+  },
+  outline: {
+    slug: "outline",
+    name: "Outline",
+    tagline: "Team wiki and documents",
+    description:
+      "Outline lets agents search your team wiki, read documents, and create or update pages in your collections. You connect it with the address of your Outline and an API key, so it also works with an Outline that your team hosts. Agents reach only what your account can open. It runs a community MCP server on this computer, not one from Outline.",
+    category: "documents",
+    creatorName: "mmmeff",
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/outline.png",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-find", text: "Find the page that explains how we release this product." },
+      { id: "prompt-recent", text: "Summarize what changed in this collection recently." },
+      { id: "prompt-write", text: "Write the decisions from this chat to a new page." },
+    ],
+    apps: [
+      {
+        id: "app-outline-mcp",
+        name: "Outline",
+        description: "Documents, collections and comments, over a local MCP server with an Outline API key.",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/outline.png",
+        server: {
+          name: "outline",
+          transport: "stdio",
+          command: "npx",
+          args: ["-y", "--package=outline-mcp-server@5.8.5", "outline-mcp-server-stdio"],
+          auth: [
+            {
+              id: "outline-key",
+              kind: "key",
+              label: "API key",
+              fields: [
+                {
+                  id: "address",
+                  label: "API address",
+                  url: true,
+                  env: "OUTLINE_API_URL",
+                  placeholder: "https://outline.example.com/api",
+                  hint: "The address of your Outline with /api at the end.",
+                },
+                {
+                  id: "api-key",
+                  label: "API key",
+                  env: "OUTLINE_API_KEY",
+                  placeholder: "ol_api_…",
+                  hint: "In Outline, open Settings > API and create a key.",
+                },
+              ],
+              docsUrl: "https://www.getoutline.com/developers",
+              docsLabel: "Read the API guide",
+            },
+          ],
+        },
+      },
+    ],
+    websiteUrl: "https://www.getoutline.com",
+    privacyPolicyUrl: "https://www.getoutline.com/privacy",
+    termsUrl: "https://www.getoutline.com/terms",
     skills: [],
   },
   aave: {

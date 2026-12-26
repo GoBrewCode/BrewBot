@@ -96,6 +96,13 @@ Move it only in a reviewed commit. `AZURE_DEVOPS_API_VERSION` is `6.0`, which Se
 answer. `AZURE_DEVOPS_TOOLSETS` leaves out tools that most agents do not use: all 105 tools take
 about 240 KB of each agent's context.
 
+## Outline
+
+The listing runs the community server `outline-mcp-server`
+(<https://github.com/mmmeff/outline-mcp-server>, MIT), because an Outline that a team hosts can be too
+old to have its own MCP server. It can change documents, so the version is pinned. Move it only in a
+reviewed commit.
+
 ## Obsidian
 
 The listing runs `npx -y obsidian-mcp-server@3.7.2`
