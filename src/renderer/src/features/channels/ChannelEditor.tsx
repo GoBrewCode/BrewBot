@@ -12,6 +12,7 @@ import {
 import {
   Button,
   buttonVariants,
+  ConfirmDialog,
   Crown,
   Input,
   ItemActions,
@@ -37,16 +38,25 @@ import { ChannelContextActions } from "@brewbot/ui/features/channels/ChannelCont
 import { type ChannelFolders, ChannelFoldersRow } from "@brewbot/ui/features/channels/ChannelFolders";
 import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
 import { ChannelPictureEditor } from "@brewbot/ui/features/channels/ChannelPictureEditor";
+import { SlpcDepartments } from "@brewbot/ui/features/slpc-board/SlpcDepartments";
+import { SlpcPlanDialog } from "@brewbot/ui/features/slpc-board/SlpcPlanDialog";
 import { SlpcRoleSelect } from "@brewbot/ui/features/slpc-board/SlpcRoleSelect";
+import { SlpcTeamGap } from "@brewbot/ui/features/slpc-board/SlpcTeamGap";
 import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { ContentExitMotion } from "@brewbot/ui/menu-motion";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { actionToast } from "../../action-toast";
+import { setToonStageOpen, useToonStageOpen } from "../../toon-stage-preference";
+import { newAgentInput } from "../agents/agent-create-input";
 import { GroupPluginsSettings } from "../plugins/GroupPluginsSettings";
 import { pluginsPageAvailable } from "../plugins/plugins-access";
+import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useServers } from "../servers/servers-context";
-import { createSlpcChannelRoles, joinSupervisorChannels } from "../slpc-board/slpc-channel-roles";
+import { createSlpcAutoAccept } from "../slpc-board/slpc-auto-accept";
+import { createSlpcChannelRoles } from "../slpc-board/slpc-channel-roles";
+import { appointCompanyRole } from "../slpc-board/slpc-company";
+import { completeSlpcTeam } from "../slpc-board/slpc-complete-team";
 import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { useChannels } from "./channels-context";
 import { matchesAgentSearch, toggleChannelMember } from "./channels-draft";
@@ -70,6 +80,21 @@ export function ChannelEditor(props: ChannelEditorProps) {
   const pluginsAvailable = () => pluginsPageAvailable(activeServer());
   const agentList = channels.agents;
   const channel = () => channels.state.page?.channel;
+  const [archiving, setArchiving] = createSignal(false);
+  const [archiveBusy, setArchiveBusy] = createSignal(false);
+  const [archiveFailure, setArchiveFailure] = createSignal<unknown>(undefined);
+  async function archiveChannel(channelId: string) {
+    setArchiveBusy(true);
+    setArchiveFailure(undefined);
+    try {
+      await channels.remove(channelId);
+      setArchiving(false);
+    } catch (error) {
+      setArchiveFailure(error);
+    } finally {
+      setArchiveBusy(false);
+    }
+  }
   const harness = useActiveHarnessHost();
   const harnessRoles = createSlpcChannelRoles(harness, () => channel()?.id);
   const roleLabel = (agentId: string) => {
@@ -81,13 +106,15 @@ export function ChannelEditor(props: ChannelEditorProps) {
       const host = harness();
       const current = channel();
       const join =
-        role === "supervisor" && host && current
+        (role === "supervisor" || role === "chief") && host && current
           ? () =>
-              joinSupervisorChannels({
+              appointCompanyRole({
                 agentId,
+                role,
                 channels: channels.state.channels,
                 exceptChannelId: current.id,
                 roles: (id) => host.roles(id),
+                setRole: (channelId, id, company) => host.setRole({ channelId, agentId: id, role: company }),
                 save: (id, draft) =>
                   channels.command({
                     type: "save",
@@ -102,6 +129,62 @@ export function ChannelEditor(props: ChannelEditorProps) {
     } catch (caught: unknown) {
       actionToast.error(errorMessage(caught, t("plugin.group.loadFailed")));
     }
+  }
+  const [completing, setCompleting] = createSignal(false);
+  async function completeTeam() {
+    const host = harness();
+    const current = channel();
+    if (!host || !current || completing()) return;
+    setCompleting(true);
+    try {
+      await completeSlpcTeam({
+        channelId: current.id,
+        channels: channels.state.channels,
+        supervisorId: (await host.overview()).supervisorAgentId,
+        roles: host.roles,
+        setRole: (channelId, agentId, role) => host.setRole({ channelId, agentId, role }),
+        save: (channelId, draft) =>
+          channels.command({ type: "save", operationId: crypto.randomUUID(), channelId, draft, update: true }),
+        createBot: desktopPluginsHost(activeServerId()).createCompanyBot,
+      });
+    } catch (caught: unknown) {
+      actionToast.error(errorMessage(caught, t("slpcBoard.team.botError")));
+    } finally {
+      setCompleting(false);
+    }
+  }
+  const toonStageOpen = useToonStageOpen();
+  const [teamChannelId, setTeamChannelId] = createSignal<string | null>(null);
+  const team = () => {
+    const current = channel();
+    if (!harness() || !current || current.id !== teamChannelId()) return undefined;
+    const memberIds = current.members.map((member) => member.agentId);
+    return {
+      id: current.id,
+      name: current.name,
+      memberIds,
+      roles: memberIds.flatMap((agentId) => {
+        const role = harnessRoles.roleOf(agentId);
+        return role === null ? [] : [{ agentId, role }];
+      }),
+    };
+  };
+  async function setTeamMember(agentId: string, present: boolean) {
+    const saved = await commit((draft) => toggleChannelMember(draft, agentId, present)).catch(() => false);
+    if (!saved) actionToast.error(t("channel.error.update"));
+  }
+  async function createTeamAgent(channelId: string, name: string) {
+    const created = await window.brewbot.agent.createAgent(
+      newAgentInput(
+        { name, purpose: "", avatarSeed: crypto.randomUUID(), avatarHue: null, avatarColor: null },
+        false,
+        true,
+      ),
+      activeServerId(),
+    );
+    const joined =
+      channel()?.id === channelId && (await commit((draft) => toggleChannelMember(draft, created.id, true)));
+    if (!joined) throw new Error(channels.state.error ?? t("channel.error.action"));
   }
   function deleteHistoryAction(channelId: string): (() => Promise<void>) | undefined {
     if (!channels.historyDeletionSupported()) return undefined;
@@ -525,7 +608,41 @@ export function ChannelEditor(props: ChannelEditorProps) {
           description={t("channel.settings.isolatedDescription")}
         />
       </Show>
+      <Show when={channel()?.archived ? undefined : harness()} keyed>
+        {(host) => {
+          const autoAccept = createSlpcAutoAccept(host, () => channel()?.id ?? null);
+          return (
+            <Show when={autoAccept()}>
+              {(setting) => (
+                <>
+                  <SwitchField
+                    checked={setting().on}
+                    disabled={setting().busy}
+                    onChange={setting().onChange}
+                    label={t("slpcBoard.autoAccept.label")}
+                    description={t("slpcBoard.autoAccept.hint")}
+                  />
+                  <Show when={setting().error}>
+                    {(error) => (
+                      <p class="slpc-sheet-error" role="alert">
+                        {errorMessage(error(), t("slpcBoard.autoAccept.failed"))}
+                      </p>
+                    )}
+                  </Show>
+                </>
+              )}
+            </Show>
+          );
+        }}
+      </Show>
       <SettingsLinkGroup>
+        <Show when={harness() && !channel()?.archived}>
+          <SettingsLinkRow
+            label={t("slpcBoard.team.label")}
+            value={format.number(members().length)}
+            onClick={() => setTeamChannelId(channel()?.id ?? null)}
+          />
+        </Show>
         <SettingsLinkRow
           label={t("channel.settings.memories")}
           value={t("channel.settings.memoryCount", { count: props.memoryCount })}
@@ -540,6 +657,23 @@ export function ChannelEditor(props: ChannelEditorProps) {
           {(folders) => <ChannelFoldersRow folders={folders()} onOpen={props.onOpenFolders} />}
         </Show>
       </SettingsLinkGroup>
+      <Show when={team()}>
+        {(department) => (
+          <SlpcPlanDialog title={t("slpcBoard.team.label")} onClose={() => setTeamChannelId(null)}>
+            <SlpcDepartments
+              department={department()}
+              agents={agentList()}
+              busy={channels.state.pending}
+              stageOpen={toonStageOpen()}
+              onStageOpenChange={setToonStageOpen}
+              onMember={(agentId, present) => void setTeamMember(agentId, present)}
+              onSetRole={(agentId, role) => void chooseHarnessRole(agentId, role)}
+              onComplete={() => void completeTeam()}
+              onCreateBot={(name) => createTeamAgent(department().id, name)}
+            />
+          </SlpcPlanDialog>
+        )}
+      </Show>
       <Show when={channels.contextActionsSupported() && !channel()?.archived && channel()}>
         {(current) => (
           <ChannelContextActions
@@ -557,6 +691,18 @@ export function ChannelEditor(props: ChannelEditorProps) {
             channelId={channelId}
             memberIds={members().map((entry) => entry.agentId)}
             agentName={(agentId) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId}
+            agentProfile={(agentId) => agentList().find((agent) => agent.id === agentId)}
+            team={(slpcInstalled) => (
+              <Show when={harness() && harnessRoles.loaded() && (slpcInstalled || harnessRoles.roles().length > 0)}>
+                <SlpcTeamGap
+                  roles={harnessRoles
+                    .roles()
+                    .filter((role) => members().some((member) => member.agentId === role.agentId))}
+                  busy={completing()}
+                  onComplete={() => void completeTeam()}
+                />
+              </Show>
+            )}
           />
         )}
       </Show>
@@ -712,6 +858,31 @@ export function ChannelEditor(props: ChannelEditorProps) {
           <p class="channel-members-note">{t("channel.members.empty")}</p>
         </Show>
       </section>
+      <Show when={channels.deletionSupported() && channel() && !channel()?.archived}>
+        <div class="channel-editor-archive">
+          <Button variant="outline" size="sm" onClick={() => setArchiving(true)}>
+            {t("slpcBoard.departments.archive")}
+          </Button>
+        </div>
+      </Show>
+      <Show when={archiving() && channel()}>
+        {(current) => (
+          <ConfirmDialog
+            open
+            tone="default"
+            title={t("slpcBoard.departments.archiveTitle", { name: current().name })}
+            description={<p>{t("slpcBoard.departments.archiveWarning")}</p>}
+            confirmLabel={t("slpcBoard.departments.archive")}
+            cancelLabel={t("common.cancel")}
+            pending={archiveBusy()}
+            error={
+              archiveFailure() === undefined ? undefined : errorMessage(archiveFailure(), t("channel.error.delete"))
+            }
+            onCancel={() => setArchiving(false)}
+            onConfirm={() => void archiveChannel(current().id)}
+          />
+        )}
+      </Show>
     </div>
   );
 }

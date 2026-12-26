@@ -1,4 +1,5 @@
 import { SIDEBAR_UNASSIGNED_SECTION_ID } from "@brewbot/contracts/ipc";
+import { Button, Plus } from "@brewbot/ui";
 import { For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { SidebarAgentRow } from "./SidebarAgentRow";
@@ -21,16 +22,22 @@ export function SidebarAgentSection(sectionProps: { sectionId: string; depth: nu
   } = useSidebarScope();
   const { t } = useText();
   const sectionId = () => sectionProps.sectionId;
-  const chats = () => filteredChatsBySection().get(sectionId()) ?? [];
+  const isUnassigned = () => sectionId() === SIDEBAR_UNASSIGNED_SECTION_ID;
+  const projectHead = () => isUnassigned() && props.onCreateChannel !== undefined && !listFiltered();
+  const chats = () => {
+    const all = filteredChatsBySection().get(sectionId()) ?? [];
+    if (!isUnassigned()) return all;
+    return [...all.filter((chat) => chat.kind === "channel"), ...all.filter((chat) => chat.kind !== "channel")];
+  };
   const custom = () => customSectionById().get(sectionId());
   const children = () => (custom() ? sectionChildren(sectionId()) : []);
   const name = () =>
     sectionId() === SIDEBAR_UNASSIGNED_SECTION_ID ? t("sidebar.section.unassigned") : (custom()?.name ?? "");
   const headed = () =>
     (Boolean(custom()) || props.layout.sections.length > 0) && !(listFiltered() && custom() && chats().length === 0);
-  const collapsed = () => headed() && sectionIsCollapsed(sectionId());
+  const collapsed = () => headed() && !projectHead() && sectionIsCollapsed(sectionId());
   return (
-    <Show when={name() && (chats().length > 0 || custom())}>
+    <Show when={name() && (chats().length > 0 || custom() || projectHead())}>
       <section
         class={[
           "sidebar-chat-group sidebar-section",
@@ -43,7 +50,22 @@ export function SidebarAgentSection(sectionProps: { sectionId: string; depth: nu
         data-depth={custom() ? String(sectionProps.depth) : undefined}
         data-sticky-level={custom() && headed() ? String(sectionProps.stickyLevel) : undefined}
       >
-        <Show when={headed()}>
+        <Show when={projectHead()}>
+          <header class="sidebar-projects-head">
+            <h2 class="sidebar-projects-title">{t("sidebar.projects.title")}</h2>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              class="sidebar-projects-add"
+              aria-label={t("sidebar.projects.new")}
+              title={t("sidebar.projects.new")}
+              onClick={() => props.onCreateChannel?.()}
+            >
+              <Plus class="size-4" aria-hidden="true" />
+            </Button>
+          </header>
+        </Show>
+        <Show when={headed() && !projectHead()}>
           <SidebarSectionHeader sectionId={sectionId()} name={name()} depth={sectionProps.depth} />
         </Show>
         <div

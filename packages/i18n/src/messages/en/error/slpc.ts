@@ -3,6 +3,7 @@ import { defineMessages } from "../../../message";
 export const messages = defineMessages("error.slpc", {
   "error.slpc.transition": "This item cannot move to that state now. Choose one of the allowed states.",
   "error.slpc.off": "Harness is off. An owner or admin can turn it on in Server Settings > Experimental.",
+  "error.slpc.serverTooOld": "This server does not share Harness. Update BrewBot on the computer that runs it.",
   "error.slpc.missing": "This work item no longer exists.",
   "error.slpc.invalid": "Harness refused this field value.",
   "error.slpc.approval":
@@ -20,6 +21,8 @@ export const messages = defineMessages("error.slpc", {
   "error.slpc.notResolved": "This work item is not Resolved, so QC cannot record a verdict on it now.",
   "error.slpc.openChildren":
     "This work item still has child items that are not Closed or Removed. Finish them first. The app then opens a task to finish this item.",
+  "error.slpc.team":
+    "This team is not complete. An SLPC team needs a Supervisor, a Lead, a Peer and a QC. Add the missing bots first.",
   "error.slpc.needsPerson": "A person must decide how this blocked work item goes on.",
   "error.slpc.verdict":
     "A different verdict is already recorded for this round of the work item. Ask a person to decide.",

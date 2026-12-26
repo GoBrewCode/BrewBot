@@ -13,9 +13,15 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { saveSidePanelWidth } from "../src/components/side-panel-width";
 import { STORY_AGENTS } from "./fixtures";
 
-type StoryRole = "supervisor" | "lead" | "peer" | "qc";
+type StoryRole = "supervisor" | "chief" | "lead" | "peer" | "qc";
 
-const ROLE_LABELS: Record<StoryRole, string> = { supervisor: "Supervisor", lead: "Lead", peer: "Peer", qc: "QC" };
+const ROLE_LABELS: Record<StoryRole, string> = {
+  supervisor: "Supervisor",
+  chief: "Chief of staff",
+  lead: "Lead",
+  peer: "Peer",
+  qc: "QC",
+};
 const ROLE_CYCLE: readonly (StoryRole | null)[] = [null, "lead", "peer", null, "qc", "supervisor"];
 
 function labelFor(role: StoryRole | null): string | undefined {

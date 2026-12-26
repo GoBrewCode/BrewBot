@@ -155,7 +155,7 @@ export async function drawLogo(
   colors: { logo: string; logoEye: string },
 ): Promise<void> {
   const template = document.createElement("template");
-  template.innerHTML = appLogoSvg(colors.logo, colors.logoEye);
+  template.innerHTML = appLogoSvg(colors.logo);
   const svg = template.content.querySelector("svg");
   if (!(svg instanceof SVGSVGElement)) return;
   context.drawImage(await loadSvg(svg, size), x, y, size, size);

@@ -96,7 +96,7 @@
   border-radius: var(--brewbot-radius-md);
   background: transparent;
   padding: 0;
-  color: var(--navigation-icon, var(--brewbot-text-placeholder));
+  color: var(--brewbot-text-primary);
   font: inherit;
   cursor: pointer;
   -webkit-app-region: no-drag;
@@ -119,13 +119,18 @@
 
 .window-rail-button[aria-current="page"],
 .window-rail-button[aria-current="page"]:hover:not(:disabled):not([data-disabled]) {
-  background: color-mix(in srgb, var(--brewbot-text-primary) 10%, transparent);
-  color: var(--brewbot-text-secondary);
+  background: var(--brewbot-action-strong);
+  box-shadow: var(--brewbot-shadow-clay-small);
+  color: var(--brewbot-text-on-accent);
 }
 
 .window-rail-button:focus-visible {
   outline: 0;
   box-shadow: var(--brewbot-focus-ring);
+}
+
+.window-rail-button[aria-current="page"]:focus-visible {
+  box-shadow: var(--brewbot-focus-ring), var(--brewbot-shadow-clay-small);
 }
 
 .window-rail-button svg {

@@ -1,69 +1,43 @@
-import type { SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
-import { Button, TriangleAlert } from "@brewbot/ui";
+import type { SlpcChannelRole } from "@brewbot/contracts/ipc";
+import { SLPC_ROLES } from "@brewbot/contracts/ipc";
+import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
-import { SlpcAutoAccept, type SlpcAutoAcceptProps } from "./SlpcAutoAccept";
+import { SlpcTeamGap } from "./SlpcTeamGap";
 import { ROLE_KEY, type SlpcBoardAgent } from "./slpc-board-model";
-
-const MISSING_KEY = {
-  supervisor: "slpcBoard.team.noSupervisor",
-  lead: "slpcBoard.team.noLead",
-  peer: "slpcBoard.team.noPeer",
-  qc: "slpcBoard.team.noQc",
-} as const satisfies Record<SlpcRole, string>;
-
-const PARTS = [
-  { role: "supervisor", label: ROLE_KEY.supervisor },
-  { role: "lead", label: ROLE_KEY.lead },
-  { role: "peer", label: "slpcBoard.team.peers" },
-  { role: "qc", label: ROLE_KEY.qc },
-] as const;
 
 export function SlpcChannelTeam(props: {
   roles: readonly SlpcChannelRole[];
   agents: readonly SlpcBoardAgent[];
-  autoAccept?: SlpcAutoAcceptProps | undefined;
-  onOpen?: () => void;
+  busy?: boolean | undefined;
+  onComplete?: (() => void) | undefined;
 }) {
   const { t } = useText();
-  const namesOf = (role: SlpcRole): string[] =>
-    props.roles.flatMap((entry) => {
-      if (entry.role !== role) return [];
-      const name = props.agents.find((agent) => agent.id === entry.agentId)?.name;
-      return name === undefined ? [] : [name];
-    });
+  const people = () =>
+    SLPC_ROLES.flatMap((role) =>
+      props.roles.flatMap((entry) => {
+        const agent = entry.role === role ? props.agents.find(({ id }) => id === entry.agentId) : undefined;
+        return agent ? [{ agent, role }] : [];
+      }),
+    );
   return (
     <section class="slpc-team" aria-label={t("slpcBoard.team.label")}>
-      <div class="slpc-team-members">
-        <Show when={props.roles.length > 0} fallback={<span class="slpc-muted">{t("slpcBoard.team.none")}</span>}>
-          <For each={PARTS}>
-            {(part) => (
-              <Show
-                when={namesOf(part.role).length > 0}
-                fallback={
-                  <span class="slpc-team-missing">
-                    <TriangleAlert aria-hidden="true" />
-                    {t(MISSING_KEY[part.role])}
-                  </span>
-                }
-              >
-                <span class="slpc-team-part">
-                  <span class="slpc-team-role">{t(part.label)}</span>
-                  <span>{namesOf(part.role).join(", ")}</span>
+      <Show when={people().length > 0}>
+        <ul class="slpc-team-members">
+          <For each={people()} keyed={(person) => person.agent.id}>
+            {(person) => (
+              <li class="slpc-team-part">
+                <AgentAvatar agent={person().agent} class="slpc-project-face" motion="hover" />
+                <span class="slpc-team-name">
+                  <span>{person().agent.name}</span>
+                  <span class="slpc-team-role">{t(ROLE_KEY[person().role])}</span>
                 </span>
-              </Show>
+              </li>
             )}
           </For>
-        </Show>
-      </div>
-      <Show when={props.roles.length > 0 && props.autoAccept}>
-        {(autoAccept) => <SlpcAutoAccept {...autoAccept()} />}
+        </ul>
       </Show>
-      <Show when={props.onOpen}>
-        <Button variant="outline" size="sm" onClick={() => props.onOpen?.()}>
-          {t("slpcBoard.sheet.openGroup")}
-        </Button>
-      </Show>
+      <SlpcTeamGap roles={props.roles} busy={props.busy} onComplete={props.onComplete} />
     </section>
   );
 }

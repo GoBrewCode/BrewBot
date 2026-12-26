@@ -43,6 +43,7 @@ import type { MailboxStore } from "../../backend/mailbox/mailbox-store";
 import type { MessagingService } from "../../backend/messaging/messaging-service";
 import type { RoutineFlowsHandle } from "../../backend/routine-flows/routine-flows";
 import type { SidebarLayoutStore } from "../../backend/sidebar-layout-store";
+import type { SlpcBoardOperations } from "../../backend/slpc-board/slpc-board-handle";
 import type { StorageUsageService } from "../../backend/storage/storage-usage";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
 import type { AgentAccessStore } from "../agents/agent-access-store";
@@ -533,6 +534,10 @@ export type TeamApiWorkflows = Pick<
   };
 
 export type TeamApiCrm = CrmPeopleOperations;
+export type TeamApiSlpcBoard = Omit<SlpcBoardOperations, "applyAsAgent" | "newGoalAsAgent"> & {
+  hostPerson(): string;
+  installTeamSkills(channelId: string): Promise<void>;
+};
 
 export type TeamApiEmail = EmailOperations;
 
@@ -858,6 +863,7 @@ export interface TeamApiOptions {
   workflows?: TeamApiWorkflows;
   workflowBuilder?: TeamApiWorkflowBuilder;
   crm?: TeamApiCrm;
+  slpcBoard?: TeamApiSlpcBoard;
   email?: TeamApiEmail;
   hiddenAgents?: TeamApiHiddenAgents;
   routineRunPlaces?: TeamApiRoutineRunPlaces;

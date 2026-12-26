@@ -1,7 +1,7 @@
 import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
 import type { AgentMessage, AgentProfile } from "@brewbot/ui/data";
-import { type WorkStep, WorkStepHeading } from "@brewbot/ui/features/channels/WorkThread";
+import { type WorkStep, WorkStepHeading, WorkThreadReply } from "@brewbot/ui/features/channels/WorkThread";
 import { AgentStepsDisclosure } from "@brewbot/ui/features/conversation/AgentSteps";
 import { ChatActionMarker } from "@brewbot/ui/features/conversation/ChatActionMarker";
 import { type ChatMessageAuthor, ChatMessageRow } from "@brewbot/ui/features/conversation/ChatMessageRow";
@@ -16,7 +16,7 @@ import { channelConversationRows } from "./channel-conversation-rows";
 
 export function ChannelWorkThreadPane(
   props: ConversationChannelSettingsPaneProps & {
-    itemId: number;
+    itemId: number | null;
     title: string | null;
     focus: { messageId: string } | null;
     entries: readonly ChannelMessage[];
@@ -24,6 +24,7 @@ export function ChannelWorkThreadPane(
     tasks: readonly ChannelTask[];
     agents: AgentProfile[];
     author: (message: AgentMessage) => ChatMessageAuthor;
+    onReply: ((text: string) => Promise<string | null>) | null;
   },
 ) {
   const { t, sourceText } = useText();
@@ -92,12 +93,16 @@ export function ChannelWorkThreadPane(
       onResizeEnd={saveSidePanelWidth}
       preferredWidth={readSidePanelWidth}
       id="channel-side-panel"
-      label={t("channel.work.thread")}
+      label={t(props.itemId === null ? "chat.reference.kind.thread" : "channel.work.thread")}
       width={panelWidth()}
       maxWidth={props.maxWidth}
       onResize={setPanelWidth}
     >
-      <SettingsPanelHeader title={`#${props.itemId}`} onClose={props.onClose} closeLabel={t("channel.work.close")} />
+      <SettingsPanelHeader
+        title={props.itemId === null ? t("chat.reference.kind.thread") : `#${props.itemId}`}
+        onClose={props.onClose}
+        closeLabel={t("channel.work.close")}
+      />
       <SettingsPanelContent>
         <Show when={props.title}>
           <p class="work-thread-name">{props.title}</p>
@@ -134,6 +139,14 @@ export function ChannelWorkThreadPane(
           </div>
         </Show>
       </SettingsPanelContent>
+      <Show when={props.onReply}>
+        {(reply) => (
+          <WorkThreadReply
+            hint={props.itemId === null ? undefined : t("channel.work.reply.hint")}
+            onSend={(text) => reply()(text)}
+          />
+        )}
+      </Show>
     </SettingsPanel>
   );
 }

@@ -1,8 +1,8 @@
 export type RailPinChoices = Record<string, boolean | undefined>;
 
-const PINNED_BY_DEFAULT: ReadonlySet<string> = new Set(["slpcBoard", "dashboard", "schedule"]);
+const PINNED_BY_DEFAULT: ReadonlySet<string> = new Set(["slpcBoard", "office", "dashboard", "schedule"]);
 
-const PINNED_BY_EARLIER_DEFAULT: ReadonlySet<string> = new Set(["dashboard", "crm", "slpcBoard"]);
+const PINNED_BY_EARLIER_DEFAULT: ReadonlySet<string> = new Set(["dashboard", "crm", "slpcBoard", "office"]);
 
 export function railPinFlags(pages: readonly string[], choices: RailPinChoices): Record<string, boolean> {
   const saved = Object.values(choices).some((value) => value !== undefined);

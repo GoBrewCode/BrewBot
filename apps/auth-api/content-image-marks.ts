@@ -2,7 +2,7 @@ import { APP_LOGO_BODY, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@brewbot/bran
 import type { ContentImageMark } from "./content-images";
 import { RIVAL_MARK_SHAPES, type RivalMarkName } from "./src/components/compare/rival-mark-shapes";
 
-export const LOGO_BACKGROUND = "#f5a623";
+export const LOGO_BACKGROUND = "#5cb050";
 const LOGO_EYE = "#040007";
 export const FONT_FAMILY = '"Inter Variable", Inter, system-ui, sans-serif';
 

@@ -31,7 +31,15 @@ export interface SlpcBoardHost {
   onChanged(listener: () => void): () => void;
 }
 
+const hosts = new Map<string, SlpcBoardHost>();
+
 export function desktopSlpcBoardHost(serverId: string): SlpcBoardHost {
+  const host = hosts.get(serverId) ?? createDesktopHost(serverId);
+  hosts.set(serverId, host);
+  return host;
+}
+
+function createDesktopHost(serverId: string): SlpcBoardHost {
   const api = () => window.brewbot.slpcBoard;
   return {
     overview: () => api().overview(serverId),
@@ -48,9 +56,19 @@ export function desktopSlpcBoardHost(serverId: string): SlpcBoardHost {
     deleteItem: (itemId) => api().deleteItem({ itemId }, serverId),
     askForChanges: (input) => api().askForChanges(input, serverId),
     onChanged(listener) {
-      return window.brewbot.agent.onScopedEvent((scoped) => {
+      const events = window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "slpc-board-changed") listener();
       });
+      let online: boolean | undefined;
+      const reconnect = window.brewbot.servers.onEvent((servers) => {
+        const now = servers.some((server) => server.id === serverId && server.state === "online");
+        if (now && online === false) listener();
+        online = now;
+      });
+      return () => {
+        events();
+        reconnect();
+      };
     },
   };
 }

@@ -16,8 +16,11 @@ export type SlpcPriority = (typeof SLPC_PRIORITIES)[number];
 export const SLPC_SEVERITIES = ["Low", "Medium", "High", "Critical"] as const;
 export type SlpcSeverity = (typeof SLPC_SEVERITIES)[number];
 
-export const SLPC_ROLES = ["supervisor", "lead", "peer", "qc"] as const;
+export const SLPC_ROLES = ["supervisor", "chief", "lead", "peer", "qc"] as const;
 export type SlpcRole = (typeof SLPC_ROLES)[number];
+export const SLPC_REQUIRED_ROLES = ["supervisor", "lead", "peer", "qc"] as const satisfies readonly SlpcRole[];
+export type SlpcRequiredRole = (typeof SLPC_REQUIRED_ROLES)[number];
+export type SlpcCompanyRole = Extract<SlpcRole, "supervisor" | "chief">;
 
 export const SLPC_TASK_OUTCOMES = ["completed", "failed", "cancelled"] as const;
 export type SlpcTaskOutcome = (typeof SLPC_TASK_OUTCOMES)[number];
@@ -72,6 +75,7 @@ export interface SlpcWorkItem {
   approvedBy: string | null;
   goal: boolean;
   taskOutcome: SlpcTaskOutcome | null;
+  interruptedTaskId?: string;
   qcTaskId: string | null;
   createdAt: string;
   updatedAt: string;
@@ -105,6 +109,10 @@ export interface SlpcReview {
 export interface SlpcChannelRole {
   agentId: string;
   role: SlpcRole;
+}
+
+export function missingSlpcRoles(roles: readonly SlpcChannelRole[]): SlpcRequiredRole[] {
+  return SLPC_REQUIRED_ROLES.filter((role) => !roles.some((entry) => entry.role === role));
 }
 
 export interface SlpcChannelInput {
@@ -148,10 +156,26 @@ export interface SlpcIntake {
 }
 
 /** Item counts for the board's top row: one number per state, Removed included. */
+export interface SlpcDepartmentCounts {
+  channelId: string;
+  total: number;
+  done: number;
+  blocked: number;
+  pendingApproval: number;
+}
+
+export interface SlpcLeader {
+  agentId: string;
+  done: number;
+}
+
 export interface SlpcOverview {
   stateCounts: Record<SlpcState, number>;
   pendingApproval: number;
   supervisorAgentId: string | null;
+  chiefAgentId: string | null;
+  departments: SlpcDepartmentCounts[];
+  leaders: SlpcLeader[];
 }
 
 export interface SlpcItemFilter {
@@ -189,6 +213,11 @@ export interface SlpcItemInput {
   itemId: number;
 }
 
+export interface SlpcItemUsage {
+  tokens: number;
+  costUsd: number | null;
+}
+
 export interface SlpcItemDetail {
   item: SlpcWorkItem;
   activity: readonly SlpcActivity[];
@@ -197,6 +226,7 @@ export interface SlpcItemDetail {
   /** States the item can move to in one step (R-SB-03). The detail sheet shows only these. */
   allowedNextStates: readonly SlpcState[];
   review?: SlpcReview;
+  usage?: SlpcItemUsage;
 }
 
 export type SlpcAssignee = { agentId: string } | { label: string } | null;
@@ -541,6 +571,7 @@ export function isSlpcWorkItem(value: unknown): value is SlpcWorkItem {
     isNullableString(value.approvedBy) &&
     typeof value.goal === "boolean" &&
     (value.taskOutcome === null || isOneOf(SLPC_TASK_OUTCOMES, value.taskOutcome)) &&
+    (value.interruptedTaskId === undefined || typeof value.interruptedTaskId === "string") &&
     isNullableString(value.qcTaskId) &&
     typeof value.createdAt === "string" &&
     typeof value.updatedAt === "string"
@@ -551,12 +582,32 @@ function isStateCounts(value: unknown): value is Record<SlpcState, number> {
   return isDynamicRecord(value) && SLPC_STATES.every((state) => typeof value[state] === "number");
 }
 
+function isLeader(value: unknown): value is SlpcLeader {
+  return isDynamicRecord(value) && typeof value.agentId === "string" && typeof value.done === "number";
+}
+
+function isDepartmentCounts(value: unknown): value is SlpcDepartmentCounts {
+  return (
+    isDynamicRecord(value) &&
+    typeof value.channelId === "string" &&
+    typeof value.total === "number" &&
+    typeof value.done === "number" &&
+    typeof value.blocked === "number" &&
+    typeof value.pendingApproval === "number"
+  );
+}
+
 export function isSlpcOverview(value: unknown): value is SlpcOverview {
   return (
     isDynamicRecord(value) &&
     isStateCounts(value.stateCounts) &&
     typeof value.pendingApproval === "number" &&
-    (value.supervisorAgentId === null || typeof value.supervisorAgentId === "string")
+    (value.supervisorAgentId === null || typeof value.supervisorAgentId === "string") &&
+    (value.chiefAgentId === null || typeof value.chiefAgentId === "string") &&
+    Array.isArray(value.departments) &&
+    value.departments.every(isDepartmentCounts) &&
+    Array.isArray(value.leaders) &&
+    value.leaders.every(isLeader)
   );
 }
 

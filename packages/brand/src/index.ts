@@ -1,4 +1,5 @@
-export { AppLogo, type AppLogoAnimation, type AppLogoProps, type AppLogoVariant, appLogoSvg } from "./AppLogo";
+export { AppLogo, type AppLogoAnimation, type AppLogoProps, type AppLogoVariant } from "./AppLogo";
+export { appLogoSvg } from "./app-logo-shape";
 export {
   type BrowserLogoVariant,
   type MobilePlatformLogoVariant,

@@ -5,7 +5,7 @@
   z-index: 9;
   width: auto;
   margin: 0 12px calc(-1 * var(--awaiting-composer-overlap));
-  border-color: var(--brewbot-queue-border);
+  border-color: var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-queue-surface);
   padding-bottom: var(--awaiting-composer-overlap);

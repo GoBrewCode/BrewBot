@@ -123,6 +123,7 @@ export function ConversationComposer() {
     dismissRetriedTurn,
     currentDraft,
     dismissCurrentChatErrors,
+    composerSkills,
     installedSkills,
     installedSkillsLoadFailed,
     mcpServers,
@@ -1027,7 +1028,7 @@ export function ConversationComposer() {
               agentId={props.agent?.id}
               agents={props.mentionAgents ?? props.agents}
               everyoneMention={Boolean(channel) && (props.mentionAgents ?? props.agents).length > 1}
-              skills={installedSkills()}
+              skills={composerSkills()}
               skillsLoadFailed={installedSkillsLoadFailed()}
               mcpServers={mcpServers()}
               apps={connectableApps()}

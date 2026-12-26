@@ -147,11 +147,12 @@
   padding: 0 var(--brewbot-space-2);
   border: 1px solid var(--brewbot-border);
   border-radius: var(--brewbot-radius-sm);
-  background: var(--brewbot-bg-surface);
+  background: var(--brewbot-bg-sheet-inset);
   color: var(--brewbot-text-muted);
   transition:
     border-color var(--brewbot-duration-hover) ease,
     background-color var(--brewbot-duration-hover) ease;
+  box-shadow: var(--brewbot-shadow-clay-inset);
 }
 
 .email-search:focus-within {

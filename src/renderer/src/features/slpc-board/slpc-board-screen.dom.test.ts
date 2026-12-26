@@ -18,6 +18,9 @@ function fakeHost() {
       stateCounts: { New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
       pendingApproval: 0,
       supervisorAgentId: null,
+      chiefAgentId: null,
+      departments: [],
+      leaders: [],
     }),
   );
   const items = vi.fn(async (): Promise<SlpcItemPage> => ({ items: [], total: 0, page: 1 }));
@@ -39,6 +42,30 @@ function fakeHost() {
   };
   return { host, overview, items };
 }
+
+it("shows the office as a chart, without the list, the board and their buttons", async () => {
+  const { host } = fakeHost();
+  const groups = [{ id: "a", name: "Product", memberIds: ["lead"] }];
+  render(() => createComponent(SlpcBoardScreen, { host, agents: [], groups, office: true }));
+  expect(await screen.findByRole("region", { name: "Team chart" })).toHaveTextContent("Product");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Office");
+  expect(screen.queryByRole("button", { name: "Board" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "New goal" })).toBeNull();
+});
+
+it("shows one card for each project, and a card opens its project", async () => {
+  const { host } = fakeHost();
+  const onOpenProject = vi.fn();
+  const groups = [
+    { id: "a", name: "Product", memberIds: ["lead"] },
+    { id: "b", name: "Archived project" },
+  ];
+  render(() => createComponent(SlpcBoardScreen, { host, agents: [], groups, onOpenProject }));
+  fireEvent.click(await screen.findByRole("button", { name: /Product/ }));
+  expect(onOpenProject).toHaveBeenCalledWith("a");
+  expect(screen.queryByText("Archived project")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Board" })).toBeNull();
+});
 
 describe("R-SB-13 page loads inside a component scope", () => {
   it("R-SB-13 the first load runs from the component body and the page leaves loading", async () => {
@@ -106,6 +133,9 @@ function groupedHost() {
       stateCounts: { New: all.length, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
       pendingApproval: all.filter((item) => item.approvedAt === null).length,
       supervisorAgentId: null,
+      chiefAgentId: null,
+      departments: [],
+      leaders: [],
     }),
   );
   const items = vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {
@@ -153,17 +183,16 @@ describe("R-SW-13 plan panels on the Harness page", () => {
     render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
     fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
     await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(2));
-    expect(screen.getAllByText("Demo group")).toHaveLength(2);
-    expect(screen.getAllByText("Second group")).toHaveLength(2);
+    expect(screen.getAllByText("Demo group")).toHaveLength(1);
+    expect(screen.getAllByText("Second group")).toHaveLength(1);
   });
 
   it("R-SW-13 waiting for approval with one group filter shows one plan panel", async () => {
     const { host } = groupedHost();
-    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS }));
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-2" }));
     fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
-    fireEvent.click(await screen.findByRole("button", { name: "Second group" }));
     await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(1));
-    expect(screen.getByRole("button", { name: "Second group" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.queryByText("Demo group")).toBeNull();
   });
 
   it("R-SW-13 approving in a panel refreshes the waiting count", async () => {
@@ -196,6 +225,9 @@ describe("board view drops", () => {
         stateCounts: { New: 1, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
         pendingApproval: 1,
         supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
       }),
     );
     const awaiting = waitingItem(5, "group-1");
@@ -220,5 +252,21 @@ describe("board view drops", () => {
       }),
     );
     expect(host.apply).not.toHaveBeenCalled();
+  });
+});
+
+describe("R-RB-33 Work of one project", () => {
+  it("R-RB-33 asks only for its own items, shows its name as the title, and has List and Board only", async () => {
+    const { host } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-2" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Waiting for approval/ }));
+    await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(1));
+    expect(screen.getByRole("heading", { level: 1, name: "Second group" })).toBeTruthy();
+    const views = screen.getByRole("navigation", { name: "Board view" });
+    expect(Array.from(views.querySelectorAll("button"), (button) => button.textContent)).toEqual(["List", "Board"]);
+    expect(screen.queryByRole("navigation", { name: "Channels" })).toBeNull();
+    const calls = vi.mocked(host.items).mock.calls;
+    expect(calls.length).toBeGreaterThan(1);
+    for (const [input] of calls) expect(input.filter?.channelId).toBe("group-2");
   });
 });

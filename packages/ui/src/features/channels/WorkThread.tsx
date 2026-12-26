@@ -1,16 +1,17 @@
 import type { SlpcState } from "@brewbot/contracts/ipc";
 import type { AppTextKey } from "@brewbot/i18n";
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import { Badge } from "../../badge";
 import { Button } from "../../button";
 import type { AgentProfile } from "../../data";
+import { Textarea } from "../../form";
 import { ChevronRight } from "../../icons";
 import { SlidingTabs } from "../../sliding-tabs";
 import { useText } from "../../text";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { type RunStatus, RunStatusIcon } from "../conversation/RunGroup";
 import { TONE_VARIANT } from "../slpc-board/SlpcItemList";
-import { STATE_KEY, stateTone } from "../slpc-board/slpc-board-model";
+import { ROLE_KEY, STATE_KEY, stateTone } from "../slpc-board/slpc-board-model";
 
 export type WorkStepKind = "work" | "qc" | "lead";
 export type WorkStepState = "queued" | "running" | "completed" | "failed" | "stopped";
@@ -133,25 +134,74 @@ export function WorkStepHeading(props: { step: WorkStep; agents: readonly AgentP
   );
 }
 
-const ALL = "all";
-
-export function WorkThreadFilter(props: {
-  agents: readonly AgentProfile[];
-  value: string | null;
-  onChange: (agentId: string | null) => void;
+export function WorkThreadReply(props: {
+  hint?: string | undefined;
+  onSend: (text: string) => Promise<string | null>;
 }) {
+  const { t } = useText();
+  const [text, setText] = createSignal("");
+  const [busy, setBusy] = createSignal(false);
+  const [error, setError] = createSignal<string | null>(null);
+  let sending = false;
+  const send = async () => {
+    const body = text().trim();
+    if (body === "" || sending) return;
+    sending = true;
+    setBusy(true);
+    setError(null);
+    const failure = await props.onSend(body);
+    sending = false;
+    setBusy(false);
+    setError(failure);
+    if (failure === null) setText("");
+  };
+  return (
+    <form
+      class="work-thread-reply"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void send();
+      }}
+    >
+      <Textarea
+        rows={2}
+        aria-label={t("channel.work.reply")}
+        placeholder={t("channel.work.reply")}
+        value={text()}
+        disabled={busy()}
+        onValueChange={setText}
+        onKeyDown={(event: KeyboardEvent) => {
+          if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+          event.preventDefault();
+          void send();
+        }}
+      />
+      <Show when={error()}>
+        <p class="slpc-sheet-error" role="alert">
+          {error()}
+        </p>
+      </Show>
+      <div class="work-thread-reply-actions">
+        <span class="slpc-muted">{props.hint}</span>
+        <Button type="submit" size="sm" disabled={busy() || text().trim() === ""}>
+          {t("composer.send.message")}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+export function WorkThreadFilter(props: { supervisorOnly: boolean; onChange: (supervisorOnly: boolean) => void }) {
   const { t } = useText();
   return (
     <SlidingTabs.Root
       class="work-thread-filter"
-      value={props.value ?? ALL}
-      onChange={(value: string) => props.onChange(value === ALL ? null : value)}
+      value={props.supervisorOnly ? "supervisor" : "all"}
+      onChange={(value: string) => props.onChange(value === "supervisor")}
     >
       <SlidingTabs.List aria-label={t("channel.work.filter")}>
-        <SlidingTabs.Trigger value={ALL}>{t("channel.work.everyone")}</SlidingTabs.Trigger>
-        <For each={props.agents} keyed={(agent) => agent.id}>
-          {(agent) => <SlidingTabs.Trigger value={agent().id}>{agent().name}</SlidingTabs.Trigger>}
-        </For>
+        <SlidingTabs.Trigger value="all">{t("channel.work.everyone")}</SlidingTabs.Trigger>
+        <SlidingTabs.Trigger value="supervisor">{t(ROLE_KEY.supervisor)}</SlidingTabs.Trigger>
       </SlidingTabs.List>
     </SlidingTabs.Root>
   );

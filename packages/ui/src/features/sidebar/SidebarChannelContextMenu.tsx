@@ -1,5 +1,5 @@
 import type { ChannelSummary } from "@brewbot/contracts/ipc";
-import { ContextMenu, Hash, Pin, PinOff, RotateCcw } from "@brewbot/ui";
+import { ContextMenu, Hash, Pin, PinOff, RotateCcw, UserPlus } from "@brewbot/ui";
 import { Show } from "solid-js";
 import { useText } from "../../text";
 import { SidebarFolderPinItem } from "./SidebarFolderPinItem";
@@ -35,6 +35,12 @@ export function SidebarChannelContextMenu(menuProps: { channel: ChannelSummary; 
           <EditIcon />
           <span>{t("sidebar.channelMenu.edit")}</span>
         </ContextMenu.Item>
+        <Show when={props.onInvitePeople}>
+          <ContextMenu.Item onSelect={() => props.onInvitePeople?.()}>
+            <UserPlus class="agent-context-icon size-4" aria-hidden="true" />
+            <span>{t("server.invite.title")}</span>
+          </ContextMenu.Item>
+        </Show>
         <Show when={props.onDeleteChannel}>
           <ContextMenu.Separator />
           <ContextMenu.Item

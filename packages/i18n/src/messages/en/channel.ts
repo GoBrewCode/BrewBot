@@ -174,6 +174,8 @@ export const messages = defineMessages("channel", {
   "channel.work.everyone": "Everyone",
   "channel.work.thread": "Work item thread",
   "channel.work.close": "Close thread",
+  "channel.work.reply": "Reply in this thread",
+  "channel.work.reply.hint": "The bot of this work item reads your message and continues.",
   "channel.work.empty": "The messages of this work item are not loaded.",
   "channel.error.load": "Could not load channels.",
   "channel.error.action": "The channel action failed.",

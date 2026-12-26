@@ -1,8 +1,6 @@
-import { renderAvatarSvg } from "open-bot-avatar";
-import { type MountedAvatar, mountAvatar } from "open-bot-avatar/dom";
-import { fluffy } from "open-bot-avatar/materials/fluffy";
+import type { MountedAvatar } from "open-bot-avatar/dom";
 import { createEffect, onCleanup, onSettled } from "solid-js";
-import { APP_LOGO_AVATAR } from "./app-logo-shape";
+import { APP_LOGO_VIEW, mountAppLogoLayers } from "./app-logo-layers";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around" | "surprised";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -20,16 +18,11 @@ const CELEBRATE_MS = 1_800;
 function colorsOf(element: HTMLElement): { color: string; eyeColor: string } {
   const style = getComputedStyle(element);
   return {
-    color: style.getPropertyValue("--app-logo-background").trim() || "#f5a623",
+    color: style.getPropertyValue("--app-logo-background").trim() || "#5cb050",
     eyeColor: style.getPropertyValue("--app-logo-eye").trim() || "#151515",
   };
 }
 
-export function appLogoSvg(color: string, eyeColor: string): string {
-  return renderAvatarSvg(APP_LOGO_AVATAR, { color, eyeColor, reducedMotion: true });
-}
-
-const FACING = { yaw: 0.3, pitch: -0.2 };
 const NO_TURN = { yaw: 0, pitch: 0 };
 
 export function AppLogo(props: AppLogoProps) {
@@ -39,14 +32,21 @@ export function AppLogo(props: AppLogoProps) {
   const followPointer = () => props.interactive === true || props.pointerArea !== undefined;
   const still = () => animation() === "none" && props.interactive !== true;
   let host: HTMLSpanElement | undefined;
-  let avatar: MountedAvatar | undefined;
+  let layers: MountedAvatar[] = [];
+  let cat: MountedAvatar | undefined;
   let celebrateTimer: number | undefined;
+
+  function recolor(element: HTMLElement): void {
+    const { color, eyeColor } = colorsOf(element);
+    layers[0]?.update({ color });
+    cat?.update({ eyeColor });
+  }
 
   function celebrate(): void {
     if (!props.interactive) return;
     window.clearTimeout(celebrateTimer);
-    avatar?.update({ state: "done" });
-    celebrateTimer = window.setTimeout(() => avatar?.update({ state: "idle" }), CELEBRATE_MS);
+    cat?.update({ state: "done" });
+    celebrateTimer = window.setTimeout(() => cat?.update({ state: "idle" }), CELEBRATE_MS);
   }
 
   function handleKeyDown(event: KeyboardEvent): void {
@@ -56,32 +56,36 @@ export function AppLogo(props: AppLogoProps) {
   }
 
   createEffect(
-    () => ({ followPointer: followPointer(), view: followPointer() ? NO_TURN : FACING, still: still(), mood: mood() }),
-    (options) => avatar?.update(options),
+    () => ({
+      followPointer: followPointer(),
+      view: followPointer() ? NO_TURN : APP_LOGO_VIEW,
+      still: still(),
+      mood: mood(),
+    }),
+    (options) => cat?.update(options),
   );
 
   createEffect(
     () => props.variant,
     () => {
-      if (host) avatar?.update(colorsOf(host));
+      if (host) recolor(host);
     },
   );
 
   onSettled(() => {
     if (!host) return;
     const element = host;
-    avatar = mountAvatar(element, {
-      definition: APP_LOGO_AVATAR,
-      ...colorsOf(element),
-      material: fluffy,
+    const { color, eyeColor } = colorsOf(element);
+    layers = mountAppLogoLayers(element, color, eyeColor);
+    cat = layers.at(-1);
+    cat?.update({
       followPointer: followPointer(),
-      view: followPointer() ? NO_TURN : FACING,
+      view: followPointer() ? NO_TURN : APP_LOGO_VIEW,
       still: still(),
       mood: mood(),
-      reducedMotion: "system",
       label: props.interactive ? "Animate BrewBot logo" : "",
     });
-    const observer = new MutationObserver(() => avatar?.update(colorsOf(element)));
+    const observer = new MutationObserver(() => recolor(element));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
     element.addEventListener("click", celebrate);
     element.addEventListener("keydown", handleKeyDown);
@@ -94,8 +98,9 @@ export function AppLogo(props: AppLogoProps) {
 
   onCleanup(() => {
     window.clearTimeout(celebrateTimer);
-    avatar?.destroy();
-    avatar = undefined;
+    for (const layer of layers) layer.destroy();
+    layers = [];
+    cat = undefined;
   });
 
   return (

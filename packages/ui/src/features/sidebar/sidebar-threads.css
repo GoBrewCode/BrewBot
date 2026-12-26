@@ -287,3 +287,72 @@
     transition: transform var(--brewbot-duration-slow) var(--brewbot-ease-out);
   }
 }
+
+.sidebar-channel-views,
+.sidebar-pinned-views {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  list-style: none;
+  padding: 0 0 6px;
+}
+
+.sidebar-channel-views {
+  padding-inline-start: var(--brewbot-space-6);
+}
+
+.sidebar-pinned-views {
+  flex-basis: 100%;
+}
+
+.sidebar-channel-views li,
+.sidebar-pinned-views li {
+  list-style: none;
+}
+
+.sidebar-channel-view[aria-current]:not(:disabled) {
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.sidebar-nav-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 0 6px;
+}
+
+.sidebar-chat-group > .sidebar-projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+  padding-inline: 8px 6px;
+}
+
+.sidebar-projects-title {
+  margin: 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.sidebar-projects-add {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--brewbot-radius-sm);
+  background: transparent;
+  padding: 0;
+  color: var(--brewbot-text-muted);
+  transition: background-color var(--brewbot-duration-hover) ease;
+}
+
+.sidebar-projects-add:hover {
+  background: var(--brewbot-hover);
+  color: var(--brewbot-text-primary);
+}

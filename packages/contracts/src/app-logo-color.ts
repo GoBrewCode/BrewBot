@@ -23,7 +23,7 @@ export const APP_LOGO_COLORS = [
 export type AppLogoColor = (typeof APP_LOGO_COLORS)[number];
 
 /** The released brand color, `--brewbot-logo-production`. */
-export const DEFAULT_APP_LOGO_COLOR: AppLogoColor = "gold";
+export const DEFAULT_APP_LOGO_COLOR: AppLogoColor = "green";
 
 /**
  * The logo body color of each choice. The main process recolors the app icon with it, and the
@@ -31,7 +31,7 @@ export const DEFAULT_APP_LOGO_COLOR: AppLogoColor = "gold";
  */
 export const APP_LOGO_COLOR_HEX = {
   lavender: "#d6adf2",
-  green: "#7cc68a",
+  green: "#5cb050",
   gold: "#f5a623",
   terracotta: "#cb9071",
   blue: "#84adde",

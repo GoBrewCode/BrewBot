@@ -53,13 +53,20 @@ describe("R-SB-06 SlpcBoard service", () => {
     expect(overview.stateCounts.New).toBe(1);
   });
 
-  it("R-SB-08 overview carries only the state counts, with no grouping key", async () => {
+  it("R-SB-08 overview carries the counts, the company bots and the counts of each department, and no item", async () => {
     const board = await openBoard();
     await Effect.runPromise(board.apply({ kind: "create", type: "Epic", title: "Epic demo" }, "you"));
 
     const overview = await Effect.runPromise(board.overview());
 
-    expect(Object.keys(overview)).toEqual(["stateCounts", "pendingApproval", "supervisorAgentId"]);
+    expect(Object.keys(overview)).toEqual([
+      "stateCounts",
+      "pendingApproval",
+      "supervisorAgentId",
+      "chiefAgentId",
+      "departments",
+      "leaders",
+    ]);
     expect(overview.stateCounts.New).toBe(1);
   });
 

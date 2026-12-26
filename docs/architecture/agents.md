@@ -1217,7 +1217,7 @@ does not move the switch.
 The SLPC board keeps the work items of the host. A request becomes a work item with an id (`#id`).
 Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one item type like the
 others; an item can name a parent item (any type) and the list can filter by that parent. The board
-is local to the computer; server sync is not yet built.
+belongs to the host. An owner or admin of a joined server uses the board of that server.
 
 The Harness page lists the items of every group. Its filters are state, type, role, group, parent and
 owner, and its state counts include the items that wait for approval. A row names its group. An
@@ -1274,6 +1274,12 @@ refuse each agent call with `error.slpc.off`, and the data stays.
   `enabled` and `setEnabled` ([ipc-slpc-board.ts](../../packages/contracts/src/ipc-slpc-board.ts)). `apply` takes one change: `create`,
   `update`, `assign`, `transition`, `intervention` or `intake`. The main process checks each input.
   A bad input gets `error.slpc.invalid`; a missing item gets `error.slpc.missing`.
+- Joined servers: the optional `slpc-board-v1` capability (`team-protocol/slpc-board-v1.ts`, protocol 10)
+  adds one POST route under `/v1/slpc-board/` for each IPC method
+  ([route-slpc-board.ts](../../src/main/team-api/route-slpc-board.ts)). Each route needs an owner or
+  admin, and a member gets 403. The host writes the name of the member as the actor, and shows its own
+  person by name, not as `you`. A role that a joined server sets also installs the SLPC plugin in that
+  channel. The host sends `slpc-board-changed` only to owners and admins with the capability.
 - The event `slpc-board-changed` has no payload. A client reads the board again when it gets the event.
 - Agents use eight tools ([slpc-board-tool.ts](../../src/backend/agent/slpc-board-tool.ts)): `slpc_list`, `slpc_show`,
   `slpc_create`, `slpc_update`, `slpc_transition`, `slpc_assign`, `slpc_intervention` and

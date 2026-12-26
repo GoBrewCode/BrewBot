@@ -209,6 +209,7 @@ export function serverSupportsCapability(
       capability === "workflows-media-v1" ||
       capability === "workflows-agent-files-v1" ||
       capability === "workflow-folders-v1" ||
+      capability === "slpc-board-v1" ||
       capability === "workflow-presence-v1" ||
       capability === "vault-import-v1" ||
       capability === "plugin-catalog-v1" ||

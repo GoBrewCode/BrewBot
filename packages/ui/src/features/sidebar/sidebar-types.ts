@@ -38,7 +38,30 @@ export function sidebarChatOrderSortsSections(order: SidebarChatOrder | undefine
   return order === "recent" || order === "unread-first";
 }
 
+export type SidebarChannelView = "chat" | "work" | "threads";
+
+export const SIDEBAR_CHANNEL_VIEW_LABEL = {
+  chat: "sidebar.channel.view.chat",
+  work: "sidebar.channel.view.work",
+  threads: "sidebar.channel.view.threads",
+} as const satisfies Record<SidebarChannelView, AppTextKey>;
+
+export interface SidebarNavRow {
+  id: string;
+  label: string;
+  active: boolean;
+  onSelect: () => void;
+}
+
+export interface SidebarChannelViews {
+  views: readonly SidebarChannelView[];
+  active: { channelId: string; view: SidebarChannelView } | null;
+  onOpen: (channelId: string, view: SidebarChannelView) => void;
+}
+
 export interface SidebarProps {
+  navRows?: SidebarNavRow[] | undefined;
+  channelViews?: SidebarChannelViews | undefined;
   deleteSupported?: boolean | undefined;
   marketplaceSupported?: boolean | undefined;
   channels?: ChannelSummary[] | undefined;
@@ -51,6 +74,7 @@ export interface SidebarProps {
   onMarkAllRead?: (() => void) | undefined;
   hasUnread?: boolean | undefined;
   onEditChannel?: ((channelId: string) => void) | undefined;
+  onInvitePeople?: (() => void) | undefined;
   onDeleteChannel?: ((channelId: string) => Promise<void>) | undefined;
   onRestoreChannel?: ((channelId: string) => void) | undefined;
   serverName: string;
@@ -60,6 +84,8 @@ export interface SidebarProps {
   serverUpdate?: { version: string; running: boolean; onOpen: () => void } | undefined;
   topbarDetail?: JSX.Element | undefined;
   agents: AgentProfile[];
+  defaultAgentId?: string | undefined;
+  agentDepartments?: Readonly<Record<string, readonly string[]>> | undefined;
   activeAgentId: string;
   showPeople?: boolean | undefined;
   people: TeamPresenceMember[];

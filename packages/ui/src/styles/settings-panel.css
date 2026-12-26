@@ -331,8 +331,11 @@
   display: grid;
   width: 100%;
   margin: 7px 0 22px;
-  border-top: 1px solid var(--brewbot-border);
-  border-bottom: 1px solid var(--brewbot-border);
+  padding-block: var(--brewbot-space-1);
+  overflow: hidden;
+  border: 1px solid var(--brewbot-border-strong);
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface);
 }
 
 .settings-link {
@@ -346,7 +349,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 0 var(--brewbot-space-1);
+  padding: 0 var(--brewbot-space-4);
   text-align: start;
   transition: none;
 }
@@ -425,7 +428,7 @@
 
 .settings-link-group-inset {
   margin: 0;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-bg-surface);
 }

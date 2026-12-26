@@ -1,4 +1,11 @@
-import type { ChannelDraft, PluginSummary } from "@brewbot/contracts/ipc";
+import {
+  type ChannelDraft,
+  type PluginSummary,
+  SLPC_REQUIRED_ROLES,
+  SLPC_ROLES,
+  type SlpcCompanyRole,
+  type SlpcRole,
+} from "@brewbot/contracts/ipc";
 import {
   Alert,
   AlertDescription,
@@ -18,20 +25,26 @@ import { createScrollFades } from "@brewbot/ui/components/createScrollFades";
 import { ChannelMemberRow } from "@brewbot/ui/features/channels/ChannelMemberRow";
 import { GroupPluginPicker, type SlpcRoleChoice, SlpcRoleSelect } from "@brewbot/ui/features/plugins/GroupPluginPicker";
 import { pluginsAfterSlpcSwitch, SLPC_PLUGIN_ID } from "@brewbot/ui/features/plugins/plugin-model";
+import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { setUpNewGroup } from "../plugins/group-plugins-controller";
+import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useServers } from "../servers/servers-context";
-import { joinSupervisorChannels } from "../slpc-board/slpc-channel-roles";
+import { appointCompanyRole, companyBotName, defaultChief } from "../slpc-board/slpc-company";
+import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { useChannels } from "./channels-context";
 import { emptyChannelDraft, matchesAgentSearch, slpcRolesOf, toggleChannelMember } from "./channels-draft";
+
+const COMPANY_ROLES = ["supervisor", "chief"] as const satisfies readonly SlpcCompanyRole[];
 
 export function ChannelCreateDialog() {
   const channels = useChannels();
   const { t, sourceText, errorMessage } = useText();
   const agentList = channels.agents;
+  const department = channels.state.department;
   const channelId = crypto.randomUUID();
   const [draft, setDraft] = createStore<ChannelDraft>(emptyChannelDraft());
   const [view, setView] = createStore({ search: "" });
@@ -52,100 +65,147 @@ export function ChannelCreateDialog() {
     setDraft((state) => {
       toggleChannelMember(state, agentId, checked);
     });
-  const port = desktopPluginsHost(useServers().activeServerId());
+  const { activeServer, activeServerId } = useServers();
+  const port = desktopPluginsHost(activeServerId());
+  const harness = useActiveHarnessHost();
   const [library, setLibrary] = createSignal<PluginSummary[]>([]);
-  const [plugins, setPlugins] = createSignal<string[]>([]);
-  const [slpc, setSlpc] = createSignal(false);
+  const [plugins, setPlugins] = createSignal<string[]>(department ? pluginsAfterSlpcSwitch([], true, false) : []);
+  const [slpc, setSlpc] = createSignal(department);
   const [slpcPluginTouched, setSlpcPluginTouched] = createSignal(false);
   const [roles, setRoles] = createSignal<Readonly<Record<string, SlpcRoleChoice>>>({});
   const [saving, setSaving] = createSignal(false);
   const [overlay, setOverlay] = createSignal<HTMLElement>();
   const agentName = (agentId: string) => agentList().find((agent) => agent.id === agentId)?.name ?? agentId;
-  const [savedSupervisor, setSavedSupervisor] = createSignal<string | null>(null);
-  const [supervisorSettled, setSupervisorSettled] = createSignal(false);
-  const supervisorId = () => agentList().find((agent) => agent.id === savedSupervisor())?.id ?? null;
+  const [saved, setSaved] = createSignal<Record<SlpcCompanyRole, string | null> | null>(null);
+  const [settled, setSettled] = createSignal<readonly SlpcCompanyRole[]>([]);
+  const createdBots: Partial<Record<SlpcRole, string>> = {};
+  const companyId = (role: SlpcCompanyRole) =>
+    agentList().find((agent) => agent.id === saved()?.[role])?.id ??
+    (role === "chief" && saved() !== null ? defaultChief(agentList())?.id : undefined) ??
+    null;
   const memberRoles = createMemo(() =>
     slpcRolesOf(
       draft.members.map(({ agentId }) => ({ id: agentId, name: agentName(agentId) })),
       roles(),
-      supervisorId(),
+      { supervisor: companyId("supervisor"), chief: companyId("chief") },
     ),
   );
   const roleOf = (agentId: string): SlpcRoleChoice => memberRoles()[agentId] ?? "none";
   const holderOf = (role: SlpcRoleChoice) => draft.members.find((member) => roleOf(member.agentId) === role)?.agentId;
-  const slpcReady = () => !slpc() || (holderOf("supervisor") !== undefined && holderOf("lead") !== undefined);
+  const needsNewChief = () =>
+    slpc() && saved() !== null && companyId("chief") === null && holderOf("chief") === undefined;
+  const missingRoles = () => SLPC_REQUIRED_ROLES.filter((role) => holderOf(role) === undefined);
   const replacedSupervisor = () => {
     const next = holderOf("supervisor");
-    const previous = supervisorId();
+    const previous = companyId("supervisor");
     return next !== undefined && previous !== null && next !== previous
       ? { name: agentName(next), old: agentName(previous) }
       : null;
   };
   function chooseRole(agentId: string, role: SlpcRoleChoice) {
-    const previous = role === "lead" || role === "supervisor" ? holderOf(role) : undefined;
-    if (role === "supervisor") setSupervisorSettled(true);
+    const previous = role === "lead" || role === "supervisor" || role === "chief" ? holderOf(role) : undefined;
+    if (role === "supervisor" || role === "chief") setSettled((current) => [...current, role]);
     setRoles((current) => ({ ...current, ...(previous ? { [previous]: "peer" } : {}), [agentId]: role }));
   }
   function toggleMember(agentId: string, checked: boolean) {
-    if (agentId === supervisorId()) setSupervisorSettled(true);
+    for (const role of COMPANY_ROLES) if (agentId === companyId(role)) setSettled((current) => [...current, role]);
     toggle(agentId, checked);
   }
   createEffect(
-    () => (slpc() && !supervisorSettled() ? supervisorId() : null),
-    (supervisor) => {
-      if (supervisor && !draft.members.some((member) => member.agentId === supervisor)) toggle(supervisor, true);
+    () => (slpc() ? COMPANY_ROLES.filter((role) => !settled().includes(role)).map(companyId) : []),
+    (holders) => {
+      for (const holder of holders)
+        if (holder !== null && !draft.members.some((member) => member.agentId === holder)) toggle(holder, true);
     },
   );
-  void port.list().then(setLibrary, () => setLibrary([]));
-  void port.supervisor().then(setSavedSupervisor, () => undefined);
+  if (pluginsPageAvailable(activeServer())) void port.list().then(setLibrary, () => setLibrary([]));
+  void Promise.all([port.supervisor(), port.chief()]).then(
+    ([supervisor, chief]) => setSaved({ supervisor, chief }),
+    () => undefined,
+  );
   function setSlpcOn(on: boolean) {
     setSlpc(on);
     setPlugins((current) => pluginsAfterSlpcSwitch(current, on, slpcPluginTouched()));
   }
   function togglePlugin(pluginId: string, checked: boolean) {
-    if (pluginId === SLPC_PLUGIN_ID) setSlpcPluginTouched(true);
+    if (pluginId === SLPC_PLUGIN_ID) {
+      setSlpcPluginTouched(true);
+      setSlpc(checked);
+    }
     setPlugins((current) => (checked ? [...new Set([...current, pluginId])] : current.filter((id) => id !== pluginId)));
   }
+  async function teamHolders(): Promise<Partial<Record<SlpcRole, string>>> {
+    const holders: Partial<Record<SlpcRole, string>> = {};
+    if (!slpc()) return holders;
+    const added: SlpcRole[] = [...(needsNewChief() ? (["chief"] as const) : []), ...missingRoles()];
+    for (const role of COMPANY_ROLES) {
+      const id = holderOf(role);
+      if (id !== undefined) holders[role] = id;
+    }
+    for (const role of added) {
+      const known = role === "supervisor" ? companyId(role) : null;
+      const id = known ?? createdBots[role] ?? (await port.createCompanyBot(role, draft.name));
+      if (known === null) createdBots[role] = id;
+      holders[role] = id;
+    }
+    return holders;
+  }
+  async function appoint(role: SlpcCompanyRole, agentId: string): Promise<boolean> {
+    return appointCompanyRole({
+      agentId,
+      role,
+      channels: snapshot(channels.state.channels),
+      exceptChannelId: channelId,
+      roles: (id) => port.roles(id),
+      setRole: (id, holder, company) => port.setRole(id, holder, company),
+      save: (id, next) =>
+        channels.command({
+          type: "save",
+          operationId: crypto.randomUUID(),
+          channelId: id,
+          draft: next,
+          update: true,
+        }),
+    }).catch(() => false);
+  }
   async function saveGroup(): Promise<void> {
-    if (saving() || !slpcReady()) return;
+    if (saving()) return;
     setSaving(true);
     const group = snapshot(draft);
-    const groupDraft = slpc() ? { ...group, leadAgentId: holderOf("lead") ?? group.leadAgentId } : group;
+    const members = memberRoles();
+    const savedHolders = saved();
+    const lead = holderOf("lead");
     try {
-      const saved = await channels.command({
+      const holders = await teamHolders();
+      const added = Object.values(holders).filter((id) => !group.members.some((member) => member.agentId === id));
+      const groupDraft = slpc()
+        ? {
+            ...group,
+            members: [...group.members, ...added.map((agentId) => ({ agentId }))],
+            leadAgentId: lead ?? holders.lead ?? group.leadAgentId,
+          }
+        : group;
+      const done = await channels.command({
         type: "save",
         operationId: crypto.randomUUID(),
         channelId,
         draft: groupDraft,
       });
-      if (!saved) return;
+      if (!done) return;
       const chosen = library()
         .filter((plugin) => plugins().includes(plugin.id))
         .map((plugin) => ({ pluginId: plugin.id, name: plugin.name }));
       const roles = slpc()
-        ? groupDraft.members.flatMap((member) => {
-            const role = roleOf(member.agentId);
-            return role === "none" ? [] : [{ agentId: member.agentId, role }];
+        ? groupDraft.members.flatMap(({ agentId }) => {
+            const role = SLPC_ROLES.find((held) => holders[held] === agentId) ?? members[agentId] ?? "none";
+            return role === "none" ? [] : [{ agentId, role }];
           })
         : [];
-      const supervisor = slpc() ? holderOf("supervisor") : undefined;
-      const joined =
-        supervisor === undefined || supervisor === supervisorId()
-          ? true
-          : await joinSupervisorChannels({
-              agentId: supervisor,
-              channels: snapshot(channels.state.channels),
-              exceptChannelId: channelId,
-              roles: (id) => port.roles(id),
-              save: (id, next) =>
-                channels.command({
-                  type: "save",
-                  operationId: crypto.randomUUID(),
-                  channelId: id,
-                  draft: next,
-                  update: true,
-                }),
-            }).catch(() => false);
+      let joined = true;
+      for (const role of COMPANY_ROLES) {
+        const holder = holders[role];
+        if (holder !== undefined && holder !== savedHolders?.[role]) joined = (await appoint(role, holder)) && joined;
+      }
       const failures = await setUpNewGroup(port, {
         channelId,
         plugins: chosen,
@@ -157,6 +217,8 @@ export function ChannelCreateDialog() {
         actionToast.error(t("plugin.create.setupFailed"), {
           action: { label: t("plugin.create.openSettings"), onClick: () => void channels.editChannel(channelId) },
         });
+    } catch (caught) {
+      actionToast.error(errorMessage(caught, t("agent.error.createFailed")));
     } finally {
       setSaving(false);
     }
@@ -172,7 +234,7 @@ export function ChannelCreateDialog() {
         <Dialog.Overlay ref={setOverlay} class="channel-dialog-backdrop">
           <Dialog.Content class="channel-create-dialog">
             <header class="channel-dialog-header">
-              <Dialog.Title>{t("sidebar.new.channel")}</Dialog.Title>
+              <Dialog.Title>{t(department ? "slpcBoard.org.newDepartment" : "sidebar.new.channel")}</Dialog.Title>
               <IconButton label={t("channel.create.close")} variant="ghost" onClick={channels.closeEditor}>
                 <X />
               </IconButton>
@@ -263,13 +325,15 @@ export function ChannelCreateDialog() {
                   </div>
                 </div>
               </fieldset>
-              <SwitchField
-                checked={slpc()}
-                disabled={channels.state.pending}
-                onChange={setSlpcOn}
-                label={t("plugin.create.slpc")}
-                description={t("plugin.create.slpcHint")}
-              />
+              <Show when={activeServer()?.kind !== "remote" || harness()}>
+                <SwitchField
+                  checked={slpc()}
+                  disabled={channels.state.pending}
+                  onChange={setSlpcOn}
+                  label={t("plugin.create.slpc")}
+                  description={t("plugin.create.slpcHint")}
+                />
+              </Show>
               <Show when={slpc()}>
                 <fieldset class="group-slpc-roles">
                   <For each={draft.members}>
@@ -291,6 +355,9 @@ export function ChannelCreateDialog() {
                       );
                     }}
                   </For>
+                  <Show when={needsNewChief()}>
+                    <p class="group-plugins-hint">{t("plugin.create.newChief", { name: companyBotName("chief") })}</p>
+                  </Show>
                   <Show when={replacedSupervisor()}>
                     {(replaced) => (
                       <p class="group-plugins-hint" role="status">
@@ -298,24 +365,30 @@ export function ChannelCreateDialog() {
                       </p>
                     )}
                   </Show>
-                  <Show when={!slpcReady()}>
+                  <Show when={missingRoles().length > 0}>
                     <p class="group-plugins-hint" role="status">
-                      {t("plugin.create.slpcNeeds")}
+                      {t("plugin.create.addsRoles", {
+                        roles: missingRoles()
+                          .map((role) => t(ROLE_KEY[role]))
+                          .join(", "),
+                      })}
                     </p>
                   </Show>
                 </fieldset>
               </Show>
-              <GroupPluginPicker
-                plugins={library()}
-                checked={plugins()}
-                disabled={channels.state.pending}
-                onToggle={togglePlugin}
-              />
+              <Show when={pluginsPageAvailable(activeServer())}>
+                <GroupPluginPicker
+                  plugins={library()}
+                  checked={plugins()}
+                  disabled={channels.state.pending}
+                  onToggle={togglePlugin}
+                />
+              </Show>
               <footer class="channel-editor-footer">
                 <Button
                   type="submit"
                   disabled={
-                    channels.state.pending || saving() || !draft.name.trim() || !draft.members.length || !slpcReady()
+                    channels.state.pending || saving() || !draft.name.trim() || (!slpc() && !draft.members.length)
                   }
                 >
                   {t("common.create")}

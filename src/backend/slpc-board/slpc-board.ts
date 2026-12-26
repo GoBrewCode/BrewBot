@@ -3,11 +3,11 @@ import {
   type SlpcApplyResult,
   type SlpcApproveInput,
   type SlpcApproveResult,
-  type SlpcAskInput,
   type SlpcBoardSettings,
   type SlpcChange,
   type SlpcChannelRole,
   type SlpcItemDetail,
+  type SlpcItemUsage,
   type SlpcNewGoalInput,
 } from "@brewbot/contracts/ipc";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
@@ -27,6 +27,7 @@ export interface SlpcBoardDependencies {
   now?: () => Date;
   settings?: SlpcBoardSettingsStore;
   group?: SlpcGroupPort | null;
+  usage?: (agentId: string, turnId: string, since: string) => { tokens: number; costUsd: number | null } | null;
   onError?: (error: unknown) => void;
 }
 
@@ -90,14 +91,22 @@ class SlpcBoard extends Context.Service<
             return yield* attempt(() => ({
               stateCounts: store.stateCounts(),
               pendingApproval: store.pendingApprovalCount(),
-              supervisorAgentId: store.supervisor(null),
+              supervisorAgentId: store.companyHolder("supervisor"),
+              chiefAgentId: store.companyHolder("chief"),
+              departments: store.departmentCounts(),
+              leaders: store.leaders(),
             }));
           }),
           items: Effect.fn("SlpcBoard.items")(function* (input) {
-            return yield* attempt(() => store.listItems(input.filter ?? {}, input.page ?? 1));
+            return yield* attempt(() => {
+              const page = store.listItems(input.filter ?? {}, input.page ?? 1);
+              return { ...page, items: page.items.map((item) => withInterrupted(dependencies.group, item)) };
+            });
           }),
           item: Effect.fn("SlpcBoard.item")(function* (id) {
-            return yield* attempt(() => withReview(store.getItem(id)));
+            return yield* attempt(() =>
+              withReview(withUsage(dependencies, withInterruptedDetail(dependencies.group, store.getItem(id)))),
+            );
           }),
           apply: Effect.fn("SlpcBoard.apply")(function* (change, actor) {
             if (change.kind === "verdict") return yield* flow.verdict(change, { name: actor, bot: false });
@@ -151,6 +160,13 @@ class SlpcBoard extends Context.Service<
           newGoal: Effect.fn("SlpcBoard.newGoal")(function* (input: SlpcNewGoalInput, actor: string) {
             return yield* flow.newGoal(input, actor);
           }),
+          newGoalAsAgent: Effect.fn("SlpcBoard.newGoalAsAgent")(function* (input, caller) {
+            const role = yield* attempt(
+              () => store.roles(input.channelId).find((entry) => entry.agentId === caller.agentId)?.role,
+            );
+            if (role !== "supervisor" && role !== "chief") return yield* Effect.fail(boardError("error.slpc.role"));
+            return yield* flow.newGoal(input, caller.name, true);
+          }),
           approve: Effect.fn("SlpcBoard.approve")(function* (input: SlpcApproveInput, actor: string) {
             const outcomes = yield* flow.approveItems(input, actor);
             return {
@@ -168,8 +184,8 @@ class SlpcBoard extends Context.Service<
           deleteItem: Effect.fn("SlpcBoard.deleteItem")(function* (itemId: number) {
             return yield* flow.deleteItem(itemId);
           }),
-          askForChanges: Effect.fn("SlpcBoard.askForChanges")(function* (input: SlpcAskInput, actor: string) {
-            return yield* flow.askForChanges(input, actor);
+          askForChanges: Effect.fn("SlpcBoard.askForChanges")(function* (input, actor, sender) {
+            return yield* flow.askForChanges(input, actor, sender);
           }),
         });
       }),
@@ -195,6 +211,40 @@ function beforeEdit(store: SlpcStore, change: SlpcChange): SlpcWorkItem | null {
 interface SlpcTarget {
   readonly group: string | null;
   readonly item: SlpcWorkItem | null;
+}
+
+function withInterrupted<T extends SlpcWorkItem>(port: SlpcGroupPort | null | undefined, item: T): T {
+  const { channelId, rootTaskId, state } = item;
+  if (channelId === null || rootTaskId === null || state === "Closed" || state === "Removed") return item;
+  const taskId = port?.interruptedTask(channelId, rootTaskId) ?? null;
+  return taskId === null ? item : { ...item, interruptedTaskId: taskId };
+}
+
+function withInterruptedDetail(port: SlpcGroupPort | null | undefined, detail: SlpcItemDetail | null) {
+  return detail === null ? null : { ...detail, item: withInterrupted(port, detail.item) };
+}
+
+function withUsage(dependencies: SlpcBoardDependencies, detail: SlpcItemDetail | null): SlpcItemDetail | null {
+  const { group, usage } = dependencies;
+  if (detail === null || !group || !usage) return detail;
+  const { channelId, createdAt, rootTaskId, qcTaskId } = detail.item;
+  const taskIds = [rootTaskId, qcTaskId].filter((id): id is string => id !== null);
+  if (channelId === null || taskIds.length === 0) return detail;
+  let tokens = 0;
+  let costUsd: number | null = 0;
+  let counted = false;
+  for (const turn of group.turns(channelId, taskIds)) {
+    const totals = usage(turn.agentId, turn.turnId, createdAt);
+    if (totals === null) {
+      costUsd = null;
+      continue;
+    }
+    counted = true;
+    tokens += totals.tokens;
+    costUsd = costUsd === null || totals.costUsd === null ? null : costUsd + totals.costUsd;
+  }
+  const value: SlpcItemUsage = { tokens, costUsd };
+  return counted ? { ...detail, usage: value } : detail;
 }
 
 function withReview(detail: SlpcItemDetail | null): SlpcItemDetail | null {

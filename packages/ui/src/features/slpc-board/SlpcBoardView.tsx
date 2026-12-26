@@ -4,11 +4,9 @@ import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Match, Show, Switch } from "solid-js";
 import { SlpcBoardColumns } from "./SlpcBoardColumns";
-
-import { SlpcChannelTabs } from "./SlpcChannelTabs";
 import { SlpcFilters } from "./SlpcFilters";
 import { SlpcItemList } from "./SlpcItemList";
-import { SlpcStateCounts } from "./SlpcStateCounts";
+import { SlpcStateCounts, type SlpcStateStage } from "./SlpcStateCounts";
 import {
   EMPTY_SLPC_FILTER,
   isFilterEmpty,
@@ -37,12 +35,16 @@ export interface SlpcBoardViewProps {
   onFilterChange: (filter: SlpcBoardFilter) => void;
   onPage: (page: number) => void;
   onSelectItem: (id: number) => void;
+  title?: string;
   view?: SlpcViewMode;
   onViewChange?: (view: SlpcViewMode) => void;
+  orgOpen?: boolean;
+  projects?: JSX.Element;
   columns?: readonly SlpcBoardColumn[];
   boardError?: unknown;
   onLoadMore?: (state: SlpcState) => void;
   onMove?: (item: SlpcListItem, state: SlpcState) => void;
+  onDrop?: (item: SlpcListItem) => void;
   onDelete?: (item: SlpcListItem) => void;
   onNewRequest?: () => void;
   onNewChannel?: () => void;
@@ -52,11 +54,13 @@ export interface SlpcBoardViewProps {
   detail?: JSX.Element;
   team?: JSX.Element;
   orgChart?: JSX.Element;
+  stage?: SlpcStateStage;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
   const { t, errorMessage } = useText();
   const viewMode = () => props.view ?? "list";
+  const title = () => props.title ?? t("slpcBoard.page.title");
   const viewButton = (view: SlpcViewMode, label: string) => (
     <Button
       variant="ghost"
@@ -68,6 +72,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
       {label}
     </Button>
   );
+  const page = () => props.orgOpen === true || props.projects !== undefined;
   const firstUse = () =>
     props.status === "ready" &&
     props.total === 0 &&
@@ -76,42 +81,39 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
   return (
     <section class="slpc-board">
       <header class="slpc-top">
-        <h1 class="slpc-title">{t("slpcBoard.page.title")}</h1>
-        <nav class="slpc-view-switch" aria-label={t("slpcBoard.view.label")}>
-          {viewButton("list", t("slpcBoard.view.list"))}
-          {viewButton("board", t("slpcBoard.view.board"))}
-          {viewButton("team", t("slpcBoard.view.team"))}
-        </nav>
+        <h1 class="slpc-title">{title()}</h1>
+        <Show when={!page()}>
+          <nav class="slpc-view-switch" aria-label={t("slpcBoard.view.label")}>
+            {viewButton("list", t("slpcBoard.view.list"))}
+            {viewButton("board", t("slpcBoard.view.board"))}
+          </nav>
+        </Show>
         <Show when={props.actions}>{(actions) => <div class="slpc-top-tools">{actions()}</div>}</Show>
       </header>
       <div class="slpc-body">
         <div class="slpc-main">
-          <Show when={props.groups.length > 0 && (!firstUse() || props.filter.channelId !== null)}>
-            <SlpcChannelTabs
-              groups={props.groups}
-              value={props.filter.channelId}
-              onChange={(channelId) => props.onFilterChange({ ...props.filter, channelId })}
-            />
-          </Show>
-          <Show when={viewMode() !== "team"}>{props.team}</Show>
-          <Show when={!firstUse() && viewMode() !== "team"}>
-            <SlpcStateCounts
-              stateCounts={props.stateCounts}
-              pendingApproval={props.pendingApproval}
-              filter={props.filter}
-              onFilterChange={props.onFilterChange}
-            />
-            <SlpcFilters
-              filter={props.filter}
-              agents={props.agents}
-              parents={props.parents}
-              onFilterChange={props.onFilterChange}
-            />
+          <Show when={!page()}>{props.team}</Show>
+          <Show when={!firstUse() && !page()}>
+            <div class="slpc-toolbar">
+              <SlpcStateCounts
+                stateCounts={props.stateCounts}
+                pendingApproval={props.pendingApproval}
+                filter={props.filter}
+                onFilterChange={props.onFilterChange}
+                stage={props.stage}
+              />
+              <SlpcFilters
+                filter={props.filter}
+                agents={props.agents}
+                parents={props.parents}
+                onFilterChange={props.onFilterChange}
+              />
+            </div>
           </Show>
           {props.notice}
-          <Show when={viewMode() !== "team" && props.plan}>{(plan) => <div class="slpc-plans">{plan()}</div>}</Show>
+          <Show when={!page() && props.plan}>{(plan) => <div class="slpc-plans">{plan()}</div>}</Show>
           <Switch>
-            <Match when={viewMode() === "team"}>{props.orgChart}</Match>
+            <Match when={props.orgOpen}>{props.orgChart}</Match>
             <Match when={props.status === "loading"}>
               <p class="slpc-state" role="status">
                 {t("slpcBoard.loading")}
@@ -125,6 +127,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </Button>
               </div>
             </Match>
+            <Match when={props.projects}>{props.projects}</Match>
             <Match when={firstUse()}>
               <div class="slpc-empty">
                 <h2>{t(props.filter.channelId === null ? "slpcBoard.firstUse.title" : "slpcBoard.channels.empty")}</h2>
@@ -158,6 +161,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 onSelectItem={props.onSelectItem}
                 onMove={(item, state) => props.onMove?.(item, state)}
                 onLoadMore={(state) => props.onLoadMore?.(state)}
+                onDrop={props.onDrop}
                 onDelete={(item) => props.onDelete?.(item)}
               />
             </Match>
@@ -181,8 +185,10 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 page={props.page}
                 agents={props.agents}
                 groups={props.groups}
+                bySection={props.filter.channelId !== null}
                 onPage={props.onPage}
                 onSelectItem={props.onSelectItem}
+                onDrop={props.onDrop}
                 onDelete={props.onDelete}
               />
             </Match>

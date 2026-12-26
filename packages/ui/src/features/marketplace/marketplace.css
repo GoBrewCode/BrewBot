@@ -77,6 +77,7 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
 
 .marketplace-nav-item[aria-current="location"] {
   background: var(--brewbot-bg-control-hover);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-primary);
   font-weight: var(--brewbot-weight-medium);
 }
@@ -291,6 +292,7 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
   overflow: hidden;
   border-radius: var(--brewbot-radius-xs);
   background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-muted);
 }
 
@@ -313,7 +315,7 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
   width: 42px;
   height: 42px;
   overflow: hidden;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-bg-control);
   color: var(--brewbot-accent-text);
@@ -358,7 +360,7 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
   grid-template-rows: auto 1fr auto;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-4);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-grouped);
   transition: background var(--brewbot-duration-fast) var(--brewbot-ease-out);
@@ -487,7 +489,7 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   column-gap: var(--brewbot-space-6);
-  row-gap: var(--brewbot-space-1);
+  row-gap: var(--brewbot-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -501,6 +503,8 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-2);
   border-radius: var(--brewbot-radius-lg);
+  border: 1px solid var(--brewbot-border-strong);
+  background: var(--brewbot-bg-grouped);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1381,7 +1385,7 @@ html:active-view-transition-type(marketplace-group) [data-marketplace-shared] .m
 }
 
 .marketplace-agent-update-frame {
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-bg-control);
   overflow: hidden;

@@ -1,11 +1,16 @@
 .conversation-interaction-card {
   box-sizing: border-box;
   min-width: 0;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
-  background: var(--brewbot-bg-canvas);
+  background: var(--brewbot-bg-surface);
   color: var(--brewbot-text-primary);
   padding: var(--brewbot-space-4);
+}
+
+.ui-bubble-content .conversation-interaction-card {
+  background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
 }
 
 .conversation-interaction-header {

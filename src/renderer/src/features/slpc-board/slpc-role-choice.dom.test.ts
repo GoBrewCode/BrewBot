@@ -3,7 +3,8 @@ import { SlpcRoleSelect } from "@brewbot/ui/features/slpc-board/SlpcRoleSelect";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
-import { createSlpcChannelRoles, joinSupervisorChannels } from "./slpc-channel-roles";
+import { createSlpcChannelRoles } from "./slpc-channel-roles";
+import { appointCompanyRole } from "./slpc-company";
 
 const other: Channel = {
   id: "group-2",
@@ -56,8 +57,10 @@ async function chooseSupervisor(save: () => Promise<boolean>) {
       },
       onChange: (role) => {
         const join = () =>
-          joinSupervisorChannels({
+          appointCompanyRole({
             agentId: "agent-2",
+            role: "supervisor",
+            setRole: async () => undefined,
             channels: [other],
             exceptChannelId: "group-1",
             roles: host.roles,

@@ -1467,6 +1467,7 @@ textarea {
   border: 0;
   border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-inset);
   padding-inline: 12px calc(var(--brewbot-control-sm) + 6px);
   color: var(--navigation-icon);
   font-size: var(--brewbot-text-md);
@@ -1506,6 +1507,7 @@ textarea {
   flex: 0 0 var(--brewbot-control-md);
   border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-secondary);
 }
 
@@ -1605,7 +1607,7 @@ textarea {
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 4px 4px 0;
+  padding: 4px 8px 0;
   scrollbar-width: none;
 }
 
@@ -2396,7 +2398,7 @@ textarea {
 }
 
 .agent-row {
-  --agent-row-avatar-size: 46px;
+  --agent-row-avatar-size: 50px;
 
   display: flex;
   width: 100%;
@@ -2429,9 +2431,10 @@ textarea {
 }
 
 .sidebar .agent-row-active:not(.sidebar-first-agent-action) {
-  --agent-avatar-outline: var(--sidebar-row-selected);
+  --agent-avatar-outline: var(--brewbot-bg-surface-raised);
 
-  background: var(--sidebar-row-selected);
+  border-color: transparent;
+  background: var(--brewbot-bg-surface-raised);
 }
 
 .sidebar .agent-row-active :is(.agent-row-preview, .agent-row-time) {
@@ -2441,6 +2444,7 @@ textarea {
 .agent-row-avatar {
   position: relative;
   display: grid;
+  margin-inline-end: -4px;
   width: var(--agent-row-avatar-size);
   height: var(--agent-row-avatar-size);
   flex: 0 0 var(--agent-row-avatar-size);
@@ -2733,6 +2737,14 @@ textarea {
   color: var(--brewbot-text-muted);
 }
 
+.agent-row-default {
+  color: var(--brewbot-tone-active);
+}
+
+.agent-row-default svg {
+  fill: currentcolor;
+}
+
 .agent-row-access svg {
   width: 12px;
   height: 12px;
@@ -2812,6 +2824,16 @@ textarea {
   .channel-row .agent-row-time {
     display: none;
   }
+}
+
+.agent-row-department {
+  display: block;
+  overflow: hidden;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-xs);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .agent-row-preview {

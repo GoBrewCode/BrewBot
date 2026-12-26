@@ -18,6 +18,7 @@ import {
   remoteMcpSignIn,
   remoteRoutineRecovery,
   serverCanAdminister,
+  serverRoleCanAdminister,
   serverSendsWebhookTests,
   serverSetsWebhookDomain,
   serverSetsWebhookSenderSecret,
@@ -29,7 +30,7 @@ import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { appSettingRowOpener } from "../settings/setting-link-targets";
 import { useSettings } from "../settings/settings-context";
-import { SlpcGroupHarness } from "../slpc-board/SlpcGroupHarness";
+import { createSlpcChannelRoles } from "../slpc-board/slpc-channel-roles";
 import { useActiveHarnessHost } from "../slpc-board/slpc-harness-access";
 import { createSlpcWorkItems } from "../slpc-board/slpc-work-items";
 import { isReaderAuthor } from "../team/reader-identity";
@@ -58,7 +59,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
   const auth = useAuth();
   const { teamPresence, readerMemberId } = usePresence();
   const { activeServer, activeServerId, activeServerSupportsCapability, joinServerOpen } = useServers();
-  const { serverSettingsOpen } = useServerSettings();
+  const { openServerSettings, serverSettingsOpen } = useServerSettings();
   const {
     appSettingsOpen,
     skillsMarketplaceOpen,
@@ -71,13 +72,6 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     openAppSettingRow,
   } = useSettings();
   const { agentStatus, agentList, updateAgent, setAgentAvatar, userPausedAgentIds } = useAgents();
-  const groupName = () => channels.state.channels.find((channel) => channel.id === props.channelId)?.name ?? "";
-  const groupMembers = () => {
-    const page = channels.state.page;
-    if (page?.channel.id !== props.channelId) return [];
-    const ids = new Set(page.channel.members.map((member) => member.agentId));
-    return agentList().filter((agent) => ids.has(agent.id));
-  };
   const { approvals, pendingPrompts, usageLimits } = useTurns();
   const {
     browserTabs,
@@ -122,11 +116,19 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     }
     return undefined;
   });
-  const workItems = createSlpcWorkItems(useActiveHarnessHost(), props.channelId);
+  const harness = useActiveHarnessHost();
+  const workItems = createSlpcWorkItems(harness, props.channelId);
+  const harnessRoles = createSlpcChannelRoles(harness, () => props.channelId);
   const view = createChannelConversation({
     channelId: props.channelId,
     isOwnSender,
     connectionReady: () => scope.loaded(),
+    invitePeople: () => {
+      const server = activeServer();
+      return server && serverRoleCanAdminister(server)
+        ? () => openServerSettings(server.id, null, "members")
+        : undefined;
+    },
     routines: {
       localHost: () => activeServer()?.kind === "local",
       onceSchedule: () => serverSupportsCapability(activeServer(), "routines-once-v1"),
@@ -143,6 +145,7 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
     usageLimits,
     usageLimitCardAgentId: () => usageLimitAsk()?.agentId,
     workItems,
+    roles: harnessRoles.roles,
     messageFocusRequest,
   });
   trackUsageLimitShown(usageLimitAsk);
@@ -155,9 +158,8 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
       notice={
         <>
           <ChannelErrorNotice />
-          <SlpcGroupHarness channelId={props.channelId} channelName={groupName()} members={groupMembers()} />
-          <Show when={view.workAgents().length > 0}>
-            <WorkThreadFilter agents={view.workAgents()} value={view.shownAgentId()} onChange={view.showAgent} />
+          <Show when={view.hasSupervisor()}>
+            <WorkThreadFilter supervisorOnly={view.supervisorOnly()} onChange={view.showSupervisorOnly} />
           </Show>
         </>
       }

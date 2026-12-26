@@ -5,6 +5,13 @@ import { createStore, For, Show } from "solid-js";
 import { SlpcFormDialog } from "./SlpcIntakeDialog";
 import type { SlpcGroupChoice } from "./slpc-board-model";
 
+const COMPANY = "company";
+
+export interface SlpcCompanyGoal {
+  title: string;
+  description: string;
+}
+
 export interface SlpcNewGoalDialogProps {
   groups: readonly SlpcGroupChoice[];
   channelId?: string;
@@ -13,16 +20,18 @@ export interface SlpcNewGoalDialogProps {
   error?: unknown;
   onClose: () => void;
   onSubmit: (input: SlpcNewGoalInput) => Promise<void>;
+  chiefName?: string | undefined;
+  onSubmitCompany?: ((goal: SlpcCompanyGoal) => Promise<void>) | undefined;
 }
 
 export function SlpcNewGoalDialog(props: SlpcNewGoalDialogProps) {
   const { t } = useText();
+  const company = () => props.channelId === undefined && props.onSubmitCompany !== undefined;
   const [draft, setDraft] = createStore({
     channelId:
       props.channelId ??
       props.groups.find((group) => group.id === props.initialChannelId)?.id ??
-      props.groups[0]?.id ??
-      "",
+      (company() ? COMPANY : (props.groups[0]?.id ?? "")),
     title: "",
     description: "",
   });
@@ -31,13 +40,17 @@ export function SlpcNewGoalDialog(props: SlpcNewGoalDialogProps) {
   return (
     <SlpcFormDialog
       title={t("slpcBoard.goal.title")}
-      submit={t("slpcBoard.goal.submit")}
+      submit={t(draft.channelId === COMPANY ? "slpcBoard.goal.sendChief" : "slpcBoard.goal.submit")}
       valid={valid()}
       busy={props.busy}
       error={props.error}
       onClose={props.onClose}
       onSubmit={() => {
         const description = draft.description.trim();
+        if (draft.channelId === COMPANY) {
+          void props.onSubmitCompany?.({ title: title(), description });
+          return;
+        }
         void props.onSubmit({
           channelId: draft.channelId,
           title: title(),
@@ -58,6 +71,11 @@ export function SlpcNewGoalDialog(props: SlpcNewGoalDialogProps) {
               })
             }
           >
+            <Show when={company()}>
+              <option value={COMPANY} selected={draft.channelId === COMPANY}>
+                {t("slpcBoard.goal.company", { name: props.chiefName ?? t("slpcBoard.role.chief") })}
+              </option>
+            </Show>
             <For each={props.groups}>
               {(group) => (
                 <option value={group.id} selected={draft.channelId === group.id}>

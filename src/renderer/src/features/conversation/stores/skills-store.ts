@@ -1,7 +1,8 @@
-import type { InstalledSkill } from "@brewbot/contracts/ipc";
+import { type InstalledSkill, parsePluginSkillId } from "@brewbot/contracts/ipc";
 import { SKILLS_EVENTS_CAPABILITY } from "@brewbot/contracts/team-protocol/skills-events-v1";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import { agentSkillCalls } from "../../../skills-port";
+import { desktopPluginsHost } from "../../plugins/plugins-port";
 import { conversationRuntime } from "../conversation-runtime";
 import type { ConversationProps } from "../conversation-types";
 import { installedSkillsRequestKey } from "../installed-skills-source";
@@ -32,6 +33,16 @@ function mergedSkills(lists: readonly InstalledSkill[][]): InstalledSkill[] {
     if (!kept || (!usable(kept) && usable(skill))) skills.set(skill.skillId, skill);
   }
   return [...skills.values()].sort((left, right) => left.name.localeCompare(right.name));
+}
+
+export function channelSkills(
+  skills: readonly InstalledSkill[],
+  pluginIds: ReadonlySet<string> | null,
+): InstalledSkill[] {
+  return skills.filter((skill) => {
+    const plugin = parsePluginSkillId(skill.skillId);
+    return plugin !== null && (pluginIds === null || pluginIds.has(plugin.pluginId));
+  });
 }
 
 export function createSkillsStore(deps: SkillsStoreDeps) {
@@ -189,7 +200,37 @@ export function createSkillsStore(deps: SkillsStoreDeps) {
     });
   });
 
+  const [channelPluginIds, setChannelPluginIds] = createSignal<ReadonlySet<string> | null>(null);
+  createEffect(
+    () => (deps.props.runtime ? undefined : deps.props.channel?.id),
+    (channelId) => {
+      setChannelPluginIds(null);
+      if (channelId === undefined) return;
+      const host = desktopPluginsHost(untrack(() => deps.props.server?.id));
+      let request = 0;
+      const read = () => {
+        const current = ++request;
+        host.groupPlugins(channelId).then(
+          (plugins) => {
+            if (current === request) setChannelPluginIds(new Set(plugins.map((plugin) => plugin.pluginId)));
+          },
+          () => undefined,
+        );
+      };
+      read();
+      const stop = host.onChanged(read);
+      return () => {
+        request += 1;
+        stop();
+      };
+    },
+  );
+  const composerSkills = createMemo(() =>
+    deps.props.channel ? channelSkills(installedSkills(), channelPluginIds()) : installedSkills(),
+  );
+
   return {
+    composerSkills,
     installedSkills,
     installedSkillsLoadFailed,
   };

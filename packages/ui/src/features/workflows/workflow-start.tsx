@@ -1,4 +1,4 @@
-import type { RoutineSchedule, WorkflowNodeKind } from "@brewbot/contracts/ipc";
+import type { RoutineSchedule, WorkflowGraph, WorkflowNodeKind } from "@brewbot/contracts/ipc";
 import type { AppMessages, AppTranslate } from "@brewbot/i18n";
 import { Button, Plus } from "@brewbot/ui";
 import { For } from "solid-js";
@@ -6,6 +6,7 @@ import { useText } from "../../text";
 import type { WfnFields } from "./workflow-board";
 import type { Clip } from "./workflow-clipboard";
 import { emailOutputDefaults, emailTriggerDefaults } from "./workflow-email-parts";
+import { hostDefaults } from "./workflow-history";
 import { defaultWorkflowModel, type WorkflowCatalogs, type WorkflowFeatures } from "./workflow-model";
 
 type TextKey = Extract<keyof AppMessages, `workflow.template.${string}`>;
@@ -163,7 +164,35 @@ const SOCIAL_POST: WorkflowTemplate = {
   }),
 };
 
+const TEAM_RELAY: WorkflowTemplate = {
+  id: "teamRelay",
+  title: "workflow.template.teamRelay.title",
+  brief: "workflow.template.teamRelay.brief",
+  steps: [
+    { id: "start", kind: "trigger", at: { x: 0, y: 40 } },
+    { id: "plan", kind: "agent", at: { x: 440, y: 0 } },
+    { id: "build", kind: "agent", at: { x: 920, y: 0 } },
+    { id: "check", kind: "agent", at: { x: 1400, y: 0 } },
+    { id: "send", kind: "output", at: { x: 1880, y: 40 } },
+  ],
+  edges: [link("start", "plan"), link("plan", "build"), link("build", "check"), link("check", "send")],
+  fields: ({ t, catalogs }) => {
+    const bot = (index: number): WfnFields => {
+      const agent = catalogs.agents[index % Math.max(1, catalogs.agents.length)];
+      return agent ? { agentId: agent.id, model: agent.model, provider: agent.provider } : {};
+    };
+    return {
+      start: { trigger: "manual" },
+      plan: { ...bot(0), task: t("workflow.template.teamRelay.plan") },
+      build: { ...bot(1), task: t("workflow.template.teamRelay.build") },
+      check: { ...bot(2), task: t("workflow.template.teamRelay.check") },
+      send: { target: "notify", title: t("workflow.template.teamRelay.title") },
+    };
+  },
+};
+
 export const WORKFLOW_TEMPLATES: readonly WorkflowTemplate[] = [
+  TEAM_RELAY,
   MORNING_BRIEF,
   ANSWER_ISSUES,
   ANSWER_EMAIL,
@@ -198,9 +227,15 @@ export function templateAvailable(template: WorkflowTemplate, host: TemplateHost
 }
 
 export const templateStartsByItself = (template: WorkflowTemplate) =>
-  template.steps.some((step) => step.kind === "trigger");
+  template !== TEAM_RELAY && template.steps.some((step) => step.kind === "trigger");
+
+export const offeredTemplates = (host: TemplateHost, canPause: boolean) =>
+  WORKFLOW_TEMPLATES.filter(
+    (template) => templateAvailable(template, host) && (canPause || !templateStartsByItself(template)),
+  );
 
 export function templateClip(template: WorkflowTemplate, host: TemplateHost): Clip {
+  const fields = template.fields(host);
   return {
     nodes: template.steps.map((step) => ({
       id: step.id,
@@ -209,8 +244,25 @@ export function templateClip(template: WorkflowTemplate, host: TemplateHost): Cl
       ...(step.schedule ? { schedule: step.schedule } : {}),
     })),
     sizes: {},
-    fields: template.fields(host),
+    fields: Object.fromEntries(
+      template.steps.map(({ id, kind }) => {
+        const own = fields[id] ?? {};
+        return [id, { ...(kind === "output" ? {} : hostDefaults(kind, host.catalogs, host.features, own)), ...own }];
+      }),
+    ),
     edges: template.edges,
+  };
+}
+
+export function templateGraph(template: WorkflowTemplate, host: TemplateHost): WorkflowGraph {
+  const { nodes, fields, edges } = templateClip(template, host);
+  return {
+    nodes: nodes.map((node) => ({ ...node, fields: fields[node.id] ?? {} })),
+    edges: edges.map(({ branch, ...edge }) => ({
+      ...edge,
+      ...(branch === "yes" || branch === "no" ? { branch } : {}),
+    })),
+    strokes: [],
   };
 }
 

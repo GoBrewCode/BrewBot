@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
-import { SlpcGroupBar } from "./SlpcGroupBar";
 import { SlpcNewGoalDialog } from "./SlpcNewGoalDialog";
 
 const GROUPS = [
@@ -43,6 +42,28 @@ describe("R-SW-12 new goal dialog", () => {
     expect(screen.getByText("Second group")).toBeTruthy();
   });
 
+  it("R-ORG-08 sends a goal of the whole company to the Chief of staff, not to a channel", async () => {
+    const onSubmit = vi.fn(async () => undefined);
+    const onSubmitCompany = vi.fn(async () => undefined);
+    render(() =>
+      SlpcNewGoalDialog({
+        groups: GROUPS,
+        busy: false,
+        onClose: vi.fn(),
+        onSubmit,
+        chiefName: "Office bot",
+        onSubmitCompany,
+      }),
+    );
+    expect(screen.getByRole("option", { name: "Whole company: Office bot chooses" })).toHaveProperty("selected", true);
+    fireEvent.input(screen.getByRole("textbox", { name: /Goal/ }), { target: { value: "Grow sales" } });
+    const send = screen.getByRole("button", { name: "Send goal" });
+    await vi.waitFor(() => expect(send).toHaveProperty("disabled", false));
+    fireEvent.click(send);
+    await vi.waitFor(() => expect(onSubmitCompany).toHaveBeenCalledWith({ title: "Grow sales", description: "" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("R-SW-12 a title over 200 characters is not sent", async () => {
     const onSubmit = vi.fn(async () => undefined);
     render(() => SlpcNewGoalDialog({ groups: GROUPS, busy: false, onClose: vi.fn(), onSubmit }));
@@ -51,20 +72,5 @@ describe("R-SW-12 new goal dialog", () => {
       expect(screen.getByRole("button", { name: "Create goal" })).toHaveProperty("disabled", true),
     );
     expect(onSubmit).not.toHaveBeenCalled();
-  });
-});
-
-describe("R-SW-12 group bar", () => {
-  it("R-SW-12 opens the new goal dialog and the plan, and shows the status line", async () => {
-    const onNewGoal = vi.fn();
-    const onOpenPlan = vi.fn();
-    render(() =>
-      SlpcGroupBar({ pendingApproval: 3, status: "The lead is splitting the goal.", onNewGoal, onOpenPlan }),
-    );
-    fireEvent.click(screen.getByRole("button", { name: "New goal" }));
-    fireEvent.click(screen.getByRole("button", { name: "Plan to approve (3)" }));
-    expect(onNewGoal).toHaveBeenCalledTimes(1);
-    expect(onOpenPlan).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("status").textContent).toBe("The lead is splitting the goal.");
   });
 });

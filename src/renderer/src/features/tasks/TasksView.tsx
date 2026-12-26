@@ -30,7 +30,13 @@ import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/Me
 import type { SendShortcut } from "@brewbot/ui/features/conversation/send-shortcut";
 import { AgentThreadView, type AgentThreadVoice } from "@brewbot/ui/features/conversation/threads/AgentThreadView";
 import { TaskAnswerCard, TaskPanel } from "@brewbot/ui/features/tasks/TaskPanel";
-import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@brewbot/ui/features/tasks/TasksPage";
+import {
+  TASKS_SIDE_DEFAULT,
+  TASKS_SIDE_MIN,
+  TasksPage,
+  type TasksProject,
+  type TasksVoice,
+} from "@brewbot/ui/features/tasks/TasksPage";
 import { currentText } from "@brewbot/ui/text";
 import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import type { JSX } from "@solidjs/web";
@@ -98,6 +104,7 @@ export type TasksVoiceAdapter = TasksVoice & {
 };
 
 interface TasksViewProps {
+  project?: TasksProject | undefined;
   serverId: string;
   hostName: string;
   failureText?: ((error: string) => string) | undefined;
@@ -890,6 +897,7 @@ export function TasksView(props: TasksViewProps) {
   const headerFrame = createPageHeaderFrame();
   return (
     <TasksPage
+      project={props.project}
       hostName={props.hostName}
       onBack={props.onBack}
       frame={headerFrame()}

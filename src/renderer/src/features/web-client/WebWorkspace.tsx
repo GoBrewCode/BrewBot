@@ -296,7 +296,6 @@ import { createFollowUps } from "../follow-ups/FollowUps";
 import "katex/contrib/copy-tex";
 import "../../selection-copy";
 import type { CreationPreference } from "@brewbot/ui/features/agents/agent-creation-model";
-import { WorkThreadFilter } from "@brewbot/ui/features/channels/WorkThread";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";
 import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app-message-projection";
@@ -4804,18 +4803,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         runtime={runtime}
                         appSettingOpener={webSettingOpener}
                         channel={channelView.source}
-                        notice={
-                          <>
-                            <ChannelErrorNotice />
-                            <Show when={channelView.workAgents().length > 0}>
-                              <WorkThreadFilter
-                                agents={channelView.workAgents()}
-                                value={channelView.shownAgentId()}
-                                onChange={channelView.showAgent}
-                              />
-                            </Show>
-                          </>
-                        }
+                        notice={<ChannelErrorNotice />}
                         connectors={connectors}
                         onOpenMarketplaceApp={openSuggestedApp}
                         agentStatus={workspace.state.status === "online" ? providerAdmin.status() : CONNECTING_STATUS}

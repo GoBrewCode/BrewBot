@@ -32,6 +32,7 @@ const SLPC_BOARD_ERROR_CODES = [
   "error.slpc.openChildren",
   "error.slpc.verdict",
   "error.slpc.needsPerson",
+  "error.slpc.team",
 ] as const;
 
 export interface SlpcAgentCaller {
@@ -56,10 +57,15 @@ export interface SlpcBoardOperations {
   settings(): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
   setSettings(settings: SlpcBoardSettings): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
   newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  newGoalAsAgent(input: SlpcNewGoalInput, caller: SlpcAgentCaller): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   approve(input: SlpcApproveInput, actor: string): Effect.Effect<SlpcApproveResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   deleteItem(itemId: number): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
-  askForChanges(input: SlpcAskInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  askForChanges(
+    input: SlpcAskInput,
+    actor: string,
+    sender?: { id: string; name: string },
+  ): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
 }
 
 export interface SlpcBoardSettingsStore {

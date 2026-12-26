@@ -3,15 +3,20 @@ import type { SlpcHarnessBlockStatus } from "@brewbot/ui/features/slpc-team/Slpc
 import { createSignal } from "solid-js";
 import type { SlpcBoardHost } from "../slpc-board/slpc-board-port";
 
-export function createHarnessOverview(host: Pick<SlpcBoardHost, "overview" | "onChanged">) {
-  const [status, setStatus] = createSignal<SlpcHarnessBlockStatus>("loading");
-  const [overview, setOverview] = createSignal<SlpcOverview | null>(null);
+type OverviewHost = Pick<SlpcBoardHost, "overview" | "onChanged">;
+const lastOverviews = new WeakMap<OverviewHost, SlpcOverview>();
+
+export function createHarnessOverview(host: OverviewHost) {
+  const known = lastOverviews.get(host) ?? null;
+  const [status, setStatus] = createSignal<SlpcHarnessBlockStatus>(known ? "ready" : "loading");
+  const [overview, setOverview] = createSignal<SlpcOverview | null>(known);
   let generation = 0;
   const load = () => {
     const request = ++generation;
     host.overview().then(
       (next) => {
         if (request !== generation) return;
+        lastOverviews.set(host, next);
         setOverview(next);
         setStatus("ready");
       },

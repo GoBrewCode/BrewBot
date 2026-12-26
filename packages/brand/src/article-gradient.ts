@@ -1,4 +1,4 @@
-const LOGO_PRODUCTION = "#f5a623";
+const LOGO_PRODUCTION = "#5cb050";
 const LOGO_DEV = "#ff9412";
 const LOGO_PREVIEW = "#31cf76";
 const ACCENT = "#007cf7";

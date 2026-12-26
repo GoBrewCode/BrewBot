@@ -1,7 +1,8 @@
 import { type AgentApproval, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
+import type { ProjectChatThread } from "@brewbot/ui/features/tasks/TasksPage";
 import { currentText } from "@brewbot/ui/text";
 import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
-import { createEffect, createSignal, onCleanup } from "solid-js";
+import { createEffect, createSignal, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { appPort } from "../../app-port";
 import { useNavigation } from "../../navigation";
@@ -13,6 +14,8 @@ import { useAgentThreads } from "../agent-threads/agent-threads-context";
 import { remoteAgentError } from "../agents/agent-error-text";
 import { attentionKey } from "../agents/agent-runtime-snapshot";
 import { useAgents } from "../agents/agents-context";
+import { readReplyThreads } from "../channels/channel-work-threads";
+import { useChannels } from "../channels/channels-context";
 import { createAttachmentDownloads } from "../conversation/attachment-downloads";
 import { EMPTY_DRAFT } from "../conversation/composer-draft";
 import { composerDraftKey } from "../conversation/conversation-keys";
@@ -23,6 +26,9 @@ import { createVoiceStore, VOICE_LEVEL_COUNT, type VoiceStoreDeps } from "../con
 import { voiceStopNoticeText } from "../conversation/voice-status";
 import { createServerResponseStyle } from "../servers/server-personality";
 import { useServers } from "../servers/servers-context";
+import { useWindowPage } from "../window/window-page-context";
+import { projectChatThreads } from "./project-chat-threads";
+import { projectTasksSource } from "./project-threads";
 import { TasksView, type TasksVoiceAdapter, type TasksVoiceControls } from "./TasksView";
 import { desktopTasksSource } from "./tasks-port";
 
@@ -31,11 +37,52 @@ const VOICE_TARGET_AGENT_ID = "tasks";
 interface TasksPanelProps {
   serverId: string;
   hostName: string;
+  channelId?: string | undefined;
   onBack?: (() => void) | undefined;
 }
 
 export function TasksPanel(props: TasksPanelProps) {
   const { agentList } = useAgents();
+  const channels = useChannels();
+  const windowPage = useWindowPage();
+  const source = untrack(() =>
+    props.channelId ? projectTasksSource(desktopTasksSource(), props.channelId) : desktopTasksSource(),
+  );
+  const project = () => channels.state.channels.find((channel) => channel.id === props.channelId);
+  const agents = () => {
+    const members = project()?.members;
+    return members ? agentList().filter((agent) => members.some(({ agentId }) => agentId === agent.id)) : agentList();
+  };
+  const [chatThreads, setChatThreads] = createSignal<ProjectChatThread[]>([]);
+  createEffect(
+    () => {
+      const current = project();
+      return current ? JSON.stringify([current.id, current.lastMessage, current.activeTasks, props.serverId]) : null;
+    },
+    (key) => {
+      const channelId = untrack(() => props.channelId);
+      if (key === null || channelId === undefined) return;
+      let stale = false;
+      const serverId = untrack(() => props.serverId);
+      void Promise.all([
+        window.brewbot.agent.readChannel({ channelId }, serverId),
+        window.brewbot.slpcBoard.items({ filter: { channelId } }, serverId).catch(() => null),
+      ]).then(
+        ([page, items]) => {
+          if (!stale) setChatThreads(projectChatThreads(page, items?.items ?? [], readReplyThreads()));
+        },
+        () => undefined,
+      );
+      return () => {
+        stale = true;
+      };
+    },
+  );
+  const openChatThread = async (channelId: string, messageId: string) => {
+    windowPage.showAgents();
+    await channels.open(channelId);
+    focusChannelMessage(channelId, messageId);
+  };
   const { approvals, pendingPrompts, respondToApprovalRequest } = useTurns();
   const threads = useAgentTasks();
   const mediaApproval = useDesktopMediaApproval();
@@ -47,7 +94,7 @@ export function TasksPanel(props: TasksPanelProps) {
     ),
   );
   const tabs = useAgentThreads();
-  const { selectAgent } = useNavigation();
+  const { selectAgent, focusChannelMessage } = useNavigation();
   const platform = usePlatform();
   const responseStyle = createServerResponseStyle(
     () => servers().find((server) => server.id === props.serverId),
@@ -79,9 +126,19 @@ export function TasksPanel(props: TasksPanelProps) {
   return (
     <TasksView
       {...props}
-      source={desktopTasksSource()}
+      hostName={project()?.name ?? props.hostName}
+      project={
+        props.channelId === undefined
+          ? undefined
+          : {
+              name: project()?.name ?? props.hostName,
+              chatThreads: chatThreads(),
+              onOpenChatThread: ({ messageId }) => void openChatThread(props.channelId ?? "", messageId),
+            }
+      }
+      source={source}
       failureText={props.serverId === LOCAL_SERVER_ID ? undefined : remoteAgentError}
-      agents={agentList()}
+      agents={agents()}
       mediaApproval={mediaApproval}
       voice={createTasksVoice}
       onOpenLink={(url) => void appPort().openUrl(url)}

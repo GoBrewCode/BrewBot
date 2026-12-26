@@ -6,6 +6,9 @@ const COUNTS: SlpcOverview = {
   stateCounts: { New: 4, Accepted: 2, Active: 3, Resolved: 1, Closed: 9, Blocked: 0, Removed: 0 },
   pendingApproval: 2,
   supervisorAgentId: null,
+  chiefAgentId: null,
+  departments: [],
+  leaders: [],
 };
 const NOOP = () => undefined;
 
@@ -28,6 +31,9 @@ export const HarnessBlockEmpty: Story = {
         stateCounts: { ...COUNTS.stateCounts, New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0 },
         pendingApproval: 0,
         supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
       }}
       onRetry={NOOP}
       onOpen={NOOP}
@@ -46,6 +52,9 @@ export const HarnessBlockHundredItems: Story = {
         stateCounts: { ...COUNTS.stateCounts, New: 100, Active: 100, Closed: 100 },
         pendingApproval: 100,
         supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
       }}
       onRetry={NOOP}
       onOpen={NOOP}

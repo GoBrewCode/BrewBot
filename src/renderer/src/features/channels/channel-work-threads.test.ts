@@ -1,6 +1,12 @@
 import type { ChannelMessage, ChannelTask } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
-import { channelWorkThreads, workThreadMatches, workThreadRowId } from "./channel-work-threads";
+import {
+  channelReplyThread,
+  channelWorkThreads,
+  workThreadMatches,
+  workThreadReplyTo,
+  workThreadRowId,
+} from "./channel-work-threads";
 
 function task(id: string, requestMessageId: string, patch: Partial<ChannelTask> = {}): ChannelTask {
   return {
@@ -98,18 +104,29 @@ describe("channel work threads", () => {
   });
 
   it("shows the threads and messages of one bot, and still what people wrote", () => {
-    expect(ids(channelWorkThreads(entries, tasks, "carrot").main)).toEqual([
+    expect(ids(channelWorkThreads(entries, tasks, new Set(["carrot"])).main)).toEqual([
       "hello",
       "question-1",
       workThreadRowId(26),
     ]);
   });
 
+  it("shows the threads and messages of all bots of one role", () => {
+    expect(ids(channelWorkThreads(entries, tasks, new Set(["tomato", "lead"])).main)).toEqual([
+      "hello",
+      workThreadRowId(27),
+      "question-1",
+      "answer-1",
+      workThreadRowId(26),
+    ]);
+    expect(ids(channelWorkThreads(entries, tasks, new Set()).main)).toEqual(["hello", "question-1"]);
+  });
+
   it("keeps an open question of a bot in the chat, so a person sees it", () => {
     const questionPrompt = { requestId: "1", questions: [], resolution: null };
     const asked = entry("asks", "tomato", "t2", { questionPrompt });
 
-    expect(ids(channelWorkThreads([...entries, asked], tasks, "carrot").main)).toContain("asks");
+    expect(ids(channelWorkThreads([...entries, asked], tasks, new Set(["carrot"])).main)).toContain("asks");
   });
 
   it("shows the round of a rework on its step and on the QC step after it", () => {
@@ -161,5 +178,79 @@ describe("tags of a work item", () => {
 
   it("shows a notice whose thread is not loaded as a normal message", () => {
     expect(channelWorkThreads([entry(done, "harness", null)], []).main.map((item) => item.id)).toEqual([done]);
+  });
+});
+
+describe("a person writes to the bot of a work item", () => {
+  const continued = [task("t1", "more", { state: "running", sourceMessageIds: [work, "more"] }), ...tasks.slice(1)];
+  const start = [entry(work, HARNESS, "t1", {}, "#26 Add the page"), entry("work-26", "tomato", "t1")];
+
+  it("keeps the thread when a person continues the task from the chat", () => {
+    const { main, threads } = channelWorkThreads(
+      [...start, entry("more", "me", "t1"), entry("again", "tomato", "t1")],
+      continued,
+    );
+
+    expect(ids(main)).toEqual([workThreadRowId(26), "more"]);
+    expect(ids(threads.get(26)?.entries ?? [])).toEqual([work, "work-26", "again"]);
+    expect(threads.get(26)?.steps).toHaveLength(1);
+  });
+
+  it("shows a reply to a step in the thread, and not in the chat", () => {
+    const { main, threads, itemOf } = channelWorkThreads(
+      [...start, entry("more", "me", "t1", { replyToMessageId: work }), entry("again", "tomato", "t1")],
+      continued,
+    );
+
+    expect(ids(main)).toEqual([workThreadRowId(26)]);
+    expect(ids(threads.get(26)?.entries ?? [])).toEqual([work, "work-26", "more", "again"]);
+    expect(itemOf("more")).toBe(26);
+  });
+
+  it("sends a reply to the step that runs, or else to the bot that does the work", () => {
+    const step = (id: string, kind: "work" | "qc", state: "running" | "completed") => ({
+      id,
+      kind,
+      state,
+      agentId: null,
+      round: null,
+    });
+
+    expect(workThreadReplyTo([step("a", "work", "completed"), step("b", "qc", "running")])).toBe("b");
+    expect(workThreadReplyTo([step("a", "work", "completed"), step("b", "qc", "completed")])).toBe("a");
+    expect(workThreadReplyTo([])).toBeNull();
+  });
+});
+
+describe("thread of one message", () => {
+  const ids = (entries: ChannelMessage[], tasks: ChannelTask[], rootId: string) =>
+    channelReplyThread(entries, tasks, rootId).map((item) => item.id);
+
+  it("keeps the replies, the answers to them and the work they hand on, and leaves the rest in the chat", () => {
+    const tasks = [
+      task("t1", "ask"),
+      task("t2", "reply"),
+      task("t3", "handed", { parentTaskId: "t2", rootTaskId: "t2" }),
+    ];
+    const entries = [
+      entry("ask", "me", "t1"),
+      entry("answer", "tomato", "t1"),
+      entry("reply", "me", "t2", { replyToMessageId: "answer" }),
+      entry("elsewhere", "me", null),
+      entry("handed-answer", "potato", "t3"),
+      entry("reply-answer", "tomato", "t2"),
+    ];
+    expect(ids(entries, tasks, "answer")).toEqual(["answer", "reply", "handed-answer", "reply-answer"]);
+  });
+
+  it("returns to the chat when the same task continues outside the thread", () => {
+    const entries = [
+      entry("answer", "tomato", "t1"),
+      entry("reply", "me", "t1", { replyToMessageId: "answer" }),
+      entry("in-thread", "tomato", "t1"),
+      entry("continue", "me", "t1"),
+      entry("in-chat", "tomato", "t1"),
+    ];
+    expect(ids(entries, [task("t1", "continue")], "answer")).toEqual(["answer", "reply", "in-thread"]);
   });
 });

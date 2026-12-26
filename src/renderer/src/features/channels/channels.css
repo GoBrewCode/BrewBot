@@ -34,7 +34,20 @@
 }
 
 .channel-editor {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-4);
+}
+
+.channel-editor > :nth-child(n) {
+  margin-block: 0;
+}
+
+.channel-editor > .ui-switch-field,
+.channel-editor .channel-members-title,
+.channel-editor .group-plugins-head h3,
+.channel-editor .group-plugins > :is(.group-plugins-hint, .group-plugins-state) {
+  padding-inline: var(--brewbot-space-2);
 }
 .channel-create-form {
   display: flex;
@@ -60,10 +73,10 @@
 }
 
 .channel-member-list:is(.ui-item-group) {
-  border: 0;
   overflow: visible;
-  background: transparent;
+  padding: var(--brewbot-space-1);
 }
+
 .channel-member-list > :not(:first-child) {
   border-top: 0;
 }
@@ -444,5 +457,10 @@
   + .message-action-row:has(> .channel-message-wait) {
   order: 1;
   flex-basis: 100%;
+  justify-content: flex-end;
+}
+
+.channel-editor-archive {
+  display: flex;
   justify-content: flex-end;
 }

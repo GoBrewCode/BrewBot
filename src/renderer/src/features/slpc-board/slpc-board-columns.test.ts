@@ -176,3 +176,26 @@ describe("createSlpcBoardColumns", () => {
     board.dispose();
   });
 });
+
+describe("board columns after a failed read", () => {
+  it("clears the error when the next read works", async () => {
+    const fake = fakePort([row(1, "Active")]);
+    const read = fake.port.items.getMockImplementation();
+    fake.port.items.mockImplementation(() => Promise.reject(new Error("offline")));
+    const board = createSlpcBoardColumns(
+      fake.port,
+      () => EMPTY_SLPC_FILTER,
+      () => true,
+    );
+    await board.reload();
+    await flush();
+    expect(board.error()).toBeDefined();
+    if (read) fake.port.items.mockImplementation(read);
+    await board.reload();
+    await flush();
+
+    expect(board.error()).toBeUndefined();
+    expect(column(board.columns, "Active").items).toHaveLength(1);
+    board.dispose();
+  });
+});
