@@ -639,6 +639,7 @@
     "./features/slpc-board/slpc-org-seat": "./src/features/slpc-board/slpc-org-seat.ts",
     "./features/slpc-board/SlpcNewGoalDialog": "./src/features/slpc-board/SlpcNewGoalDialog.tsx",
     "./features/slpc-board/SlpcOrgChart": "./src/features/slpc-board/SlpcOrgChart.tsx",
+    "./features/slpc-board/SlpcItemList": "./src/features/slpc-board/SlpcItemList.tsx",
     "./features/slpc-board/SlpcPlanDialog": "./src/features/slpc-board/SlpcPlanDialog.tsx",
     "./features/slpc-board/SlpcPlanToApprove": "./src/features/slpc-board/SlpcPlanToApprove.tsx",
     "./features/slpc-board/SlpcRoleSelect": "./src/features/slpc-board/SlpcRoleSelect.tsx",

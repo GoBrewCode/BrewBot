@@ -1,11 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { expandChatTagReferences } from "@brewbot/contracts/chat-tag-references";
-import { type ConversationMessage, isAgentAnswer, SIGNED_OUT_CHANNEL_MEMBER_ID } from "@brewbot/contracts/ipc";
+import {
+  type ConversationMessage,
+  isAgentAnswer,
+  SIGNED_OUT_CHANNEL_MEMBER_ID,
+  type SlpcApproveInput,
+  type SlpcApproveResult,
+  type SlpcListItem,
+} from "@brewbot/contracts/ipc";
 import { markdownPlainText } from "@brewbot/contracts/markdown-preview-text";
 import type { PhoneChatMessage, PhoneChatPage, PhoneChatSummary, PhoneChatTarget } from "@brewbot/contracts/phone-chat";
 import { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
+import type { SlpcBoardError, SlpcBoardOperations } from "../../backend/slpc-board/slpc-board-handle";
 import type { HostService } from "../host/host-service";
+import { SLPC_LOCAL_ACTOR } from "../ipc/slpc-board-inputs";
 
 const PAGE_SIZE = 50;
 const PREVIEW_LENGTH = 160;
@@ -21,6 +30,8 @@ export interface PhoneChatData {
   page: (target: PhoneChatTarget, before: string | null) => Effect.Effect<PhoneChatPage, { readonly cause: unknown }>;
   read: (target: PhoneChatTarget, through: string) => Effect.Effect<unknown, { readonly cause: unknown }>;
   send: (input: PhoneChatSend) => Effect.Effect<unknown, { readonly cause: unknown }>;
+  work: (channelId: string) => Effect.Effect<SlpcListItem[] | null, SlpcBoardError>;
+  approve: (input: SlpcApproveInput) => Effect.Effect<SlpcApproveResult, SlpcBoardError>;
 }
 
 type PhoneChatAgents = Pick<
@@ -36,7 +47,9 @@ type PhoneChatHost = Pick<
   | "markAgentConversationRead"
 >;
 
-export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost): PhoneChatData {
+type PhoneChatBoard = Pick<SlpcBoardOperations, "settings" | "items" | "approve">;
+
+export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost, board: PhoneChatBoard): PhoneChatData {
   const shownAgents = () => agents.listAgents().filter((agent) => !agent.hiddenAt);
   const shownChannels = () => agents.channels.store.list(host.channelActor().id, true).filter((item) => !item.archived);
   const waitsForComputer = (agentId: string) => {
@@ -101,10 +114,36 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost): Pho
       working: page.activeTurnId !== null,
       waitsForComputer: waitsForComputer(agentId),
       members: [],
+      toApprove: null,
     };
   });
 
-  const channelPage = (channelId: string, before: string | null): PhoneChatPage => {
+  const work = Effect.fn("PhoneChatData.work")(function* (channelId: string) {
+    if (!(yield* board.settings()).enabled) return null;
+    const names = new Map(agents.listAgents().map((agent) => [agent.id, agent.name]));
+    const items: SlpcListItem[] = [];
+    for (let page = 1; ; page += 1) {
+      const next = yield* board.items({ filter: { channelId }, page });
+      items.push(...next.items);
+      if (next.items.length === 0 || items.length >= next.total) break;
+    }
+    return items
+      .filter((item) => item.state !== "Removed")
+      .map((item) => ({
+        ...item,
+        assigneeLabel: names.get(item.assigneeAgentId ?? "") ?? item.assigneeLabel,
+        worktreePath: null,
+        worktreeBranch: null,
+        specPath: null,
+      }));
+  });
+
+  const toApprove = Effect.fn("PhoneChatData.toApprove")(function* (channelId: string) {
+    if (!(yield* board.settings()).enabled) return null;
+    return (yield* board.items({ filter: { channelId, approval: "pending" } })).total;
+  });
+
+  const channelPage = (channelId: string, before: string | null): Omit<PhoneChatPage, "toApprove"> => {
     const { store } = agents.channels;
     const page = store.pageWithoutExtent(channelId, before === null ? undefined : Number(before), PAGE_SIZE);
     const ownIds = new Set([SIGNED_OUT_CHANNEL_MEMBER_ID, ...host.signedInMessageSenderIds()]);
@@ -137,7 +176,12 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost): Pho
         ? shownAgents().some((agent) => agent.id === id)
         : shownChannels().some((channel) => channel.id === id),
     page: ({ kind, id }, before) =>
-      kind === "agent" ? agentPage(id, before) : Effect.sync(() => channelPage(id, before)),
+      kind === "agent"
+        ? agentPage(id, before)
+        : toApprove(id).pipe(
+            Effect.map((count) => ({ ...channelPage(id, before), toApprove: count })),
+            Effect.mapError((cause) => ({ cause })),
+          ),
     read: ({ kind, id }, through) =>
       kind === "agent"
         ? host.markAgentConversationRead({ agentId: id, throughMessageId: through })
@@ -160,6 +204,8 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost): Pho
             },
             host.channelActor(),
           ),
+    work,
+    approve: (input) => board.approve(input, SLPC_LOCAL_ACTOR),
   };
 }
 

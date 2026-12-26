@@ -1,6 +1,7 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { SlpcApproveInput } from "@brewbot/contracts/ipc";
 import type { PhoneChatPage } from "@brewbot/contracts/phone-chat";
 import { Effect } from "effect";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -16,20 +17,28 @@ const PAGE: PhoneChatPage = {
   working: false,
   waitsForComputer: false,
   members: [],
+  toApprove: null,
 };
 const MESSAGE_ID = "0123456789abcdef0123456789abcdef";
 
 let folder: string;
 let server: PhoneChatServer;
 let sent: PhoneChatSend[];
+let approved: SlpcApproveInput[];
 
 function createServer(): PhoneChatServer {
   const data: PhoneChatData = {
     chats: () => [],
-    has: ({ kind, id }) => kind === "agent" && id === "lead",
+    has: ({ kind, id }) => id === (kind === "agent" ? "lead" : "team"),
     page: () => Effect.succeed(PAGE),
     read: () => Effect.void,
     send: (input) => Effect.sync(() => sent.push(input)),
+    work: () => Effect.succeed([]),
+    approve: (input) =>
+      Effect.sync(() => {
+        approved.push(input);
+        return { items: [] };
+      }),
   };
   return new PhoneChatServer({
     path: join(folder, "phone-chat.json"),
@@ -49,7 +58,7 @@ async function turnOn(): Promise<{ origin: string; token: string }> {
   return { origin: url.origin, token: url.hash.slice(1) };
 }
 
-function request(origin: string, path: string, token: string, body?: PhoneChatSend): Promise<Response> {
+function request(origin: string, path: string, token: string, body?: object): Promise<Response> {
   return fetch(`${origin}${path}`, {
     headers: { authorization: `Bearer ${token}` },
     ...(body ? { method: "POST", body: JSON.stringify(body) } : {}),
@@ -59,6 +68,7 @@ function request(origin: string, path: string, token: string, body?: PhoneChatSe
 beforeEach(async () => {
   folder = await mkdtemp(join(tmpdir(), "phone-chat-"));
   sent = [];
+  approved = [];
   server = createServer();
 });
 
@@ -88,6 +98,21 @@ test("sends a message to a known chat and refuses a bad one", async () => {
   expect((await request(origin, "/api/messages", token, { ...message, id: "hidden" })).status).toBe(404);
   expect((await request(origin, "/api/messages?kind=channel&id=team&before=1;2", token)).status).toBe(400);
   expect(sent).toHaveLength(1);
+});
+
+test("shows and approves the work of a known channel only, and only with the code", async () => {
+  const { origin, token } = await turnOn();
+  const input: SlpcApproveInput = { channelId: "team", items: [{ itemId: 1, updatedAt: "2026-12-26T10:00:00.000Z" }] };
+  expect((await request(origin, "/api/work?id=team", token)).status).toBe(200);
+  expect((await request(origin, "/api/work?id=lead", token)).status).toBe(404);
+  expect((await request(origin, "/api/work", token)).status).toBe(400);
+  expect((await request(origin, "/api/work", "wrong", input)).status).toBe(401);
+  expect((await request(origin, "/api/work", token, { ...input, channelId: "hidden" })).status).toBe(404);
+  expect((await request(origin, "/api/work", token, { ...input, items: [] })).status).toBe(400);
+  expect((await request(origin, "/api/work", token, { ...input, actor: "someone" })).status).toBe(400);
+  expect(approved).toEqual([]);
+  expect((await request(origin, "/api/work", token, input)).status).toBe(200);
+  expect(approved).toEqual([input]);
 });
 
 test("a new code ends the access of the old one", async () => {

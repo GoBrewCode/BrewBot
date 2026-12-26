@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { DatabaseSync } from "node:sqlite";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { migrateBrewBotDatabase } from "../brewbot-database-schema";
@@ -422,7 +423,7 @@ describe("R-SW-13 approval by a person", () => {
 
     expect(result.items.map((entry) => [entry.itemId, entry.approved, entry.error])).toEqual([
       [first.id, true, null],
-      [second.id, false, "error.slpc.changed"],
+      [second.id, false, sourceText("error.slpc.changed")],
     ]);
     expect((await itemOf(board, second.id)).approvedAt).toBeNull();
   });
@@ -435,7 +436,7 @@ describe("R-SW-13 approval by a person", () => {
     const stale = await Effect.runPromise(
       board.approve({ channelId: GROUP, items: [{ itemId: item.id, updatedAt: item.updatedAt }] }, "you"),
     );
-    expect(stale.items[0]?.error).toBe("error.slpc.changed");
+    expect(stale.items[0]?.error).toBe(sourceText("error.slpc.changed"));
     expect((await itemOf(board, item.id)).approvedAt).toBeNull();
   });
 
@@ -552,7 +553,7 @@ describe("R-SW-13 approval by a person", () => {
     const item = task("Task", "No peer");
     const result = await approveOne(board, item.id);
 
-    expect(result.items[0]?.error).toBe("error.slpc.assignee");
+    expect(result.items[0]?.error).toBe(sourceText("error.slpc.assignee"));
     expect((await itemOf(board, item.id)).approvedAt).toBeNull();
   });
 
@@ -568,7 +569,7 @@ describe("R-SW-13 approval by a person", () => {
     const refused = await approveOne(board, outsider.id);
 
     expect((await itemOf(board, labelled.id)).assigneeAgentId).toBe("bot-peer");
-    expect(refused.items[0]?.error).toBe("error.slpc.assignee");
+    expect(refused.items[0]?.error).toBe(sourceText("error.slpc.assignee"));
   });
 });
 

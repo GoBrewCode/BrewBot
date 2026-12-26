@@ -1,6 +1,6 @@
 import type { PhoneChatMessage, PhoneChatPage, PhoneChatTarget } from "@brewbot/contracts/phone-chat";
 import type { AppTextKey } from "@brewbot/i18n";
-import { ArrowUp, Bubble, BubbleContent, Button, ChevronLeft, IconButton, Spinner, Textarea } from "@brewbot/ui";
+import { ArrowUp, Badge, Bubble, BubbleContent, Button, ChevronLeft, IconButton, Spinner, Textarea } from "@brewbot/ui";
 import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, For, Show } from "solid-js";
@@ -9,7 +9,7 @@ import { createPoll } from "./phone-chat-poll";
 import { markRead, newMessageId, type PhoneChatFailure, readPage, sendText } from "./phone-chat-port";
 
 const CHAT_POLL_MS = 2_000;
-const FAILURE_TEXT = {
+export const FAILURE_TEXT = {
   not_paired: "phoneChat.offline",
   offline: "phoneChat.offline",
   missing: "phoneChat.missing",
@@ -20,6 +20,7 @@ interface PhoneConversationProps {
   token: string;
   target: PhoneChatTarget;
   onBack: () => void;
+  onWork: () => void;
   onUnpaired: () => void;
 }
 
@@ -99,6 +100,14 @@ export function PhoneConversation(props: PhoneConversationProps) {
           <ChevronLeft />
         </IconButton>
         <h1 class="phone-chat-title">{page()?.name ?? ""}</h1>
+        <Show when={(page()?.toApprove ?? null) !== null}>
+          <Button type="button" size="sm" variant="secondary" class="phone-chat-header-action" onClick={props.onWork}>
+            {t("phoneChat.work.title")}
+            <Show when={page()?.toApprove}>
+              {(count) => <Badge variant="warning-light">{t("slpcBoard.org.waiting", { count: count() })}</Badge>}
+            </Show>
+          </Button>
+        </Show>
       </header>
       <Show when={failure()}>
         {(reason) => (

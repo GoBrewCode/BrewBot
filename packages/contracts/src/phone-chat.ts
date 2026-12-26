@@ -1,10 +1,12 @@
 import { type AvatarHue, isAvatarHue } from "./ipc-agent-identity";
+import { isSlpcItemPage, type SlpcListItem } from "./ipc-slpc-board";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "./runtime-values";
 
 export const PHONE_CHAT_ROUTES = {
   chats: "/api/chats",
   messages: "/api/messages",
   read: "/api/read",
+  work: "/api/work",
 } as const;
 
 export const PHONE_CHAT_KINDS = ["agent", "channel"] as const;
@@ -48,6 +50,8 @@ export interface PhoneChatPage {
   working: boolean;
   waitsForComputer: boolean;
   members: string[];
+  /** Work items that wait for approval. Null when the chat has no Work. */
+  toApprove: number | null;
 }
 
 export interface PhoneChatLink {
@@ -77,8 +81,13 @@ export function isPhoneChatPage(value: unknown): value is PhoneChatPage {
     isNullableString(value.readThrough) &&
     isBoolean(value.working) &&
     isBoolean(value.waitsForComputer) &&
-    isListOf(value.members, isString)
+    isListOf(value.members, isString) &&
+    (value.toApprove === null || isNumber(value.toApprove))
   );
+}
+
+export function isPhoneChatWork(value: unknown): value is SlpcListItem[] {
+  return Array.isArray(value) && isSlpcItemPage({ items: value, total: value.length, page: 1 });
 }
 
 export function isPhoneChatKind(value: unknown): value is PhoneChatKind {

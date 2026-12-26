@@ -1,6 +1,13 @@
 import {
+  isSlpcApproveResult,
+  type SlpcApproveEntry,
+  type SlpcApproveResult,
+  type SlpcListItem,
+} from "@brewbot/contracts/ipc";
+import {
   isPhoneChatPage,
   isPhoneChatSummaries,
+  isPhoneChatWork,
   PHONE_CHAT_ROUTES,
   type PhoneChatPage,
   type PhoneChatSummary,
@@ -17,9 +24,14 @@ export function takePairingToken(): string | null {
   const token = window.location.hash.slice(1);
   if (token) {
     localStorage.setItem(TOKEN_KEY, token);
-    window.history.replaceState(null, "", window.location.pathname);
+    showTokenInAddress(null);
   }
   return token || localStorage.getItem(TOKEN_KEY);
+}
+
+/** The home screen of an iPhone saves the address and not the storage of the page, so the address needs the token. */
+export function showTokenInAddress(token: string | null): void {
+  window.history.replaceState(null, "", `${window.location.pathname}${token ? `#${token}` : ""}`);
 }
 
 export function newMessageId(): string {
@@ -53,11 +65,23 @@ export function sendText(
   return call(token, PHONE_CHAT_ROUTES.messages, isAnything, { kind: target.kind, id: target.id, text, messageId });
 }
 
+export function readWork(token: string, channelId: string): Promise<PhoneChatAnswer<SlpcListItem[]>> {
+  return call(token, `${PHONE_CHAT_ROUTES.work}?${new URLSearchParams({ id: channelId })}`, isPhoneChatWork);
+}
+
+export function approveWork(
+  token: string,
+  channelId: string,
+  items: SlpcApproveEntry[],
+): Promise<PhoneChatAnswer<SlpcApproveResult>> {
+  return call(token, PHONE_CHAT_ROUTES.work, isSlpcApproveResult, { channelId, items });
+}
+
 async function call<Value>(
   token: string,
   path: string,
   guard: (value: unknown) => value is Value,
-  body?: Record<string, string>,
+  body?: object,
 ): Promise<PhoneChatAnswer<Value>> {
   try {
     const response = await fetch(path, {
