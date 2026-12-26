@@ -92,6 +92,7 @@
     "./runtime-values": "./src/runtime-values.ts",
     "./masked-text": "./src/masked-text.ts",
     "./server-setup": "./src/server-setup.ts",
+    "./phone-chat": "./src/phone-chat.ts",
     "./ipc-decoding": "./src/ipc-decoding.ts",
     "./ipc-bounded-values": "./src/ipc-bounded-values.ts",
     "./owner-transfer": "./src/owner-transfer.ts",

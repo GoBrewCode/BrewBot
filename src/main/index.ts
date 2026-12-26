@@ -159,6 +159,7 @@ import { nearWalletIpcHandlers } from "./ipc/near-wallet-handlers";
 import { notificationIpcHandlers } from "./ipc/notification-handlers";
 import { onePasswordConnectorIpcHandlers } from "./ipc/onepassword-connector-handlers";
 import { passwordManagersIpcHandlers } from "./ipc/password-managers-handlers";
+import { phoneChatIpcHandlers } from "./ipc/phone-chat-handlers";
 import { pluginIpcHandlers } from "./ipc/plugin-handlers";
 import { providerAdminIpcHandlers } from "./ipc/provider-admin-handlers";
 import { providerDetectionIpcHandlers } from "./ipc/provider-detection-handlers";
@@ -933,6 +934,7 @@ function registerIpcHandlers({
   hostedServers,
   localServers,
   routineFeed,
+  phoneChat,
   events,
   customProviderChanges,
   customAgentChanges,
@@ -1128,6 +1130,7 @@ function registerIpcHandlers({
     ...licenseIpcHandlers({ license }),
     ...creditsIpcHandlers({ credits }),
     ...routineFeedIpcHandlers({ routineFeed }),
+    ...phoneChatIpcHandlers({ phoneChat }),
     ...eventsIpcHandlers({ events, remoteServers }),
     ...hostedServerIpcHandlers({ hostedServers }),
     ...localServerIpcHandlers({ localServers }),

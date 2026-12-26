@@ -64,6 +64,7 @@ import { SettingsDynamicIslandTab } from "./SettingsDynamicIslandTab";
 import { SettingsGeneralTab, type TelemetrySwitchValue } from "./SettingsGeneralTab";
 import { SettingsKeyboardTab } from "./SettingsKeyboardTab";
 import { SettingsNotificationsTab } from "./SettingsNotificationsTab";
+import { SettingsPhoneChatTab } from "./SettingsPhoneChatTab";
 import { SettingsVoiceTab } from "./SettingsVoiceTab";
 import { dynamicIslandSettingsShown, navItem, navItems, type SettingsTab, settingsTabShown } from "./settings-tabs";
 import { createSettingsVoiceStore } from "./settings-voice-store";
@@ -470,6 +471,12 @@ export function SettingsModal(props: SettingsModalProps) {
                 />
               );
             }}
+          </Show>
+        </Tabs.Content>
+
+        <Tabs.Content value="phone-chat" class="settings-modal-tab-panel" data-tab="phone-chat">
+          <Show when={activeTab() === "phone-chat"}>
+            <SettingsPhoneChatTab />
           </Show>
         </Tabs.Content>
 

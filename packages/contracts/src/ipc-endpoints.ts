@@ -921,6 +921,7 @@ import type { MarketplaceListingLink } from "./marketplace-links";
 import type { McpInstallRequest } from "./mcp-install-links";
 import type { AccountSession, MobileConnectedDevice, MobileConnectLink, MobileConnectTicket } from "./mobile-connect";
 import type { AcceptedOwnerTransfer, OwnerTransfer } from "./owner-transfer";
+import type { PhoneChatStatus } from "./phone-chat";
 import type { PluginCatalog } from "./plugin-catalog";
 import type { ReferralPageRequest, ReferralState } from "./referral";
 import type { AgentActiveQueues } from "./team-protocol/agent-active-queues-v1";
@@ -1778,6 +1779,11 @@ export const IPC_ENDPOINTS = {
     get: request<undefined, RoutineFeed>()("routine-feed:get"),
     create: request<undefined, RoutineFeed>()("routine-feed:create"),
     remove: request<undefined, RoutineFeed>()("routine-feed:remove"),
+  },
+  phoneChat: {
+    get: request<undefined, PhoneChatStatus>()("phone-chat:get"),
+    create: request<undefined, PhoneChatStatus>()("phone-chat:create"),
+    remove: request<undefined, PhoneChatStatus>()("phone-chat:remove"),
   },
   billing: {
     getState: request<undefined, BillingState>()("billing:get-state"),
@@ -2679,6 +2685,7 @@ export const IPC_GROUP_PATHS = {
   vault: "vault",
   hostedSites: "hostedSites",
   routineFeed: "routineFeed",
+  phoneChat: "phoneChat",
   workflows: "workflows",
   crm: "crm",
   slpcBoard: "slpcBoard",

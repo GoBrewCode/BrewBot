@@ -63,6 +63,7 @@ export interface AppPort {
     >;
   hostedServers: BrewBotDesktopApi["hostedServers"];
   routineFeed: BrewBotDesktopApi["routineFeed"];
+  phoneChat: BrewBotDesktopApi["phoneChat"];
   events: BrewBotDesktopApi["events"];
   plugins: Pick<BrewBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
   marketplace: Pick<

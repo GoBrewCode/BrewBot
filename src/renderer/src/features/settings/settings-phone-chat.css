@@ -1,0 +1,41 @@
+.settings-phone-chat-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-3);
+}
+
+.settings-phone-chat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--brewbot-space-6);
+  padding-block: var(--brewbot-space-4);
+}
+
+.settings-phone-chat-link {
+  display: grid;
+  justify-items: center;
+  gap: var(--brewbot-space-1-5);
+}
+
+.settings-phone-chat-link .ui-qr-code {
+  overflow: hidden;
+  border-radius: var(--brewbot-radius-md);
+}
+
+.settings-phone-chat-text {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.settings-phone-chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--brewbot-space-1);
+}
+
+.settings-phone-chat-actions .ui-button > svg {
+  width: var(--brewbot-icon-sm);
+  height: var(--brewbot-icon-sm);
+}

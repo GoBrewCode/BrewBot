@@ -36,6 +36,7 @@ export type SettingsTab =
   | "profile"
   | "referral"
   | "mobile-connect"
+  | "phone-chat"
   | "updates"
   | "hosted-servers";
 
@@ -255,6 +256,14 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
     ],
   },
   {
+    value: "phone-chat",
+    titleKey: "phoneChat.settings.title",
+    descriptionKey: "phoneChat.settings.description",
+    icon: Smartphone,
+    group: "settings.sections.group.thisComputer",
+    rows: [{ titleKey: "phoneChat.settings.offTitle", descriptionKey: "phoneChat.settings.offDescription" }],
+  },
+  {
     value: "app-behavior",
     titleKey: "settings.appBehavior.title",
     descriptionKey: "settings.tab.appBehavior.description",
@@ -373,6 +382,7 @@ export function settingsTabShown(
 ): boolean {
   if (tab === "hosted-servers") return false;
   if (window.localAccount && ACCOUNT_TABS.has(tab)) return false;
+  if (tab === "phone-chat") return window.platform !== undefined;
   if (tab === "proactivity") return window.proactivity === true;
   if (tab === "dynamic-island") return dynamicIslandSettingsShown(window.platform, window.chatWindow);
   if (tab === "agent-dock") return window.platform !== undefined && !window.chatWindow;

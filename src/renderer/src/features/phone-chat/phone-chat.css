@@ -1,0 +1,256 @@
+.phone-chat {
+  display: flex;
+  flex-direction: column;
+  height: var(--phone-chat-height, 100dvh);
+  max-width: 760px;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--brewbot-bg-canvas);
+}
+
+.phone-chat-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  min-height: 60px;
+  padding: env(safe-area-inset-top) var(--brewbot-space-4) 0;
+  border-bottom: 1px solid var(--brewbot-border-strong);
+}
+
+.phone-chat-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--brewbot-text-2xl);
+  font-weight: var(--brewbot-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-chat-banner {
+  flex: none;
+  margin: 0;
+  padding: var(--brewbot-space-2) var(--brewbot-space-4);
+  background: var(--brewbot-warning-soft);
+  color: var(--brewbot-warning-text);
+  font-size: var(--brewbot-text-sm);
+}
+
+.phone-chat-notice {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: var(--brewbot-space-3);
+  margin: 0;
+  padding: var(--brewbot-space-6);
+  text-align: center;
+}
+
+.phone-chat-logo {
+  width: 72px;
+  height: 72px;
+}
+
+.phone-chat-header-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.phone-chat-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--brewbot-space-2) var(--brewbot-space-3) env(safe-area-inset-bottom);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.phone-chat-list > li + li {
+  margin-top: var(--brewbot-space-2);
+}
+
+.phone-chat-row.ui-button {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-3);
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 68px;
+  padding: var(--brewbot-space-2) var(--brewbot-space-4);
+  border: 0;
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface);
+  color: var(--brewbot-text-primary);
+  font-weight: var(--brewbot-weight-regular);
+  text-align: start;
+}
+
+.phone-chat-avatar,
+.phone-chat-channel-mark {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.phone-chat-channel-mark {
+  display: grid;
+  place-items: center;
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-control-active);
+  color: var(--brewbot-text-secondary);
+}
+
+.phone-chat-row .phone-chat-channel-mark > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.phone-chat-row-text {
+  display: grid;
+  flex: 1;
+  gap: var(--brewbot-space-0-5);
+  min-width: 0;
+}
+
+.phone-chat-row-name,
+.phone-chat-row-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-chat-row-name {
+  font-size: var(--brewbot-text-xl);
+  font-weight: var(--brewbot-weight-medium);
+}
+
+.phone-chat-row-preview,
+.phone-chat-time,
+.phone-chat-author,
+.phone-chat-status,
+.phone-chat-files {
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+}
+
+.phone-chat-row-side {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: var(--brewbot-space-1);
+}
+
+.phone-chat-unread {
+  min-width: 20px;
+  padding: 1px var(--brewbot-space-1-5);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-accent);
+  color: var(--brewbot-text-on-accent);
+  font-size: var(--brewbot-text-xs);
+  text-align: center;
+}
+
+.phone-chat-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.phone-chat-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--brewbot-space-3);
+  margin-bottom: auto;
+  padding: var(--brewbot-space-4);
+}
+
+.phone-chat-message {
+  display: grid;
+  justify-items: start;
+  align-self: flex-start;
+  gap: var(--brewbot-space-1);
+  max-width: 88%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.phone-chat-message[data-mine] {
+  justify-items: end;
+  align-self: flex-end;
+}
+
+.phone-chat-message > *,
+.phone-chat-message .ui-bubble-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.phone-chat-status,
+.phone-chat-files,
+.phone-chat-send-error {
+  margin: 0;
+}
+
+.phone-chat-status {
+  align-self: flex-start;
+}
+
+.phone-chat-waiting {
+  color: var(--brewbot-warning-text);
+}
+
+.phone-chat-composer {
+  display: grid;
+  flex: none;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-3) var(--brewbot-space-3) calc(var(--brewbot-space-3) + env(safe-area-inset-bottom));
+  background: var(--brewbot-bg-surface);
+  border-top: 1px solid var(--brewbot-border-strong);
+}
+
+.phone-chat-members {
+  display: flex;
+  gap: var(--brewbot-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border: 0;
+  scrollbar-width: none;
+}
+
+.phone-chat-members > .ui-button {
+  flex: none;
+  background: var(--brewbot-bg-control-active);
+}
+
+.phone-chat-send-error {
+  color: var(--brewbot-danger-text);
+  font-size: var(--brewbot-text-sm);
+}
+
+.phone-chat-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--brewbot-space-2);
+}
+
+.phone-chat-input.ui-textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 140px;
+  field-sizing: content;
+  font-size: var(--brewbot-text-xl);
+  resize: none;
+}

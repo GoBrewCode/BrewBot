@@ -1,0 +1,25 @@
+import { formatLocale, resolveLocale } from "@brewbot/i18n";
+import { render } from "@solidjs/web";
+import { syncColorScheme } from "./color-scheme";
+import { PhoneChatScreen } from "./features/phone-chat/PhoneChatScreen";
+import { StaticI18nProvider } from "./i18n-context";
+import "./styles.css";
+
+const root = document.getElementById("root");
+
+if (!root) {
+  throw new Error("Renderer root element was not found.");
+}
+
+syncColorScheme(() => "system");
+render(
+  () => (
+    <StaticI18nProvider
+      locale={resolveLocale("system", navigator.language)}
+      formatLocale={formatLocale("system", navigator.language)}
+    >
+      <PhoneChatScreen />
+    </StaticI18nProvider>
+  ),
+  root,
+);

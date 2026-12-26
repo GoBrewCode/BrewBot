@@ -60,6 +60,7 @@ import {
   VOICE_MODEL_IDS,
 } from "@brewbot/contracts/ipc";
 import { decodeRecord, guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
+import { isPhoneChatStatus } from "@brewbot/contracts/phone-chat";
 import { isDynamicRecord, isHttpsUrl, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
 import {
   type FollowUpServerStatus,
@@ -87,6 +88,7 @@ export const decodeRoutineCalendarWorkflows = guardedListDecoder(
   isRoutineCalendarWorkflow,
   "routine calendar workflows response",
 );
+export const decodePhoneChatStatus = guardedDecoder(isPhoneChatStatus, "phone chat response");
 export const decodeRoutineFeed = guardedDecoder(isRoutineFeed, "routine feed response");
 
 export function decodeProviderApiKeyState(value: unknown): ProviderApiKeyState {

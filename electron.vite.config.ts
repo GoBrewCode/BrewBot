@@ -106,6 +106,7 @@ export default defineConfig({
           browserWindow: resolve("src/renderer/browser-window.html"),
           teamWebrtc: resolve("src/renderer/team-webrtc.html"),
           serverSetup: resolve("src/renderer/server-setup.html"),
+          phoneChat: resolve("src/renderer/phone-chat.html"),
         },
         ...(benchBuild ? { output: benchRendererOutput } : {}),
       },
