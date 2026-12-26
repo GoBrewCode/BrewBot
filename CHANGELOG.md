@@ -6,6 +6,25 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.100.0] - 2026-12-26
+
+### Added
+
+- See the Work of each project in Phone chat, and approve the work that waits.
+- Add Phone chat to the home screen of your phone.
+
+### Changed
+
+- Help links, bug reports and install commands open the BrewBot repository. "Send feedback" opens a feature request there.
+
+### Removed
+
+- The Discord link, and the prompt to post about the app and follow its social accounts.
+
+### Fixed
+
+- Harness tells why a work item was not approved. Before, it showed an internal code.
+
 ## [0.99.0] - 2026-12-26
 
 ### Added
