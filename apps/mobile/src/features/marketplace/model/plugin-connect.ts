@@ -1,6 +1,6 @@
 import type { McpServerConfig } from "@brewbot/contracts/ipc";
 import { isMcpAppAccount } from "@brewbot/contracts/mcp-accounts";
-import { isListingUrl, type McpAuthValues, mcpFlowFields } from "@brewbot/contracts/mcp-connect-flows";
+import { isListingUrl, isMcpFieldLink, type McpAuthValues, mcpFlowFields } from "@brewbot/contracts/mcp-connect-flows";
 import type {
   MobilePlugin,
   MobilePluginApp,
@@ -54,7 +54,7 @@ export function pluginKeyLinkError(
 ): MobilePluginAuthField | null {
   for (const field of mcpFlowFields(flow)) {
     const value = (values[field.id] ?? "").trim();
-    if (field.url && value && !isListingUrl(value, config.url)) return field;
+    if (field.url && value && !isMcpFieldLink(value, config)) return field;
   }
   return null;
 }

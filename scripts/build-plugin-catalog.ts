@@ -450,13 +450,11 @@ function parseField(slug: string, value: unknown, transport: unknown): PluginAut
     throw new Error(`Plugin ${slug} has an invalid auth field.`);
   }
   const field: PluginAuthField = { id: value.id, label: value.label };
-  if (value.url === true) {
-    if (transport !== "http") throw new Error(`Plugin ${slug} link field needs an http server.`);
-    field.url = true;
-  } else if (transport === "stdio") {
+  if (value.url === true) field.url = true;
+  if (transport === "stdio") {
     if (!isString(value.env) || !value.env) throw new Error(`Plugin ${slug} stdio field needs an env name.`);
     field.env = value.env;
-  } else {
+  } else if (!field.url) {
     if (!isString(value.header) || !value.header) throw new Error(`Plugin ${slug} http field needs a header name.`);
     field.header = value.header;
   }

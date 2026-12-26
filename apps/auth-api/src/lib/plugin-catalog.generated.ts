@@ -17,9 +17,21 @@ export interface PluginCatalogIndex {
 export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
   schemaVersion: 1,
   catalogVersion: "v1",
-  catalogSha256: "8bebf09992f327cad9910924b528060745107e0e702d2c905b813d00388da315",
+  catalogSha256: "9d2faf24ceaac766a9aba49e7d1077405e42a40495655a1738d3a2f4affd6dd7",
   updatedAt: "2026-11-10T00:00:00.000Z",
   plugins: [
+    {
+      slug: "github",
+      version: "1.0.0",
+      featured: false,
+      detailSha256: "18ed8570e819d4882d90f3f0e8813dbeb6da9f05798e3ff263fd06b793f797cc",
+    },
+    {
+      slug: "tfs",
+      version: "1.0.0",
+      featured: false,
+      detailSha256: "84f93c0a1847ab2fd8e95363beb547069f5f37eb756ab0422afa51088dbba8f8",
+    },
     {
       slug: "aave",
       version: "1.0.0",
@@ -1662,6 +1674,127 @@ export interface PluginCatalogDetail {
 }
 
 export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
+  github: {
+    slug: "github",
+    name: "GitHub",
+    tagline: "Repositories, issues and pull requests",
+    description:
+      "GitHub lets agents read your repositories, search code, work with issues, review pull requests and check workflow runs, over GitHub's own MCP server. You connect it with a personal access token of your own account, and agents reach only what that token allows.",
+    category: "coding",
+    creatorName: "GitHub",
+    iconUrl: "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-review", text: "Which open pull requests wait for my review?" },
+      { id: "prompt-issues", text: "List the open issues of this repository and group them by topic." },
+      { id: "prompt-failed-run", text: "Why did the last workflow run on main fail?" },
+    ],
+    apps: [
+      {
+        id: "app-github-mcp",
+        name: "GitHub",
+        description:
+          "Repositories, code, issues, pull requests and workflow runs, over GitHub's MCP server with a personal access token.",
+        iconUrl: "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+        server: {
+          name: "github",
+          transport: "http",
+          url: "https://api.githubcopilot.com/mcp/",
+          auth: [
+            {
+              id: "github-token",
+              kind: "key",
+              label: "Personal access token",
+              fields: [
+                {
+                  id: "token",
+                  label: "Personal access token",
+                  header: "Authorization",
+                  prefix: "Bearer ",
+                  placeholder: "github_pat_…",
+                  hint: "Create a fine-grained token. Select only the repositories and permissions that your agents need.",
+                },
+              ],
+              docsUrl: "https://github.com/settings/personal-access-tokens/new",
+              docsLabel: "Create a token",
+            },
+          ],
+        },
+      },
+    ],
+    websiteUrl: "https://github.com",
+    privacyPolicyUrl: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    termsUrl: "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    skills: [],
+  },
+  tfs: {
+    slug: "tfs",
+    name: "TFS",
+    tagline: "Work items, code and pull requests",
+    description:
+      "TFS, now called Azure DevOps Server, lets agents read and update work items, browse Git repositories, and work with pull requests on your own server. You connect it with the address of your collection and a personal access token, and agents reach only what that token allows. It runs a community MCP server on this computer, not one from Microsoft, and works with Azure DevOps Server 2020 or later.",
+    category: "coding",
+    creatorName: "Tiberriver256",
+    iconUrl:
+      "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-my-work", text: "Which work items are assigned to me in this sprint?" },
+      { id: "prompt-review", text: "Summarize the active pull requests of this repository." },
+      { id: "prompt-new-bug", text: "Create a bug for this crash with the steps to reproduce it." },
+    ],
+    apps: [
+      {
+        id: "app-tfs-mcp",
+        name: "TFS",
+        description:
+          "Projects, work items, Git repositories and pull requests, over a local MCP server with a personal access token.",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+        server: {
+          name: "tfs",
+          transport: "stdio",
+          command: "npx",
+          args: ["-y", "@tiberriver256/mcp-server-azure-devops@0.2.10"],
+          env: {
+            AZURE_DEVOPS_AUTH_METHOD: "pat",
+            AZURE_DEVOPS_API_VERSION: "6.0",
+            AZURE_DEVOPS_TOOLSETS: "projects,repositories,work-items,pull-requests",
+          },
+          auth: [
+            {
+              id: "tfs-token",
+              kind: "key",
+              label: "Personal access token",
+              fields: [
+                {
+                  id: "address",
+                  label: "Collection address",
+                  url: true,
+                  env: "AZURE_DEVOPS_ORG_URL",
+                  placeholder: "https://tfs.example.com/DefaultCollection",
+                  hint: "The address in your browser, up to and including the collection name.",
+                },
+                {
+                  id: "token",
+                  label: "Personal access token",
+                  env: "AZURE_DEVOPS_PAT",
+                  hint: "In TFS, open your profile menu > Security > Personal access tokens.",
+                },
+              ],
+              docsUrl:
+                "https://learn.microsoft.com/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate",
+              docsLabel: "Create a token",
+            },
+          ],
+        },
+      },
+    ],
+    websiteUrl: "https://azure.microsoft.com/products/devops/server/",
+    privacyPolicyUrl: "https://privacy.microsoft.com/privacystatement",
+    termsUrl: null,
+    skills: [],
+  },
   aave: {
     slug: "aave",
     name: "Aave",

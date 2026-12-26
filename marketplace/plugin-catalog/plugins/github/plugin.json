@@ -1,0 +1,60 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "tagline": "Repositories, issues and pull requests",
+  "description": "GitHub lets agents read your repositories, search code, work with issues, review pull requests and check workflow runs, over GitHub's own MCP server. You connect it with a personal access token of your own account, and agents reach only what that token allows.",
+  "category": "coding",
+  "creatorName": "GitHub",
+  "iconUrl": "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+  "version": "1.0.0",
+  "prompts": [
+    {
+      "id": "prompt-review",
+      "text": "Which open pull requests wait for my review?"
+    },
+    {
+      "id": "prompt-issues",
+      "text": "List the open issues of this repository and group them by topic."
+    },
+    {
+      "id": "prompt-failed-run",
+      "text": "Why did the last workflow run on main fail?"
+    }
+  ],
+  "apps": [
+    {
+      "id": "app-github-mcp",
+      "name": "GitHub",
+      "description": "Repositories, code, issues, pull requests and workflow runs, over GitHub's MCP server with a personal access token.",
+      "iconUrl": "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+      "server": {
+        "name": "github",
+        "transport": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "auth": [
+          {
+            "id": "github-token",
+            "kind": "key",
+            "label": "Personal access token",
+            "fields": [
+              {
+                "id": "token",
+                "label": "Personal access token",
+                "header": "Authorization",
+                "prefix": "Bearer ",
+                "placeholder": "github_pat_…",
+                "hint": "Create a fine-grained token. Select only the repositories and permissions that your agents need."
+              }
+            ],
+            "docsUrl": "https://github.com/settings/personal-access-tokens/new",
+            "docsLabel": "Create a token"
+          }
+        ]
+      }
+    }
+  ],
+  "skills": [],
+  "websiteUrl": "https://github.com",
+  "privacyPolicyUrl": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+  "termsUrl": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+}

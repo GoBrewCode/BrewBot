@@ -71,7 +71,11 @@ export function usePluginConnect(serverId: string, app: MobilePluginApp | null, 
       const invalidLink = pluginKeyLinkError(base, method.flow, values);
       if (invalidLink) {
         setCause(undefined);
-        setError(t("mobile.marketplace.app.linkInvalid", { hostname: new URL(base.url).hostname }));
+        setError(
+          base.transport === "stdio"
+            ? t("mobile.marketplace.app.httpsRequired")
+            : t("mobile.marketplace.app.linkInvalid", { hostname: new URL(base.url).hostname }),
+        );
         return;
       }
       return run(() => testAndSave(applyMcpFlow(base, method.flow, values)));
