@@ -21,7 +21,7 @@ export interface SlpcStageMember {
   working: boolean;
 }
 
-function rank(member: SlpcStageMember): number {
+function rank(member: SlpcStageMember) {
   if (member.role === "supervisor") return 0;
   if (member.role === "chief") return 1;
   if (member.role === "lead") return 2;
