@@ -262,12 +262,14 @@ export type PageRailPage =
   | "providers"
   | "crm"
   | "slpcBoard"
+  | "office"
   | "email"
   | "marketplace"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
   "slpcBoard",
+  "office",
   "dashboard",
   "schedule",
   "workflows",
@@ -302,6 +304,7 @@ export interface PageRailProps {
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
   onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
+  onOffice?: ((button: HTMLElement) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   hiddenItems?: readonly PageRailHideableItem[] | undefined;
   onHiddenChange?: ((item: PageRailHideableItem, hidden: boolean) => void) | undefined;
@@ -516,6 +519,8 @@ export function PageRail(props: PageRailProps) {
     const list: RailPage[] = [];
     const onSlpcBoard = props.onSlpcBoard;
     if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
+    const onOffice = props.onOffice;
+    if (onOffice) list.push({ id: "office", label: t("app.rail.office"), open: onOffice });
     const onDashboard = props.onDashboard;
     if (onDashboard) {
       const onDashboardWindow = props.onDashboardWindow;

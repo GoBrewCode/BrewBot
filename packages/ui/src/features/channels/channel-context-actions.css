@@ -1,3 +1,11 @@
+.channel-context-actions .ui-item {
+  flex-wrap: wrap;
+}
+
+.channel-context-actions .ui-item-content {
+  flex-basis: 130px;
+}
+
 .channel-context-actions .ui-item-description {
   overflow: visible;
   text-overflow: clip;

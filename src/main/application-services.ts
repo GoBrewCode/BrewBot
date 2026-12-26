@@ -39,6 +39,7 @@ import {
   agentAccessRank,
   agentBrewBotMemoryActive,
   agentBrowserProfile,
+  BUILT_IN_SLPC_PLUGIN_ID,
   type ChannelCommand,
   DEFAULT_APP_LANGUAGE,
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
@@ -3586,6 +3587,7 @@ export async function createApplicationServices({
       changed: () => service.notifySlpcBoardChanged(),
       settings: slpcBoardSettingsStore(slpcBoardPreference),
       group: slpcGroupPort(service.channels, () => host.channelActor()),
+      usage: (agentId, turnId, since) => store.database.usage.readTurnTotals(agentId, turnId, since),
       onError: (error) => logger.error("The SLPC board flow failed:", toLogValue(error)),
     }),
   );
@@ -4630,6 +4632,14 @@ export async function createApplicationServices({
       files: workflowFiles,
     },
     crm,
+    slpcBoard: {
+      ...slpcBoard,
+      hostPerson: () => host.channelActor().name,
+      installTeamSkills: async (channelId) => {
+        const plugin = await runCauseEffect(pluginLibrary.get(BUILT_IN_SLPC_PLUGIN_ID));
+        await runCauseEffect(channelPlugins.install(channelId, plugin.id, plugin.revision));
+      },
+    },
     email,
     hiddenAgents: service,
     routineRunPlaces: service.routineRecords,

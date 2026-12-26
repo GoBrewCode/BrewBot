@@ -6,7 +6,7 @@ import type {
   SlpcNewGoalInput,
   SlpcTaskOutcome,
 } from "@brewbot/contracts/ipc";
-import { SLPC_LIMITS } from "@brewbot/contracts/ipc";
+import { missingSlpcRoles, SLPC_LIMITS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { withTransaction } from "../database/sqlite-transaction";
 import { attempt, boardError } from "./slpc-attempt";
@@ -17,7 +17,6 @@ import {
   currentVerdict,
   lastVerdict,
   missingRequirements,
-  NOTE_CHARACTERS,
   QC_DEFECT,
   QC_FAIL,
   QC_NO_VERDICT,
@@ -82,12 +81,13 @@ interface SlpcApprovalOutcome {
 
 export interface SlpcFlow {
   approveItems(input: SlpcApprovalRequest, actor: string): Effect.Effect<SlpcApprovalOutcome[], SlpcBoardError>;
-  newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  newGoal(input: SlpcNewGoalInput, actor: string, bot?: boolean): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   deleteItem(itemId: number): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   askForChanges(
     input: { channelId: string; text: string },
     actor: string,
+    sender?: { id: string; name: string },
   ): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   verdict(change: VerdictChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
@@ -201,6 +201,15 @@ function asksPerson(activity: readonly SlpcActivity[]): boolean {
     .some((entry) => entry.actor !== SYSTEM_ACTOR && entry.detail.startsWith("escalation from "));
 }
 
+function stopReason({ activity, interventions }: SlpcItemDetail): string {
+  const since = activity.findLast((entry) => entry.detail.startsWith(DISPATCHED))?.createdAt ?? "";
+  const escalation = interventions.findLast((entry) => entry.type === "escalation" && entry.createdAt >= since);
+  const failure = activity.findLast(
+    (entry) => /^(?:failed|cancelled): /u.test(entry.detail) && entry.createdAt >= since,
+  );
+  return escalation?.description ?? failure?.detail ?? "";
+}
+
 function shortText(text: string): string {
   const characters = Array.from(text.replace(/\s+/gu, " ").trim());
   return characters.length <= NOTICE_CHARACTERS
@@ -233,6 +242,27 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
 
   const read = (id: number) => store.getItem(id)?.item ?? null;
 
+  const memberFor = (channelId: string, role: SlpcRole): string | null => {
+    const members = port?.group(channelId)?.members.map((member) => member.agentId) ?? null;
+    const holders = store
+      .roles(channelId)
+      .filter((entry) => entry.role === role && (members === null || members.includes(entry.agentId)))
+      .map((entry) => entry.agentId);
+    const working = store.groupItems(channelId).filter((item) => item.approvedAt !== null && item.state !== "Resolved");
+    const load = (agentId: string) => working.filter((item) => item.assigneeAgentId === agentId).length;
+    return holders.sort((left, right) => load(left) - load(right))[0] ?? null;
+  };
+
+  const reviewersOf = (item: SlpcWorkItem): string[] => {
+    const channelId = item.channelId ?? "";
+    const members = port?.group(channelId)?.members ?? [];
+    return store
+      .roles(channelId)
+      .filter((entry) => entry.role === "qc" && entry.agentId !== item.assigneeAgentId)
+      .map((entry) => entry.agentId)
+      .filter((agentId) => members.some((member) => member.agentId === agentId));
+  };
+
   const report = <A>(effect: Effect.Effect<A, unknown>): Effect.Effect<void> =>
     effect.pipe(
       Effect.asVoid,
@@ -264,13 +294,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const person = port.personName();
       if (moved === undefined || moved.actor === person) return;
       const name = `${item.goal ? "Goal " : ""}${taskName(item)}`;
-      const reason = detail.interventions.filter((entry) => entry.type === "escalation").at(-1)?.description;
-      const failed = activity.filter((entry) => entry.detail.startsWith("failed: ")).at(-1)?.detail;
       const text =
         item.state === "Closed" || (item.goal && item.state === "Resolved")
           ? `@${person} ${name} is done.`
           : item.state === "Blocked"
-            ? `@${person} ${name} is blocked and needs you. ${shortText(reason ?? failed ?? "")}`.trimEnd() +
+            ? `@${person} ${name} is blocked and needs you. ${shortText(stopReason(detail))}`.trimEnd() +
               " Answer in this chat, and the work goes on."
             : null;
       if (text !== null) yield* post(item.channelId, `slpc-note:${item.id}:${moved.id}`, null, text);
@@ -345,7 +373,10 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const goalTitle = goalParent?.goal ? goalParent.title : null;
       const round = roundOf(detail.activity);
       const reworkNote = reworkNoteOf(detail.activity);
-      const reworkOperation = reworkNote === undefined || item.goal ? null : `slpc-rework:${item.id}:${reworkNote.id}`;
+      const reapproved =
+        reworkNote !== undefined && item.approvedAt > reworkNote.createdAt ? `:${item.approvedAt}` : "";
+      const reworkOperation =
+        reworkNote === undefined || item.goal ? null : `slpc-rework:${item.id}:${reworkNote.id}${reapproved}`;
       const text = item.goal
         ? goalInstruction(
             item,
@@ -505,6 +536,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           yield* attempt(() =>
             withTransaction(deps.db, () => {
               store.setDispatch(item.id, item.rootTaskId, null);
+              store.note(item.id, SYSTEM_ACTOR, "assigned", `${DISPATCHED}${item.assigneeAgentId ?? "none"}`);
               if (!item.goal && (item.state === "Blocked" || item.state === "Resolved")) {
                 moveIfAllowed(item.id, "Active");
               }
@@ -523,7 +555,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             return again;
           }),
         );
-        yield* announce(item.id);
+        yield* item.goal ? tellGoalSplit(item.id, outcome.state) : announce(item.id);
         deps.changed();
         if (reopen) yield* dispatch(item.id);
       }
@@ -561,9 +593,9 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         (item) => item.state === "Resolved" && item.approvedAt !== null && !item.goal && item.qcTaskId === null,
       );
       if (items.length === 0 || port.group(channelId)?.archived !== false) return;
-      const roles = yield* attempt(() => store.roles(channelId));
       for (const item of items) {
-        const reviewer = roles.find((entry) => entry.role === "qc" && entry.agentId !== item.assigneeAgentId);
+        const reviewers = yield* attempt(() => reviewersOf(item));
+        const reviewer = reviewers[item.id % reviewers.length];
         if (reviewer === undefined) continue;
         const resolvedBy = yield* attempt(() => store.resolvedActivityId(item.id));
         const operationId = `slpc-qc:${item.id}:${resolvedBy ?? 0}`;
@@ -572,8 +604,8 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             operationId,
             requestMessageId: operationId,
             name: `QC ${taskName(item)}`,
-            text: `${qcInstruction(item, yield* attempt(() => store.lastActivityDetail(item.id, COMPLETED)))}${teamLine(channelId, reviewer.agentId)}`,
-            recipientAgentId: reviewer.agentId,
+            text: `${qcInstruction(item, yield* attempt(() => store.lastActivityDetail(item.id, COMPLETED)))}${teamLine(channelId, reviewer)}`,
+            recipientAgentId: reviewer,
           })
           .pipe(
             Effect.as(null),
@@ -596,7 +628,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           channelId,
           `slpc-step:${item.id}:${task.id}`,
           item.assigneeAgentId,
-          `${port.tag(reviewer.agentId)} ${taskName(item)} is ready for QC.`,
+          `${port.tag(reviewer)} ${taskName(item)} is ready for QC.`,
         );
         deps.changed();
       }
@@ -620,6 +652,63 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       }
     }).pipe(report);
 
+  const waitReason = (channelId: string, detail: SlpcItemDetail): string | null => {
+    const { item, activity } = detail;
+    const passed = currentVerdict(activity);
+    if (passed?.result === "pass") {
+      if (passed.giver === port?.personName()) return null;
+      const group = port?.group(channelId);
+      const lead = store.roles(channelId).find((entry) => entry.role === "lead");
+      const task = port?.taskForRequest(channelId, leadOperation(item.id));
+      return (task && finished(task.state)) || !group?.members.some((member) => member.agentId === lead?.agentId)
+        ? "It passed QC, and no Lead closed it. Close it in Harness."
+        : null;
+    }
+    if (passed !== null) return null;
+    if (item.qcTaskId === null)
+      return reviewersOf(item).length === 0
+        ? "This channel has no other QC to check it. Check it and close it in Harness."
+        : null;
+    if (!finished(port?.task(channelId, item.qcTaskId)?.state ?? "")) return null;
+    const question = asksPerson(activity) ? `${shortText(stopReason(detail))} ` : "";
+    return `${question}The QC task ended without a verdict. Give the verdict in Harness.`;
+  };
+
+  const tellWhoWaits = (channelId: string) =>
+    Effect.gen(function* () {
+      if (port === null || port.group(channelId)?.archived !== false) return;
+      for (const { id, state, approvedAt, goal } of yield* attempt(() => store.groupItems(channelId))) {
+        if (state !== "Resolved" || approvedAt === null || goal) continue;
+        const detail = yield* attempt(() => store.getItem(id));
+        const resolved = detail?.activity.findLast((entry) => entry.newState === "Resolved");
+        if (detail === null || resolved === undefined || resolved.actor === port.personName()) continue;
+        const reason = yield* attempt(() => waitReason(channelId, detail));
+        if (reason === null) continue;
+        const text = `@${port.personName()} ${taskName(detail.item)} waits for you. ${reason}`;
+        yield* post(channelId, `slpc-note:${id}:wait-${resolved.id}`, null, text);
+      }
+    }).pipe(report);
+
+  const tellGoalSplit = (goalId: number, outcome: SlpcTaskOutcome): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      const detail = yield* attempt(() => store.getItem(goalId));
+      if (port === null || detail === null || detail.item.channelId === null || outcome === "cancelled") return;
+      const { item, activity, children } = detail;
+      const waiting = children.filter((child) => child.approvedAt === null && child.state === "New");
+      const result = activity.findLast((entry) => /^(?:completed|failed): /u.test(entry.detail));
+      const text =
+        children.length === 0
+          ? `was not split into work items. ${shortText(result?.detail.slice(result.detail.indexOf(": ") + 2) ?? "")}`
+          : waiting.length > 0 && !deps.autoAccept(item.channelId ?? "")
+            ? `is split. Approve ${itemNumbers(waiting.map((child) => child.id).reverse())} in Harness to start the work.`
+            : null;
+      if (text === null) return;
+      const id = `slpc-note:${item.id}:split-${result?.id ?? 0}`;
+      yield* post(detail.item.channelId, id, null, `@${port.personName()} Goal ${taskName(item)} ${text}`);
+    }).pipe(report);
+
+  const leadOperation = (itemId: number): string => `slpc-lead:${itemId}:${store.resolvedActivityId(itemId) ?? 0}`;
+
   const openLeadTask = (itemId: number): Effect.Effect<void> =>
     Effect.gen(function* () {
       if (!deps.enabled() || port === null) return;
@@ -635,7 +724,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const lead = (yield* attempt(() => store.roles(channelId))).find((entry) => entry.role === "lead");
       if (lead === undefined || !group.members.some((member) => member.agentId === lead.agentId)) return;
       const resolvedBy = yield* attempt(() => store.resolvedActivityId(item.id));
-      const operationId = `slpc-lead:${item.id}:${resolvedBy ?? 0}`;
+      const operationId = yield* attempt(() => leadOperation(item.id));
       if (port.taskForRequest(channelId, operationId) !== null) return;
       yield* report(
         port.open(channelId, {
@@ -712,6 +801,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         if (item.state === "Resolved") yield* openLeadTask(item.id);
         if (item.state === "Active") yield* childFinished(item.id);
       }
+      yield* tellWhoWaits(channelId);
     }).pipe(report);
 
   const approveOne = (
@@ -740,11 +830,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           throw new SlpcStoreError("error.slpc.assignee", "The assignee is not in this group.");
       } else {
         const role = defaultAssigneeRole(current.type);
-        const holder = store.roles(current.channelId).find((entry) => entry.role === role);
-        if (holder === undefined || !isMember(holder.agentId)) {
+        const holder = memberFor(current.channelId, role);
+        if (holder === null) {
           throw new SlpcStoreError("error.slpc.assignee", `No group member holds the ${role} role.`);
         }
-        store.assign(current.id, { agentId: holder.agentId }, actor);
+        store.assign(current.id, { agentId: holder }, actor);
       }
     }
     store.addIntervention(
@@ -807,14 +897,17 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       return outcomes;
     });
 
-  const newGoal: SlpcFlow["newGoal"] = (input, actor) =>
+  const newGoal: SlpcFlow["newGoal"] = (input, actor, bot = false) =>
     Effect.gen(function* () {
       if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
       const group = port?.group(input.channelId) ?? null;
       if (group === null || group.archived) return yield* Effect.fail(boardError("error.slpc.invalid"));
-      const leadRole = yield* attempt(() => store.roles(input.channelId).find((entry) => entry.role === "lead"));
-      if (leadRole === undefined || !group.members.some((member) => member.agentId === leadRole.agentId))
-        return yield* Effect.fail(boardError("error.slpc.role"));
+      const team = (yield* attempt(() => store.roles(input.channelId))).filter((entry) =>
+        group.members.some((member) => member.agentId === entry.agentId),
+      );
+      const leadRole = team.find((entry) => entry.role === "lead");
+      if (leadRole === undefined || missingSlpcRoles(team).length > 0)
+        return yield* Effect.fail(boardError("error.slpc.team"));
       const goalId = yield* attempt(() =>
         withTransaction(deps.db, () => {
           const intake = store.addIntake(
@@ -834,7 +927,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             : intake.item;
           const assigned = store.assign(described.id, { agentId: leadRole.agentId }, actor);
           store.addIntervention(
-            { workItemId: assigned.id, type: "approval", source: "human", description: "Goal set by a person" },
+            {
+              workItemId: assigned.id,
+              type: "approval",
+              source: bot ? "agent" : "human",
+              description: bot ? `Goal sent to the department by ${actor}` : "Goal set by a person",
+            },
             actor,
           );
           return assigned.id;
@@ -903,7 +1001,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       return { itemId: null, item: null };
     });
 
-  const askForChanges: SlpcFlow["askForChanges"] = (input, actor) =>
+  const askForChanges: SlpcFlow["askForChanges"] = (input, actor, sender) =>
     Effect.gen(function* () {
       if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
       const group = port?.group(input.channelId) ?? null;
@@ -921,7 +1019,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             .at(-1) ?? null,
       );
       yield* port
-        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), leadAgentId)
+        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), leadAgentId, sender)
         .pipe(Effect.catch(() => Effect.fail(boardError("error.slpc.invalid"))));
       yield* attempt(() =>
         store.addIntervention(
@@ -954,7 +1052,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       throw new SlpcStoreError("error.slpc.invalid", "The group does not exist or is archived.");
     }
     const prefix = change.result === "pass" ? QC_PASS : QC_FAIL;
-    const note = `${prefix}${writer.name}: ${change.evidence}`.slice(0, NOTE_CHARACTERS);
+    const note = truncate(`${prefix}${writer.name}: ${change.evidence}`);
     const last = lastVerdict(detail.activity);
     if (last?.detail === note) return { kind: "same" as const, item };
     if (item.state !== "Resolved") {
@@ -1072,6 +1170,16 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         }).pipe(Effect.catch(() => Effect.void));
         if (after.channelId !== null) yield* cancelTask(after.channelId, before.rootTaskId);
       }
+      if (before.approvedAt !== null && after.approvedAt === null && after.state === "Resolved" && !after.goal) {
+        yield* attempt(() =>
+          withTransaction(deps.db, () => {
+            for (const step of pathTo(after.type, after.state, "Active") ?? [])
+              store.transition(after.id, step, SYSTEM_ACTOR);
+            store.setQcTask(after.id, null);
+          }),
+        );
+        if (after.channelId !== null && before.qcTaskId !== null) yield* cancelTask(after.channelId, before.qcTaskId);
+      }
       const approvedLive = after.channelId !== null && after.approvedAt !== null && !after.goal;
       if (before.state === "Resolved" && after.state !== "Resolved" && after.state !== "Closed" && approvedLive) {
         const round = yield* attempt(() => roundOf(store.getItem(after.id)?.activity ?? []));
@@ -1119,6 +1227,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       if (parent !== null && before.state !== after.state && (after.state === "Closed" || after.state === "Removed")) {
         yield* childFinished(parent);
       }
+      if (before.parentId !== null && before.parentId !== parent) yield* childFinished(before.parentId);
     }).pipe(report);
 
   const reconcileAll: SlpcFlow["reconcileAll"] = () =>

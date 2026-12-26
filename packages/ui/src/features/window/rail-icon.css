@@ -20,5 +20,5 @@
 }
 
 .window-rail-button[aria-current="page"] .icon-detail {
-  stroke: var(--brewbot-bg-frame);
+  stroke: var(--brewbot-action-strong);
 }

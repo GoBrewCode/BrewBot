@@ -1,3 +1,4 @@
+import type { SlpcOverview } from "@brewbot/contracts/ipc";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { describe, expect, it, vi } from "vitest";
 import { SlpcHarnessBlock } from "./SlpcHarnessBlock";
@@ -5,11 +6,14 @@ import { SlpcHarnessBlock } from "./SlpcHarnessBlock";
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe("R-SW-17 Harness dashboard block", () => {
-  const overview = {
+  const overview: SlpcOverview = {
     stateCounts: { New: 2, Accepted: 0, Active: 3, Resolved: 0, Closed: 0, Blocked: 1, Removed: 0 },
     pendingApproval: 4,
     supervisorAgentId: null,
-  } as const;
+    chiefAgentId: null,
+    departments: [],
+    leaders: [],
+  };
 
   it("R-SW-17 shows the count of each state and opens the Harness page with that state", async () => {
     const onOpen = vi.fn();
@@ -38,7 +42,14 @@ describe("R-SW-17 Harness dashboard block", () => {
 
   it("R-SW-17 offers New channel when the board is empty", async () => {
     const onNewChannel = vi.fn();
-    const empty = { stateCounts: overview.stateCounts, pendingApproval: 0, supervisorAgentId: null };
+    const empty = {
+      stateCounts: overview.stateCounts,
+      pendingApproval: 0,
+      supervisorAgentId: null,
+      chiefAgentId: null,
+      departments: [],
+      leaders: [],
+    };
     render(() =>
       SlpcHarnessBlock({
         status: "ready",

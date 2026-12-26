@@ -28,12 +28,36 @@ const STATE_KEY = {
   Removed: "slpcBoard.state.removed",
 } as const satisfies Record<SlpcState, string>;
 
+const SHOWN_STATES = [
+  "Active",
+  "Blocked",
+  "New",
+  "Accepted",
+  "Resolved",
+  "Closed",
+  "Removed",
+] as const satisfies readonly SlpcState[];
+
 export function totalItems(overview: SlpcOverview): number {
   return SLPC_STATES.reduce((sum, state) => sum + overview.stateCounts[state], 0);
 }
 
 export function SlpcHarnessBlock(props: SlpcHarnessBlockProps) {
-  const { t } = useText();
+  const { t, format } = useText();
+  const count = (state: SlpcState) => props.overview?.stateCounts[state] ?? 0;
+  const tile = (label: string, tone: string, amount: () => number, filter: SlpcHarnessFilter) => (
+    <Button
+      type="button"
+      variant="ghost"
+      class="slpc-harness-tile"
+      data-tone={tone}
+      data-empty={amount() === 0 ? "" : undefined}
+      onClick={() => props.onOpen(filter)}
+    >
+      <span>{label}</span>
+      <strong>{format.number(amount())}</strong>
+    </Button>
+  );
   return (
     <section class="slpc-harness-block" aria-labelledby="slpc-harness-block-title">
       <h2 id="slpc-harness-block-title" class="slpc-harness-block-title">
@@ -59,29 +83,12 @@ export function SlpcHarnessBlock(props: SlpcHarnessBlockProps) {
         </Match>
         <Match when={props.overview !== null}>
           <div class="slpc-harness-block-grid">
-            <For each={SLPC_STATES}>
-              {(state) => (
-                <Button
-                  type="button"
-                  variant="outline"
-                  class="slpc-harness-block-count"
-                  data-state={state}
-                  onClick={() => props.onOpen({ state })}
-                >
-                  <span>{t(STATE_KEY[state])}</span>
-                  <span>{props.overview?.stateCounts[state] ?? 0}</span>
-                </Button>
-              )}
+            {tile(t("slpcTeam.block.waiting"), "waiting", () => props.overview?.pendingApproval ?? 0, {
+              approval: "pending",
+            })}
+            <For each={SHOWN_STATES.filter((state) => state !== "Removed" || count(state) > 0)}>
+              {(state) => tile(t(STATE_KEY[state]), state.toLowerCase(), () => count(state), { state })}
             </For>
-            <Button
-              type="button"
-              variant="outline"
-              class="slpc-harness-block-count"
-              onClick={() => props.onOpen({ approval: "pending" })}
-            >
-              <span>{t("slpcTeam.block.waiting")}</span>
-              <span>{props.overview?.pendingApproval ?? 0}</span>
-            </Button>
           </div>
         </Match>
       </Switch>

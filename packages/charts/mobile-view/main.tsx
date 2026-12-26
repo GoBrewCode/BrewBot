@@ -205,7 +205,7 @@ async function mount(root: HTMLElement): Promise<void> {
         post("unavailable");
         return;
       }
-      document.documentElement.dataset.openbotColorScheme = input.scheme;
+      document.documentElement.dataset.brewbotColorScheme = input.scheme;
       document.documentElement.lang = input.locale;
       setChart({ spec, input });
       requestAnimationFrame(() => post("shown"));

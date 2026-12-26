@@ -72,3 +72,20 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
+.work-thread-reply {
+  display: grid;
+  flex: none;
+  gap: var(--brewbot-space-2);
+  margin-top: auto;
+  padding: var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+}
+.work-thread-reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brewbot-space-2);
+}
+.work-thread-reply-actions > .slpc-muted {
+  font-size: var(--brewbot-text-sm);
+}

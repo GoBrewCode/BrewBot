@@ -75,13 +75,27 @@ function seed(): SlpcWorkItem[] {
       rootTaskId: "demo-root-6",
       taskOutcome: "failed",
     }),
+    item(7, {
+      title: "Demo task 7",
+      state: "Active",
+      parentId: 1,
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "demo-peer",
+      rootTaskId: "demo-root-7",
+      interruptedTaskId: "demo-root-7",
+    }),
   ];
+}
+
+function nextStates(entry: SlpcWorkItem): readonly SlpcState[] {
+  return [...SLPC_BOARD_STATES.filter((next) => next !== entry.state), ...(entry.id === 2 ? ["Removed" as const] : [])];
 }
 
 export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] {
   let settings = DEFAULT_SLPC_BOARD_SETTINGS;
   let items = seed();
-  let nextId = 7;
+  let nextId = 8;
   let roles: SlpcChannelRole[] = [{ agentId: "demo-lead", role: "lead" }];
   const counts = () => {
     const stateCounts: Record<SlpcState, number> = {
@@ -98,7 +112,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     const pendingApproval = items.filter(
       (entry) => entry.channelId !== null && entry.approvedAt === null && !entry.goal,
     ).length;
-    return { stateCounts, pendingApproval, supervisorAgentId: null };
+    return { stateCounts, pendingApproval, supervisorAgentId: null, chiefAgentId: null, departments: [], leaders: [] };
   };
   const changed = (result: SlpcApplyResult) => {
     emit();
@@ -132,7 +146,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
           ...entry,
           childTotal: children.length,
           childDone: children.filter((child) => child.state === "Closed").length,
-          allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== entry.state),
+          allowedNextStates: nextStates(entry),
         };
       });
       return { items: counted, total: counted.length, page: 1 };
@@ -145,7 +159,8 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
         activity: [],
         interventions: [],
         children: items.filter((entry) => entry.parentId === found.id),
-        allowedNextStates: SLPC_BOARD_STATES.filter((next) => next !== found.state),
+        allowedNextStates: nextStates(found),
+        ...(found.id === 1 ? { usage: { tokens: 128400, costUsd: 0.42 } } : {}),
       };
     },
     apply: async (change) => {
@@ -199,7 +214,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       return { items: outcomes };
     },
     dropItem: async (input) => {
-      items = items.filter((entry) => entry.id !== input.itemId);
+      items = items.map((entry) => (entry.id === input.itemId ? { ...entry, state: "Removed" } : entry));
       return changed({ itemId: null, item: null });
     },
     deleteItem: async (input) => {

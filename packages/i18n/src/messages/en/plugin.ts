@@ -93,7 +93,8 @@ export const messages = defineMessages("plugin", {
   "plugin.create.slpc": "SLPC team",
   "plugin.create.slpcHint":
     "Gives the bots you have an SLPC role. A channel has one Lead and any number of Peers. One Supervisor manages every channel.",
-  "plugin.create.slpcNeeds": "Choose one Supervisor and one Lead.",
+  "plugin.create.addsRoles": "Each SLPC team needs a Supervisor, a Lead, a Peer and a QC. The app adds: {roles}.",
+  "plugin.create.newChief": "The app creates a {name} bot. It leads every department.",
   "plugin.create.supervisorReplaces": "{name} replaces {old} as the Supervisor of every channel.",
   "plugin.create.plugins": "Plugins",
   "plugin.create.roleFor": "SLPC role for {name}",

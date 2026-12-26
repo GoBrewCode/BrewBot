@@ -20,6 +20,8 @@ import {
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 
+export const SLPC_LOCAL_ACTOR = "you";
+
 /** A refused request: an Error with the `error.slpc.invalid` code, never a crash of the main process. */
 export function slpcInvalidError(): Error {
   return Object.assign(new Error(sourceText("error.slpc.invalid")), { code: "error.slpc.invalid" });

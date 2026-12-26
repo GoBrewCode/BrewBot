@@ -145,6 +145,7 @@ import { SIDEBAR_PINS_ROUTES } from "@brewbot/contracts/team-protocol/sidebar-pi
 import { SKILL_LEARNING_ROUTES } from "@brewbot/contracts/team-protocol/skill-learning-v1";
 import { SKILL_LIBRARY_ROUTES } from "@brewbot/contracts/team-protocol/skill-library-v1";
 import { SKILLS_ADMIN_ROUTES } from "@brewbot/contracts/team-protocol/skills-admin-v1";
+import { SLPC_BOARD_ROUTES } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import { SPOKEN_MESSAGE_ROUTES } from "@brewbot/contracts/team-protocol/spoken-message-v1";
 import { STORAGE_CHANNEL_ROUTES } from "@brewbot/contracts/team-protocol/storage-channel-v1";
 import { STORAGE_DISK_ROUTES } from "@brewbot/contracts/team-protocol/storage-disk-v1";
@@ -342,6 +343,11 @@ const PASSIVE_READ_POSTS: readonly string[] = [
   BROWSER_USER_CONTROL_ROUTES.state,
   BROWSER_PAGE_STATE_ROUTES.state,
   BROWSER_PERMISSIONS_ROUTES.state,
+  SLPC_BOARD_ROUTES.overview,
+  SLPC_BOARD_ROUTES.items,
+  SLPC_BOARD_ROUTES.item,
+  SLPC_BOARD_ROUTES.enabled,
+  SLPC_BOARD_ROUTES.roles,
   CRM_ROUTES.settings,
   CRM_ROUTES.overview,
   CRM_ROUTES.customers,
@@ -429,7 +435,7 @@ const WORKFLOW_PATHS: ReadonlySet<string> = new Set(Object.values(WORKFLOWS_ROUT
 const WORKFLOW_PREFIXES = ["/v1/workflows/", "/v1/workflow-folders/", "/v1/workflow-builder/"] as const;
 const CRM_PATHS: ReadonlySet<string> = new Set(Object.values(CRM_ROUTES));
 const CRM_PREFIXES = ["/v1/crm/"] as const;
-const CHANNEL_PREFIXES = [`${CHANNEL_ROUTES.list}/`, "/v1/admin/channels/"] as const;
+const CHANNEL_PREFIXES = [`${CHANNEL_ROUTES.list}/`, "/v1/admin/channels/", "/v1/slpc-board/"] as const;
 const MESSAGE_PATHS: ReadonlySet<string> = new Set([
   ...Object.values(TEAM_API_ROUTES.respond),
   GEMINI_LIVE_VOICE_ROUTES.ask,

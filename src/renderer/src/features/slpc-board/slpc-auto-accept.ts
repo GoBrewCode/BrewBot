@@ -1,5 +1,4 @@
 import type { SlpcBoardSettings } from "@brewbot/contracts/ipc";
-import type { SlpcAutoAcceptProps } from "@brewbot/ui/features/slpc-board/SlpcAutoAccept";
 import { createSignal, onCleanup } from "solid-js";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
@@ -37,7 +36,7 @@ export function createSlpcAutoAccept(host: SettingsHost, channelId: () => string
     generation += 1;
     stop();
   });
-  return (): SlpcAutoAcceptProps | undefined => {
+  return () => {
     const current = settings();
     const channel = channelId();
     if (current === undefined || channel === null) return undefined;
@@ -45,7 +44,7 @@ export function createSlpcAutoAccept(host: SettingsHost, channelId: () => string
       on: current.autoAcceptChannels?.includes(channel) === true,
       busy: busy(),
       error: error(),
-      onChange: (on) => void change(on),
+      onChange: (on: boolean) => void change(on),
     };
   };
 }

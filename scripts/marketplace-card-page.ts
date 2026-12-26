@@ -30,7 +30,7 @@ const FONT_FAMILY = '"Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe
 const CANVAS = "#1a1a1a";
 const PRIMARY = "#ffffff";
 const SECONDARY = "#dcdcdc";
-const LOGO_BACKGROUND = "#f5a623";
+const LOGO_BACKGROUND = "#5cb050";
 const LOGO_EYE = "#040007";
 
 const AVATAR = { x: 24, y: (HEIGHT - 540) / 2, size: 540 };

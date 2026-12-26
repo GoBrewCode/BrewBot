@@ -9,10 +9,15 @@
 
   box-sizing: border-box;
   width: min(100%, 448px);
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
-  background: var(--brewbot-bg-canvas);
+  background: var(--brewbot-bg-surface);
   color: var(--brewbot-text-primary);
+}
+
+.ui-bubble-content .task-list {
+  background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
 }
 
 .task-list .task-list-header {

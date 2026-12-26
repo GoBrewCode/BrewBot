@@ -14,6 +14,8 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
+import type { AgentProfile } from "../../data";
+import { AgentAvatar } from "../agents/AgentAvatar";
 import { filterPlugins, type GroupRoleAssignment } from "./plugin-model";
 
 export interface GroupPendingInstall {
@@ -26,6 +28,7 @@ export interface GroupPendingInstall {
 export interface GroupPluginsSectionProps {
   memberIds: readonly string[];
   agentName: (agentId: string) => string;
+  agentProfile?: (agentId: string) => AgentProfile | undefined;
   installed: readonly ChannelPluginView[];
   library: readonly PluginSummary[];
   status: "loading" | "ready" | "error";
@@ -218,6 +221,9 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
                     <For each={failedBots(plugin)}>
                       {(bot) => (
                         <li class="group-plugin-bot">
+                          <Show when={props.agentProfile?.(bot.agentId)}>
+                            {(agent) => <AgentAvatar agent={agent()} />}
+                          </Show>
                           <span class="group-plugin-bot-name">{props.agentName(bot.agentId)}</span>
                           <Badge variant="destructive-light" class="group-plugin-reason">
                             {t("plugin.group.bot.failed", { error: bot.error })}
@@ -244,6 +250,9 @@ export function GroupPluginsSection(props: GroupPluginsSectionProps) {
                         const status = () => plugin.agents.find((agent) => agent.agentId === agentId);
                         return (
                           <li class="group-plugin-bot">
+                            <Show when={props.agentProfile?.(agentId)}>
+                              {(agent) => <AgentAvatar agent={agent()} />}
+                            </Show>
                             <span class="group-plugin-bot-name">{props.agentName(agentId)}</span>
                             <Show
                               when={status()}

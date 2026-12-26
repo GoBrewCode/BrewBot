@@ -10,7 +10,7 @@ import {
 } from "./slpc-schema";
 
 export const SYSTEM_ACTOR = "BrewBot";
-export const NOTE_CHARACTERS = 2_000;
+const NOTE_CHARACTERS = 2_000;
 export const COMPLETED = "completed: ";
 export const REWORK = "rework ";
 export const QC_PASS = "qc pass: ";

@@ -333,3 +333,26 @@ describe("R-SB-04 rollback", () => {
     db.exec("DROP TRIGGER fail_activity");
   });
 });
+
+describe("search", () => {
+  it("finds an item by its number, and by words in the title, the description or the criteria", () => {
+    const menu = store.create(
+      {
+        type: "Task",
+        title: "Write the lunch menu",
+        description: "Prices in euro",
+        acceptanceCriteria: "R-MENU-01 ok",
+      },
+      "you",
+    );
+    store.create({ type: "Task", title: `Copy of 100% ${menu.id}` }, "you");
+    const found = (text: string) => store.listItems({ text }).items.map((item) => item.id);
+
+    expect(found(`#${menu.id}`)).toEqual([menu.id]);
+    expect(found("menu lunch")).toEqual([menu.id]);
+    expect(found("euro r-menu-01")).toEqual([menu.id]);
+    expect(found("menu missing")).toEqual([]);
+    expect(found("%")).toHaveLength(1);
+    expect(found(`${menu.id}`)).toContain(menu.id);
+  });
+});

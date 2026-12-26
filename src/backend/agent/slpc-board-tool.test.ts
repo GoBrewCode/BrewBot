@@ -58,12 +58,13 @@ async function createTask(board: SlpcBoardHandle, title = "Task demo") {
 }
 
 describe("R-SB-09 agent tool registry", () => {
-  it("R-SB-09 registers the nine slpc tools", () => {
+  it("R-SB-09 registers the ten slpc tools", () => {
     expect([...SLPC_TOOL_NAMES].sort()).toEqual(
       [
         "slpc_list",
         "slpc_show",
         "slpc_create",
+        "slpc_goal",
         "slpc_update",
         "slpc_transition",
         "slpc_assign",
@@ -72,7 +73,7 @@ describe("R-SB-09 agent tool registry", () => {
         "slpc_intake",
       ].sort(),
     );
-    expect(SLPC_TOOL_DEFINITIONS).toHaveLength(9);
+    expect(SLPC_TOOL_DEFINITIONS).toHaveLength(10);
   });
 });
 

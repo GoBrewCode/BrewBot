@@ -60,6 +60,7 @@ import {
 import { type SidebarFoldersEvent, sidebarFoldersEvent } from "./sidebar-folders-v1";
 import { type SidebarPinsEvent, sidebarPinsEvent } from "./sidebar-pins-v1";
 import { type SkillsEvent, skillsEvent } from "./skills-events-v1";
+import { type SlpcBoardEvent, slpcBoardEvent } from "./slpc-board-v1";
 import { type UsageCreditsEvent, usageCreditsEvent } from "./usage-credits-v1";
 import { type UsageLimitReachedEvent, usageLimitReachedEvent } from "./usage-limit-event-v1";
 import { type UserAnswerTurnCompletedEvent, userAnswerTurnEvent, userAnswerTurnToCurrent } from "./user-answer-turn-v1";
@@ -119,6 +120,7 @@ export type OptionalTeamEvent =
   | NearWalletEvent
   | WorkflowsEvent
   | WorkflowFoldersEvent
+  | SlpcBoardEvent
   | WorkflowSpotEvent
   | CrmEvent
   | EmailEvent
@@ -184,6 +186,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     nearWalletEvent(value) ??
     workflowsEvent(value) ??
     workflowFoldersEvent(value) ??
+    slpcBoardEvent(value) ??
     workflowSpotEvent(value) ??
     crmEvent(value) ??
     emailEvent(value) ??

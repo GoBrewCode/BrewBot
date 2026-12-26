@@ -17,7 +17,7 @@ const fakes = vi.hoisted(() => {
       updatedAt: "2026-12-20T09:00:00.000Z",
     },
   ];
-  const agents: { id: string; name: string; description: string }[] = [];
+  const agents: { id: string; name: string; title?: string; description: string }[] = [];
   const channelList: {
     id: string;
     name: string;
@@ -28,12 +28,16 @@ const fakes = vi.hoisted(() => {
     archived: boolean;
     isolated?: boolean;
   }[] = [];
+  const server: { kind: "local" | "remote"; role: string } = { kind: "local", role: "owner" };
+  const harness: object | undefined = undefined;
   return {
     LIBRARY,
+    server,
+    harness,
     agents,
     channels: {
       agents: () => fakes.agents,
-      state: { pending: false, error: null, errorReference: null, channels: channelList },
+      state: { pending: false, error: null, errorReference: null, department: false, channels: channelList },
       command: vi.fn(),
       closeEditor: vi.fn(),
       editChannel: vi.fn(),
@@ -43,19 +47,26 @@ const fakes = vi.hoisted(() => {
       install: vi.fn(),
       setRole: vi.fn(),
       supervisor: vi.fn(),
+      chief: vi.fn(),
+      createCompanyBot: vi.fn(),
       roles: vi.fn(),
     },
   };
 });
 
 vi.mock("./channels-context", () => ({ useChannels: () => fakes.channels }));
-vi.mock("../servers/servers-context", () => ({ useServers: () => ({ activeServerId: () => "server-1" }) }));
+vi.mock("../servers/servers-context", () => ({
+  useServers: () => ({ activeServerId: () => "server-1", activeServer: () => fakes.server }),
+}));
+vi.mock("../slpc-board/slpc-harness-access", () => ({ useActiveHarnessHost: () => () => fakes.harness }));
 vi.mock("../plugins/plugins-port", () => ({ desktopPluginsHost: () => fakes.port }));
 vi.mock("../../action-toast", () => ({
   actionToast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 
 beforeEach(() => {
+  fakes.server.kind = "local";
+  fakes.port.list.mockClear();
   vi.mocked(actionToast.error).mockClear();
   fakes.channels.command.mockResolvedValue(true);
   fakes.channels.editChannel.mockResolvedValue(undefined);
@@ -64,6 +75,10 @@ beforeEach(() => {
   fakes.port.setRole.mockClear();
   fakes.port.setRole.mockResolvedValue(undefined);
   fakes.port.supervisor.mockResolvedValue(null);
+  fakes.port.chief.mockResolvedValue(null);
+  fakes.port.createCompanyBot.mockReset();
+  fakes.port.createCompanyBot.mockImplementation(async (role: string) => `new-${role}`);
+  fakes.channels.state.department = false;
   fakes.port.roles.mockReset();
   fakes.port.roles.mockResolvedValue([]);
   fakes.channels.state.channels.splice(0);
@@ -105,6 +120,13 @@ async function pickRole(name: string, role: string) {
 }
 
 describe("R-SW-07 create group dialog", () => {
+  it("on a joined server without Harness it offers no plugins of this computer and no SLPC team", () => {
+    fakes.server.kind = "remote";
+    render(ChannelCreateDialog, {});
+    expect(fakes.port.list).not.toHaveBeenCalled();
+    expect(screen.queryByRole("switch", { name: /SLPC team/ })).toBeNull();
+  });
+
   it("R-SW-07 turning the SLPC team switch on checks the SLPC plugin, and off unchecks it", async () => {
     render(() => ChannelCreateDialog());
     const plugin = await screen.findByRole("checkbox", { name: /SLPC workflow/ });
@@ -145,37 +167,75 @@ describe("R-SW-07 create group dialog", () => {
     expect(actionToast.error).not.toHaveBeenCalled();
   });
 
-  it("reuses the bots you have: one supervisor, one lead and the rest peers", async () => {
+  it("R-ORG-06 the first department gets a new Chief of staff next to the bots you have", async () => {
+    fakes.channels.state.department = true;
     render(() => ChannelCreateDialog());
+    expect(await screen.findByRole("heading", { name: "New department" })).toBeTruthy();
     pickBots("Chief", "Builder", "Research");
-    fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
-    await screen.findByRole("button", { name: /SLPC role for Research/ });
+    expect(await screen.findByText(/^The app creates a Chief of staff bot/)).toBeTruthy();
     submitGroupForm();
-    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(6));
     expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
-      ["chief", "supervisor"],
-      ["builder", "lead"],
+      ["chief", "lead"],
+      ["builder", "peer"],
       ["research", "peer"],
+      ["new-chief", "chief"],
+      ["new-supervisor", "supervisor"],
+      ["new-qc", "qc"],
     ]);
-    expect(fakes.channels.command.mock.calls[0]?.[0]?.draft.leadAgentId).toBe("builder");
+    expect(fakes.channels.command.mock.calls[0]?.[0]?.draft.leadAgentId).toBe("chief");
   });
 
-  it("adds the supervisor of the other channels and does not create a channel without a lead", async () => {
+  it("R-ORG-06 does not create a bot again after the channel could not be saved", async () => {
+    fakes.channels.state.department = true;
+    fakes.channels.command.mockResolvedValueOnce(false);
+    render(() => ChannelCreateDialog());
+    pickBots("Builder");
+    await screen.findByText(/^The app creates a Chief of staff bot/);
+    submitGroupForm();
+    await waitFor(() => expect(fakes.channels.command).toHaveBeenCalledTimes(1));
+    await waitFor(() => {
+      submitGroupForm();
+      expect(fakes.channels.command).toHaveBeenCalledTimes(2);
+    });
+    expect(fakes.port.createCompanyBot).toHaveBeenCalledTimes(4);
+  });
+
+  it("R-ORG-06 uses the bot that is already the Chief of staff by title", async () => {
+    fakes.agents.push({ id: "boss", name: "Boss", title: "Chief of staff", description: "" });
+    fakes.channels.state.department = true;
+    render(() => ChannelCreateDialog());
+    pickBots("Builder");
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /Boss/ })).toBeChecked());
+    submitGroupForm();
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(5));
+    expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["builder", "lead"],
+      ["boss", "chief"],
+      ["new-supervisor", "supervisor"],
+      ["new-peer", "peer"],
+      ["new-qc", "qc"],
+    ]);
+    expect(fakes.port.createCompanyBot).not.toHaveBeenCalledWith("chief", expect.anything());
+  });
+
+  it("adds the supervisor of the other channels and a new bot for each role that nobody has", async () => {
     fakes.port.supervisor.mockResolvedValue("research");
     render(() => ChannelCreateDialog());
     await waitFor(() => expect(fakes.port.supervisor).toHaveBeenCalled());
     fireEvent.click(await screen.findByRole("switch", { name: "SLPC team" }));
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
-    expect(await screen.findByText("Choose one Supervisor and one Lead.")).toBeTruthy();
-    submitGroupForm();
-    expect(fakes.channels.command).not.toHaveBeenCalled();
+    expect(await screen.findByText(/The app adds: Lead, Peer, QC\.$/)).toBeTruthy();
     pickBots("Chief");
-    await waitFor(() => expect(screen.queryByText("Choose one Supervisor and one Lead.")).toBeNull());
+    expect(await screen.findByText(/The app adds: Peer, QC\.$/)).toBeTruthy();
     submitGroupForm();
-    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(5));
     expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
       ["research", "supervisor"],
       ["chief", "lead"],
+      ["new-chief", "chief"],
+      ["new-peer", "peer"],
+      ["new-qc", "qc"],
     ]);
   });
 
@@ -217,14 +277,15 @@ describe("R-SW-07 create group dialog", () => {
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).toBeChecked());
     fireEvent.click(screen.getByRole("checkbox", { name: /Research/ }));
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /Research/ })).not.toBeChecked());
-    expect(await screen.findByText(/^Choose one Supervisor/)).toBeTruthy();
     await pickRole("Launch", "Supervisor");
     submitGroupForm();
-    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(5));
     expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
       ["chief", "lead"],
       ["builder", "peer"],
       ["launch", "supervisor"],
+      ["new-chief", "chief"],
+      ["new-qc", "qc"],
     ]);
     expect(actionToast.error).not.toHaveBeenCalled();
   });
@@ -252,7 +313,7 @@ describe("R-SW-07 create group dialog", () => {
     await pickRole("Chief", "Supervisor");
     expect(await screen.findByText("Chief replaces Research as the Supervisor of every channel.")).toBeTruthy();
     submitGroupForm();
-    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(fakes.port.setRole).toHaveBeenCalledTimes(6));
     expect(fakes.channels.command).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "save",
@@ -271,9 +332,12 @@ describe("R-SW-07 create group dialog", () => {
       }),
     );
     expect(fakes.port.setRole.mock.calls.map((call) => call.slice(1))).toEqual([
+      ["new-chief", "chief"],
       ["chief", "supervisor"],
       ["builder", "lead"],
       ["research", "peer"],
+      ["new-chief", "chief"],
+      ["new-qc", "qc"],
     ]);
     expect(actionToast.error).not.toHaveBeenCalled();
   });

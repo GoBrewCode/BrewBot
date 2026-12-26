@@ -20,7 +20,8 @@ vi.mock("electron", () => ({
 const EVENT = { senderFrame: { url: "openbot-app://app/index.html" }, sender: { id: 1 } };
 const APPROVE = { channelId: "group-a", items: [{ itemId: 1, updatedAt: "2026-12-23T10:00:00.000Z" }] };
 
-function register() {
+function register(shared = true) {
+  const requests: { path: string; body: unknown }[] = [];
   const calls: { method: string; actor: string }[] = [];
   const refuse = () => Effect.die(new Error("not used"));
   const applied: SlpcApplyResult = { itemId: 1, item: null };
@@ -30,6 +31,7 @@ function register() {
       items: refuse,
       item: refuse,
       applyAsAgent: refuse,
+      newGoalAsAgent: refuse,
       roles: refuse,
       setRole: refuse,
       settings: refuse,
@@ -53,6 +55,14 @@ function register() {
       deleteItem: refuse,
       askForChanges: refuse,
     },
+    remoteServers: {
+      supportsCapability: () => shared,
+      request: (_serverId, path, decoder, init) =>
+        Effect.sync(() => {
+          requests.push({ path, body: init?.body });
+          return decoder(path.endsWith("/approve") ? { items: [] } : applied);
+        }),
+    },
   });
   for (const [name, bind] of Object.entries(slpcBoard)) bind(`slpcBoard:${name}`);
   const call = async (name: string, serverId: string, payload: unknown, url = EVENT.senderFrame.url) => {
@@ -60,7 +70,7 @@ function register() {
     if (!listener) throw new Error(`No handler for ${name}.`);
     return listener({ ...EVENT, senderFrame: { url } }, { serverId, payload });
   };
-  return { calls, call };
+  return { calls, requests, call };
 }
 
 describe("R-SW-13 only the person at this computer approves", () => {
@@ -70,18 +80,22 @@ describe("R-SW-13 only the person at this computer approves", () => {
     expect(calls).toEqual([{ method: "approve", actor: "you" }]);
   });
 
-  it("R-SW-13 approve, a new goal and an approval intervention for a remote server never reach the board", async () => {
-    const { calls, call } = register();
-    const intervention = {
-      kind: "intervention",
-      itemId: 1,
-      type: "approval",
-      source: "human",
-      description: "Approved",
-    };
-    await expect(call("approve", "team-server", APPROVE)).rejects.toThrow();
-    await expect(call("newGoal", "team-server", { channelId: "group-a", title: "Goal" })).rejects.toThrow();
-    await expect(call("apply", "team-server", intervention)).rejects.toThrow();
+  it("R-SB-08 approve and a new goal for a joined server go to that server, not to the board here", async () => {
+    const { calls, requests, call } = register();
+    const goal = { channelId: "group-a", title: "Goal" };
+    await call("approve", "team-server", APPROVE);
+    await call("newGoal", "team-server", goal);
+    expect(requests).toEqual([
+      { path: "/v1/slpc-board/approve", body: APPROVE },
+      { path: "/v1/slpc-board/new-goal", body: goal },
+    ]);
+    expect(calls).toEqual([]);
+  });
+
+  it("R-SB-08 a joined server that does not share Harness gets no request", async () => {
+    const { calls, requests, call } = register(false);
+    await expect(call("approve", "team-server", APPROVE)).rejects.toThrow("does not share Harness");
+    expect(requests).toEqual([]);
     expect(calls).toEqual([]);
   });
 

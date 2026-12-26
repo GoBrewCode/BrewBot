@@ -28,6 +28,8 @@ import {
   type SlpcActivity,
   type SlpcActivityEvent,
   type SlpcChannelRole,
+  type SlpcCompanyRole,
+  type SlpcDepartmentCounts,
   type SlpcIntake,
   type SlpcIntervention,
   type SlpcInterventionSource,
@@ -35,6 +37,7 @@ import {
   type SlpcItemDetail,
   type SlpcItemFilter,
   type SlpcLane,
+  type SlpcLeader,
   type SlpcListItem,
   type SlpcPage,
   type SlpcPriority,
@@ -61,7 +64,8 @@ export type SlpcStoreErrorCode =
   | "error.slpc.notResolved"
   | "error.slpc.openChildren"
   | "error.slpc.verdict"
-  | "error.slpc.needsPerson";
+  | "error.slpc.needsPerson"
+  | "error.slpc.team";
 
 export class SlpcStoreError extends Error {
   readonly code: SlpcStoreErrorCode;
@@ -167,8 +171,11 @@ const PENDING_APPROVAL_SQL = `channel_id IS NOT NULL AND approved_at IS NULL AND
 const IS_DEFECT = `type = 'Bug' AND EXISTS (SELECT 1 FROM slpc_work_item_activity AS made
   WHERE made.work_item_id = slpc_work_items.id AND made.actor = '${SYSTEM_ACTOR}' AND made.detail = '${QC_DEFECT}')`;
 
+const LEADER_DAYS = 7;
+
 const ROLE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   supervisor: ["Epic"],
+  chief: [],
   lead: ["Feature", "User Story", "Technical Story"],
   peer: ["Task"],
   qc: ["Bug", "Testcase"],
@@ -414,8 +421,13 @@ export class SlpcStore {
     if (filter.approval === "pending") where.push(PENDING_APPROVAL_SQL);
     const text = filter.text?.trim();
     if (text) {
-      where.push("title LIKE ? ESCAPE '\\'");
-      params.push(`%${text.replace(/[\\%_]/gu, (char) => `\\${char}`)}%`);
+      for (const word of text.split(/\s+/u)) {
+        const like = `%${word.replace(/[\\%_]/gu, (char) => `\\${char}`)}%`;
+        where.push(
+          "(title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR acceptance_criteria LIKE ? ESCAPE '\\' OR '#' || slpc_work_items.id = ?)",
+        );
+        params.push(like, like, like, word.replace(/^#?/u, "#"));
+      }
     }
     const clause = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
     const total = requiredNumberColumn(
@@ -575,6 +587,43 @@ export class SlpcStore {
     return counts;
   }
 
+  leaders(): SlpcLeader[] {
+    const since = new Date(Date.parse(this.#now()) - LEADER_DAYS * 86_400_000).toISOString();
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT assignee_agent_id, COUNT(*) AS n FROM slpc_work_items
+           WHERE state = 'Closed' AND goal = 0 AND assignee_agent_id IS NOT NULL
+             AND EXISTS (SELECT 1 FROM slpc_work_item_activity AS closed
+               WHERE closed.work_item_id = slpc_work_items.id AND closed.new_state = 'Closed' AND closed.created_at >= ?)
+           GROUP BY assignee_agent_id ORDER BY n DESC, assignee_agent_id LIMIT 3`,
+        )
+        .all(since),
+    ).map((row) => ({
+      agentId: requiredStringColumn(row, "assignee_agent_id"),
+      done: requiredNumberColumn(row, "n"),
+    }));
+  }
+
+  departmentCounts(): SlpcDepartmentCounts[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT channel_id, COUNT(*) AS total, SUM(state = 'Closed') AS done, SUM(state = 'Blocked') AS blocked,
+             SUM(${PENDING_APPROVAL_SQL}) AS pending
+           FROM slpc_work_items WHERE channel_id IS NOT NULL AND state <> 'Removed'
+           GROUP BY channel_id ORDER BY channel_id`,
+        )
+        .all(),
+    ).map((row) => ({
+      channelId: requiredStringColumn(row, "channel_id"),
+      total: requiredNumberColumn(row, "total"),
+      done: requiredNumberColumn(row, "done"),
+      blocked: requiredNumberColumn(row, "blocked"),
+      pendingApproval: requiredNumberColumn(row, "pending"),
+    }));
+  }
+
   roles(channelId: string): SlpcChannelRole[] {
     return databaseRows(
       this.#db
@@ -592,19 +641,19 @@ export class SlpcStore {
     }));
   }
 
-  supervisor(exceptChannelId: string | null): string | null {
+  companyHolder(role: SlpcCompanyRole): string | null {
     const row = databaseRow(
       this.#db
         .prepare(
           `SELECT r.agent_id FROM slpc_channel_roles AS r
            JOIN projection_channels AS c ON c.channel_id = r.channel_id
-           WHERE r.role = 'supervisor' AND r.channel_id IS NOT ?
+           WHERE r.role = ?
              AND COALESCE(json_extract(c.channel_json, '$.archived'), 0) = 0
              AND EXISTS (SELECT 1 FROM json_each(c.channel_json, '$.members') AS m
                WHERE json_extract(m.value, '$.agentId') = r.agent_id)
            ORDER BY r.rowid LIMIT 1`,
         )
-        .get(exceptChannelId),
+        .get(role),
     );
     return row ? requiredStringColumn(row, "agent_id") : null;
   }
@@ -620,8 +669,8 @@ export class SlpcStore {
       if (role === null) {
         this.#db.prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ? AND agent_id = ?").run(channelId, agent);
       } else {
-        if (role === "supervisor") this.#moveSupervisor(channelId, agent);
-        if (role === "lead" || role === "supervisor") {
+        if (role === "supervisor" || role === "chief") this.#moveCompanyRole(channelId, agent, role);
+        if (role === "lead" || role === "supervisor" || role === "chief") {
           this.#db
             .prepare("UPDATE slpc_channel_roles SET role = 'peer' WHERE channel_id = ? AND role = ? AND agent_id <> ?")
             .run(channelId, role, agent);
@@ -635,7 +684,7 @@ export class SlpcStore {
   note(id: number, actor: string, event: SlpcActivityEvent, detail: string): void {
     const actorName = textLength(actor, "actor", 1, 255);
     this.#requireItem(id);
-    this.#activity(id, actorName, event, this.#now(), detail.slice(0, 2000));
+    this.#activity(id, actorName, event, this.#now(), Array.from(detail).slice(0, 2000).join(""));
   }
 
   setDispatch(id: number, rootTaskId: string | null, taskOutcome: SlpcTaskOutcome | null): void {
@@ -691,34 +740,32 @@ export class SlpcStore {
     }
   }
 
-  #moveSupervisor(channelId: string, agentId: string): void {
+  #moveCompanyRole(channelId: string, agentId: string, role: SlpcCompanyRole): void {
     const others = databaseRows(
       this.#db
         .prepare(
           `SELECT DISTINCT r.channel_id FROM slpc_channel_roles AS r
            JOIN projection_channels AS c ON c.channel_id = r.channel_id
-           WHERE r.role = 'supervisor' AND r.channel_id IS NOT ? AND r.agent_id IS NOT ?
+           WHERE r.role = ? AND r.channel_id IS NOT ? AND r.agent_id IS NOT ?
              AND COALESCE(json_extract(c.channel_json, '$.archived'), 0) = 0
              AND EXISTS (SELECT 1 FROM json_each(c.channel_json, '$.members') AS m
                WHERE json_extract(m.value, '$.agentId') = r.agent_id)`,
         )
-        .all(channelId, agentId),
+        .all(role, channelId, agentId),
     ).map((row) => requiredStringColumn(row, "channel_id"));
     for (const other of others) {
       if (!this.#isMember(other, agentId)) {
         throw new SlpcStoreError(
           "error.slpc.supervisor",
-          "The new Supervisor must be a member of every SLPC channel that has a Supervisor.",
+          "The new Supervisor or Chief of staff must be a member of every SLPC channel that has one.",
         );
       }
     }
     for (const other of others) {
       this.#db
-        .prepare(
-          "UPDATE slpc_channel_roles SET role = 'peer' WHERE channel_id = ? AND role = 'supervisor' AND agent_id <> ?",
-        )
-        .run(other, agentId);
-      this.#setRoleRow(other, agentId, "supervisor");
+        .prepare("UPDATE slpc_channel_roles SET role = 'peer' WHERE channel_id = ? AND role = ? AND agent_id <> ?")
+        .run(other, role, agentId);
+      this.#setRoleRow(other, agentId, role);
     }
   }
 

@@ -1,4 +1,4 @@
-import type { SlpcBoardSettings, SlpcChannelRole, SlpcItemPage, SlpcOverview } from "@brewbot/contracts/ipc";
+import type { SlpcChannelRole, SlpcItemPage, SlpcOverview } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SlpcBoardScreen } from "./SlpcBoardScreen";
@@ -37,6 +37,9 @@ function fakeHost(roles: (channelId: string) => Promise<SlpcChannelRole[]>) {
         stateCounts: { New: 1, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
         pendingApproval: 0,
         supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
       }),
     ),
     items: vi.fn(async (): Promise<SlpcItemPage> => ({ items: [], total: 0, page: 1 })),
@@ -64,8 +67,10 @@ function fakeHost(roles: (channelId: string) => Promise<SlpcChannelRole[]>) {
   };
 }
 
-function renderScreen(host: SlpcBoardHost, onOpenGroup?: (channelId: string) => void) {
-  return render(() => SlpcBoardScreen({ host, agents: AGENTS, groups: GROUPS, onOpenGroup }));
+function renderScreen(host: SlpcBoardHost, onCompleteTeam?: (channelId: string) => Promise<void>, channelId?: string) {
+  return render(() =>
+    SlpcBoardScreen({ host, agents: AGENTS, groups: GROUPS, onCompleteTeam, channelId: channelId ?? null }),
+  );
 }
 
 function teamLine(): HTMLElement | null {
@@ -85,63 +90,57 @@ afterEach(() => {
 describe("R-UI-06 channel team line on the Harness page", () => {
   it("R-UI-06 shows the supervisor, lead, peers and QC with the bot names once a channel is chosen", async () => {
     const { host } = fakeHost(async () => FULL_TEAM);
-    renderScreen(host);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
 
     await waitFor(() => expect(teamText()).toContain("QC bot"));
     expect(teamText()).toContain("Supervisor");
     expect(teamText()).toContain("Supervisor bot");
     expect(teamText()).toContain("Lead bot");
-    expect(teamText()).toContain("Peers");
+    expect(teamText()).toContain("Peer");
     expect(teamText()).toContain("Peer bot");
   });
 
-  it("R-UI-06 shows the plain missing-QC text and one button that opens the channel", async () => {
+  it("R-UI-06 names the missing role, and one button adds the missing bots", async () => {
     const { host } = fakeHost(async () => NO_QC_TEAM);
-    const onOpenGroup = vi.fn();
-    renderScreen(host, onOpenGroup);
+    const onCompleteTeam = vi.fn(async () => undefined);
+    renderScreen(host, onCompleteTeam, "channel-a");
 
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
-
-    expect(await screen.findByText("No QC: finished work waits for you")).toBeTruthy();
+    expect(await screen.findByText("This team still needs: QC")).toBeTruthy();
     fireEvent.click(
-      within(await screen.findByRole("region", { name: "Channel team" })).getByRole("button", { name: "Open channel" }),
+      within(await screen.findByRole("region", { name: "Channel team" })).getByRole("button", {
+        name: "Add missing bots",
+      }),
     );
-    expect(onOpenGroup).toHaveBeenCalledWith("channel-a");
+    expect(onCompleteTeam).toHaveBeenCalledWith("channel-a");
   });
 
   it("R-UI-06 shows no team line and no missing-role text while the roles are still loading", async () => {
     const { host } = fakeHost(() => new Promise<SlpcChannelRole[]>(() => undefined));
-    renderScreen(host);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
     await waitFor(() => expect(host.roles).toHaveBeenCalledWith("channel-a"));
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(teamLine()).toBeNull();
-    expect(screen.queryByText("No QC: finished work waits for you")).toBeNull();
+    expect(screen.queryByText("This team still needs: QC")).toBeNull();
   });
 
   it("R-UI-06 shows no team line and no missing-role text when the roles read fails", async () => {
     const { host } = fakeHost(async () => {
       throw new Error("roles unavailable");
     });
-    renderScreen(host);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
     await waitFor(() => expect(host.roles).toHaveBeenCalledWith("channel-a"));
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(teamLine()).toBeNull();
-    expect(screen.queryByText("No QC: finished work waits for you")).toBeNull();
+    expect(screen.queryByText("This team still needs: QC")).toBeNull();
   });
 
-  it("R-UI-06 is not shown in All channels", async () => {
+  it("R-UI-06 is not shown in All work", async () => {
     const { host } = fakeHost(async () => FULL_TEAM);
     renderScreen(host);
 
-    await screen.findByRole("button", { name: "All channels" });
+    await waitFor(() => expect(host.items).toHaveBeenCalled());
     expect(teamLine()).toBeNull();
     expect(host.roles).not.toHaveBeenCalled();
   });
@@ -149,14 +148,13 @@ describe("R-UI-06 channel team line on the Harness page", () => {
   it("R-UI-06 reloads the team when the board changes", async () => {
     let current: SlpcChannelRole[] = FULL_TEAM;
     const { host, emitChanged } = fakeHost(async () => current);
-    renderScreen(host);
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
     await waitFor(() => expect(teamText()).toContain("QC bot"));
 
     current = NO_QC_TEAM;
     emitChanged();
 
-    expect(await screen.findByText("No QC: finished work waits for you")).toBeTruthy();
+    expect(await screen.findByText("This team still needs: QC")).toBeTruthy();
   });
 
   it("R-UI-06 drops an answer for a channel that is no longer chosen", async () => {
@@ -164,59 +162,36 @@ describe("R-UI-06 channel team line on the Harness page", () => {
     const { host } = fakeHost(
       (channelId) => new Promise<SlpcChannelRole[]>((resolve) => pending.set(channelId, resolve)),
     );
-    renderScreen(host);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    const first = renderScreen(host, undefined, "channel-a");
     await waitFor(() => expect(pending.has("channel-a")).toBe(true));
-    fireEvent.click(screen.getByRole("button", { name: "Channel B" }));
+    first.unmount();
+    renderScreen(host, undefined, "channel-b");
     await waitFor(() => expect(pending.has("channel-b")).toBe(true));
 
     pending.get("channel-b")?.(NO_QC_TEAM);
-    expect(await screen.findByText("No QC: finished work waits for you")).toBeTruthy();
+    expect(await screen.findByText("This team still needs: QC")).toBeTruthy();
 
     pending.get("channel-a")?.(FULL_TEAM);
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(teamText()).not.toContain("QC bot");
-    expect(screen.getByText("No QC: finished work waits for you")).toBeTruthy();
+    expect(screen.getByText("This team still needs: QC")).toBeTruthy();
   });
 });
 
-describe("auto accept on the Harness page", () => {
-  it("turns on for the open channel and keeps the other channels", async () => {
-    const { host } = fakeHost(async () => FULL_TEAM);
-    let saved: SlpcBoardSettings = { enabled: true, autoAcceptChannels: ["channel-b"] };
-    host.settings = vi.fn(async () => saved);
-    host.setSettings = vi.fn(async (input) => {
-      saved = input;
-      return saved;
-    });
-    renderScreen(host);
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
-
-    const toggle = await screen.findByRole("switch", { name: "Auto accept" });
-    fireEvent.click(toggle);
-
-    await waitFor(() => expect(saved).toEqual({ enabled: true, autoAcceptChannels: ["channel-b", "channel-a"] }));
-    await waitFor(() => expect(screen.getByRole("switch", { name: "Auto accept" })).toHaveProperty("checked", true));
-  });
-
-  it("shows one line and no switch for a channel without a team", async () => {
+describe("a channel without a full team", () => {
+  it("shows one line for a channel without a team", async () => {
     const { host } = fakeHost(async () => []);
-    renderScreen(host);
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
 
-    await waitFor(() => expect(teamText()).toContain("This channel has no SLPC team yet."));
-    expect(teamText()).not.toContain("No Lead");
-    expect(screen.queryByRole("switch", { name: "Auto accept" })).toBeNull();
+    await waitFor(() => expect(teamText()).toContain("This team still needs: Supervisor, Lead, Peer, QC"));
   });
 
   it("does not offer another channel for a goal when the open channel has no Lead", async () => {
     const { host } = fakeHost(async (channelId) => (channelId === "channel-b" ? FULL_TEAM : []));
-    renderScreen(host);
-    fireEvent.click(await screen.findByRole("button", { name: "Channel A" }));
+    renderScreen(host, undefined, "channel-a");
     fireEvent.click(await screen.findByRole("button", { name: "New goal" }));
 
-    expect(await screen.findByText(/This channel has no Lead yet/)).toBeTruthy();
+    expect(await screen.findByText(/This team is not complete/)).toBeTruthy();
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

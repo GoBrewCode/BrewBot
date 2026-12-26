@@ -1,5 +1,4 @@
 import type { SlpcWorkItem } from "@brewbot/contracts/ipc";
-import { SlpcGroupBar } from "@brewbot/ui/features/slpc-board/SlpcGroupBar";
 import { SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
 import { SlpcPlanToApprove, type SlpcPlanToApproveProps } from "@brewbot/ui/features/slpc-board/SlpcPlanToApprove";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -70,18 +69,5 @@ export const NewGoalDialogOneGroup: Story = {
       onClose={() => undefined}
       onSubmit={noop}
     />
-  ),
-};
-
-export const GroupBar: Story = {
-  render: () => (
-    <div style={{ padding: "16px" }}>
-      <SlpcGroupBar
-        pendingApproval={3}
-        status="The lead is splitting the goal."
-        onNewGoal={() => undefined}
-        onOpenPlan={() => undefined}
-      />
-    </div>
   ),
 };

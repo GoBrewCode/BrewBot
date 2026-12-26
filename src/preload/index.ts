@@ -764,7 +764,7 @@ window.addEventListener("paste", (event) => {
 });
 window.addEventListener("change", (event) => {
   const input = event.target;
-  if (!(input instanceof HTMLInputElement) || input.dataset.openbotAttachmentPicker !== "true") return;
+  if (!(input instanceof HTMLInputElement) || input.dataset.brewbotAttachmentPicker !== "true") return;
   void importFiles([...(input.files ?? [])]);
 });
 

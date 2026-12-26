@@ -11,6 +11,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { DashboardOverview } from "@brewbot/ui/features/dashboard/DashboardOverview";
 import { DashboardView } from "@brewbot/ui/features/dashboard/DashboardView";
 import { activeDashboardPageId } from "@brewbot/ui/features/dashboard/dashboard-pages";
+import { SlpcWinners } from "@brewbot/ui/features/slpc-team/SlpcWinners";
 import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -131,6 +132,13 @@ function DashboardStory(props: { seed: DashboardSnapshot; pages?: DashboardPageV
             <DashboardOverview
               agents={STORY_AGENTS}
               working={(agentId) => agentId === STORY_AGENTS[1]?.id}
+              waiting={(agentId) => agentId === STORY_AGENTS[2]?.id}
+              winners={
+                <SlpcWinners
+                  agents={STORY_AGENTS}
+                  leaders={STORY_AGENTS.slice(0, 3).map((agent, index) => ({ agentId: agent.id, done: 7 - index * 2 }))}
+                />
+              }
               upcoming={snapshot().cards.length === 0 ? [] : UPCOMING}
               onAdd={async () => true}
               onOpenAgent={() => undefined}

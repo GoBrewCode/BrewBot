@@ -1,4 +1,5 @@
 import type {
+  ServerSummary,
   SlpcApplyResult,
   SlpcChange,
   SlpcItemDetail,
@@ -72,7 +73,14 @@ function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
   const port: SlpcBoardPort = {
     overview: async (): Promise<SlpcOverview> => {
       calls.overview += 1;
-      return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
+      return {
+        stateCounts: COUNTS,
+        pendingApproval: 0,
+        supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
+      };
     },
     items: async (input): Promise<SlpcItemPage> => {
       calls.items.push(input);
@@ -115,6 +123,41 @@ describe("R-SB-13 slpc board page controller", () => {
     board.dispose();
   });
 
+  it("shows the last page when the open page has no items any more", async () => {
+    let total = 51;
+    const { port, emitChanged } = fakePort({
+      items: async (input): Promise<SlpcItemPage> => {
+        const page = input.page ?? 1;
+        const size = Math.max(0, Math.min(50, total - (page - 1) * 50));
+        return { items: Array.from({ length: size }, (_, index) => withCounts(demoItem(index + 1))), total, page };
+      },
+    });
+    const board = createSlpcBoardController(port);
+    await flush();
+    board.setPage(2);
+    await vi.waitFor(() => expect(board.items()).toHaveLength(1));
+    total = 50;
+    emitChanged();
+
+    await vi.waitFor(() => expect(board.items()).toHaveLength(50));
+    expect(board.page()).toBe(1);
+    board.dispose();
+  });
+
+  it("does not show the error of one item on the next item", async () => {
+    const { port } = fakePort({ apply: () => Promise.reject(new Error("error.slpc.transition")) });
+    const board = createSlpcBoardController(port);
+    board.select(1);
+    await board.apply({ kind: "transition", itemId: 1, state: "Closed" });
+    await flush();
+    expect(board.actionError()).toBeDefined();
+    board.select(2);
+    await flush();
+
+    expect(board.actionError()).toBeUndefined();
+    board.dispose();
+  });
+
   it("R-SB-13 loads the counts and the first page, status goes loading then ready", async () => {
     const { port, calls } = fakePort();
     const board = createSlpcBoardController(port);
@@ -135,7 +178,14 @@ describe("R-SB-13 slpc board page controller", () => {
       overview: async () => {
         calls.overview += 1;
         if (fail) throw new Error("offline");
-        return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
+        return {
+          stateCounts: COUNTS,
+          pendingApproval: 0,
+          supervisorAgentId: null,
+          chiefAgentId: null,
+          departments: [],
+          leaders: [],
+        };
       },
     });
     const board = createSlpcBoardController(port);
@@ -249,12 +299,36 @@ describe("R-SB-13 slpc board page controller", () => {
 });
 
 describe("R-SB-13 slpc board rail button", () => {
-  it("R-SB-13 shows only on a local server, for an admin, with the switch on", () => {
-    expect(slpcBoardAvailable(true, true, true)).toBe(true);
-    expect(slpcBoardAvailable(true, true, false)).toBe(false);
-    expect(slpcBoardAvailable(true, true, undefined)).toBe(false);
-    expect(slpcBoardAvailable(false, true, true)).toBe(false);
-    expect(slpcBoardAvailable(true, false, true)).toBe(false);
+  const server = (kind: "local" | "remote", role: "admin" | "member", capabilities: string[]): ServerSummary => ({
+    id: "s1",
+    name: "Server",
+    kind,
+    role,
+    state: "online",
+    apiUrl: null,
+    remoteDesktopAvailable: false,
+    logoUrl: null,
+    active: true,
+    notificationsMuted: false,
+    notificationsMutedUntil: null,
+    notificationLevel: "all",
+    compatibility: {
+      localAppVersion: "1.0.0",
+      hostAppVersion: "1.0.0",
+      localProtocol: { minimum: 9, maximum: 10 },
+      hostProtocol: { minimum: 9, maximum: 10 },
+      negotiatedProtocol: 10,
+      capabilities,
+    },
+  });
+  it("R-SB-13 shows for an admin with the switch on, and on a joined server that shares it", () => {
+    const local = server("local", "admin", []);
+    expect(slpcBoardAvailable(local, true)).toBe(true);
+    expect(slpcBoardAvailable(local, false)).toBe(false);
+    expect(slpcBoardAvailable(local, undefined)).toBe(false);
+    expect(slpcBoardAvailable(server("remote", "admin", ["slpc-board-v1"]), true)).toBe(true);
+    expect(slpcBoardAvailable(server("remote", "admin", []), true)).toBe(false);
+    expect(slpcBoardAvailable(server("remote", "member", ["slpc-board-v1"]), true)).toBe(false);
   });
 });
 

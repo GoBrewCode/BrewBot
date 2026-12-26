@@ -372,6 +372,10 @@ export function ConversationTimeline() {
     if (channel || !props.threads?.onBranch || !branchPoints().has(message.id)) return;
     return () => void branchThread(null, message.id);
   };
+  const openThreadAction = (message: AgentMessage) => {
+    const open = channel?.openMessageThread;
+    return open && !message.id.startsWith(PENDING_SEND_ID_PREFIX) ? () => open(message.id) : undefined;
+  };
   const replacedPlans = createMemo(() => replacedPlanIds(timelineMessages()));
   const spokenReplyIds = createMemo(() => {
     const ids = new Set<string>();
@@ -1793,6 +1797,7 @@ export function ConversationTimeline() {
                   sendToChannel: sendToChannelAction(message() ?? initialMessage),
                   onBranch: branchAction(message() ?? initialMessage),
                   branchDisabled: Boolean(props.activeTurnId),
+                  onOpenThread: openThreadAction(message() ?? initialMessage),
                   pin: pinAction(message() ?? initialMessage),
                   onUseAsBackdrop: backdropAction(message() ?? initialMessage),
                   onDelete: deleteAction(message() ?? initialMessage),

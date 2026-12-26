@@ -1,9 +1,10 @@
-import type { Channel, ChannelDraft, SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
+import type { SlpcChannelRole, SlpcRole } from "@brewbot/contracts/ipc";
 import { createEffect, createSignal } from "solid-js";
-import { channelDraftOf, toggleChannelMember } from "../channels/channels-draft";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
 type RoleHost = Pick<SlpcBoardHost, "roles" | "setRole" | "onChanged">;
+
+const lastRoles = new WeakMap<RoleHost, Map<string, readonly SlpcChannelRole[]>>();
 
 export function createSlpcChannelRoles(host: () => RoleHost | undefined, channelId: () => string | undefined) {
   const [roles, setRoles] = createSignal<readonly SlpcChannelRole[]>([]);
@@ -15,8 +16,9 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
     () => [host(), channelId()] as const,
     ([current, channel]) => {
       generation += 1;
-      setRoles([]);
-      setLoaded(false);
+      const known = current && channel ? lastRoles.get(current)?.get(channel) : undefined;
+      setRoles(known ?? []);
+      setLoaded(known !== undefined);
       setPending(new Map());
       if (!current || !channel) return;
       const read = () => {
@@ -24,6 +26,8 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
         current.roles(channel).then(
           (next) => {
             if (request === generation) {
+              const seen = lastRoles.get(current) ?? new Map<string, readonly SlpcChannelRole[]>();
+              lastRoles.set(current, seen.set(channel, next));
               setRoles(next);
               setLoaded(true);
             }
@@ -73,23 +77,4 @@ export function createSlpcChannelRoles(host: () => RoleHost | undefined, channel
       }
     },
   };
-}
-
-export async function joinSupervisorChannels(input: {
-  agentId: string;
-  channels: readonly Channel[];
-  exceptChannelId: string;
-  roles: (channelId: string) => Promise<readonly SlpcChannelRole[]>;
-  save: (channelId: string, draft: ChannelDraft) => Promise<boolean>;
-}): Promise<boolean> {
-  for (const channel of input.channels) {
-    if (channel.id === input.exceptChannelId || channel.archived) continue;
-    if (channel.members.some((member) => member.agentId === input.agentId)) continue;
-    const roles = await input.roles(channel.id);
-    if (!roles.some((entry) => entry.role === "supervisor")) continue;
-    const draft = channelDraftOf(channel);
-    toggleChannelMember(draft, input.agentId, true);
-    if (!(await input.save(channel.id, draft))) return false;
-  }
-  return true;
 }

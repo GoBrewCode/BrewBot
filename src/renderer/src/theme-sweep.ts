@@ -418,7 +418,7 @@ export function sweepTheme(apply: () => void): void {
   let frame = 0;
   let stopped = false;
   let transition: ViewTransition | undefined;
-  const before = root.dataset.openbotColorScheme;
+  const before = root.dataset.brewbotColorScheme;
   let down = false;
   const stop = () => {
     if (stopped) return;
@@ -437,7 +437,7 @@ export function sweepTheme(apply: () => void): void {
     update: () => {
       apply();
       if (stopped) return;
-      down = before === "dark" && root.dataset.openbotColorScheme === "light";
+      down = before === "dark" && root.dataset.brewbotColorScheme === "light";
       band.setDown(down);
       ripple.setDown(down);
       band.draw(radiusAt(0), 0, 0, 0);

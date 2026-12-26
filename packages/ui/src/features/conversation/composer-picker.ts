@@ -17,6 +17,24 @@ export interface PickerFrame {
   bottom: number;
 }
 
+export interface MentionContext {
+  query: string;
+  start: number;
+  end: number;
+  trigger: "@" | "$" | "/";
+}
+
+const SLASH_QUERY = /(?:^|\s)(\/)((?:[^\s/@$\uFFFC][^/@$\n\uFFFC]{0,59})?)$/u;
+const TAG_QUERY = /(?:^|\s)([@$])([^@$\n\uFFFC]{0,60})$/u;
+
+export function mentionContextAt(beforeCaret: string): MentionContext | null {
+  const match = SLASH_QUERY.exec(beforeCaret) ?? TAG_QUERY.exec(beforeCaret);
+  if (!match) return null;
+  const trigger = match[1] === "$" || match[1] === "/" ? match[1] : "@";
+  const query = match[2] ?? "";
+  return { query, start: beforeCaret.length - query.length - 1, end: beforeCaret.length, trigger };
+}
+
 export type PickerOption =
   | { type: "agent"; agent: ComposerAgent }
   | { type: "everyone" }
@@ -157,7 +175,7 @@ export function appMatchRank(app: ComposerApp, query: string): number | null {
   return name.includes(query) ? 2 : null;
 }
 
-export function skillMatchRank(skill: ComposerSkill, query: string): number | null {
+export function skillMatchRank(skill: ComposerSkill, query: string, trigger: MentionContext["trigger"]): number | null {
   if (!query) return 0;
   const name = skill.name.toLocaleLowerCase();
   const slug = skill.slug.toLocaleLowerCase();
@@ -165,7 +183,7 @@ export function skillMatchRank(skill: ComposerSkill, query: string): number | nu
   if (name.startsWith(query) || slug.startsWith(query)) return 1;
   if (name.split(/[\s\-_]+/u).some((word) => word.startsWith(query))) return 2;
   if (name.includes(query) || slug.includes(query)) return 3;
-  return skill.description?.toLocaleLowerCase().includes(query) ? 4 : null;
+  return trigger === "$" && skill.description?.toLocaleLowerCase().includes(query) ? 4 : null;
 }
 
 function skillDescription(skill: ComposerSkill): string | undefined {

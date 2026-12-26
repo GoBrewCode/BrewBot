@@ -134,6 +134,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         serverSettingsShownSection() === "providers" && serverSettingsTarget()?.id === activeServer()?.id;
       return providers ? "providers" : null;
     }
+    if (page === "slpcBoard" && usage.state.channelView?.office) return "office";
     return page === "pricing" ? null : page;
   };
   return (
@@ -178,6 +179,11 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
       onSlpcBoard={groupRailAction("slpcBoard")}
+      onOffice={
+        windowPage.pageAvailable("slpcBoard")
+          ? (button) => windowPage.openSlpcBoard(button, undefined, { channelId: null, office: true })
+          : undefined
+      }
       hiddenItems={layout.railHidden()}
       onHiddenChange={layout.setRailHidden}
       onMarketplace={() => {

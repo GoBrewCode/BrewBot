@@ -207,6 +207,7 @@ import { SIGN_IN_RELAY_CODECS } from "./sign-in-relay-v1";
 import { SKILL_LEARNING_CODECS } from "./skill-learning-v1";
 import { SKILL_LIBRARY_CODECS } from "./skill-library-v1";
 import { SKILLS_ADMIN_CODECS } from "./skills-admin-v1";
+import { SLPC_BOARD_CODECS } from "./slpc-board-v1";
 import { SPOKEN_MESSAGE_CODECS } from "./spoken-message-v1";
 import { SPREADSHEET_CELLS_CODECS } from "./spreadsheet-cells-v1";
 import { STORAGE_CHANNEL_CODECS } from "./storage-channel-v1";
@@ -490,6 +491,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...DASHBOARD_PAGES_CODECS,
   ...CUSTOM_WIDGETS_CODECS,
   ...WORKFLOW_FOLDERS_CODECS,
+  ...SLPC_BOARD_CODECS,
   ...VAULT_CODECS,
   ...BROWSER_SECRET_VAULT_CODECS,
   ...VAULT_IMPORT_CODECS,

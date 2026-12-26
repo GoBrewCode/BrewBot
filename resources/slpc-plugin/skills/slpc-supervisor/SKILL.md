@@ -27,6 +27,8 @@ You do not split a goal into child items. That is the Lead's work. You do not wr
 5. Record the intake with `slpc_intake`. Give the work type, a short summary, the lane, and `createItem` set to true when the goal needs its own item.
 6. Tell the person the item ID, the state, and the next step. The next step is that the Lead proposes the split, and a person approves it in the app. With auto accept on in the channel, the app approves it.
 
+When the company has more than one department, send the goal with `slpc_goal` to the channel of the department that fits, or ask the Chief of staff to do it. Do not also record an intake for the same goal.
+
 ## Keeping the goal clear
 
 - Keep the title and the description of the goal in line with what the person confirmed. Use `slpc_update` when the person changes the goal, and say what changed.

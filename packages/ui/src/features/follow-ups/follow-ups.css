@@ -489,6 +489,7 @@
   color: var(--brewbot-text-secondary);
   background: var(--brewbot-bg-grouped);
   overflow-wrap: anywhere;
+  box-shadow: var(--brewbot-shadow-clay-small);
 }
 
 .follow-up-row {
@@ -496,6 +497,7 @@
   padding: var(--brewbot-space-4);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-grouped);
+  box-shadow: var(--brewbot-shadow-clay);
   user-select: text;
 }
 

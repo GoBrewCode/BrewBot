@@ -3,6 +3,7 @@
 @import "tailwindcss";
 @import "@brewbot/brand/tokens.css";
 @import "@brewbot/brand/tokens-light.css";
+@import "@brewbot/brand/tokens-cartoon.css";
 @import "@brewbot/brand/logo.css";
 @import "@brewbot/ui/styles.css";
 @import "@brewbot/ui/features/account/otp-input.css";
@@ -122,6 +123,7 @@
 @import "@brewbot/ui/features/vault/vault.css";
 @import "@brewbot/ui/features/agents/agent-template.css";
 @import "@brewbot/ui/features/agents/agent-delete-undo-toast.css";
+@import "@brewbot/ui/features/agents/agent-toon.css";
 @import "@brewbot/ui/features/github-star/github-star-toast.css";
 @import "@brewbot/ui/features/social-follow/social-follow-toast.css";
 @import "@brewbot/ui/features/updates/whats-new.css";

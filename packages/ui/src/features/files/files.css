@@ -144,7 +144,7 @@
   align-items: flex-start;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-3) var(--brewbot-space-4);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-bg-grouped);
 }
@@ -202,9 +202,9 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--brewbot-space-1);
   overflow: hidden;
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-bg-grouped);
   list-style: none;
@@ -549,6 +549,7 @@
   overflow: hidden;
   border-radius: var(--brewbot-radius-md);
   background: var(--file-reference-soft);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--file-reference-color);
   font-family: var(--brewbot-font-mono);
   font-size: var(--brewbot-text-sm);
@@ -1082,7 +1083,7 @@
   height: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-surface);
   color: inherit;
@@ -2289,7 +2290,7 @@ html:not(.library-dragging)
   aspect-ratio: 4 / 3;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-surface);
 }

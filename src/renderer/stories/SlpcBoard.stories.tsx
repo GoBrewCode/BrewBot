@@ -9,6 +9,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
 import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
+import { SlpcOrgChart } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   EMPTY_SLPC_FILTER,
@@ -16,6 +17,7 @@ import {
   type SlpcBoardColumn,
   type SlpcBoardFilter,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
   SLPC_DEMO_COUNTS,
@@ -50,6 +52,12 @@ function BoardStory(props: Partial<SlpcBoardViewProps>) {
         onNewRequest={() => undefined}
         view="list"
         onViewChange={() => undefined}
+        stage={{
+          open: true,
+          onOpenChange: () => undefined,
+          items: props.items ?? SLPC_DEMO_ITEMS,
+          agents: SLPC_STORY_AGENTS,
+        }}
         {...props}
       />
     </div>
@@ -80,6 +88,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const WithData: Story = { render: () => <BoardStory /> };
+export const StageStateSelected: Story = {
+  render: () => <BoardStory filter={{ ...EMPTY_SLPC_FILTER, state: "Active" }} />,
+};
+export const StageCollapsed: Story = {
+  render: () => (
+    <BoardStory
+      stage={{ open: false, onOpenChange: () => undefined, items: SLPC_DEMO_ITEMS, agents: SLPC_STORY_AGENTS }}
+    />
+  ),
+};
 export const FirstUse: Story = {
   render: () => (
     <BoardStory
@@ -204,6 +222,64 @@ export const ReviewDone: Story = {
 export const ReviewRoundTwoMixed: Story = {
   render: () => <ReviewSheet detail={reviewDetail("work", "Resolved", { round: 2, verdict: "fail" })} />,
 };
+const ORG_LINK = [
+  { channelId: "demo-group-a", agentId: SLPC_STORY_AGENTS[1]?.id ?? "" },
+  { channelId: "demo-group-b", agentId: SLPC_STORY_AGENTS[0]?.id ?? "" },
+];
+
+export const TeamOrgChart: Story = {
+  render: () => (
+    <BoardStory
+      orgOpen
+      orgChart={
+        <SlpcOrgChart
+          departments={[
+            {
+              id: "demo-group-a",
+              name: "Demo group",
+              memberIds: SLPC_STORY_AGENTS.map((agent) => agent.id),
+              roles: [
+                { agentId: SLPC_STORY_AGENTS[0]?.id ?? "", role: "chief" },
+                { agentId: SLPC_STORY_AGENTS[1]?.id ?? "", role: "lead" },
+              ],
+            },
+            {
+              id: "demo-group-b",
+              name: "Second group",
+              memberIds: SLPC_STORY_AGENTS.map((agent) => agent.id),
+              roles: [{ agentId: SLPC_STORY_AGENTS[0]?.id ?? "", role: "lead" }],
+            },
+          ]}
+          workflows={[
+            {
+              id: "demo-workflow",
+              title: "Demo workflow",
+              seats: ORG_LINK,
+              links: ORG_LINK[0] && ORG_LINK[1] ? [{ from: ORG_LINK[0], to: ORG_LINK[1] }] : [],
+              status: "failed",
+              task: "Write the release note",
+              steps: ORG_LINK.map((seat, index) => ({
+                id: seat.channelId,
+                seat,
+                status: index === 0 ? "done" : "failed",
+                text: index === 0 ? "Release note: 3 new pages." : "The link to the page is missing.",
+              })),
+            },
+          ]}
+          onConnect={fn()}
+          onRunWorkflow={fn()}
+          onStopWorkflow={fn()}
+          onOpenWorkflow={fn()}
+          agents={SLPC_STORY_AGENTS}
+          onSetRole={() => undefined}
+          chiefId={SLPC_STORY_AGENTS[0]?.id ?? null}
+          onSetChief={() => undefined}
+          onNewDepartment={() => undefined}
+        />
+      }
+    />
+  ),
+};
 export const TeamWithoutQc: Story = {
   render: () => (
     <BoardStory
@@ -215,9 +291,51 @@ export const TeamWithoutQc: Story = {
             { agentId: SLPC_STORY_AGENTS[1]?.id ?? "", role: "lead" },
           ]}
           agents={SLPC_STORY_AGENTS}
-          onOpen={() => undefined}
+          onComplete={fn()}
         />
       }
     />
   ),
 };
+
+const GAP_ITEMS: readonly SlpcListItem[] = SLPC_DEMO_ITEMS.map((item) => ({
+  ...item,
+  allowedNextStates: [...item.allowedNextStates, "Removed"],
+  interruptedTaskId: "demo-task",
+}));
+
+function GapsStory(props: { view: "list" | "board"; detail?: boolean }) {
+  return (
+    <BoardStory
+      view={props.view}
+      items={GAP_ITEMS}
+      columns={boardColumns(GAP_ITEMS)}
+      onMove={() => undefined}
+      onLoadMore={() => undefined}
+      onDrop={() => undefined}
+      onDelete={() => undefined}
+      detail={
+        props.detail ? (
+          <SlpcSheet
+            detail={{
+              ...DETAIL,
+              item: { ...SLPC_FAILED_ITEM, taskOutcome: null, interruptedTaskId: "demo-task" },
+              usage: { tokens: 128400, costUsd: 0.42 },
+            }}
+            agents={SLPC_STORY_AGENTS}
+            parents={[]}
+            groups={SLPC_STORY_GROUPS}
+            busy={false}
+            onClose={() => undefined}
+            onApply={() => undefined}
+            onResume={() => undefined}
+          />
+        ) : undefined
+      }
+    />
+  );
+}
+
+export const InterruptedList: Story = { render: () => <GapsStory view="list" /> };
+export const InterruptedBoard: Story = { render: () => <GapsStory view="board" /> };
+export const InterruptedDetail: Story = { render: () => <GapsStory view="list" detail /> };

@@ -50,11 +50,17 @@ function workThreadRowItem(rowId: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+export function workThreadReplyTo(steps: readonly WorkStep[]): string | null {
+  const newest = steps.at(-1);
+  if (newest?.state === "queued" || newest?.state === "running") return newest.id;
+  return (steps.findLast((step) => step.kind === "work") ?? newest)?.id ?? null;
+}
+
 function writtenByPerson(entry: ChannelMessage): boolean {
   return entry.author.kind === "member" && !entry.author.id.startsWith(CHANNEL_ROUTINE_AUTHOR_PREFIX);
 }
 
-function asksPerson(entry: ChannelMessage): boolean {
+export function asksPerson(entry: ChannelMessage): boolean {
   return entry.message.questionPrompt !== undefined && !entry.message.questionPrompt.resolution;
 }
 
@@ -62,7 +68,7 @@ function asksPerson(entry: ChannelMessage): boolean {
 export function channelWorkThreads(
   entries: readonly ChannelMessage[],
   tasks: readonly ChannelTask[],
-  agentId: string | null = null,
+  agentIds: ReadonlySet<string> | null = null,
 ): WorkThreads {
   const byId = new Map(tasks.map((task) => [task.id, task]));
   const rootOf = (entry: ChannelMessage): ChannelTask | undefined => {
@@ -96,9 +102,12 @@ export function channelWorkThreads(
       continue;
     }
     const root = rootOf(entry);
-    const requestId = STEP_ID.test(entry.id) ? entry.id : (root?.requestMessageId ?? "");
+    const requestId = STEP_ID.test(entry.id)
+      ? entry.id
+      : ([...(root?.sourceMessageIds ?? []), root?.requestMessageId ?? ""].find((id) => STEP_ID.test(id)) ?? "");
     const match = STEP_ID.exec(requestId);
-    if (!match || writtenByPerson(entry) || asksPerson(entry)) {
+    const inChat = writtenByPerson(entry) && !STEP_ID.test(entry.message.replyToMessageId ?? "");
+    if (!match || inChat || asksPerson(entry)) {
       plain.push(entry);
       continue;
     }
@@ -122,18 +131,56 @@ export function channelWorkThreads(
     });
     placeRow(itemId, entry.id);
   }
+  const isShown = (id: string | null) => agentIds === null || (id !== null && agentIds.has(id));
   const kept = new Set(plain.map((entry) => entry.id));
   const main = entries.flatMap((entry): ChannelMessage[] => {
     const itemId = rowBefore.get(entry.id);
     const shown =
-      itemId !== undefined && (agentId === null || threads.get(itemId)?.steps.some((step) => step.agentId === agentId));
+      itemId !== undefined && (agentIds === null || threads.get(itemId)?.steps.some((step) => isShown(step.agentId)));
     const row = shown ? [{ ...entry, id: workThreadRowId(itemId) }] : [];
     if (!kept.has(entry.id)) return row;
-    return agentId === null || writtenByPerson(entry) || asksPerson(entry) || entry.author.id === agentId
-      ? [...row, entry]
-      : row;
+    return writtenByPerson(entry) || asksPerson(entry) || isShown(entry.author.id) ? [...row, entry] : row;
   });
   return { threads, main, itemOf: (messageId) => items.get(messageId) };
+}
+
+export function channelReplyThread(
+  entries: readonly ChannelMessage[],
+  tasks: readonly ChannelTask[],
+  rootId: string,
+): ChannelMessage[] {
+  const rootTaskOf = new Map(tasks.map((task) => [task.id, task.rootTaskId]));
+  const ids = new Set([rootId]);
+  const askedInThread = new Map<string, boolean>();
+  return entries.filter((entry) => {
+    const taskId = entry.taskId === null ? null : (rootTaskOf.get(entry.taskId) ?? entry.taskId);
+    const asked = entry.author.kind === "member";
+    const inThread =
+      ids.has(entry.id) ||
+      ids.has(entry.message.replyToMessageId ?? "") ||
+      (!asked && taskId !== null && askedInThread.get(taskId) === true);
+    if (inThread) ids.add(entry.id);
+    if (asked && taskId !== null) askedInThread.set(taskId, inThread);
+    return inThread;
+  });
+}
+
+const REPLY_THREADS_STORAGE_KEY = "openbot:channel-reply-threads";
+const MAX_REPLY_THREADS = 500;
+
+export function readReplyThreads(): string[] {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(REPLY_THREADS_STORAGE_KEY) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveReplyThread(rootId: string): string[] {
+  const next = [...readReplyThreads().filter((id) => id !== rootId), rootId].slice(-MAX_REPLY_THREADS);
+  window.localStorage.setItem(REPLY_THREADS_STORAGE_KEY, JSON.stringify(next));
+  return next;
 }
 
 export function workThreadMatches(

@@ -4,7 +4,7 @@ const SLPC_BOARD_VIEW_STORAGE_KEY = "openbot:slpc-board-view";
 
 export function readSlpcBoardView(): SlpcViewMode {
   const saved = window.localStorage.getItem(SLPC_BOARD_VIEW_STORAGE_KEY);
-  return saved === "board" || saved === "team" ? saved : "list";
+  return saved === "board" ? "board" : "list";
 }
 
 export function writeSlpcBoardView(view: SlpcViewMode): void {

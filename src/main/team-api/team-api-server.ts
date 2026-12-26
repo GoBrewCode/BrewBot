@@ -450,6 +450,7 @@ import {
   SIDEBAR_PINS_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import { withSkillSuggestionNames } from "@brewbot/contracts/team-protocol/skill-learning-v1";
+import { SLPC_BOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import {
   noticeTurnsForPeer,
   STOPPED_NOTICE_TURN_CAPABILITY,
@@ -771,6 +772,7 @@ import { routeSkillLearning } from "./route-skill-learning";
 import { routeSkillLibrary } from "./route-skill-library";
 import { routeSkillSuggestionSave } from "./route-skill-suggestion-save";
 import { routeSkillsAdmin } from "./route-skills-admin";
+import { routeSlpcBoard } from "./route-slpc-board";
 import { routeSpokenMessage } from "./route-spoken-message";
 import { routeSpreadsheetCells } from "./route-spreadsheet-cells";
 import { routeStorage } from "./route-storage";
@@ -2174,6 +2176,7 @@ export class TeamApiServer {
       )
         return;
       if ((await routeCrm(context, this.#options.crm)) === "handled") return;
+      if ((await routeSlpcBoard(context, this.#options.slpcBoard)) === "handled") return;
       if ((await routeEmail(context, this.#options.email)) === "handled") return;
       if ((await this.#routeEvents(context)) === "handled") return;
       if ((await routeAgentImport(context, this.#options.agentImport, newAgentHidden)) === "handled") return;
@@ -2643,7 +2646,9 @@ export class TeamApiServer {
       }
       const { member, blocked, key: blockedKey } = accessFor(connection);
       if (
-        (event.type === "crm-changed" || event.type === "provider-accounts-changed") &&
+        (event.type === "crm-changed" ||
+          event.type === "slpc-board-changed" ||
+          event.type === "provider-accounts-changed") &&
         !canAdministerServer(member.role)
       )
         continue;
@@ -4299,6 +4304,7 @@ export class TeamApiServer {
         if (capability === WORKFLOW_FOLDERS_CAPABILITY)
           return this.#options.workflows !== undefined && this.#options.workflowFolders !== undefined;
         if (capability === CRM_CAPABILITY) return this.#options.crm !== undefined;
+        if (capability === SLPC_BOARD_CAPABILITY) return this.#options.slpcBoard !== undefined;
         if (
           capability === EMAIL_CAPABILITY ||
           capability === EMAIL_MULTI_ACCOUNT_CAPABILITY ||
@@ -4724,6 +4730,7 @@ function eventCapability(event: AgentEvent): TeamCurrentCapability | null {
   if (event.type === "workflows-changed") return WORKFLOWS_CAPABILITY;
   if (event.type === "workflow-folders-changed") return WORKFLOW_FOLDERS_CAPABILITY;
   if (event.type === "crm-changed") return CRM_CAPABILITY;
+  if (event.type === "slpc-board-changed") return SLPC_BOARD_CAPABILITY;
   if (event.type === "email-changed") return EMAIL_CAPABILITY;
   if (event.type === "email-sync-changed") return EMAIL_SYNC_CAPABILITY;
   if (event.type === "email-templates-changed") return EMAIL_TEMPLATES_CAPABILITY;

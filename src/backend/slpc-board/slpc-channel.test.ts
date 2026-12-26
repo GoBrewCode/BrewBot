@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { migrateBrewBotDatabase } from "../brewbot-database-schema";
 import { createSlpcBoard, type SlpcBoardHandle } from "./slpc-board";
 import type { SlpcAgentCaller, SlpcBoardError } from "./slpc-board-handle";
+import type { SlpcRole } from "./slpc-schema";
 import { SlpcStore } from "./slpc-store";
 
 const databases: DatabaseSync[] = [];
@@ -56,12 +57,7 @@ async function personCreates(type: "Task" | "Bug" | "Feature", title: string, ch
   return store.create({ type, title, channelId: channelId ?? null }, "you");
 }
 
-async function setRole(
-  board: SlpcBoardHandle,
-  agentId: string,
-  role: "lead" | "peer" | "qc" | "supervisor" | null,
-  channelId = "group-a",
-) {
+async function setRole(board: SlpcBoardHandle, agentId: string, role: SlpcRole | null, channelId = "group-a") {
   return Effect.runPromise(board.setRole({ channelId, agentId, role }));
 }
 
@@ -185,6 +181,66 @@ describe("R-SW-09 roles of a group", () => {
     expect(await refusedCode(board.setRole(second))).toBe("error.slpc.supervisor");
     await setRole(board, "bot-lead", null);
     expect(await Effect.runPromise(board.setRole(second))).toEqual([{ agentId: "bot-other", role: "supervisor" }]);
+  });
+
+  it("R-ORG-02 keeps one chief of staff for all departments, next to the supervisor", async () => {
+    addChannel("group-c", ["bot-lead", "bot-peer"]);
+    const board = await openBoard();
+    await setRole(board, "bot-qc", "supervisor");
+    await setRole(board, "bot-lead", "chief");
+    await setRole(board, "bot-lead", "chief", "group-c");
+    await setRole(board, "bot-peer", "chief");
+
+    expect(await Effect.runPromise(board.roles("group-c"))).toEqual([
+      { agentId: "bot-lead", role: "peer" },
+      { agentId: "bot-peer", role: "chief" },
+    ]);
+    const overview = await Effect.runPromise(board.overview());
+    expect(overview.chiefAgentId).toBe("bot-peer");
+    expect(overview.supervisorAgentId).toBe("bot-qc");
+  });
+
+  it("R-ORG-07 counts the work of each department apart, without removed items", async () => {
+    const board = await openBoard();
+    const waiting = await personCreates("Task", "Waiting", "group-a");
+    const blocked = await personCreates("Task", "Blocked", "group-a");
+    const done = await personCreates("Task", "Done", "group-a");
+    const removed = await personCreates("Task", "Removed", "group-a");
+    await personCreates("Task", "Other", "group-b");
+    await personCreates("Task", "No department");
+    const setState = db.prepare("UPDATE slpc_work_items SET state = ?, approved_at = ? WHERE id = ?");
+    setState.run("Blocked", "2026-12-23T10:00:00.000Z", blocked.id);
+    setState.run("Closed", "2026-12-23T10:00:00.000Z", done.id);
+    setState.run("Removed", null, removed.id);
+
+    expect(waiting.state).toBe("New");
+    expect((await Effect.runPromise(board.overview())).departments).toEqual([
+      { channelId: "group-a", total: 3, done: 1, blocked: 1, pendingApproval: 1 },
+      { channelId: "group-b", total: 1, done: 0, blocked: 0, pendingApproval: 1 },
+    ]);
+  });
+
+  it("R-ORG-09 ranks the bots by the work they closed in the last 7 days", async () => {
+    const board = await openBoard();
+    const close = db.prepare("UPDATE slpc_work_items SET state = 'Closed', assignee_agent_id = ? WHERE id = ?");
+    const log = db.prepare(
+      "INSERT INTO slpc_work_item_activity (work_item_id, actor, event, new_state, created_at) VALUES (?, 'you', 'state_changed', 'Closed', ?)",
+    );
+    for (const [agentId, at] of [
+      ["bot-peer", "2026-12-22T10:00:00.000Z"],
+      ["bot-lead", "2026-12-21T10:00:00.000Z"],
+      ["bot-lead", "2026-12-20T10:00:00.000Z"],
+      ["bot-qc", "2026-12-01T10:00:00.000Z"],
+    ] as const) {
+      const { id } = await personCreates("Task", "Work", "group-a");
+      close.run(agentId, id);
+      log.run(id, at);
+    }
+
+    expect((await Effect.runPromise(board.overview())).leaders).toEqual([
+      { agentId: "bot-lead", done: 2 },
+      { agentId: "bot-peer", done: 1 },
+    ]);
   });
 
   it("does not count the supervisor of an archived group", async () => {

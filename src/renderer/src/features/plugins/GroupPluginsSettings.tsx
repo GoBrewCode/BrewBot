@@ -1,5 +1,8 @@
+import type { AgentProfile } from "@brewbot/ui/data";
 import { GroupPluginsSection } from "@brewbot/ui/features/plugins/GroupPluginsSection";
+import { SLPC_PLUGIN_ID } from "@brewbot/ui/features/plugins/plugin-model";
 import { useText } from "@brewbot/ui/text";
+import type { JSX } from "@solidjs/web";
 import { createSignal, onCleanup, Show } from "solid-js";
 import { createGroupPluginsController, pendingGroupInstalls } from "./group-plugins-controller";
 import { PluginAddFlow } from "./PluginAddFlow";
@@ -10,6 +13,8 @@ export function GroupPluginsSettings(props: {
   channelId: string;
   memberIds: readonly string[];
   agentName: (agentId: string) => string;
+  agentProfile: (agentId: string) => AgentProfile | undefined;
+  team?: ((slpcInstalled: boolean) => JSX.Element) | undefined;
 }) {
   const { t, errorMessage } = useText();
   const port = desktopPluginsHost(props.serverId);
@@ -28,6 +33,7 @@ export function GroupPluginsSettings(props: {
       <GroupPluginsSection
         memberIds={props.memberIds}
         agentName={props.agentName}
+        agentProfile={props.agentProfile}
         installed={group.views()}
         library={group.library()}
         status={group.status()}
@@ -42,6 +48,7 @@ export function GroupPluginsSettings(props: {
         onRetryRoles={(roles) => void group.retryRoles(roles)}
         onAddNew={() => setAdding(true)}
       />
+      {props.team?.(group.views().some((view) => view.pluginId === SLPC_PLUGIN_ID))}
       <Show when={adding()}>
         <PluginAddFlow
           port={port}

@@ -12,7 +12,6 @@ import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
 import { HelpMenu } from "@brewbot/ui/features/updates/HelpMenu";
 import { PageRail, type PageRailPage } from "@brewbot/ui/features/window/PageRail";
 import { WorkflowCanvas } from "@brewbot/ui/features/workflows/WorkflowCanvas";
-import { WorkflowsEmpty } from "@brewbot/ui/features/workflows/WorkflowsEmpty";
 import {
   WORKFLOW_FEATURES_V1,
   type WorkflowCatalogs,
@@ -20,6 +19,7 @@ import {
 } from "@brewbot/ui/features/workflows/workflow-model";
 import type { WorkflowPresence } from "@brewbot/ui/features/workflows/workflow-presence";
 import type { WorkflowRunView } from "@brewbot/ui/features/workflows/workflow-run-view";
+import { WORKFLOW_TEMPLATES, WorkflowStart } from "@brewbot/ui/features/workflows/workflow-start";
 import { currentText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show, untrack } from "solid-js";
@@ -206,8 +206,10 @@ function WorkflowStoryEmpty(props: { story: ReturnType<typeof createWorkflowsCon
   return (
     <Show when={props.story.none()}>
       <main class="window-page workflows-notice wfn-stage wfn-canvas" data-frame="window">
-        <WorkflowsEmpty
-          onCreate={() => void props.story.props.onCreate({ title: currentText().t("workflow.canvas.untitled") })}
+        <WorkflowStart
+          templates={WORKFLOW_TEMPLATES}
+          onTemplate={(template) => void props.story.props.onCreate({ title: currentText().t(template.title) })}
+          onBlank={() => void props.story.props.onCreate({ title: currentText().t("workflow.canvas.untitled") })}
         />
       </main>
     </Show>

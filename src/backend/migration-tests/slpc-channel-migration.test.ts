@@ -51,7 +51,7 @@ describe("R-SW-11 slpc_work_items channel columns", () => {
     const id = insertItem(db, "Old task");
     migrateBrewBotDatabase(db);
 
-    expect(LATEST_SCHEMA_VERSION).toBe(92);
+    expect(LATEST_SCHEMA_VERSION).toBe(93);
     expect(
       db
         .prepare(
@@ -150,6 +150,23 @@ describe("R-SW-09 slpc_channel_roles", () => {
     expect(db.prepare("SELECT COUNT(*) AS n FROM slpc_channel_roles WHERE channel_id = 'group-a'").get()).toEqual({
       n: 2,
     });
+  });
+
+  it("R-ORG-01 keeps the saved roles and their order, and then allows a chief of staff", () => {
+    const db = databaseAt(92);
+    db.exec("PRAGMA foreign_keys = ON");
+    channel(db, "group-a", ["bot-3", "bot-1", "bot-2"]);
+    role(db, "group-a", "bot-3", "supervisor");
+    role(db, "group-a", "bot-1", "lead");
+    expect(() => role(db, "group-a", "bot-2", "chief")).toThrow();
+    migrateBrewBotDatabase(db);
+    role(db, "group-a", "bot-2", "chief");
+
+    expect(db.prepare("SELECT agent_id, role FROM slpc_channel_roles ORDER BY rowid").all()).toEqual([
+      { agent_id: "bot-3", role: "supervisor" },
+      { agent_id: "bot-1", role: "lead" },
+      { agent_id: "bot-2", role: "chief" },
+    ]);
   });
 
   it("R-SW-09 removes the roles of a group when the group is deleted", () => {

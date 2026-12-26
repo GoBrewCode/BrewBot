@@ -1,6 +1,6 @@
 import type { RoutineCalendar, RoutineCalendarWorkflow } from "@brewbot/contracts/ipc";
 import type { DashboardUpcomingRun } from "@brewbot/ui/features/dashboard/DashboardOverview";
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal, untrack } from "solid-js";
 import { desktopScheduleSource } from "../schedule/schedule-port";
 
 const SPAN_MS = 7 * 86_400_000;
@@ -28,8 +28,10 @@ export function upcomingRuns(
     .slice(0, SHOWN_RUNS);
 }
 
+const lastRuns = new Map<string, DashboardUpcomingRun[]>();
+
 export function createUpcomingRuns(serverId: () => string): () => DashboardUpcomingRun[] | null {
-  const [runs, setRuns] = createSignal<DashboardUpcomingRun[] | null>(null);
+  const [runs, setRuns] = createSignal<DashboardUpcomingRun[] | null>(lastRuns.get(untrack(serverId)) ?? null);
   createEffect(serverId, (server) => {
     const source = desktopScheduleSource(() => true);
     let disposed = false;
@@ -42,7 +44,10 @@ export function createUpcomingRuns(serverId: () => string): () => DashboardUpcom
         source.calendar(range, server).catch(() => null),
         source.workflows(range, server).catch(() => []),
       ]);
-      if (calendar && !disposed && current === request) setRuns(upcomingRuns(calendar, workflows, now));
+      if (!calendar || disposed || current !== request) return;
+      const next = upcomingRuns(calendar, workflows, now);
+      lastRuns.set(server, next);
+      setRuns(next);
     };
     void load();
     const stop = source.onStale(server, () => void load());

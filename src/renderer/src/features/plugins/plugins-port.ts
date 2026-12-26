@@ -5,7 +5,9 @@ import type {
   PluginPreview,
   PluginSummary,
   SlpcChannelRole,
+  SlpcRole,
 } from "@brewbot/contracts/ipc";
+import { companyBotInput } from "../slpc-board/slpc-company";
 
 export interface PluginsHost {
   list(): Promise<PluginSummary[]>;
@@ -25,8 +27,10 @@ export interface PluginsHost {
   agentUninstall(agentId: string, pluginId: string): Promise<void>;
   agentRetry(agentId: string): Promise<void>;
   agentUsage(pluginId: string): Promise<string[]>;
-  setRole(channelId: string, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null): Promise<void>;
+  setRole(channelId: string, agentId: string, role: SlpcRole | null): Promise<void>;
   supervisor(): Promise<string | null>;
+  chief(): Promise<string | null>;
+  createCompanyBot(role: SlpcRole, teamName?: string): Promise<string>;
   roles(channelId: string): Promise<SlpcChannelRole[]>;
   onChanged(listener: () => void): () => void;
 }
@@ -55,6 +59,9 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
     setRole: (channelId, agentId, role) =>
       window.brewbot.slpcBoard.setRole({ channelId, agentId, role }, serverId).then(() => undefined),
     supervisor: async () => (await window.brewbot.slpcBoard.overview(serverId)).supervisorAgentId,
+    chief: async () => (await window.brewbot.slpcBoard.overview(serverId)).chiefAgentId,
+    createCompanyBot: async (role, teamName) =>
+      (await window.brewbot.agent.createAgent(companyBotInput(role, teamName), serverId)).id,
     roles: (channelId) => window.brewbot.slpcBoard.roles({ channelId }, serverId),
     onChanged(listener) {
       return window.brewbot.agent.onScopedEvent((scoped) => {

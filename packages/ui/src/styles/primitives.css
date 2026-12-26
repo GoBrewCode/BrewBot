@@ -193,13 +193,14 @@
 }
 
 :where(.ui-button-variant-outline) {
-  border-color: var(--brewbot-border);
+  border-color: var(--brewbot-border-strong);
   background: var(--brewbot-bg-control);
   color: var(--brewbot-text-secondary);
 }
 
 :where(.ui-button-variant-secondary) {
   background: var(--brewbot-bg-control-hover);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-primary);
 }
 
@@ -229,7 +230,7 @@
 
 @media (hover: hover) and (pointer: fine) and (min-width: 601px) {
   :where(.ui-button-variant-default):hover:not(:disabled):not([data-disabled]) {
-    background: color-mix(in srgb, var(--brewbot-surface-light) 82%, transparent);
+    background: color-mix(in srgb, var(--brewbot-surface-light) 88%, var(--brewbot-says));
   }
 
   :where(.ui-button-variant-outline):hover:not(:disabled):not([data-disabled]),
@@ -260,6 +261,11 @@
 :where(.ui-button-variant-outline, .ui-button-variant-secondary, .ui-button-variant-ghost)[aria-expanded="true"] {
   background: var(--brewbot-bg-control-hover);
   color: var(--brewbot-text-primary);
+}
+
+:where(.ui-button-variant-default, .ui-button-variant-outline, .ui-button-variant-secondary):active:not(:disabled) {
+  box-shadow: var(--brewbot-shadow-clay-press);
+  translate: 0 1px;
 }
 
 :where(.ui-button):focus-visible {
@@ -524,7 +530,7 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--brewbot-border-strong);
+  border: 1px solid var(--brewbot-text-dim);
   border-radius: var(--brewbot-radius-xs);
   background: var(--brewbot-bg-control);
   color: transparent;
@@ -693,10 +699,9 @@ html.ui-textarea-resizing {
   border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-md);
   outline: 0;
-  background: transparent;
+  background: var(--brewbot-bg-control);
   padding-block: var(--brewbot-space-2);
   padding-inline: 10px var(--brewbot-space-2);
-  box-shadow: 0 1px 2px var(--brewbot-shadow-popover-ambient);
   color: var(--brewbot-text-primary);
   font-family: var(--brewbot-font-sans);
   font-size: var(--brewbot-text-md);
@@ -996,9 +1001,7 @@ html.ui-textarea-resizing {
   border-radius: var(--brewbot-radius-pill);
   outline: none;
   background: var(--brewbot-bg-control);
-  box-shadow:
-    inset 0 0 0 1px var(--brewbot-border-strong),
-    0 1px 2px var(--brewbot-shadow-ring);
+  box-shadow: inset 0 0 0 1px var(--brewbot-border-strong);
   transition:
     background-color var(--brewbot-duration-hover) ease,
     box-shadow var(--brewbot-duration-hover) ease,
@@ -1096,7 +1099,6 @@ html.ui-textarea-resizing {
   display: block;
   border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-text-primary);
-  box-shadow: 0 1px 2px var(--brewbot-shadow-ring);
   transform: translate3d(
       calc(var(--ui-switch-inset) + (var(--ui-switch-position, 0) * var(--ui-switch-travel))),
       -50%,
@@ -1247,7 +1249,7 @@ html.ui-textarea-resizing {
 }
 
 .ui-card {
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-surface);
 }
@@ -1255,7 +1257,7 @@ html.ui-textarea-resizing {
 .ui-item-group {
   display: grid;
   overflow: hidden;
-  border: 1px solid var(--brewbot-border);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-surface);
 }
@@ -1994,7 +1996,7 @@ html.ui-textarea-resizing {
   }
 
   .ui-toaster [data-sonner-toast][data-styled="true"] [data-action]:hover {
-    background: color-mix(in srgb, var(--brewbot-surface-light) 82%, transparent);
+    background: color-mix(in srgb, var(--brewbot-surface-light) 88%, var(--brewbot-says));
   }
 
   .ui-toaster[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled="true"] [data-cancel]:hover {
@@ -2787,10 +2789,12 @@ button.ui-bubble-content {
 
 .ui-bubble-variant-secondary > .ui-bubble-content {
   background: var(--brewbot-bg-surface-raised);
+  box-shadow: var(--brewbot-shadow-clay);
 }
 
 .ui-bubble-variant-muted > .ui-bubble-content {
   background: var(--brewbot-bg-surface);
+  box-shadow: var(--brewbot-shadow-clay);
 }
 
 .ui-bubble-variant-tinted {

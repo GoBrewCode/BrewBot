@@ -226,4 +226,37 @@ describe("slpc board model", () => {
     expect(visibleBoardColumns(columns).map((entry) => entry.state)).toEqual(["New"]);
     expect(visibleBoardColumns([column("Removed", [makeItem({ id: 1, state: "Removed" })], 1)])).toHaveLength(1);
   });
+
+  it("R-RB-20 Drop item moves the item to Removed through its own action, apart from Delete", async () => {
+    const onMove = vi.fn();
+    const onDrop = vi.fn();
+    const onDelete = vi.fn();
+    const item = makeItem({ id: 5, state: "New", title: "Drop card", allowedNextStates: ["Active", "Removed"] });
+    render(() => SlpcBoardColumns(props({ columns: [column("New", [item])], onMove, onDrop, onDelete })));
+
+    const trigger = screen.getByRole("button", { name: "Item actions" });
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    expect(screen.queryByRole("menuitem", { name: "Move to Removed" })).toBeNull();
+    fireEvent.keyDown(await screen.findByRole("menuitem", { name: "Drop item" }), { key: "Enter" });
+
+    expect(onDrop).toHaveBeenCalledWith(item);
+    expect(onMove).not.toHaveBeenCalled();
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("R-RB-20 no Drop item when Removed is not an allowed next state", async () => {
+    const item = makeItem({ id: 6, state: "New", title: "Keep card", allowedNextStates: ["Active"] });
+    render(() => SlpcBoardColumns(props({ columns: [column("New", [item])], onDrop: vi.fn() })));
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Item actions" }), { key: "Enter" });
+    expect(await screen.findByRole("menuitem", { name: "Delete" })).toBeTruthy();
+    expect(screen.queryByRole("menuitem", { name: "Drop item" })).toBeNull();
+  });
+
+  it("R-RB-23 a card of an interrupted task shows the Interrupted flag", () => {
+    const item = makeItem({ id: 11, state: "Active", title: "Paused card", interruptedTaskId: "task-child" });
+    render(() => SlpcBoardColumns(props({ columns: [column("Active", [item])] })));
+
+    expect(screen.getByText("Interrupted")).toBeTruthy();
+  });
 });

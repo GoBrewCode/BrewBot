@@ -39,6 +39,7 @@ const CLOSE_ROLES: Readonly<Record<SlpcType, readonly SlpcRole[]>> = {
 };
 const CREATE_TYPES: Readonly<Record<SlpcRole, readonly SlpcType[]>> = {
   supervisor: ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"],
+  chief: ["Epic", "Feature"],
   lead: ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"],
   peer: ["Bug"],
   qc: ["Bug", "Testcase"],

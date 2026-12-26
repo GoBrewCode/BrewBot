@@ -4,7 +4,7 @@ import { type SlpcBotCaller, slpcBotRefusal } from "./slpc-permissions";
 import type { SlpcRole, SlpcState, SlpcType, SlpcWorkItem } from "./slpc-schema";
 
 const ALL_TYPES: readonly SlpcType[] = ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"];
-const ROLES: readonly SlpcRole[] = ["supervisor", "lead", "peer", "qc"];
+const ROLES: readonly SlpcRole[] = ["supervisor", "chief", "lead", "peer", "qc"];
 const ROLE_REFUSAL = "error.slpc.role";
 
 function item(overrides: Partial<SlpcWorkItem> = {}): SlpcWorkItem {
@@ -43,6 +43,7 @@ function caller(role: SlpcRole | null, groupHasRoles = true): SlpcBotCaller {
 describe("R-SW-09 role matrix: create and intake by type", () => {
   const CREATE_ALLOWED: Record<SlpcRole, readonly SlpcType[]> = {
     supervisor: ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"],
+    chief: ["Epic", "Feature"],
     lead: ["Epic", "Feature", "User Story", "Technical Story", "Task", "Bug", "Testcase"],
     peer: ["Bug"],
     qc: ["Bug", "Testcase"],
@@ -264,8 +265,8 @@ describe("R-SW-09 role matrix: transitions to a state", () => {
 
 describe("R-SW-09 role matrix: interventions", () => {
   const cases: readonly { type: "correction" | "override" | "escalation"; allowed: readonly SlpcRole[] }[] = [
-    { type: "correction", allowed: ["supervisor", "lead", "peer", "qc"] },
-    { type: "escalation", allowed: ["supervisor", "lead", "peer", "qc"] },
+    { type: "correction", allowed: ["supervisor", "chief", "lead", "peer", "qc"] },
+    { type: "escalation", allowed: ["supervisor", "chief", "lead", "peer", "qc"] },
     { type: "override", allowed: ["supervisor", "lead"] },
   ];
   for (const { type, allowed } of cases) {

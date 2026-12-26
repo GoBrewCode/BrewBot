@@ -29,6 +29,8 @@ describe("R-SW-06 the groups of the selected plugin", () => {
       agentSkills: unused,
       setRole: unused,
       supervisor: async () => null,
+      chief: async () => null,
+      createCompanyBot: async () => "new-bot",
       roles: async () => [],
       onChanged: () => () => undefined,
     };

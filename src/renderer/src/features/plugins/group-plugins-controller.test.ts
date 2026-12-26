@@ -144,6 +144,8 @@ describe("R-SW-07 SLPC roles after the group is saved", () => {
         calls.push(`${channelId}:${agentId}:${role}`);
       },
       supervisor: async () => null,
+      chief: async () => null,
+      createCompanyBot: async () => "new-bot",
       roles: async () => [],
       onChanged: () => () => undefined,
     };

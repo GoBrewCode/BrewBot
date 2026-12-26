@@ -2,8 +2,10 @@ import {
   SLPC_STATES,
   type SlpcApplyResult,
   type SlpcChange,
+  type SlpcDepartmentCounts,
   type SlpcItemDetail,
   type SlpcItemFilter,
+  type SlpcItemPage,
   type SlpcItemsInput,
   type SlpcListItem,
   type SlpcOverview,
@@ -11,6 +13,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import {
   EMPTY_SLPC_FILTER,
+  pageCount,
   type SlpcBoardFilter,
   type SlpcBoardStatus,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
@@ -43,14 +46,28 @@ export function toItemsInput(filter: SlpcBoardFilter, page: number): SlpcItemsIn
   return { filter: itemFilter, page };
 }
 
+interface BoardLoad {
+  overview: Pick<SlpcOverview, "stateCounts" | "pendingApproval"> & Partial<Pick<SlpcOverview, "departments">>;
+  result: SlpcItemPage;
+}
+
+const lastLoads = new WeakMap<SlpcBoardPort, Map<string, BoardLoad>>();
+
 export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: SlpcBoardFilter = EMPTY_SLPC_FILTER) {
-  const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(EMPTY_COUNTS);
-  const [pendingApproval, setPendingApproval] = createSignal(0);
-  const [items, setItems] = createSignal<readonly SlpcListItem[]>([]);
-  const [total, setTotal] = createSignal(0);
+  const firstKey = JSON.stringify(toItemsInput(initialFilter, 1));
+  const known = lastLoads.get(port)?.get(firstKey);
+  const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(
+    known?.overview.stateCounts ?? EMPTY_COUNTS,
+  );
+  const [pendingApproval, setPendingApproval] = createSignal(known?.overview.pendingApproval ?? 0);
+  const [departments, setDepartments] = createSignal<readonly SlpcDepartmentCounts[]>(
+    known?.overview.departments ?? [],
+  );
+  const [items, setItems] = createSignal<readonly SlpcListItem[]>(known?.result.items ?? []);
+  const [total, setTotal] = createSignal(known?.result.total ?? 0);
   const [page, setPageNumber] = createSignal(1);
   const [filter, setFilterValue] = createSignal<SlpcBoardFilter>(initialFilter);
-  const [status, setStatus] = createSignal<SlpcBoardStatus>("loading");
+  const [status, setStatus] = createSignal<SlpcBoardStatus>(known ? "ready" : "loading");
   const [error, setError] = createSignal<unknown>();
   const [selectedId, setSelectedId] = createSignal<number | null>(null);
   const [detail, setDetail] = createSignal<SlpcItemDetail | null>(null);
@@ -60,7 +77,7 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
   let loadRun = 0;
   let detailRun = 0;
 
-  async function counts(channelId: string | null): Promise<Pick<SlpcOverview, "stateCounts" | "pendingApproval">> {
+  async function counts(channelId: string | null): Promise<BoardLoad["overview"]> {
     if (channelId === null) return port.overview();
     const count = async (extra: SlpcItemFilter) =>
       (await port.items({ filter: { channelId, ...extra }, page: 1 })).total;
@@ -82,13 +99,18 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
     if (disposed || run !== loadRun) return;
     if (status() !== "ready") setStatus("loading");
     try {
-      const [overview, result] = await Promise.all([
-        counts(filter().channelId),
-        port.items(toItemsInput(filter(), page())),
-      ]);
+      const request = toItemsInput(filter(), page());
+      const [overview, result] = await Promise.all([counts(filter().channelId), port.items(request)]);
       if (disposed || run !== loadRun) return;
+      const lastPage = pageCount(result.total);
+      if (result.page > lastPage) return setPage(lastPage);
+      if (JSON.stringify(request) === firstKey) {
+        const loads = lastLoads.get(port) ?? new Map<string, BoardLoad>();
+        lastLoads.set(port, loads.set(firstKey, { overview, result }));
+      }
       setStateCounts(overview.stateCounts);
       setPendingApproval(overview.pendingApproval);
+      setDepartments(overview.departments ?? []);
       setItems(result.items);
       setTotal(result.total);
       setPageNumber(result.page);
@@ -119,6 +141,7 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
   function select(id: number | null): void {
     setSelectedId(id);
     setDetail(null);
+    setActionError(undefined);
     void loadDetail(id);
   }
 
@@ -166,6 +189,7 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
   return {
     stateCounts,
     pendingApproval,
+    departments,
     items,
     total,
     page,

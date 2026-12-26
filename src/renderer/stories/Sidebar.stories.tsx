@@ -3,9 +3,7 @@ import { Button } from "@brewbot/ui";
 import type { AvatarMood } from "@brewbot/ui/bloub-avatar";
 import type { ThreadItem } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Sidebar } from "@brewbot/ui/features/sidebar/Sidebar";
-import { SidebarChromeExtensionCard } from "@brewbot/ui/features/sidebar/SidebarChromeExtensionCard";
 import { SidebarMachineCard } from "@brewbot/ui/features/sidebar/SidebarMachineCard";
-import { SidebarPromoDeck } from "@brewbot/ui/features/sidebar/SidebarPromoDeck";
 import { SidebarStorageCard } from "@brewbot/ui/features/sidebar/SidebarStorageCard";
 import { normalizeSidebarPinnedItems, type SidebarPinnedItem } from "@brewbot/ui/features/sidebar/sidebar-pins";
 import {
@@ -316,28 +314,6 @@ export const ChatHistory: Story = {
       onBack: fn(),
       onForward: fn(),
     },
-  },
-  decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
-};
-
-export const ChromeExtensionCard: Story = {
-  args: { footer: <SidebarChromeExtensionCard agents={STORY_AGENTS} onAdd={fn()} onDismiss={fn()} /> },
-  decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
-};
-
-export const PromoDeck: Story = {
-  args: {
-    footer: (
-      <SidebarPromoDeck
-        cards={[
-          {
-            id: "chrome-extension",
-            label: "Your agents, in Chrome",
-            content: () => <SidebarChromeExtensionCard agents={STORY_AGENTS} onAdd={fn()} onDismiss={fn()} />,
-          },
-        ]}
-      />
-    ),
   },
   decorators: [(Story) => <div style={{ width: "280px", height: "100vh" }}>{Story()}</div>],
 };

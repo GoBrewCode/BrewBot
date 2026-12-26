@@ -1064,6 +1064,7 @@ export interface MessageMenuItemsProps {
   onMarkUnread?: (() => void) | undefined;
   onBranch?: (() => void) | undefined;
   branchDisabled?: boolean | undefined;
+  onOpenThread?: (() => void) | undefined;
   sendToChannel?: { channels: { id: string; name: string }[]; onSend: (channelId: string) => void } | undefined;
   pin?: { pinned: boolean; onToggle: () => void } | undefined;
   onUseAsBackdrop?: (() => void) | undefined;
@@ -1081,6 +1082,14 @@ export function MessageMenuItems(props: MessageMenuItemsProps) {
           <ContextMenu.Item onSelectAfterClose={onReply()}>
             <ReplyIcon />
             <span>{t("chat.menu.reply")}</span>
+          </ContextMenu.Item>
+        )}
+      </Show>
+      <Show when={props.onOpenThread}>
+        {(onOpenThread) => (
+          <ContextMenu.Item onSelectAfterClose={onOpenThread()}>
+            <BranchIcon />
+            <span>{t("chat.marker.openRoutineThread")}</span>
           </ContextMenu.Item>
         )}
       </Show>
