@@ -6,6 +6,12 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.101.0] - 2026-12-26
+
+### Added
+
+- Connect GitHub and TFS (Azure DevOps Server) in Marketplace with your own access token.
+
 ## [0.100.0] - 2026-12-26
 
 ### Added
