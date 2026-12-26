@@ -18,8 +18,8 @@
 .message-author-gutter,
 .chat-visual-with-author,
 .question-prompt-with-author {
-  --message-author-face-size: var(--brewbot-space-8);
-  --message-author-column: calc(var(--message-author-face-size) + var(--brewbot-space-1));
+  --message-author-face-size: calc(var(--brewbot-space-8) + var(--brewbot-space-1));
+  --message-author-column: calc(var(--brewbot-space-8) + var(--brewbot-space-1));
 }
 
 .message-entry-with-author {
@@ -81,7 +81,7 @@
   grid-row: 1;
   padding-inline: var(--brewbot-space-3);
   min-width: 0;
-  color: var(--message-author-color, var(--brewbot-text-muted));
+  color: color-mix(in srgb, var(--message-author-color, var(--brewbot-text-muted)) 60%, var(--brewbot-text));
   font-weight: var(--brewbot-weight-regular);
   overflow-wrap: anywhere;
 }
@@ -141,7 +141,7 @@
   width: 100%;
   min-width: 0;
   justify-items: end;
-  gap: var(--brewbot-space-1);
+  gap: var(--brewbot-space-2);
 }
 
 .message-media-before {

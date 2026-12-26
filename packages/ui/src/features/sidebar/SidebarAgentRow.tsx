@@ -1,4 +1,4 @@
-import { AppWindow, Badge, buttonVariants, Clock3, ContextMenu, Lock } from "@brewbot/ui";
+import { AppWindow, Badge, buttonVariants, Clock3, ContextMenu, Lock, Star } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
@@ -26,6 +26,7 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
     userHiddenSince,
   } = useSidebarScope();
   const { t, format, sourceText } = useText();
+  const departments = () => (props.agentDepartments?.[rowProps.agent.id] ?? []).join(" · ");
   const title = () => {
     const label = rowProps.agent.title.trim();
     return label === rowProps.agent.name.trim() ? "" : label;
@@ -96,7 +97,7 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
             "sidebar-agent-row-dragging": draggedChatId() === rowProps.agent.id,
           },
         ]}
-        aria-label={`${rowProps.agent.name}${title() ? `, ${title()}` : ""}${accessLabel()}${windowLabel()}${folderPinLabel()}${labelDetail()}${stateLabel() ? `. ${stateLabel()}` : ""}`}
+        aria-label={`${rowProps.agent.name}${title() ? `, ${title()}` : ""}${props.defaultAgentId === rowProps.agent.id ? `. ${t("sidebar.agent.default")}` : ""}${departments() ? `. ${departments()}` : ""}${accessLabel()}${windowLabel()}${folderPinLabel()}${labelDetail()}${stateLabel() ? `. ${stateLabel()}` : ""}`}
         title={props.compact ? undefined : routineLabel() || undefined}
         aria-pressed={props.activeAgentId === rowProps.agent.id ? "true" : "false"}
         data-cuelume-navigate=""
@@ -113,6 +114,11 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
             <span class="agent-row-title">
               <span class="agent-row-name">
                 <strong dir="auto">{rowProps.agent.name}</strong>
+                <Show when={props.defaultAgentId === rowProps.agent.id}>
+                  <span class="agent-row-access agent-row-default" title={t("sidebar.agent.default")}>
+                    <Star aria-hidden="true" />
+                  </span>
+                </Show>
                 <Show when={lockLabel()}>
                   <span class="agent-row-access" title={lockLabel()}>
                     <Lock aria-hidden="true" />
@@ -162,6 +168,13 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
               {(current) => <SidebarWaitChip reason={current().reason} />}
             </Show>
           </span>
+          <Show when={departments()}>
+            {(names) => (
+              <span class="agent-row-department" dir="auto" title={names()}>
+                {names()}
+              </span>
+            )}
+          </Show>
           <span class="agent-row-preview" dir="auto">
             {detail()}
           </span>

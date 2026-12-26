@@ -4,16 +4,16 @@ import { BRAND_ROUTE } from "./brand-page";
 
 export const BRAND_ZIP_FILE = "openbot-brand.zip";
 
-type IconColor = "gold" | "white" | "black";
+type IconColor = "green" | "white" | "black";
 type IconShape = "rounded" | "square";
 type Ink = "dark" | "light";
 export type BrandSpace = "tight" | "safe";
 
-const FILL: Record<IconColor, string> = { gold: "#f5a623", white: "#ffffff", black: "#040007" };
-const EYE: Record<IconColor, string> = { gold: "#040007", white: "#040007", black: "#ffffff" };
-const SQUARE_BACKGROUND: Record<IconColor, string> = { gold: "#1c1c1e", white: "#1c1c1e", black: "#ffffff" };
+const FILL: Record<IconColor, string> = { green: "#5cb050", white: "#ffffff", black: "#040007" };
+const EYE: Record<IconColor, string> = { green: "#040007", white: "#040007", black: "#ffffff" };
+const SQUARE_BACKGROUND: Record<IconColor, string> = { green: "#1c1c1e", white: "#1c1c1e", black: "#ffffff" };
 const INK: Record<Ink, string> = { dark: "#040007", light: "#ffffff" };
-const COLOR_NAME: Record<IconColor, string> = { gold: "Gold", white: "White", black: "Black" };
+const COLOR_NAME: Record<IconColor, string> = { green: "Green", white: "White", black: "Black" };
 
 export interface BrandAsset {
   readonly file: string;
@@ -84,7 +84,7 @@ function lockupAsset(color: IconColor, ink: Ink, space: BrandSpace): BrandAsset 
   };
 }
 
-export const BRAND_ICON = iconAsset("gold", "rounded");
+export const BRAND_ICON = iconAsset("green", "rounded");
 
 export const BRAND_ICONS: readonly BrandAsset[] = [
   BRAND_ICON,
@@ -93,14 +93,14 @@ export const BRAND_ICONS: readonly BrandAsset[] = [
 ];
 
 export const BRAND_SQUARES: readonly BrandAsset[] = [
-  iconAsset("gold", "square"),
+  iconAsset("green", "square"),
   iconAsset("white", "square"),
   iconAsset("black", "square"),
 ];
 
 const LOCKUP_STYLES: readonly (readonly [IconColor, Ink])[] = [
-  ["gold", "dark"],
-  ["gold", "light"],
+  ["green", "dark"],
+  ["green", "light"],
   ["white", "light"],
   ["black", "dark"],
 ];
@@ -110,7 +110,7 @@ export const BRAND_LOCKUPS: Record<BrandSpace, readonly BrandAsset[]> = {
   safe: LOCKUP_STYLES.map(([color, ink]) => lockupAsset(color, ink, "safe")),
 };
 
-export const BRAND_LOCKUP = lockupAsset("gold", "dark", "tight");
+export const BRAND_LOCKUP = lockupAsset("green", "dark", "tight");
 
 export const BRAND_ASSETS: readonly BrandAsset[] = [
   ...BRAND_ICONS,

@@ -40,7 +40,8 @@ type WorkspaceFrameProps = ParentProps<
 export function WorkspaceFrame(props: WorkspaceFrameProps) {
   const platform = usePlatform();
   const layout = useLayout();
-  const pageOpen = () => windowPageKind(props.windowPage) !== "agents";
+  const titlePageOpen = () => windowPageKind(props.windowPage) !== "agents";
+  const pageOpen = () => titlePageOpen() || props.windowPage === "slpcBoard";
   const rest = omit(
     props,
     "compact",
@@ -64,7 +65,7 @@ export function WorkspaceFrame(props: WorkspaceFrameProps) {
     "class",
   );
 
-  const compactWidth = () => props.compact && (!pageOpen() || layout.leftPanelNarrow());
+  const compactWidth = () => props.compact && (!titlePageOpen() || layout.leftPanelNarrow());
   const planScreenShown = () => serverPlanScreenShown(props.blockedServer, props.planDeletesAt);
   const paywallView = () => {
     const paywall = props.paywall;

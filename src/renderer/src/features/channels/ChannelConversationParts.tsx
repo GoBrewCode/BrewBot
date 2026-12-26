@@ -1,6 +1,6 @@
 import type { ChannelPage, ChannelTaskWait } from "@brewbot/contracts/ipc";
 import type { ChannelLimitWait } from "@brewbot/team-client/channel-limit-waits";
-import { Button, ErrorReference } from "@brewbot/ui";
+import { Button, ErrorReference, IconButton, UserPlus } from "@brewbot/ui";
 import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
 import { ChannelAvatar } from "@brewbot/ui/features/channels/ChannelAvatar";
 import {
@@ -187,36 +187,57 @@ export function ChannelErrorNotice() {
   );
 }
 
-export function ChannelHeaderTitle(props: { channelId: string; onOpenSettings: () => void }) {
+export function ChannelHeaderTitle(props: {
+  channelId: string;
+  onOpenSettings: () => void;
+  onInvitePeople?: (() => void) | undefined;
+}) {
   const channels = useChannels();
   const { t } = useText();
   const page = useOpenChannel(props.channelId);
   return (
     <Show when={page()}>
       {(current) => (
-        <Button
-          variant="ghost"
-          size="sm"
-          class="conversation-title channel-title no-drag"
-          aria-label={t("channel.settings.title")}
-          onClick={props.onOpenSettings}
-          disabled={current().channel.archived}
-        >
-          <ChannelAvatar
-            members={current().channel.members}
-            agents={channels.agents()}
-            icon={current().channel.icon}
-            imageUrl={current().channel.imageUrl}
-          />
-          <span class="channel-header-copy">
-            <h1 class="conversation-title-heading">{current().channel.name}</h1>
-            <Show
-              when={current().channel.title.trim() !== current().channel.name.trim() && current().channel.title.trim()}
-            >
-              {(title) => <span class="channel-header-title">{title()}</span>}
-            </Show>
-          </span>
-        </Button>
+        <>
+          <Button
+            variant="ghost"
+            size="sm"
+            class="conversation-title channel-title no-drag"
+            aria-label={t("channel.settings.title")}
+            onClick={props.onOpenSettings}
+            disabled={current().channel.archived}
+          >
+            <ChannelAvatar
+              members={current().channel.members}
+              agents={channels.agents()}
+              icon={current().channel.icon}
+              imageUrl={current().channel.imageUrl}
+            />
+            <span class="channel-header-copy">
+              <h1 class="conversation-title-heading">{current().channel.name}</h1>
+              <Show
+                when={
+                  current().channel.title.trim() !== current().channel.name.trim() && current().channel.title.trim()
+                }
+              >
+                {(title) => <span class="channel-header-title">{title()}</span>}
+              </Show>
+            </span>
+          </Button>
+          <Show when={props.onInvitePeople}>
+            {(invite) => (
+              <IconButton
+                variant="ghost"
+                size="icon-sm"
+                class="no-drag"
+                label={t("server.invite.title")}
+                onClick={() => invite()()}
+              >
+                <UserPlus aria-hidden="true" />
+              </IconButton>
+            )}
+          </Show>
+        </>
       )}
     </Show>
   );

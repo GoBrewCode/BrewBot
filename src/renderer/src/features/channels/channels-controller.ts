@@ -38,6 +38,7 @@ interface ChannelsState {
   error: string | null;
   errorReference: string | null;
   editing: "create" | "settings" | null;
+  department: boolean;
   archived: boolean;
   collapsed: boolean;
 }
@@ -122,6 +123,7 @@ export function createChannelsController(env: ChannelsEnvironment) {
     error: null,
     errorReference: null,
     archived: false,
+    department: false,
     collapsed: false,
   });
   let disposed = false;
@@ -697,6 +699,15 @@ export function createChannelsController(env: ChannelsEnvironment) {
       state.page.messages = state.page.messages.filter((message) => message.id !== messageId);
     });
   }
+  function startCreate(department: boolean): void {
+    if (!supported()) return;
+    setState((state) => {
+      state.editing = "create";
+      state.department = department;
+      state.error = null;
+    });
+  }
+
   return {
     state,
     port: env.port,
@@ -837,13 +848,8 @@ export function createChannelsController(env: ChannelsEnvironment) {
       setState((state) => {
         state.editing = null;
       }),
-    create: () => {
-      if (!supported()) return;
-      setState((state) => {
-        state.editing = "create";
-        state.error = null;
-      });
-    },
+    create: () => startCreate(false),
+    createDepartment: () => startCreate(true),
     toggleArchived: () =>
       setState((state) => {
         Object.assign(state, { archived: !state.archived });

@@ -97,7 +97,7 @@ export async function copiedFileRead(id: string): Promise<void> {
 
 function clipboardFormats(copy: ClipboardSnapshot, plainText: string) {
   const element = document.createElement("div");
-  element.dataset.openbotComposerFragment = encodeURIComponent(JSON.stringify({ version: 1, copyId: copy.id }));
+  element.dataset.brewbotComposerFragment = encodeURIComponent(JSON.stringify({ version: 1, copyId: copy.id }));
   plainText.split("\n").forEach((line, index) => {
     if (index > 0) element.append(document.createElement("br"));
     element.append(keptSpaces(line));

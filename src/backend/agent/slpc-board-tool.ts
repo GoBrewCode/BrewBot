@@ -52,6 +52,11 @@ const listSchema = z.strictObject({
 });
 const showSchema = z.strictObject({ itemId });
 const createSchema = z.strictObject({ ...editFields, type: z.enum(SLPC_TYPES), title });
+const goalSchema = z.strictObject({
+  channelId: z.string().min(1).max(SLPC_LIMITS.channel).describe("the channel of the department"),
+  title,
+  description: body.optional(),
+});
 const updateSchema = z.strictObject({ ...editFields, itemId });
 const transitionSchema = z.strictObject({ itemId, state: z.enum(SLPC_STATES) });
 const assignSchema = z.strictObject({
@@ -102,6 +107,12 @@ export const SLPC_TOOL_DEFINITIONS = [
     name: "slpc_create",
     description: "Create an SLPC work item of a type, with an optional parent and fields.",
     shape: createSchema.shape,
+  },
+  {
+    name: "slpc_goal",
+    description:
+      "Send a goal to a department, which is a channel with a Lead. The Lead gets a task to split it. Only the Supervisor or the Chief of staff of that channel can do this.",
+    shape: goalSchema.shape,
   },
   {
     name: "slpc_update",
@@ -177,6 +188,9 @@ const dispatch = Effect.fn("SlpcBoardTool.dispatch")(function* (
     const detail = yield* handle.item(input.itemId);
     if (!detail) return failure("error.slpc.missing", `Work item ${input.itemId} does not exist.`);
     return brewBotToolResult(detail);
+  }
+  if (tool === "slpc_goal") {
+    return brewBotToolResult(yield* handle.newGoalAsAgent(yield* parse(goalSchema, args), caller));
   }
   if (tool === "slpc_transition") {
     const input = yield* parse(transitionSchema, args);

@@ -91,13 +91,15 @@ describe("R-SB-10 SLPC board UI", () => {
     const active = await screen.findByRole("button", { name: /Active/ });
     expect(within(active).getByText("2")).toBeTruthy();
     expect(within(screen.getByRole("button", { name: /Removed/ })).getByText("1")).toBeTruthy();
-    expect(within(screen.getByRole("button", { name: /New/ })).getByText("0")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Accepted/ })).toBeNull();
   });
 
   it("R-SB-10 presses a state count to filter by that state, and presses it again to clear", async () => {
     const onFilterChange = vi.fn();
     const filter: SlpcBoardFilter = { ...EMPTY_SLPC_FILTER, type: "Task" };
-    const { unmount } = render(() => SlpcBoardView(props({ filter, onFilterChange })));
+    const { unmount } = render(() =>
+      SlpcBoardView(props({ filter, onFilterChange, stateCounts: { ...EMPTY_COUNTS, Blocked: 1 } })),
+    );
     fireEvent.click(await screen.findByRole("button", { name: /Blocked/ }));
     expect(onFilterChange).toHaveBeenLastCalledWith({ ...filter, state: "Blocked" });
     unmount();

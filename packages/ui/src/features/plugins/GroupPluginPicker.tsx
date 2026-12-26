@@ -57,6 +57,7 @@ export type SlpcRoleChoice = SlpcRole | "none";
 const ROLE_KEY = {
   none: "plugin.role.none",
   supervisor: "slpcBoard.role.supervisor",
+  chief: "slpcBoard.role.chief",
   lead: "slpcBoard.role.lead",
   peer: "slpcBoard.role.peer",
   qc: "slpcBoard.role.qc",

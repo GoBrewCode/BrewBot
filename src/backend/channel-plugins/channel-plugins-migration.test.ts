@@ -27,7 +27,7 @@ describe("R-SW-03 channel_plugins table", () => {
   it("R-SW-03 creates the table as migration 91 with the columns and the composite primary key", () => {
     const db = openDatabase();
 
-    expect(LATEST_SCHEMA_VERSION).toBe(92);
+    expect(LATEST_SCHEMA_VERSION).toBe(93);
     const columns = db
       .prepare("PRAGMA table_info(channel_plugins)")
       .all()
@@ -70,7 +70,7 @@ describe("R-SW-05 agent_plugins table", () => {
   it("R-SW-05 creates the table as migration 92 with the composite primary key of agent and plugin", () => {
     const db = openDatabase();
 
-    expect(LATEST_SCHEMA_VERSION).toBe(92);
+    expect(LATEST_SCHEMA_VERSION).toBe(93);
     const columns = db
       .prepare("PRAGMA table_info(agent_plugins)")
       .all()

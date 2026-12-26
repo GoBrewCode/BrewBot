@@ -1,8 +1,8 @@
 import { coordinatorText } from "@brewbot/contracts/coordinator-text";
 import type { ChannelSummary } from "@brewbot/contracts/ipc";
-import { Badge, buttonVariants, ContextMenu } from "@brewbot/ui";
+import { Badge, Button, buttonVariants, ChevronDown, ContextMenu } from "@brewbot/ui";
 import type { JSX } from "@solidjs/web";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { ChannelAvatar } from "../channels/ChannelAvatar";
 import { SidebarAgentIndicator, SidebarWaitChip, SidebarWaitTooltip } from "./SidebarAgentIndicator";
@@ -12,6 +12,50 @@ import { SidebarNameTooltip } from "./SidebarNameTooltip";
 import { sidebarUnreadBadge } from "./sidebar-agent-states";
 import { sidebarAgentStateLabel, sidebarMessageTime } from "./sidebar-filtering";
 import { useSidebarScope } from "./sidebar-scope";
+import { SIDEBAR_CHANNEL_VIEW_LABEL, type SidebarProps } from "./sidebar-types";
+
+export const channelViewsOpenId = (channelId: string) => `channel:${channelId}:open`;
+
+export function channelViewsShown(
+  props: Pick<SidebarProps, "channelViews" | "compact" | "collapsedSectionIds">,
+  channelId: string,
+): boolean {
+  return (
+    props.channelViews !== undefined &&
+    !props.compact &&
+    props.collapsedSectionIds.includes(channelViewsOpenId(channelId))
+  );
+}
+
+export function SidebarChannelViewList(viewProps: { channelId: string }) {
+  const { props } = useSidebarScope();
+  const { t } = useText();
+  return (
+    <Show when={channelViewsShown(props, viewProps.channelId) ? props.channelViews : undefined}>
+      {(views) => (
+        <ul class="sidebar-channel-views">
+          <For each={views().views}>
+            {(view) => {
+              const current = () => views().active?.channelId === viewProps.channelId && views().active?.view === view;
+              return (
+                <li>
+                  <Button
+                    variant="ghost"
+                    class="sidebar-thread-row sidebar-channel-view"
+                    aria-current={current() ? "page" : undefined}
+                    onClick={() => views().onOpen(viewProps.channelId, view)}
+                  >
+                    <span class="sidebar-thread-title">{t(SIDEBAR_CHANNEL_VIEW_LABEL[view])}</span>
+                  </Button>
+                </li>
+              );
+            }}
+          </For>
+        </ul>
+      )}
+    </Show>
+  );
+}
 
 export function SidebarChannelRow(rowProps: { channel: ChannelSummary; waiting?: boolean }) {
   const {
@@ -26,6 +70,17 @@ export function SidebarChannelRow(rowProps: { channel: ChannelSummary; waiting?:
   } = useSidebarScope();
   const { t, format, sourceText } = useText();
   const active = () => props.activeChannelId === rowProps.channel.id;
+  const viewsEnabled = () =>
+    props.channelViews !== undefined && !props.compact && !rowProps.waiting && !rowProps.channel.archived;
+  const viewsOpenId = () => channelViewsOpenId(rowProps.channel.id);
+  const viewsOpen = () => viewsEnabled() && props.collapsedSectionIds.includes(viewsOpenId());
+  const highlighted = () => active() && !viewsOpen();
+  createEffect(
+    () => props.channelViews?.active?.channelId === rowProps.channel.id,
+    (current, previous) => {
+      if (current && !previous && viewsEnabled() && !viewsOpen()) props.onToggleSection(viewsOpenId());
+    },
+  );
   const channelWait = () => props.channelWaits?.[rowProps.channel.id];
   const badgeState = createMemo(() => sidebarUnreadBadge(rowProps.channel.unreadCount, channelWait()));
   const wait = () => (rowProps.waiting ? channelWait() : undefined);
@@ -70,12 +125,12 @@ export function SidebarChannelRow(rowProps: { channel: ChannelSummary; waiting?:
           buttonVariants({ variant: "ghost" }),
           "agent-row channel-row",
           {
-            "agent-row-active": active(),
+            "agent-row-active": highlighted(),
             "sidebar-agent-row-dragging": draggedChatId() === rowProps.channel.id,
           },
         ]}
         aria-label={`${rowProps.channel.name}${title() ? `, ${title()}` : ""}${folderPinLabel()}${labelPreview()}${waitLabel()}`}
-        aria-pressed={active() ? "true" : "false"}
+        aria-pressed={highlighted() ? "true" : "false"}
         data-cuelume-navigate=""
         onClick={(event: MouseEvent) => {
           if (!sidebarClickIsSuppressed(event)) props.onSelectChannel?.(rowProps.channel.id);
@@ -133,45 +188,65 @@ export function SidebarChannelRow(rowProps: { channel: ChannelSummary; waiting?:
     </ContextMenu.Root>
   );
   return (
-    /* biome-ignore lint/a11y/noStaticElementInteractions: Native drag belongs to the wrapper around the accessible button. */
-    <div
-      class={[
-        "sidebar-agent-item",
-        {
-          "sidebar-agent-item-dragging": draggedChatId() === rowProps.channel.id,
-          "sidebar-drag-shifting": dragOffset(rowProps.channel.id).y !== 0,
-        },
-      ]}
-      style={`--sidebar-drag-y: ${dragOffset(rowProps.channel.id).y}px;`}
-      data-chat-id={rowProps.waiting ? undefined : rowProps.channel.id}
-      draggable={draggable() ? "true" : "false"}
-      onDragStart={(event: DragEvent & { currentTarget: HTMLElement }) => startChatDragging(event, rowProps.channel.id)}
-      onDragEnd={endChatDragging}
-    >
-      <Show
-        when={wait()}
-        fallback={
-          <SidebarNameTooltip
-            name={rowProps.channel.name}
-            title={title()}
-            preview={preview()}
-            detail={stateLabel()}
-            menuOpen={menuOpen()}
-          >
-            {row()}
-          </SidebarNameTooltip>
+    <>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: Native drag belongs to the wrapper around the accessible button. */}
+      <div
+        class={[
+          "sidebar-agent-item",
+          {
+            "sidebar-agent-item-dragging": draggedChatId() === rowProps.channel.id,
+            "sidebar-drag-shifting": dragOffset(rowProps.channel.id).y !== 0,
+          },
+        ]}
+        style={`--sidebar-drag-y: ${dragOffset(rowProps.channel.id).y}px;`}
+        data-chat-id={rowProps.waiting ? undefined : rowProps.channel.id}
+        draggable={draggable() ? "true" : "false"}
+        onDragStart={(event: DragEvent & { currentTarget: HTMLElement }) =>
+          startChatDragging(event, rowProps.channel.id)
         }
+        onDragEnd={endChatDragging}
       >
-        {(current) => (
-          <SidebarWaitTooltip
-            wait={current()}
-            menuOpen={menuOpen()}
-            name={props.compact ? rowProps.channel.name : undefined}
+        <Show
+          when={wait()}
+          fallback={
+            <SidebarNameTooltip
+              name={rowProps.channel.name}
+              title={title()}
+              preview={preview()}
+              detail={stateLabel()}
+              menuOpen={menuOpen()}
+            >
+              {row()}
+            </SidebarNameTooltip>
+          }
+        >
+          {(current) => (
+            <SidebarWaitTooltip
+              wait={current()}
+              menuOpen={menuOpen()}
+              name={props.compact ? rowProps.channel.name : undefined}
+            >
+              {row()}
+            </SidebarWaitTooltip>
+          )}
+        </Show>
+        <Show when={viewsEnabled()}>
+          <Button
+            variant="ghost"
+            class="sidebar-threads-toggle"
+            data-open={viewsOpen() ? "" : undefined}
+            aria-expanded={viewsOpen() ? "true" : "false"}
+            aria-label={t("sidebar.channel.views", { name: rowProps.channel.name })}
+            title={viewsOpen() ? t("sidebar.channel.viewsHide") : t("sidebar.channel.viewsShow")}
+            onClick={() => props.onToggleSection(viewsOpenId())}
           >
-            {row()}
-          </SidebarWaitTooltip>
-        )}
+            <ChevronDown class="sidebar-threads-toggle-icon" aria-hidden="true" />
+          </Button>
+        </Show>
+      </div>
+      <Show when={viewsEnabled()}>
+        <SidebarChannelViewList channelId={rowProps.channel.id} />
       </Show>
-    </div>
+    </>
   );
 }

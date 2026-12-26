@@ -1217,7 +1217,7 @@ function registerIpcHandlers({
       translate: language.translate,
     }),
     ...crmIpcHandlers({ crm, remoteServers }),
-    ...slpcBoardIpcHandlers({ slpcBoard }),
+    ...slpcBoardIpcHandlers({ slpcBoard, remoteServers }),
     ...emailIpcHandlers({ email, remoteServers, getMainWindow: getDialogParent, translate: language.translate }),
     ...routineResultIpcHandlers({ routineResults, remoteServers }),
     ...channelMemoryIpcHandlers({ service, remoteServers }),

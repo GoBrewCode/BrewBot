@@ -696,6 +696,17 @@ export function createServerMembersSection(
                           ? t("server.invite.expiredDescription")
                           : result().email || t("server.invite.linkReadyDescription")}
                     </AlertDescription>
+                    <Show when={result().email && !inviteUsed() && !inviteExpired()}>
+                      <CopyButton
+                        value={result().inviteUrl}
+                        label={t("server.invite.copyLink")}
+                        copiedLabel={t("common.copied")}
+                        size="sm"
+                        variant="outline"
+                        onCopy={() => trackInvite("invite_link_copied")}
+                        onCopyError={host.showCopyError}
+                      />
+                    </Show>
                   </AlertContent>
                 </Alert>
               )}

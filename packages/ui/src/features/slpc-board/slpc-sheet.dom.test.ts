@@ -221,3 +221,37 @@ describe("R-SB-11 item detail sheet", () => {
     expect(onApply).toHaveBeenCalledWith({ kind: "assign", itemId: 7, assignee: { agentId: "agent-1" } });
   });
 });
+
+describe("R-RB-23 interrupted task", () => {
+  it("R-RB-23 an interrupted item shows the notice and a Resume button that calls onResume", () => {
+    const onResume = vi.fn();
+    render(() =>
+      SlpcSheet(props({ detail: detail({ ...makeItem({ ...TASK }), interruptedTaskId: "task-child" }), onResume })),
+    );
+
+    expect(screen.getByText("The task was interrupted. Resume it to continue.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Resume" }));
+    expect(onResume).toHaveBeenCalledWith("task-child");
+  });
+
+  it("R-RB-23 a task that is not interrupted shows no notice and no Resume button", () => {
+    render(() => SlpcSheet(props({ detail: detail(TASK), onResume: vi.fn() })));
+
+    expect(screen.queryByText("The task was interrupted. Resume it to continue.")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Resume" })).toBeNull();
+  });
+});
+
+describe("R-RB-24 item usage", () => {
+  it("R-RB-24 shows the tokens and the cost of the item in one line", () => {
+    render(() => SlpcSheet(props({ detail: detail(TASK, { usage: { tokens: 128400, costUsd: 0.42 } }) })));
+
+    expect(screen.getByText("Usage: 128.4K tokens · $0.42")).toBeTruthy();
+  });
+
+  it("R-RB-24 hides the usage line when the item has no usage", () => {
+    render(() => SlpcSheet(props({ detail: detail(TASK) })));
+
+    expect(screen.queryByText(/^Usage:/)).toBeNull();
+  });
+});

@@ -241,10 +241,9 @@ import {
   type WorkflowRunView,
 } from "./workflow-run-view";
 import {
-  templateAvailable,
+  offeredTemplates,
   templateClip,
   templateStartsByItself,
-  WORKFLOW_TEMPLATES,
   WorkflowStart,
   type WorkflowTemplate,
 } from "./workflow-start";
@@ -1951,13 +1950,7 @@ export function WorkflowCanvas(props: WorkflowCanvasProps) {
   const starting = () =>
     live().length === 0 && strokes().length === 0 && !frozen() && !props.opening && blankFor() !== openId();
   const templateHost = () => ({ t, features: props.features, catalogs: props.catalogs });
-  const templates = createMemo(() =>
-    WORKFLOW_TEMPLATES.filter(
-      (choice) =>
-        templateAvailable(choice, templateHost()) &&
-        (props.onSetPaused !== undefined || !templateStartsByItself(choice)),
-    ),
-  );
+  const templates = createMemo(() => offeredTemplates(templateHost(), props.onSetPaused !== undefined));
   const [placingTemplate, setPlacingTemplate] = createSignal(false);
   const pausedForTemplate = async (choice: WorkflowTemplate) => {
     if (!templateStartsByItself(choice) || paused()) return true;
@@ -1971,22 +1964,7 @@ export function WorkflowCanvas(props: WorkflowCanvasProps) {
     if (ready && workflowId === openId() && starting()) placeTemplate(choice);
   };
   const placeTemplate = (choice: WorkflowTemplate) => {
-    const template = templateClip(choice, templateHost());
-    place(
-      {
-        ...template,
-        fields: Object.fromEntries(
-          template.nodes.map((node) => {
-            const fields = template.fields[node.id] ?? {};
-            const defaults =
-              node.kind === "output" ? {} : hostDefaults(node.kind, props.catalogs, props.features, fields);
-            return [node.id, { ...defaults, ...fields }];
-          }),
-        ),
-      },
-      { x: 0, y: 0 },
-      "template",
-    );
+    place(templateClip(choice, templateHost()), { x: 0, y: 0 }, "template");
     canvas.select([]);
     const before = name();
     if (before === t("workflow.canvas.untitled")) {

@@ -33,6 +33,7 @@
 
 .conversation-title.ui-button[data-tab][data-selected] {
   background: var(--brewbot-bg-control-active);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-primary);
 }
 
@@ -210,6 +211,10 @@
 
 .agent-threads-tab[data-renaming] .agent-threads-tab-title {
   visibility: hidden;
+}
+
+.agent-threads-tab.ui-sliding-tabs-trigger[aria-selected="true"]:not([data-renaming]) {
+  box-shadow: var(--brewbot-shadow-clay-small);
 }
 
 .agent-threads-tab.ui-sliding-tabs-trigger:not([aria-selected="true"], [data-renaming]):is(:hover, [data-menu-open]) {

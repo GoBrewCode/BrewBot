@@ -137,6 +137,7 @@
 
 .server-settings-search .ui-input {
   padding-inline-start: var(--brewbot-space-8);
+  box-shadow: var(--brewbot-shadow-clay-inset);
 }
 
 .server-settings-invite-card.ui-card {

@@ -5,7 +5,14 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { migrateBrewBotDatabase } from "../brewbot-database-schema";
 import { createSlpcBoard, type SlpcBoardHandle } from "./slpc-board";
 import type { SlpcAgentCaller, SlpcBoardError } from "./slpc-board-handle";
-import type { SlpcGroup, SlpcGroupNote, SlpcGroupPort, SlpcGroupRequest, SlpcGroupTask } from "./slpc-group-port";
+import type {
+  SlpcGroup,
+  SlpcGroupNote,
+  SlpcGroupPort,
+  SlpcGroupRequest,
+  SlpcGroupTask,
+  SlpcGroupTurn,
+} from "./slpc-group-port";
 import type { SlpcType } from "./slpc-schema";
 import { SlpcStore } from "./slpc-store";
 
@@ -46,6 +53,15 @@ class FakeGroups implements SlpcGroupPort {
   task(channelId: string, taskId: string): SlpcGroupTask | null {
     const task = this.known.get(taskId);
     return task && task.channelId === channelId ? view(task) : null;
+  }
+
+  interruptedTask(channelId: string, taskId: string): string | null {
+    const task = this.known.get(taskId);
+    return task !== undefined && task.channelId === channelId && task.state === "paused" ? taskId : null;
+  }
+
+  turns(): SlpcGroupTurn[] {
+    return [];
   }
 
   tasks(channelId: string): ReadonlyMap<string, SlpcGroupTask> {
@@ -158,10 +174,10 @@ beforeEach(() => {
   db.exec("PRAGMA foreign_keys = ON");
   migrateBrewBotDatabase(db);
   tick = 0;
-  addChannel(GROUP, ["bot-lead", "bot-peer", "bot-qc"]);
+  addChannel(GROUP, ["bot-lead", "bot-peer", "bot-qc", "bot-sup"]);
   addChannel("group-b", ["bot-other"]);
   groups = new FakeGroups();
-  groups.groups.set(GROUP, group(GROUP, "bot-lead", ["bot-lead", "bot-peer", "bot-qc"]));
+  groups.groups.set(GROUP, group(GROUP, "bot-lead", ["bot-lead", "bot-peer", "bot-qc", "bot-sup"]));
 });
 
 afterEach(async () => {
@@ -215,7 +231,7 @@ function bot(agentId: string, channelId: string | null = GROUP): SlpcAgentCaller
   return { agentId, name: `name-${agentId}`, channelId };
 }
 
-async function setRole(board: SlpcBoardHandle, agentId: string, role: "lead" | "peer" | "qc" | null) {
+async function setRole(board: SlpcBoardHandle, agentId: string, role: "supervisor" | "lead" | "peer" | "qc" | null) {
   return Effect.runPromise(board.setRole({ channelId: GROUP, agentId, role }));
 }
 
@@ -223,6 +239,7 @@ async function withRoles(board: SlpcBoardHandle): Promise<void> {
   await setRole(board, "bot-lead", "lead");
   await setRole(board, "bot-peer", "peer");
   await setRole(board, "bot-qc", "qc");
+  await setRole(board, "bot-sup", "supervisor");
 }
 
 function task(
@@ -288,6 +305,26 @@ describe("R-SW-12 goals and the split into child items", () => {
     expect(countRows("SELECT COUNT(*) AS n FROM slpc_intakes")).toBe(1);
   });
 
+  it("R-ORG-03 the chief of staff sends a goal from another chat, and the lead of that department gets it", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const chief = { agentId: "bot-chief", name: "Chief of staff", channelId: null };
+    const goal = { channelId: GROUP, title: "Company goal" };
+    expect(await codeOf(board.newGoalAsAgent(goal, chief))).toBe("error.slpc.role");
+    expect(await codeOf(board.newGoalAsAgent(goal, { ...chief, agentId: "bot-lead" }))).toBe("error.slpc.role");
+
+    db.prepare(
+      "UPDATE projection_channels SET channel_json = json_insert(channel_json, '$.members[#]', json('{\"agentId\":\"bot-chief\"}')) WHERE channel_id = ?",
+    ).run(GROUP);
+    await Effect.runPromise(board.setRole({ channelId: GROUP, agentId: "bot-chief", role: "chief" }));
+    const created = await Effect.runPromise(board.newGoalAsAgent(goal, chief));
+
+    expect(created.item?.assigneeAgentId).toBe("bot-lead");
+    expect(groups.tasksFor("bot-lead")).toHaveLength(1);
+    const detail = await Effect.runPromise(board.item(created.itemId ?? 0));
+    expect(detail?.interventions.map((entry) => entry.source)).toEqual(["agent"]);
+  });
+
   it("R-SW-12 the lead's instruction names the goal, its #id, and each group member with the role", async () => {
     const board = await openBoard();
     await withRoles(board);
@@ -323,12 +360,14 @@ describe("R-SW-12 goals and the split into child items", () => {
     expect(groups.known.size).toBe(0);
   });
 
-  it("R-SW-12 a goal is refused for a group that does not exist and for a group without a lead", async () => {
+  it("R-SW-12 a goal is refused for a group that does not exist and for a group without a full team", async () => {
     const board = await openBoard();
     await withRoles(board);
     expect(await codeOf(board.newGoal({ channelId: "missing", title: "Nowhere" }, "you"))).toBe("error.slpc.invalid");
     groups.groups.set("group-b", group("group-b", null, ["bot-other"]));
-    expect(await codeOf(board.newGoal({ channelId: "group-b", title: "No lead" }, "you"))).toBe("error.slpc.role");
+    expect(await codeOf(board.newGoal({ channelId: "group-b", title: "No lead" }, "you"))).toBe("error.slpc.team");
+    await setRole(board, "bot-qc", null);
+    expect(await codeOf(board.newGoal({ channelId: GROUP, title: "No QC" }, "you"))).toBe("error.slpc.team");
   });
 
   it("R-SW-12 a child set under a parent of another group is refused on update", async () => {
@@ -2253,5 +2292,80 @@ describe("a person answers in the thread of a blocked item", () => {
 
     expect((await itemOf(board, item.id)).state).toBe("Resolved");
     expect(groups.tasksFor("bot-qc")).toHaveLength(1);
+  });
+});
+
+describe("R-RB-23 a paused channel task shows on its item", () => {
+  it("R-RB-23 a paused task marks its Active item as interrupted in the detail and in the list", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Paused by app exit");
+    await approveOne(board, item.id);
+    const [sent] = groups.tasksFor("bot-peer");
+    groups.setState(sent?.id ?? "", "paused");
+    await Effect.runPromise(board.reconcile(GROUP));
+    const detail = await itemOf(board, item.id);
+    const page = await Effect.runPromise(board.items({ filter: { channelId: GROUP }, page: 1 }));
+
+    expect(detail.state).toBe("Active");
+    expect(detail.taskOutcome).toBeNull();
+    expect(detail.interruptedTaskId).toBe(sent?.id);
+    expect(page.items.find((listed) => listed.id === item.id)?.interruptedTaskId).toBe(sent?.id);
+  });
+
+  it("R-RB-23 the flag clears when the task runs again", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Resumed");
+    await approveOne(board, item.id);
+    const [sent] = groups.tasksFor("bot-peer");
+    groups.setState(sent?.id ?? "", "paused");
+    await Effect.runPromise(board.reconcile(GROUP));
+    groups.setState(sent?.id ?? "", "running");
+
+    expect((await itemOf(board, item.id)).interruptedTaskId).toBeUndefined();
+  });
+
+  it("R-RB-23 a Closed item is never marked interrupted", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = task("Task", "Closed item");
+    await approveOne(board, item.id);
+    const [sent] = groups.tasksFor("bot-peer");
+    groups.setState(sent?.id ?? "", "paused");
+    db.prepare("UPDATE slpc_work_items SET state = 'Closed' WHERE id = ?").run(item.id);
+
+    expect((await itemOf(board, item.id)).interruptedTaskId).toBeUndefined();
+  });
+});
+
+describe("R-RB-37 two bots work at once", () => {
+  it("R-RB-37 two approved Tasks of two peers are both Active, and both bots run their task", async () => {
+    const members = ["bot-lead", "bot-peer", "bot-peer2", "bot-qc", "bot-sup"];
+    db.prepare("UPDATE projection_channels SET channel_json = ? WHERE channel_id = ?").run(
+      JSON.stringify({ channelId: GROUP, members: members.map((agentId) => ({ agentId })) }),
+      GROUP,
+    );
+    groups.groups.set(GROUP, group(GROUP, "bot-lead", members));
+    const board = await openBoard();
+    await withRoles(board);
+    await setRole(board, "bot-peer2", "peer");
+    const first = task("Task", "First job");
+    const second = task("Task", "Second job");
+    store().assign(first.id, { agentId: "bot-peer" }, "you");
+    store().assign(second.id, { agentId: "bot-peer2" }, "you");
+
+    await approveOne(board, first.id);
+    await approveOne(board, second.id);
+    const sentToFirst = groups.tasksFor("bot-peer");
+    const sentToSecond = groups.tasksFor("bot-peer2");
+    for (const sent of [...sentToFirst, ...sentToSecond]) groups.setState(sent.id, "running");
+
+    expect((await itemOf(board, first.id)).state).toBe("Active");
+    expect((await itemOf(board, second.id)).state).toBe("Active");
+    expect(sentToFirst).toHaveLength(1);
+    expect(sentToSecond).toHaveLength(1);
+    expect(sentToFirst.map((sent) => sent.state)).toEqual(["running"]);
+    expect(sentToSecond.map((sent) => sent.state)).toEqual(["running"]);
   });
 });

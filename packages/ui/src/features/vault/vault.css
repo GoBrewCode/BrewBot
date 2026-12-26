@@ -681,6 +681,7 @@
   background: var(--brewbot-bg-control);
   color: var(--brewbot-text-secondary);
   transition: color var(--brewbot-duration-fast) ease;
+  box-shadow: var(--brewbot-shadow-clay-small);
 }
 
 .near-wallet-signature[data-state="current"] .near-wallet-signature-icon,

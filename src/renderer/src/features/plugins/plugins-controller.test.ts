@@ -47,6 +47,8 @@ function fakeHost(overrides: Partial<PluginsHost> = {}): PluginsHost {
     agentUsage: vi.fn(async () => []),
     setRole: vi.fn(async () => undefined),
     supervisor: async () => null,
+    chief: async () => null,
+    createCompanyBot: async () => "new-bot",
     roles: async () => [],
     onChanged: vi.fn(() => () => undefined),
     ...overrides,

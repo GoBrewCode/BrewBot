@@ -3,10 +3,6 @@
   grid-column: 1 / -1;
   justify-items: start;
   gap: var(--brewbot-space-2);
-  padding: var(--brewbot-space-3) var(--brewbot-space-4);
-  border: 1px solid var(--brewbot-border);
-  border-radius: var(--brewbot-radius-lg);
-  background: var(--brewbot-chart-surface);
 }
 
 .slpc-harness-block > p {
@@ -24,26 +20,71 @@
 .slpc-harness-block-grid {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
-  gap: var(--brewbot-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: var(--brewbot-space-3);
 }
 
-.slpc-harness-block-count {
+.slpc-harness-tile.ui-button {
+  --tile: var(--brewbot-tone-removed);
+
   display: flex;
-  min-width: 0;
-  align-items: center;
+  height: 88px;
+  flex-direction: column-reverse;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--brewbot-space-2);
-  padding: var(--brewbot-space-2) var(--brewbot-space-3);
-  border: 1px solid var(--brewbot-border);
-  border-radius: var(--brewbot-radius-md);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+  gap: 0;
+  padding: var(--brewbot-space-3) var(--brewbot-space-4);
+  border: 0;
+  border-bottom: 7px solid color-mix(in srgb, var(--tile) 62%, var(--brewbot-toon-shade));
+  border-radius: var(--brewbot-radius-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 72%, var(--brewbot-toon-shine)), var(--tile) 55%);
+  color: var(--brewbot-podium-text);
 }
 
-.slpc-harness-block-count:focus-visible {
-  outline: 2px solid var(--brewbot-focus-ring);
-  outline-offset: 2px;
+.slpc-harness-tile.ui-button:hover {
+  background: color-mix(in srgb, var(--tile) 82%, var(--brewbot-toon-shine));
+}
+
+.slpc-harness-tile.ui-button:active {
+  border-bottom-width: 3px;
+  translate: 0 4px;
+}
+
+.slpc-harness-tile > strong {
+  font-size: var(--brewbot-text-3xl);
+  line-height: 1;
+}
+
+.slpc-harness-tile.ui-button[data-empty] {
+  border-bottom-color: color-mix(in srgb, var(--tile) 34%, var(--brewbot-bg-frame));
+  background: color-mix(in srgb, var(--tile) 16%, var(--brewbot-bg-surface));
+  color: var(--brewbot-text-primary);
+}
+
+.slpc-harness-tile.ui-button[data-tone="new"] {
+  --tile: var(--brewbot-tone-new);
+}
+
+.slpc-harness-tile.ui-button[data-tone="accepted"] {
+  --tile: var(--brewbot-tone-accepted);
+}
+
+.slpc-harness-tile.ui-button[data-tone="active"] {
+  --tile: var(--brewbot-tone-active);
+}
+
+.slpc-harness-tile.ui-button[data-tone="resolved"] {
+  --tile: var(--brewbot-tone-resolved);
+}
+
+.slpc-harness-tile.ui-button[data-tone="closed"] {
+  --tile: var(--brewbot-tone-closed);
+}
+
+.slpc-harness-tile.ui-button[data-tone="blocked"] {
+  --tile: var(--brewbot-tone-blocked);
+}
+
+.slpc-harness-tile.ui-button[data-tone="waiting"] {
+  --tile: var(--brewbot-podium-high);
 }

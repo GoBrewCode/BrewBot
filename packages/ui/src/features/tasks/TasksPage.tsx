@@ -7,7 +7,7 @@ import {
   taskSections,
   taskTone,
 } from "@brewbot/team-client/agent-tasks";
-import { ArrowUp, Button, LoaderCircle, Mic, X } from "@brewbot/ui";
+import { ArrowUp, Button, LoaderCircle, MessageSquare, Mic, X } from "@brewbot/ui";
 import { PanelResizer } from "@brewbot/ui/components/PanelResizer";
 import type { AgentProfile } from "@brewbot/ui/data";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
@@ -55,7 +55,21 @@ interface TasksTook {
   pending: boolean;
 }
 
+export interface ProjectChatThread {
+  messageId: string;
+  title: string;
+  agentId: string | null;
+  working: boolean;
+}
+
+export interface TasksProject {
+  name: string;
+  chatThreads: readonly ProjectChatThread[];
+  onOpenChatThread: (thread: ProjectChatThread) => void;
+}
+
 interface TasksPageProps {
+  project?: TasksProject | undefined;
   hostName: string;
   onBack?: (() => void) | undefined;
   frame?: PageHeaderFrame | undefined;
@@ -366,6 +380,42 @@ function TasksList(props: TasksPageProps) {
   );
 }
 
+function ChatThreads(props: { project: TasksProject; agents: AgentProfile[] }) {
+  const { t } = useText();
+  const headingId = createUniqueId();
+  return (
+    <section class="tasks-page-section" aria-labelledby={headingId}>
+      <h3 id={headingId} class="tasks-page-section-heading">
+        <span>{t("conversation.tasks.project.chat")}</span>
+        <span class="tasks-page-count">{props.project.chatThreads.length}</span>
+      </h3>
+      <ul class="tasks-page-list">
+        <For each={props.project.chatThreads} keyed={(thread) => thread.messageId}>
+          {(thread) => (
+            <li>
+              <Button
+                type="button"
+                variant="ghost"
+                class="tasks-page-row"
+                onClick={() => props.project.onOpenChatThread(thread())}
+              >
+                <MessageSquare aria-hidden="true" />
+                <span class="tasks-page-row-title" title={thread().title}>
+                  {thread().title}
+                </span>
+                <span class="tasks-page-status">
+                  {t(thread().working ? "conversation.tasks.section.working" : "conversation.tasks.project.open")}
+                </span>
+                <AgentAvatar agent={agentOf(props.agents, thread().agentId ?? "")} class="tasks-page-avatar" />
+              </Button>
+            </li>
+          )}
+        </For>
+      </ul>
+    </section>
+  );
+}
+
 const SIDE_CLOSE_FALLBACK_MS = 300;
 
 export const TASKS_SIDE_DEFAULT = 420;
@@ -512,7 +562,8 @@ function markComposerStuck(scroll: HTMLElement): void {
 export function TasksPage(props: TasksPageProps) {
   const { t } = useText();
   const headingId = createUniqueId();
-  const empty = () => props.loaded === true && props.tasks.length === 0;
+  const nothing = () => props.loaded === true && props.tasks.length === 0;
+  const empty = () => nothing() && !props.project;
   return (
     <section class="tasks-page" aria-labelledby={headingId} data-empty={empty() ? "" : undefined}>
       <div class="tasks-page-scroll" onScroll={(event) => markComposerStuck(event.currentTarget)}>
@@ -528,11 +579,30 @@ export function TasksPage(props: TasksPageProps) {
           <Show when={empty()}>
             <TasksEmptyPitch />
           </Show>
+          <Show when={props.project}>
+            {(project) => (
+              <h2 class="tasks-page-new">{t("conversation.tasks.project.new", { name: project().name })}</h2>
+            )}
+          </Show>
           <TasksComposer {...props} />
           <div class="tasks-page-took-slot" aria-live="polite">
             <Show when={props.took}>{(took) => <TaskTookLine {...props} took={took()} />}</Show>
           </div>
           <TasksList {...props} />
+          <Show when={props.project}>
+            {(project) => (
+              <Show
+                when={project().chatThreads.length > 0}
+                fallback={
+                  <Show when={nothing()}>
+                    <p class="tasks-page-none">{t("conversation.tasks.project.empty")}</p>
+                  </Show>
+                }
+              >
+                <ChatThreads project={project()} agents={props.agents} />
+              </Show>
+            )}
+          </Show>
           <Show when={empty()}>
             <TasksEmptyBoard agents={props.agents} />
           </Show>

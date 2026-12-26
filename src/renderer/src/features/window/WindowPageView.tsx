@@ -46,7 +46,9 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
       >
         {(serverId) => (
           <>
-            <WindowGroupBar page={usage.state.view} />
+            <Show when={usage.state.view !== "slpcBoard"}>
+              <WindowGroupBar page={usage.state.view} />
+            </Show>
             <Switch
               fallback={
                 <Loading>

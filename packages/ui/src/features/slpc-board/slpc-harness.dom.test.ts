@@ -176,6 +176,9 @@ describe("R-SW-11 group, parent and attention", () => {
 
   it("R-SW-11 offers the parent filter in the toolbar under their names", async () => {
     render(() => SlpcBoardView(props({ stateCounts: { ...EMPTY_COUNTS, New: 1 } })));
+    const toggle = await screen.findByRole("button", { name: "Filters" });
+    expect(screen.queryByRole("button", { name: "Parent" })).toBeNull();
+    fireEvent.click(toggle);
     expect(await screen.findByRole("button", { name: "Parent" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Assignee" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Type" })).toBeTruthy();
@@ -325,16 +328,12 @@ describe("R-SW-11 item detail links", () => {
 });
 
 describe("R-SW-11 work by channel", () => {
-  it("R-SW-11 picks a channel tab and sends its id, and All channels sends null", async () => {
-    const onFilterChange = vi.fn();
+  it("R-RB-33 has no channel tabs, and only List and Board as view buttons", async () => {
     const filter = { ...EMPTY_SLPC_FILTER, channelId: "group-1" };
-    render(() => SlpcBoardView(props({ filter, onFilterChange })));
-    const tabs = within(await screen.findByRole("navigation", { name: "Channels" }));
-    expect(tabs.getByRole("button", { name: "Demo group" }).getAttribute("aria-pressed")).toBe("true");
-    fireEvent.click(tabs.getByRole("button", { name: "Second group" }));
-    expect(onFilterChange).toHaveBeenLastCalledWith({ ...EMPTY_SLPC_FILTER, channelId: "group-2" });
-    fireEvent.click(tabs.getByRole("button", { name: "All channels" }));
-    expect(onFilterChange).toHaveBeenLastCalledWith(EMPTY_SLPC_FILTER);
+    render(() => SlpcBoardView(props({ filter })));
+    expect(screen.queryByRole("navigation", { name: "Channels" })).toBeNull();
+    const views = within(await screen.findByRole("navigation", { name: "Board view" }));
+    expect(views.getAllByRole("button").map((button) => button.textContent)).toEqual(["List", "Board"]);
   });
 
   it("R-SW-11 lists items under their channel, and items with no known channel last", async () => {

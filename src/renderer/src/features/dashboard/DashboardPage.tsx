@@ -19,7 +19,8 @@ import { type AgentLevelsSource, createAgentLevels, desktopAgentLevels } from ".
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
-import { SlpcHarnessSection } from "../slpc-team/slpc-harness-section";
+import { SlpcHarnessSection, SlpcWinnersSection } from "../slpc-team/slpc-harness-section";
+import { useUsage } from "../usage/usage-context";
 import { useWindowPage } from "../window/window-page-context";
 import { serverHasDashboard, serverHasDashboardPages } from "./dashboard-access";
 import { createDashboardHtmlPageSource } from "./dashboard-html-page";
@@ -185,7 +186,8 @@ function DesktopDashboard(props: { serverId: string; pagesEnabled: boolean }) {
     }
     selectAgent(agentId);
   };
-  const { workingTurns } = createAgentActivity();
+  const { workingTurns, agentStates } = createAgentActivity();
+  const usage = useUsage();
   const windowPage = useWindowPage();
   const upcoming = createUpcomingRuns(() => props.serverId);
   const addCard = async (agentId: string, request: string) => {
@@ -219,6 +221,8 @@ function DesktopDashboard(props: { serverId: string; pagesEnabled: boolean }) {
           harness={<SlpcHarnessSection serverId={props.serverId} />}
           agents={agentList().filter((agent) => canChat(agent.id))}
           working={(agentId) => Boolean(workingTurns()[agentId])}
+          waiting={(agentId) => agentStates()[agentId]?.kind === "waiting"}
+          winners={usage.slpcBoardEnabled() === true ? <SlpcWinnersSection serverId={props.serverId} /> : undefined}
           upcoming={upcoming()}
           onAdd={addCard}
           onOpenAgent={openAgentChat}

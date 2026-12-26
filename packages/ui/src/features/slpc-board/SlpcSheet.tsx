@@ -10,6 +10,7 @@ import {
 import { Badge, Button, Field, IconButton, Input, NativeSelect, Textarea, TriangleAlert, X } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, For, Show } from "solid-js";
+import { usageCompact, usageCost } from "../usage/usage-format";
 import { SlpcInterventionForm } from "./SlpcInterventionForm";
 import { SlpcReviewPanel } from "./SlpcReviewPanel";
 import { SlpcTimeline } from "./SlpcTimeline";
@@ -52,6 +53,7 @@ export interface SlpcSheetProps {
   onApprove?: (item: SlpcWorkItem) => void;
   onSelectItem?: (id: number) => void;
   onDelete?: (item: SlpcWorkItem) => void;
+  onResume?: (taskId: string) => void;
 }
 
 export function SlpcSheet(props: SlpcSheetProps) {
@@ -111,6 +113,7 @@ function SheetFrame(props: { sheet: SlpcSheetProps; itemId: number }) {
         onApprove={props.sheet.onApprove}
         onSelectItem={props.sheet.onSelectItem}
         onDelete={props.sheet.onDelete}
+        onResume={props.sheet.onResume}
       />
     </aside>
   );
@@ -207,6 +210,21 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
           {errorMessage(props.error, t("slpcBoard.sheet.error"))}
         </p>
       </Show>
+      <Show when={item().interruptedTaskId}>
+        {(taskId) => (
+          <>
+            <p class="slpc-sheet-warning" role="status">
+              <TriangleAlert aria-hidden="true" />
+              {t("slpcBoard.interrupted.detail")}
+            </p>
+            <Show when={props.onResume}>
+              <Button variant="outline" size="sm" disabled={props.busy} onClick={() => props.onResume?.(taskId())}>
+                {t("slpcBoard.interrupted.resume")}
+              </Button>
+            </Show>
+          </>
+        )}
+      </Show>
       <Show when={needsAttention(item())}>
         <p class="slpc-sheet-warning" role="status">
           <TriangleAlert aria-hidden="true" />
@@ -218,6 +236,16 @@ function SheetBody(props: Omit<SlpcSheetProps, "detail" | "onClose"> & { detail:
       <section class="slpc-holder">
         <h3 class="slpc-section-title">{t("slpcBoard.sheet.group")}</h3>
         <p class="slpc-muted">{groupName() ?? t("slpcBoard.group.none")}</p>
+        <Show when={detail().usage}>
+          {(usage) => (
+            <p class="slpc-muted">
+              {t("slpcBoard.usage", {
+                tokens: usageCompact(usage().tokens, { t, format }),
+                cost: usageCost(usage().costUsd, { t, format }),
+              })}
+            </p>
+          )}
+        </Show>
         <div class="slpc-transitions">
           <Show when={item().channelId}>
             {(channelId) => (

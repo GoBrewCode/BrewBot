@@ -849,6 +849,16 @@
   --top-row-tabs-start: var(--top-row-tabs-base);
 }
 
+.app-frame[data-window-page="slpcBoard"] > .app-frame-panes {
+  display: none;
+}
+
+.app-frame[data-window-page="slpcBoard"] > .window-page {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
 .app-frame-edge-layout:not([data-window-page-kind="agents"]) > :is(.sidebar, .left-panel-resizer) {
   visibility: hidden;
 }
@@ -1032,6 +1042,8 @@
   height: var(--brewbot-control-md);
   margin-bottom: var(--brewbot-space-3);
   border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-bg-sheet-inset);
+  box-shadow: var(--brewbot-shadow-clay-inset);
   padding: 0 var(--brewbot-space-3);
 }
 
@@ -1139,6 +1151,7 @@
 
 .settings-page-nav-group .settings-modal-nav-item[data-selected] {
   background: var(--brewbot-bg-control-hover);
+  box-shadow: var(--brewbot-shadow-clay-small);
   color: var(--brewbot-text-primary);
 }
 

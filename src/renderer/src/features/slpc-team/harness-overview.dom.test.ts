@@ -8,6 +8,9 @@ const OVERVIEW: SlpcOverview = {
   stateCounts: { New: 1, Accepted: 0, Active: 2, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
   pendingApproval: 1,
   supervisorAgentId: null,
+  chiefAgentId: null,
+  departments: [],
+  leaders: [],
 };
 
 describe("R-SW-19 the Harness block of the Dashboard", () => {

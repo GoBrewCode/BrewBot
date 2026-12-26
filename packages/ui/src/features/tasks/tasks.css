@@ -153,6 +153,19 @@
   white-space: nowrap;
 }
 
+.tasks-page-new {
+  margin: 0;
+  padding: var(--brewbot-space-6) var(--brewbot-space-2) var(--brewbot-space-2);
+  font-size: var(--brewbot-text-lg);
+  font-weight: var(--brewbot-weight-semibold);
+}
+
+.tasks-page-none {
+  margin: 0;
+  padding: var(--brewbot-space-2);
+  color: var(--brewbot-text-muted);
+}
+
 .tasks-page-section {
   display: flex;
   flex-direction: column;

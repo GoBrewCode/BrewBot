@@ -149,6 +149,10 @@ their boundaries.
 
 - No drop shadows on dialogs, popovers, headers or demos. A dialog has only the 1px ring of
   `.ui-dialog-content`. Only a panel that slides over content can cast a shadow onto that content.
+- The app looks like clay: `packages/brand/src/tokens-cartoon.css` holds its palette, radii and shadows. A
+  block on the page background uses `--brewbot-shadow-clay`, a small part `--brewbot-shadow-clay-small`, a
+  pressed one `--brewbot-shadow-clay-press`, and a well (search field, tab bar) `--brewbot-shadow-clay-inset`.
+  A block inside a clay block is flat or small. Dense tables, code, menus and page headers stay flat.
 - Focus is neutral: `--brewbot-border-focus` and `--brewbot-focus-ring`, never an accent colour or a
   3px halo. A focused text field changes only its border colour. An invalid field keeps its danger ring.
 - Do not size an BrewBot icon in a text `Button` with feature CSS or a `size` prop. The default

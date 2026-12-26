@@ -304,9 +304,12 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: var(--brewbot-space-2);
-  padding: var(--brewbot-space-2) 0;
-  border-bottom: 1px solid var(--brewbot-border);
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-4);
+  border-bottom: 1px solid transparent;
+  border-radius: var(--brewbot-radius-card);
+  background: var(--brewbot-bg-surface);
+  box-shadow: var(--brewbot-shadow-clay);
 }
 
 .group-plugin-head {
@@ -327,7 +330,7 @@
   margin: 0;
   padding: 0;
   flex-direction: column;
-  gap: var(--brewbot-space-1);
+  gap: var(--brewbot-space-3);
   list-style: none;
 }
 
@@ -337,6 +340,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--brewbot-space-2);
+}
+
+.group-plugin-bot .agent-avatar {
+  --agent-avatar-optical-offset: -3.25px;
+
+  width: var(--brewbot-space-6);
+  height: var(--brewbot-space-6);
 }
 
 .group-plugin-summary {
@@ -352,7 +362,7 @@
 }
 
 .group-plugin-all[open] summary {
-  margin-block-end: var(--brewbot-space-1);
+  margin-block-end: var(--brewbot-space-3);
 }
 
 .group-plugin-reason {

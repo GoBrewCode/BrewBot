@@ -1,8 +1,8 @@
-import { APP_LOGO_BODY } from "@brewbot/brand/app-logo-shape";
+import { APP_LOGO_EYE_COLOR, APP_LOGO_EYE_POINTS, appLogoBody } from "@brewbot/brand/app-logo-shape";
 import type { ComponentProps } from "react";
 import { Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
-import Svg, { Path, Polyline } from "react-native-svg";
+import Svg, { Polyline, SvgXml } from "react-native-svg";
 import { useCSSVariable } from "uniwind";
 
 import { type AppLogoAnimation, useAppLogoMotion } from "@/features/auth/components/use-app-logo-motion";
@@ -15,13 +15,9 @@ export interface AppLogoProps {
 }
 
 const VIEWBOX_SIZE = 240;
-const LEFT_EYE_CENTER_X = 68.88;
-const RIGHT_EYE_CENTER_X = 170.88;
-const EYE_CENTER_Y = 117;
-const LEFT_EYE_POINTS =
-  "43.55 93.61 64.69 81.41 36.48 108.04 79.67 83.11 35.93 122.88 91.58 90.74 38.9 132.69 97.66 98.76 42.44 138.88 100.43 105.4 46.9 143.83 101.97 112.04 55.08 149.51 101.83 122.52 73.01 152.43 94.14 140.23";
-const RIGHT_EYE_POINTS =
-  "145.65 93.61 166.79 81.41 140.83 101.52 175.58 81.46 138.3 109.53 183.18 83.63 137.55 117.43 189.67 87.33 139.67 129.39 197.88 95.78 142.92 136.32 201.52 102.48 149.03 143.86 204.07 112.08 159.14 150.37 203.51 124.75 169.28 152.61 199.82 134.98";
+const LEFT_EYE_CENTER_X = 103;
+const RIGHT_EYE_CENTER_X = 137;
+const EYE_CENTER_Y = 155.5;
 
 function resolveColor(value: string | number | undefined, fallback: string): string {
   return String(value ?? fallback);
@@ -29,8 +25,7 @@ function resolveColor(value: string | number | undefined, fallback: string): str
 
 export function AppLogo({ animation = "none", interactive = false, size = VIEWBOX_SIZE }: AppLogoProps) {
   const { t } = useText();
-  const backgroundColor = resolveColor(useCSSVariable("--brewbot-logo-production"), "#f5a623");
-  const eyeColor = resolveColor(useCSSVariable("--brewbot-logo-eye"), "#040007");
+  const backgroundColor = resolveColor(useCSSVariable("--brewbot-logo-production"), "#5cb050");
   const { handlePressIn, leftEyeAnimatedStyle, rightEyeAnimatedStyle } = useAppLogoMotion({ animation, size });
   const eyeLayerStyle = {
     height: size,
@@ -52,7 +47,7 @@ export function AppLogo({ animation = "none", interactive = false, size = VIEWBO
         <Polyline
           points={points}
           fill="none"
-          stroke={eyeColor}
+          stroke={APP_LOGO_EYE_COLOR}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={9.5}
@@ -67,13 +62,15 @@ export function AppLogo({ animation = "none", interactive = false, size = VIEWBO
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Svg width={size} height={size} viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}>
-        <Path d={APP_LOGO_BODY.path} fill={backgroundColor} />
-      </Svg>
+      <SvgXml
+        width={size}
+        height={size}
+        xml={`<svg viewBox="0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}">${appLogoBody(backgroundColor)}</svg>`}
+      />
 
-      {eye(LEFT_EYE_CENTER_X, LEFT_EYE_POINTS, leftEyeAnimatedStyle)}
+      {eye(LEFT_EYE_CENTER_X, APP_LOGO_EYE_POINTS.left, leftEyeAnimatedStyle)}
 
-      {eye(RIGHT_EYE_CENTER_X, RIGHT_EYE_POINTS, rightEyeAnimatedStyle)}
+      {eye(RIGHT_EYE_CENTER_X, APP_LOGO_EYE_POINTS.right, rightEyeAnimatedStyle)}
     </View>
   );
 

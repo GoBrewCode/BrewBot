@@ -1,4 +1,5 @@
 import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
+import { SLPC_BOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { createEffect, createMemo, createSignal, createStore, untrack } from "solid-js";
 import { usePlatform } from "../../platform";
@@ -13,6 +14,11 @@ import { useServers } from "../servers/servers-context";
 import { createSlpcBoardEnabled } from "../slpc-board/slpc-board-enabled";
 import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
 import { createSlpcFilterRequest } from "../slpc-board/slpc-filter-request";
+
+export interface SlpcChannelView {
+  channelId: string | null;
+  office?: boolean;
+}
 
 type HostPaneView =
   | "usage"
@@ -39,6 +45,7 @@ const context = createSimpleContext({
     const [state, setState] = createStore<{
       serverId: string | null;
       agentId?: string | undefined;
+      channelView?: SlpcChannelView | undefined;
       view: HostPaneView;
     }>({
       serverId: pageWindow?.serverId ?? null,
@@ -60,8 +67,7 @@ const context = createSimpleContext({
     );
     const slpcBoardServerId = createMemo(() => {
       const server = activeServer();
-      // The SLPC board runs on this computer only.
-      return server?.kind === "local" && serverCanAdminister(server) ? server.id : undefined;
+      return serverCanAdminister(server, SLPC_BOARD_CAPABILITY) ? server.id : undefined;
     });
     const slpcBoard = createSlpcBoardEnabled(
       createMemo(() => {
@@ -81,13 +87,21 @@ const context = createSimpleContext({
     );
     let trigger: HTMLElement | null = null;
 
-    function open(view: HostPaneView, serverId: string, source: HTMLElement | null, agentId?: string) {
+    function open(
+      view: HostPaneView,
+      serverId: string,
+      source: HTMLElement | null,
+      agentId?: string,
+      channelView?: SlpcChannelView,
+    ) {
       if (pageWindow) return;
       trigger = source;
       setState((draft) => {
         draft.serverId = serverId;
         if (agentId === undefined) delete draft.agentId;
         else draft.agentId = agentId;
+        if (channelView === undefined) delete draft.channelView;
+        else draft.channelView = channelView;
         draft.view = view;
       });
     }
@@ -100,8 +114,8 @@ const context = createSimpleContext({
       open("schedule", serverId, source);
     }
 
-    function openTasks(serverId: string, source: HTMLElement | null) {
-      open("tasks", serverId, source);
+    function openTasks(serverId: string, source: HTMLElement | null, channelId?: string) {
+      open("tasks", serverId, source, undefined, channelId === undefined ? undefined : { channelId });
     }
 
     function openWorkflows(serverId: string, source: HTMLElement | null, workflowId?: string) {
@@ -118,9 +132,14 @@ const context = createSimpleContext({
       open("crm", serverId, source);
     }
 
-    function openSlpcBoard(serverId: string, source: HTMLElement | null, filter?: SlpcHarnessFilter) {
+    function openSlpcBoard(
+      serverId: string,
+      source: HTMLElement | null,
+      filter?: SlpcHarnessFilter,
+      channelView?: SlpcChannelView,
+    ) {
       slpcBoardFilter.set(filter);
-      open("slpcBoard", serverId, source);
+      open("slpcBoard", serverId, source, undefined, channelView);
     }
 
     function openEmail(serverId: string, source: HTMLElement | null) {
@@ -149,6 +168,7 @@ const context = createSimpleContext({
       setState((draft) => {
         draft.serverId = null;
         delete draft.agentId;
+        delete draft.channelView;
       });
     }
 

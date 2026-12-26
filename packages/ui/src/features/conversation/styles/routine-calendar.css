@@ -190,6 +190,7 @@
   gap: var(--brewbot-space-0-5) var(--brewbot-space-1);
   border-radius: var(--brewbot-radius-sm);
   background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
   padding: var(--brewbot-space-1) var(--brewbot-space-1-5);
   text-align: start;
   font-size: var(--brewbot-text-sm);
@@ -230,6 +231,7 @@
   outline: 1px dashed var(--brewbot-border-grouped);
   outline-offset: -1px;
   background: var(--brewbot-transparent);
+  box-shadow: none;
 }
 
 .routine-planner-run[data-status="failed"] {
@@ -290,6 +292,7 @@
 .routine-planner-upcoming {
   border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
+  background: var(--brewbot-bg-surface);
   padding: var(--brewbot-space-3);
 }
 
@@ -319,6 +322,14 @@
   min-width: 0;
   align-items: center;
   gap: var(--brewbot-space-1);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-control);
+  box-shadow: var(--brewbot-shadow-clay-small);
+  padding-inline-end: var(--brewbot-space-2);
+}
+
+.routine-planner-entries {
+  gap: var(--brewbot-space-1-5);
 }
 
 .routine-planner-entry-main.ui-button {

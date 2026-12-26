@@ -11,6 +11,8 @@ export const Workflow = /*#__PURE__*/ interfaceIcon("workflow", () => <g>{drawIc
 
 export const Harness = /*#__PURE__*/ interfaceIcon("harness", () => <g>{drawIcon(shapes.Network)}</g>);
 
+export const Building = /*#__PURE__*/ interfaceIcon("building", () => <g>{drawIcon(shapes.Building)}</g>);
+
 export const MessageCircle = /*#__PURE__*/ interfaceIcon("message-circle", () => (
   <g>
     {drawIcon(shapes.MessageCircle)}

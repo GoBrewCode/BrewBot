@@ -190,7 +190,6 @@
   border-radius: var(--brewbot-radius-card);
   background: var(--brewbot-bg-surface);
   padding: 10px;
-  box-shadow: none;
   transition:
     border-color var(--brewbot-duration-hover) var(--brewbot-ease-out),
     border-radius var(--composer-resize-duration) var(--composer-resize-ease),
@@ -532,6 +531,19 @@
 
 .composer-spinner {
   animation: ui-spin 720ms linear infinite;
+}
+
+.composer .voice-button,
+.composer .voice-button-active {
+  background: var(--brewbot-action);
+  box-shadow: var(--brewbot-shadow-clay-small);
+  color: var(--brewbot-action-foreground);
+}
+
+.composer .voice-button:hover:not(:disabled),
+.composer .voice-button.ui-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brewbot-action) 88%, var(--brewbot-text-primary));
+  color: var(--brewbot-action-foreground);
 }
 
 .voice-button {

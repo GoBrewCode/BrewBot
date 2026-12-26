@@ -15,6 +15,7 @@ import { CRM_CAPABILITY } from "@brewbot/contracts/team-protocol/crm-v1";
 import { EMAIL_CAPABILITY } from "@brewbot/contracts/team-protocol/email-v1";
 import { GOOGLE_APPS_USAGE_CAPABILITY } from "@brewbot/contracts/team-protocol/google-apps-usage-v1";
 import { BREWBOT_MCP_CAPABILITY } from "@brewbot/contracts/team-protocol/openbot-mcp-v1";
+import { SLPC_BOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import type { AppTextKey } from "@brewbot/i18n";
 import { classifyFailure } from "@brewbot/telemetry";
 import {
@@ -472,9 +473,8 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     return props.crm;
   }
   function slpcBoardHost(): SlpcBoardHost | undefined {
-    // The SLPC board runs on this computer only; a remote server has no route for it.
-    if (!props.slpcBoard || !actionsAvailable() || props.server.kind !== "local") return undefined;
-    if (!serverCanAdminister(props.server)) return undefined;
+    if (!props.slpcBoard || !actionsAvailable() || !serverCanAdminister(props.server, SLPC_BOARD_CAPABILITY))
+      return undefined;
     return props.slpcBoard;
   }
   function emailHost(): EmailHost | undefined {

@@ -123,7 +123,7 @@
   gap: var(--brewbot-space-3);
   padding-block: var(--brewbot-space-2);
   padding-inline: var(--brewbot-space-3) var(--brewbot-space-2);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-bg-grouped);
 }
@@ -163,7 +163,7 @@
   gap: var(--brewbot-space-2);
   padding-block: var(--brewbot-space-1);
   padding-inline: var(--brewbot-space-3) var(--brewbot-space-1);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-bg-grouped);
 }
@@ -197,7 +197,7 @@
   justify-content: flex-start;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-3) var(--brewbot-space-4);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
   background: var(--brewbot-bg-grouped);
   text-align: start;

@@ -61,7 +61,9 @@ import {
 import { shouldRestoreComposerFocus } from "./composer-focus";
 import {
   appMatchRank,
+  type MentionContext,
   measurePickerFrame,
+  mentionContextAt,
   type PickerFrame,
   type PickerOption,
   type PickerSection,
@@ -145,13 +147,6 @@ export interface QuoteRequest {
   id: number;
   messageId: string;
   text: string;
-}
-
-interface MentionContext {
-  query: string;
-  start: number;
-  end: number;
-  trigger: "@" | "$";
 }
 
 const DICTATION_INTERIM_WORDS = 2;
@@ -264,10 +259,10 @@ export function ComposerEditor(props: ComposerEditorProps) {
   );
   const skillProblems = createMemo(() => {
     const context = mention();
-    if (context?.trigger !== "$") return [];
+    if (!context || context.trigger === "@") return [];
     const query = context.query.trim().toLocaleLowerCase();
     return (props.skills ?? []).flatMap(({ problem, ...skill }) =>
-      problem !== undefined && skill.enabled !== false && skillMatchRank(skill, query) !== null
+      problem !== undefined && skill.enabled !== false && skillMatchRank(skill, query, context.trigger) !== null
         ? [{ name: skill.name, problem }]
         : [],
     );
@@ -275,7 +270,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
   const matchingSkills = createMemo(() => {
     const query = mention()?.query.trim().toLocaleLowerCase() ?? "";
     const ranked = usableSkills().flatMap((skill) => {
-      const rank = skillMatchRank(skill, query);
+      const rank = skillMatchRank(skill, query, mention()?.trigger ?? "$");
       return rank === null ? [] : [{ skill, rank }];
     });
     ranked.sort((left, right) => left.rank - right.rank);
@@ -373,7 +368,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
   });
   const pickerSections = createMemo<PickerSection[]>(() => {
     const trigger = mention()?.trigger;
-    if (trigger === "$")
+    if (trigger === "$" || trigger === "/")
       return [
         {
           id: "skills",
@@ -393,6 +388,11 @@ export function ComposerEditor(props: ComposerEditorProps) {
           ...matchingAgents().map((agent) => ({ type: "agent" as const, agent })),
           ...(matchesEveryone() ? [{ type: "everyone" as const }] : []),
         ],
+      },
+      {
+        id: "skills",
+        title: "marketplace.tab.skills",
+        options: matchingSkills().map((match) => ({ type: "skill" as const, ...match })),
       },
       {
         id: "files",
@@ -430,7 +430,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
   });
   const pickerStatus = createMemo(() => {
     const context = mention();
-    if (context?.trigger !== "$" || matchingOptions().length > 0 || skillProblems().length > 0) return null;
+    if (!context || context.trigger === "@" || matchingOptions().length > 0 || skillProblems().length > 0) return null;
     if (requestedMentionStart() !== context.start && context.query.trim()) return null;
     if (usableSkills().length === 0)
       return t(props.skillsLoadFailed ? "composer.picker.skillsLoadFailed" : "composer.picker.noSkills");
@@ -746,12 +746,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
     if (!editor) return null;
     const selection = readEditorSelection(editor);
     if (!selection || selection.anchor !== selection.focus) return null;
-    const beforeCaret = editorText(editor).slice(0, selection.focus);
-    const match = beforeCaret.match(/(?:^|\s)([@$])([^@$\n\uFFFC]{0,60})$/u);
-    if (!match) return null;
-    const trigger = match[1] === "$" ? "$" : "@";
-    const query = match[2] ?? "";
-    return { query, start: beforeCaret.length - query.length - 1, end: beforeCaret.length, trigger };
+    return mentionContextAt(editorText(editor).slice(0, selection.focus));
   }
 
   function updateMention() {
@@ -1319,7 +1314,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
                 ref={bindPickerList}
                 class="mention-picker-list"
                 aria-label={t(
-                  mention()?.trigger === "$" ? "composer.picker.skillLabel" : "composer.picker.mentionLabel",
+                  mention()?.trigger === "@" ? "composer.picker.mentionLabel" : "composer.picker.skillLabel",
                 )}
                 options={pickerSections()}
                 optionGroupChildren="options"

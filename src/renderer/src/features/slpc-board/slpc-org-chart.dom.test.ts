@@ -3,9 +3,10 @@ import type {
   SlpcItemPage,
   SlpcItemsInput,
   SlpcListItem,
+  SlpcOverview,
   SlpcSetRoleInput,
 } from "@brewbot/contracts/ipc";
-import { SlpcOrgChart, slpcSupervisorOf } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
+import { SlpcOrgChart, slpcCompanyHolder } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
 import { fireEvent, render, screen, waitFor, within } from "@solidjs/testing-library";
 import { createComponent, createRoot } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
@@ -52,8 +53,18 @@ const role = (agentId: string, value: SlpcChannelRole["role"]): SlpcChannelRole 
   role: value,
 });
 
+const OVERVIEW: SlpcOverview = {
+  stateCounts: { New: 0, Accepted: 0, Active: 0, Resolved: 0, Closed: 0, Blocked: 0, Removed: 0 },
+  pendingApproval: 0,
+  supervisorAgentId: null,
+  chiefAgentId: null,
+  leaders: [],
+  departments: [{ channelId: "a", total: 9, done: 3, blocked: 1, pendingApproval: 0 }],
+};
+
 function host(initial: Record<string, SlpcChannelRole[]>, working: SlpcListItem[] = []) {
   return {
+    overview: vi.fn(async () => OVERVIEW),
     roles: vi.fn(async (channelId: string) => initial[channelId] ?? []),
     items: vi.fn(async (input: SlpcItemsInput): Promise<SlpcItemPage> => {
       const items = input.filter?.state === "Active" ? working : [];
@@ -64,35 +75,74 @@ function host(initial: Record<string, SlpcChannelRole[]>, working: SlpcListItem[
   };
 }
 
+const createBot = async () => "new-bot";
+
 describe("team chart", () => {
-  it("shows who leads, who works and what is missing, and changes a role", () => {
+  it("shows who leads, who works and what is missing, and changes a role, the Chief and the members", async () => {
     const onSetRole = vi.fn();
+    const onSetMember = vi.fn();
+    const onSetChief = vi.fn();
     const departments = [
       {
         id: "a",
         name: "Product",
         memberIds: ["boss", "lead", "peer", "spare"],
-        roles: [role("boss", "supervisor"), role("lead", "lead"), role("peer", "peer")],
+        roles: [role("boss", "chief"), role("lead", "lead"), role("peer", "peer")],
         openItems: { peer: 2 },
       },
     ];
     render(() =>
       createComponent(SlpcOrgChart, {
         departments,
-        supervisorId: slpcSupervisorOf(departments),
         agents: AGENTS,
         onSetRole,
-        onSetSupervisor: vi.fn(),
+        onSetMember,
+        chiefId: slpcCompanyHolder(departments, "chief"),
+        onSetChief,
       }),
     );
     const chart = within(screen.getByRole("region", { name: "Team chart" }));
-    expect(chart.getByRole("combobox", { name: "Supervisor of all teams" })).toHaveValue("boss");
-    expect(chart.getByRole("combobox", { name: "SLPC role of Lead" })).toHaveValue("lead");
-    expect(chart.queryByRole("combobox", { name: "SLPC role of Boss" })).toBeNull();
     expect(chart.getByTitle("2 open items")).toHaveTextContent("2");
-    expect(chart.getByText("No QC: finished work waits for you")).toBeInTheDocument();
-    fireEvent.change(chart.getByRole("combobox", { name: "SLPC role of Spare" }), { target: { value: "qc" } });
+    expect(chart.getAllByText(/This team still needs: .*QC/)[0]).toBeInTheDocument();
+    const area = within(chart.getByRole("group", { name: "Product" }));
+    expect(area.queryByRole("button", { name: /Boss/ })).toBeNull();
+    fireEvent.click(area.getByRole("button", { name: /Lead.*Lead/ }));
+    expect(await chart.findByRole("combobox", { name: "SLPC role of Lead" })).toHaveValue("lead");
+    fireEvent.click(area.getByRole("button", { name: /Spare/ }));
+    fireEvent.change(await chart.findByRole("combobox", { name: "SLPC role of Spare" }), { target: { value: "qc" } });
     expect(onSetRole).toHaveBeenCalledWith("a", "spare", "qc");
+    fireEvent.click(chart.getByRole("button", { name: "Remove Spare" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Remove" }));
+    expect(onSetMember).toHaveBeenCalledWith("a", "spare", false);
+    fireEvent.click(await chart.findByRole("button", { name: /Boss.*Chief of staff/ }));
+    const chief = await chart.findByRole("combobox", { name: "Chief of staff of all departments" });
+    expect(chief).toHaveValue("boss");
+    fireEvent.change(chief, { target: { value: "spare" } });
+    expect(onSetChief).toHaveBeenCalledWith("spare");
+  });
+
+  it("a bot dropped on a department joins it and takes the first missing role", async () => {
+    const port = host({ a: [role("boss", "supervisor"), role("lead", "lead"), role("peer", "peer")] });
+    const join = vi.fn(async () => true);
+    const { org, dispose } = createRoot((dispose) => ({
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => [{ id: "a", name: "A", memberIds: ["boss", "lead", "peer"] }],
+        active: () => true,
+        agents: () => [],
+        createBot,
+        join,
+      }),
+      dispose,
+    }));
+    await waitFor(() => expect(org.departments()).toHaveLength(1));
+    await org.setMember("a", "spare", true);
+    expect(join).toHaveBeenCalledWith("a", "spare", true);
+    expect(port.setRole.mock.calls).toEqual([[{ channelId: "a", agentId: "spare", role: "qc" }]]);
+    await org.setMember("a", "spare", false);
+    expect(join).toHaveBeenLastCalledWith("a", "spare", false);
+    expect(port.setRole).toHaveBeenCalledTimes(1);
+    dispose();
   });
 
   it("a new Supervisor joins every team before it gets the role", async () => {
@@ -104,17 +154,101 @@ describe("team chart", () => {
       { id: "c", name: "No team", memberIds: ["peer"] },
     ];
     const { org, dispose } = createRoot((dispose) => ({
-      org: createSlpcOrgChart({ host: port, groups: () => groups, active: () => true, join }),
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => groups,
+        active: () => true,
+        agents: () => [],
+        createBot,
+        join,
+      }),
       dispose,
     }));
     await waitFor(() => expect(org.departments()).toHaveLength(3));
-    await org.setSupervisor("spare");
+    await org.setCompany("supervisor", "spare");
 
     expect(join.mock.calls).toEqual([["a", "spare"]]);
     expect(port.setRole.mock.calls.map(([input]) => input)).toEqual([
       { channelId: "a", agentId: "spare", role: "supervisor" },
       { channelId: "b", agentId: "spare", role: "supervisor" },
     ]);
+    dispose();
+  });
+
+  it("R-ORG-04 creates the missing Chief of staff once, and it joins every department that has a team", async () => {
+    const port = host({ a: [role("lead", "lead")], b: [role("boss", "supervisor")], c: [] });
+    const join = vi.fn(async () => true);
+    const groups = ["a", "b", "c"].map((id) => ({ id, name: id, memberIds: ["lead"] }));
+    const { org, dispose } = createRoot((dispose) => ({
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => groups,
+        active: () => true,
+        agents: () => [{ id: "lead" }],
+        createBot,
+        join,
+      }),
+      dispose,
+    }));
+    await waitFor(() => expect(org.departments()).toHaveLength(3));
+    await waitFor(() => expect(port.setRole).toHaveBeenCalledTimes(2));
+
+    expect(join.mock.calls).toEqual([
+      ["a", "new-bot"],
+      ["b", "new-bot"],
+    ]);
+    expect(port.setRole.mock.calls.map(([input]) => input)).toEqual([
+      { channelId: "a", agentId: "new-bot", role: "chief" },
+      { channelId: "b", agentId: "new-bot", role: "chief" },
+    ]);
+    dispose();
+  });
+
+  it("R-ORG-04 makes the bot with the title Chief of staff lead every department", async () => {
+    const port = host({ a: [role("lead", "lead")], b: [role("boss", "supervisor")], c: [] });
+    const join = vi.fn(async () => true);
+    const groups = ["a", "b", "c"].map((id) => ({ id, name: id, memberIds: ["lead"] }));
+    const { org, dispose } = createRoot((dispose) => ({
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => groups,
+        active: () => true,
+        agents: () => [{ id: "lead" }, { id: "boss", title: "Chief of staff" }],
+        createBot,
+        join,
+      }),
+      dispose,
+    }));
+    await waitFor(() => expect(org.departments()).toHaveLength(3));
+    await waitFor(() => expect(port.setRole).toHaveBeenCalledTimes(2));
+
+    expect(join.mock.calls).toEqual([
+      ["a", "boss"],
+      ["b", "boss"],
+    ]);
+    expect(port.setRole.mock.calls.map(([input]) => input)).toEqual([
+      { channelId: "a", agentId: "boss", role: "chief" },
+      { channelId: "b", agentId: "boss", role: "chief" },
+    ]);
+    dispose();
+  });
+
+  it("R-ORG-07 gives each department its own progress, and none to a department without work", async () => {
+    const port = host({ a: [role("lead", "lead")], b: [role("boss", "supervisor")] });
+    const groups = ["a", "b"].map((id) => ({ id, name: id, memberIds: ["lead"] }));
+    const { org, dispose } = createRoot((dispose) => ({
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => groups,
+        active: () => true,
+        agents: () => [],
+        createBot,
+        join: async () => true,
+      }),
+      dispose,
+    }));
+    await waitFor(() => expect(org.departments()).toHaveLength(2));
+    expect(org.departments().map(({ counts }) => counts?.done)).toEqual([3, undefined]);
     dispose();
   });
 
@@ -134,6 +268,8 @@ describe("team chart", () => {
         host: listened,
         groups: () => [{ id: "a", name: "A", memberIds: ["lead"] }],
         active: () => true,
+        agents: () => [],
+        createBot,
         join: async () => true,
       }),
       dispose,
@@ -154,6 +290,8 @@ describe("team chart", () => {
         host: port,
         groups: () => [{ id: "a", name: "A", memberIds: ["peer"] }],
         active: () => true,
+        agents: () => [],
+        createBot,
         join: async () => true,
       }),
       dispose,

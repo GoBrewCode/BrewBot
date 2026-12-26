@@ -14,7 +14,7 @@ import { slpcPluginRoot } from "./slpc-plugin-root";
 const repository = fileURLToPath(new URL("../../../", import.meta.url));
 const pluginRoot = join(repository, "resources", "slpc-plugin");
 const skillsRoot = join(pluginRoot, "skills");
-const SKILL_NAMES = ["slpc-lead", "slpc-peer", "slpc-protocol", "slpc-qc", "slpc-supervisor"];
+const SKILL_NAMES = ["slpc-chief", "slpc-lead", "slpc-peer", "slpc-protocol", "slpc-qc", "slpc-supervisor"];
 const TOOL_NAMES: ReadonlySet<string> = new Set([
   ...SLPC_TOOL_DEFINITIONS.map((tool) => tool.name),
   ...CHANNEL_TOOL_DEFINITIONS.map((tool) => tool.name),
@@ -30,7 +30,7 @@ async function readSkill(name: string): Promise<string> {
 }
 
 describe("R-SW-01 built-in SLPC plugin", () => {
-  it("R-SW-01 ships exactly the five SLPC skills in a folder named after each skill", async () => {
+  it("R-SW-01 ships exactly the six SLPC skills in a folder named after each skill", async () => {
     const folders = (await readdir(skillsRoot, { withFileTypes: true }))
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name)
@@ -80,7 +80,7 @@ describe("R-SW-01 built-in SLPC plugin", () => {
     );
   });
 
-  it("R-SW-01 the library lists the built-in plugin with its five skills", async () => {
+  it("R-SW-01 the library lists the built-in plugin with its six skills", async () => {
     const root = await mkdtemp(join(tmpdir(), "slpc-plugin-"));
     scratch.push(root);
     const plugins = await Effect.runPromise(new PluginLibrary(join(root, "library"), pluginRoot).list());

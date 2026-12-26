@@ -226,6 +226,7 @@ function RailPreview(props: {
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
           onSlpcBoard={slpcBoardAction()}
+          onOffice={props.slpcBoard ? () => setCurrent("office") : undefined}
           hiddenItems={hidden()}
           onHiddenChange={(item, hide) =>
             setHidden((items) => (hide ? [...items, item] : items.filter((other) => other !== item)))

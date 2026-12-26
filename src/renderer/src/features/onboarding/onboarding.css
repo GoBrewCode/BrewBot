@@ -707,7 +707,7 @@ html:active-view-transition-type(open)::view-transition-new(*) {
   flex-direction: column;
   overflow: hidden;
   margin-top: var(--brewbot-space-8);
-  border: 1px solid var(--brewbot-border-grouped);
+  border: 1px solid var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-grouped);
   background: var(--brewbot-bg-grouped);
 }

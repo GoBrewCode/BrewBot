@@ -283,9 +283,9 @@
   height: 112px;
   justify-content: flex-start;
   gap: var(--brewbot-space-4);
-  border-color: var(--brewbot-border);
+  border-color: var(--brewbot-border-strong);
   border-radius: var(--brewbot-radius-lg);
-  background: transparent;
+  background: var(--brewbot-bg-surface);
   padding: var(--brewbot-space-4);
   cursor: grab;
   text-align: start;

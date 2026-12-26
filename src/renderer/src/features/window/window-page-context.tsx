@@ -7,12 +7,12 @@ import { useLayout } from "../../layout";
 import { createSimpleContext } from "../../simple-context";
 import { serverHasDashboard } from "../dashboard/dashboard-access";
 import { serverHasStorage } from "../files/storage-usage";
-import { serverCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
+import { serverSupportsCapability } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
 import { slpcBoardAvailable } from "../slpc-board/slpc-board-rail";
-import { useUsage } from "../usage/usage-context";
+import { type SlpcChannelView, useUsage } from "../usage/usage-context";
 
 export type WindowPage =
   | "agents"
@@ -34,7 +34,7 @@ export type WindowPageKind = "agents" | "settings" | "titled";
 
 export function windowPageKind(page: WindowPage): WindowPageKind {
   if (page === "settings" || page === "server-settings") return "settings";
-  return page === "agents" || page === "tasks" ? "agents" : "titled";
+  return page === "agents" || page === "tasks" || page === "slpcBoard" ? "agents" : "titled";
 }
 
 export interface PricingPagePlacement {
@@ -180,10 +180,10 @@ const context = createSimpleContext({
         showAgents();
         if (!listShown) layout.setNarrowPane("workspace");
       },
-      openTasks(source: HTMLElement | null) {
+      openTasks(source: HTMLElement | null, channelId?: string) {
         leavePricing();
         const serverId = activeServerId();
-        if (serverId) usage.openTasks(serverId, source);
+        if (serverId) usage.openTasks(serverId, source, channelId);
       },
       openSchedule(source: HTMLElement | null) {
         leavePricing();
@@ -210,10 +210,10 @@ const context = createSimpleContext({
         const serverId = activeServerId();
         if (serverId) usage.openCrm(serverId, source, connectors);
       },
-      openSlpcBoard(source: HTMLElement | null, filter?: SlpcHarnessFilter) {
+      openSlpcBoard(source: HTMLElement | null, filter?: SlpcHarnessFilter, channelView?: SlpcChannelView) {
         leavePricing();
         const serverId = activeServerId();
-        if (serverId) usage.openSlpcBoard(serverId, source, filter);
+        if (serverId) usage.openSlpcBoard(serverId, source, filter, channelView);
       },
       openEmail(source: HTMLElement | null) {
         leavePricing();
@@ -231,8 +231,7 @@ const context = createSimpleContext({
       },
       pageAvailable(page: PageGroupPage): boolean {
         const server = activeServer();
-        if (page === "slpcBoard")
-          return slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
+        if (page === "slpcBoard") return slpcBoardAvailable(server, usage.slpcBoardEnabled());
         if (page === "tasks")
           return !server || server.kind === "local" || serverSupportsCapability(server, AGENT_TASKS_CAPABILITY);
         if (page === "dashboard") return serverHasDashboard(server);

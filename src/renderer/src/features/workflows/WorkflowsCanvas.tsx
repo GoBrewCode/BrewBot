@@ -15,7 +15,6 @@ import {
 import { Spinner } from "@brewbot/ui";
 import { providerAvailability, providerTurnedOff } from "@brewbot/ui/components/provider-model-options";
 import { WorkflowCanvas } from "@brewbot/ui/features/workflows/WorkflowCanvas";
-import { WorkflowsEmpty } from "@brewbot/ui/features/workflows/WorkflowsEmpty";
 import type { WorkflowAgentProgress } from "@brewbot/ui/features/workflows/workflow-board";
 import {
   WORKFLOW_FEATURES_V1,
@@ -23,6 +22,12 @@ import {
   type WorkflowFeatures,
 } from "@brewbot/ui/features/workflows/workflow-model";
 import type { WorkflowPresence } from "@brewbot/ui/features/workflows/workflow-presence";
+import {
+  offeredTemplates,
+  templateGraph,
+  templateStartsByItself,
+  WorkflowStart,
+} from "@brewbot/ui/features/workflows/workflow-start";
 import { currentText, useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
@@ -317,7 +322,20 @@ export function WorkflowsCanvas(props: {
           }
         >
           <main class="window-page workflows-notice wfn-stage wfn-canvas" data-frame="window">
-            <WorkflowsEmpty onCreate={() => void workflows.props.onCreate({ title: t("workflow.canvas.untitled") })} />
+            <WorkflowStart
+              templates={offeredTemplates(
+                { t, features: features(), catalogs },
+                workflows.props.onSetPaused !== undefined,
+              )}
+              onTemplate={(template) =>
+                void workflows.props.onCreate({
+                  title: t(template.title),
+                  graph: templateGraph(template, { t, features: features(), catalogs }),
+                  ...(templateStartsByItself(template) ? { paused: true } : {}),
+                })
+              }
+              onBlank={() => void workflows.props.onCreate({ title: t("workflow.canvas.untitled") })}
+            />
           </main>
         </Show>
       }

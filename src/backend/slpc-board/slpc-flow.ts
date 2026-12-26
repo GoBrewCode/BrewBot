@@ -6,7 +6,7 @@ import type {
   SlpcNewGoalInput,
   SlpcTaskOutcome,
 } from "@brewbot/contracts/ipc";
-import { SLPC_LIMITS } from "@brewbot/contracts/ipc";
+import { missingSlpcRoles, SLPC_LIMITS } from "@brewbot/contracts/ipc";
 import { Effect } from "effect";
 import { withTransaction } from "../database/sqlite-transaction";
 import { attempt, boardError } from "./slpc-attempt";
@@ -81,12 +81,13 @@ interface SlpcApprovalOutcome {
 
 export interface SlpcFlow {
   approveItems(input: SlpcApprovalRequest, actor: string): Effect.Effect<SlpcApprovalOutcome[], SlpcBoardError>;
-  newGoal(input: SlpcNewGoalInput, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  newGoal(input: SlpcNewGoalInput, actor: string, bot?: boolean): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   dropItem(itemId: number, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   deleteItem(itemId: number): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   askForChanges(
     input: { channelId: string; text: string },
     actor: string,
+    sender?: { id: string; name: string },
   ): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   verdict(change: VerdictChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
@@ -896,14 +897,17 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       return outcomes;
     });
 
-  const newGoal: SlpcFlow["newGoal"] = (input, actor) =>
+  const newGoal: SlpcFlow["newGoal"] = (input, actor, bot = false) =>
     Effect.gen(function* () {
       if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
       const group = port?.group(input.channelId) ?? null;
       if (group === null || group.archived) return yield* Effect.fail(boardError("error.slpc.invalid"));
-      const leadRole = yield* attempt(() => store.roles(input.channelId).find((entry) => entry.role === "lead"));
-      if (leadRole === undefined || !group.members.some((member) => member.agentId === leadRole.agentId))
-        return yield* Effect.fail(boardError("error.slpc.role"));
+      const team = (yield* attempt(() => store.roles(input.channelId))).filter((entry) =>
+        group.members.some((member) => member.agentId === entry.agentId),
+      );
+      const leadRole = team.find((entry) => entry.role === "lead");
+      if (leadRole === undefined || missingSlpcRoles(team).length > 0)
+        return yield* Effect.fail(boardError("error.slpc.team"));
       const goalId = yield* attempt(() =>
         withTransaction(deps.db, () => {
           const intake = store.addIntake(
@@ -923,7 +927,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             : intake.item;
           const assigned = store.assign(described.id, { agentId: leadRole.agentId }, actor);
           store.addIntervention(
-            { workItemId: assigned.id, type: "approval", source: "human", description: "Goal set by a person" },
+            {
+              workItemId: assigned.id,
+              type: "approval",
+              source: bot ? "agent" : "human",
+              description: bot ? `Goal sent to the department by ${actor}` : "Goal set by a person",
+            },
             actor,
           );
           return assigned.id;
@@ -992,7 +1001,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       return { itemId: null, item: null };
     });
 
-  const askForChanges: SlpcFlow["askForChanges"] = (input, actor) =>
+  const askForChanges: SlpcFlow["askForChanges"] = (input, actor, sender) =>
     Effect.gen(function* () {
       if (!deps.enabled()) return yield* Effect.fail(boardError("error.slpc.off"));
       const group = port?.group(input.channelId) ?? null;
@@ -1010,7 +1019,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
             .at(-1) ?? null,
       );
       yield* port
-        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), leadAgentId)
+        .say(input.channelId, `slpc-ask:${crypto.randomUUID()}`, input.text.trim(), leadAgentId, sender)
         .pipe(Effect.catch(() => Effect.fail(boardError("error.slpc.invalid"))));
       yield* attempt(() =>
         store.addIntervention(

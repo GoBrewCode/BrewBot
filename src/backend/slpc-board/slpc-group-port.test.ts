@@ -187,3 +187,46 @@ describe("a person replies to the step of a work item", () => {
     expect((await Effect.runPromise(board.item(id)))?.item.state).toBe("Resolved");
   });
 });
+
+describe("R-RB-23 interruption of the real channel task", () => {
+  async function dispatchedTask() {
+    const id = pendingTask("Real interrupted");
+    await approve(id);
+    const task = realTasks()[0];
+    if (!task) throw new Error("no task");
+    return { id, task };
+  }
+
+  it("R-RB-23 a paused root task names the root as the interrupted task", async () => {
+    const { id, task } = await dispatchedTask();
+    channels.store.update(channels.store.get(GROUP), { tasks: [{ ...task, state: "paused" }] }, "pause-root");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await Effect.runPromise(board.item(id)))?.item.interruptedTaskId).toBe(task.id);
+  });
+
+  it("R-RB-23 a paused subtask names the subtask, and the root that still runs is not named", async () => {
+    const { id, task } = await dispatchedTask();
+    const child = {
+      ...task,
+      id: "child-paused",
+      parentTaskId: task.id,
+      state: "paused" as const,
+      requestMessageId: "child-req",
+    };
+    channels.store.update(channels.store.get(GROUP), { tasks: [{ ...task, state: "running" }, child] }, "pause-child");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await Effect.runPromise(board.item(id)))?.item.interruptedTaskId).toBe("child-paused");
+  });
+
+  it("R-RB-23 an archived channel marks no item as interrupted", async () => {
+    const { id, task } = await dispatchedTask();
+    channels.store.update(channels.store.get(GROUP), { tasks: [{ ...task, state: "paused" }] }, "pause-archived");
+    await Effect.runPromise(
+      channels.command({ type: "archive", operationId: "archive-real-group", channelId: GROUP }, PERSON),
+    );
+
+    expect((await Effect.runPromise(board.item(id)))?.item.interruptedTaskId).toBeUndefined();
+  });
+});

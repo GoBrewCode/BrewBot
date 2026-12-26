@@ -1,4 +1,5 @@
 import type {
+  ServerSummary,
   SlpcApplyResult,
   SlpcChange,
   SlpcItemDetail,
@@ -72,7 +73,14 @@ function fakePort(overrides: Partial<SlpcBoardPort> = {}) {
   const port: SlpcBoardPort = {
     overview: async (): Promise<SlpcOverview> => {
       calls.overview += 1;
-      return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
+      return {
+        stateCounts: COUNTS,
+        pendingApproval: 0,
+        supervisorAgentId: null,
+        chiefAgentId: null,
+        departments: [],
+        leaders: [],
+      };
     },
     items: async (input): Promise<SlpcItemPage> => {
       calls.items.push(input);
@@ -170,7 +178,14 @@ describe("R-SB-13 slpc board page controller", () => {
       overview: async () => {
         calls.overview += 1;
         if (fail) throw new Error("offline");
-        return { stateCounts: COUNTS, pendingApproval: 0, supervisorAgentId: null };
+        return {
+          stateCounts: COUNTS,
+          pendingApproval: 0,
+          supervisorAgentId: null,
+          chiefAgentId: null,
+          departments: [],
+          leaders: [],
+        };
       },
     });
     const board = createSlpcBoardController(port);
@@ -284,12 +299,36 @@ describe("R-SB-13 slpc board page controller", () => {
 });
 
 describe("R-SB-13 slpc board rail button", () => {
-  it("R-SB-13 shows only on a local server, for an admin, with the switch on", () => {
-    expect(slpcBoardAvailable(true, true, true)).toBe(true);
-    expect(slpcBoardAvailable(true, true, false)).toBe(false);
-    expect(slpcBoardAvailable(true, true, undefined)).toBe(false);
-    expect(slpcBoardAvailable(false, true, true)).toBe(false);
-    expect(slpcBoardAvailable(true, false, true)).toBe(false);
+  const server = (kind: "local" | "remote", role: "admin" | "member", capabilities: string[]): ServerSummary => ({
+    id: "s1",
+    name: "Server",
+    kind,
+    role,
+    state: "online",
+    apiUrl: null,
+    remoteDesktopAvailable: false,
+    logoUrl: null,
+    active: true,
+    notificationsMuted: false,
+    notificationsMutedUntil: null,
+    notificationLevel: "all",
+    compatibility: {
+      localAppVersion: "1.0.0",
+      hostAppVersion: "1.0.0",
+      localProtocol: { minimum: 9, maximum: 10 },
+      hostProtocol: { minimum: 9, maximum: 10 },
+      negotiatedProtocol: 10,
+      capabilities,
+    },
+  });
+  it("R-SB-13 shows for an admin with the switch on, and on a joined server that shares it", () => {
+    const local = server("local", "admin", []);
+    expect(slpcBoardAvailable(local, true)).toBe(true);
+    expect(slpcBoardAvailable(local, false)).toBe(false);
+    expect(slpcBoardAvailable(local, undefined)).toBe(false);
+    expect(slpcBoardAvailable(server("remote", "admin", ["slpc-board-v1"]), true)).toBe(true);
+    expect(slpcBoardAvailable(server("remote", "admin", []), true)).toBe(false);
+    expect(slpcBoardAvailable(server("remote", "member", ["slpc-board-v1"]), true)).toBe(false);
   });
 });
 

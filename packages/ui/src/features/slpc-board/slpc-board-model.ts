@@ -21,7 +21,8 @@ import type { AgentProfile } from "../../data";
 export type SlpcBoardAgent = Pick<
   AgentProfile,
   "id" | "name" | "avatarSeed" | "avatarHue" | "avatarColor" | "avatarUrl"
->;
+> &
+  Partial<Pick<AgentProfile, "title">>;
 
 export type SlpcBoardStatus = "loading" | "ready" | "error";
 
@@ -29,6 +30,8 @@ export interface SlpcGroupChoice {
   id: string;
   name: string;
   memberIds?: readonly string[];
+  title?: string;
+  instructions?: string;
 }
 
 export type SlpcTone = "neutral" | "info" | "success" | "warning" | "danger" | "primary";
@@ -95,6 +98,7 @@ export const STATE_KEY = {
 
 export const ROLE_KEY = {
   supervisor: "slpcBoard.role.supervisor",
+  chief: "slpcBoard.role.chief",
   lead: "slpcBoard.role.lead",
   peer: "slpcBoard.role.peer",
   qc: "slpcBoard.role.qc",
@@ -162,6 +166,16 @@ export function itemsByChannel(
 
 export function awaitsApproval(item: SlpcWorkItem): boolean {
   return item.channelId !== null && item.approvedAt === null && !item.goal && APPROVAL_STATES.includes(item.state);
+}
+
+export const SLPC_SECTIONS = ["needsYou", "active", "planned", "done"] as const;
+export type SlpcSection = (typeof SLPC_SECTIONS)[number];
+
+export function sectionOf(item: SlpcWorkItem): SlpcSection {
+  if (item.state === "Closed" || item.state === "Removed") return "done";
+  if (item.state === "Blocked" || item.interruptedTaskId || awaitsApproval(item) || needsAttention(item))
+    return "needsYou";
+  return item.state === "New" || item.state === "Accepted" ? "planned" : "active";
 }
 
 export function pickOption<T extends string>(options: readonly T[], value: string): T | null {
@@ -403,4 +417,4 @@ export function moveCard(
   });
 }
 
-export type SlpcViewMode = "list" | "board" | "team";
+export type SlpcViewMode = "list" | "board";

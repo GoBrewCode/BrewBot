@@ -3,7 +3,7 @@ import type { AppAppearance } from "@brewbot/contracts/app-appearance";
 const LIGHT_QUERY = "(prefers-color-scheme: light)";
 
 function applyColorScheme(scheme: "light" | "dark"): void {
-  document.documentElement.dataset.openbotColorScheme = scheme;
+  document.documentElement.dataset.brewbotColorScheme = scheme;
 }
 
 export function syncColorScheme(choice: () => AppAppearance) {
@@ -18,7 +18,7 @@ export function syncColorScheme(choice: () => AppAppearance) {
     refresh,
     stop() {
       query.removeEventListener("change", refresh);
-      delete document.documentElement.dataset.openbotColorScheme;
+      delete document.documentElement.dataset.brewbotColorScheme;
     },
   };
 }

@@ -446,7 +446,7 @@ export function createConversationViewScope(props: ConversationProps) {
     return sendCardReplyNow(reply, target) ? "sent" : null;
   }
   const skills = createSkillsStore({ props, settingsOpen });
-  const { installedSkills, installedSkillsLoadFailed } = skills;
+  const { composerSkills, installedSkills, installedSkillsLoadFailed } = skills;
   const { mcpServers } = createMcpServersStore({ props });
   const composer = createComposerStore({
     props,
@@ -3379,6 +3379,7 @@ export function createConversationViewScope(props: ConversationProps) {
     currentDraft,
     currentTarget,
     currentConversationError,
+    composerSkills,
     installedSkills,
     installedSkillsLoadFailed,
     mcpServers,

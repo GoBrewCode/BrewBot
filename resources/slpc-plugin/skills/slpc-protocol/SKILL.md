@@ -10,9 +10,12 @@ SLPC is the work protocol that a BrewBot group uses. A group is a channel. Work 
 ## Roles
 
 - Supervisor: talks with the person, records each new request as an intake, and keeps the goal clear. The supervisor does not split work and does not write code.
+- Chief of staff: sends each company goal to the right department, follows all departments, and reminds the owner of stalled work. The Chief of staff does not split, approve or close work.
 - Lead: splits a goal into child items, proposes an assignee for each one, and later checks and closes the work. The Lead does not start an item that nobody approved.
 - Peer: does the one item that is assigned to it, and proves each acceptance criterion.
 - QC: checks resolved items on its own, records each defect, and gives a verdict.
+
+A company always has one Chief of staff, who leads it and is a member of every department. It can also have one Supervisor, who is a member of every department. A department is a channel with one Lead and its own Peers and QC.
 
 The item type gives the role. Epic belongs to the supervisor. Feature, User Story and Technical Story belong to the lead. Task belongs to a peer, and so does a Bug: a peer fixes it. QC verifies Bug and Testcase items.
 
@@ -40,6 +43,7 @@ Board tools:
 - `slpc_list` lists items. Filter by type, state, role, parent, assignee or text.
 - `slpc_show` reads one item with its activity, interventions and children. Read the item before you change it.
 - `slpc_create` creates an item of a type, with an optional parent and fields.
+- `slpc_goal` sends a goal to a department and gives its Lead a task to split it. Only the Supervisor and the Chief of staff can use it.
 - `slpc_update` changes fields of an item. Missing fields keep their value.
 - `slpc_transition` moves an item to a new state. Only the moves that its type allows are accepted.
 - `slpc_assign` sets the assignee to an agent id or a label, or clears it with null.

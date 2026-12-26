@@ -53,6 +53,22 @@ export function SidebarNav() {
       onScroll={scrollFades.measure}
     >
       <div ref={scrollFades.watch} class="agent-list-content">
+        <Show when={!props.compact && props.navRows?.length}>
+          <div class="sidebar-nav-rows">
+            <For each={props.navRows}>
+              {(row) => (
+                <Button
+                  variant="ghost"
+                  class="sidebar-thread-row"
+                  aria-current={row.active ? "page" : undefined}
+                  onClick={() => row.onSelect()}
+                >
+                  <span class="sidebar-thread-title">{row.label}</span>
+                </Button>
+              )}
+            </For>
+          </div>
+        </Show>
         <Show when={listFiltered() && noChatShows() && (props.showPeople === false || shownPeople().length === 0)}>
           <div class="sidebar-filter-empty">
             <p class="empty-search">{t("sidebar.filter.noMatch")}</p>

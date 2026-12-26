@@ -9,7 +9,7 @@
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-tabs-bar-bg);
 
-  box-shadow: inset 0 0 0 1px var(--brewbot-border);
+  box-shadow: var(--brewbot-shadow-clay-inset);
   padding: 3px;
 }
 
@@ -56,6 +56,7 @@
   height: var(--brewbot-control-sm);
   border-radius: var(--brewbot-radius-sm);
   background: var(--brewbot-tabs-pill-bg);
+  box-shadow: var(--brewbot-shadow-clay-small);
   pointer-events: none;
   transition:
     transform var(--sliding-tabs-duration) var(--sliding-tabs-ease),

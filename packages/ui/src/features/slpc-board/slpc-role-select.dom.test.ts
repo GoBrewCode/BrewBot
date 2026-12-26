@@ -3,11 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 import { SlpcRoleSelect } from "./SlpcRoleSelect";
 
 describe("R-SW-09 role of a group member", () => {
-  it("R-SW-09 offers None and the four roles, and names the member", async () => {
+  it("R-SW-09 offers None and the five roles, and names the member", async () => {
     render(() => SlpcRoleSelect({ agentName: "Agent demo", value: null, onChange: vi.fn() }));
     const select = screen.getByRole("combobox", { name: "SLPC role of Agent demo" });
     const options = Array.from(select.querySelectorAll("option")).map((option) => option.textContent);
-    expect(options).toEqual(["No role", "Supervisor", "Lead", "Peer", "QC"]);
+    expect(options).toEqual(["No role", "Supervisor", "Chief of staff", "Lead", "Peer", "QC"]);
   });
 
   it("R-SW-09 sends the chosen role, and None clears it", async () => {

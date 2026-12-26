@@ -29,36 +29,37 @@ export function toggleChannelMember(draft: ChannelDraft, agentId: string, presen
     draft.leadAgentId = draft.members[0]?.agentId ?? null;
 }
 
-const NAMED_ROLE = /^(supervisor|lead|peer|qc)\b/;
+const NAMED_ROLE = /^(supervisor|ceo|chief of staff|lead|peer|qc)\b/;
+const ROLE_ALIAS: Readonly<Record<string, string>> = { ceo: "supervisor", "chief of staff": "chief" };
 
 function namedSlpcRole(name: string): string | undefined {
-  return NAMED_ROLE.exec(name.trim().toLowerCase())?.[1];
+  const found = NAMED_ROLE.exec(name.trim().toLowerCase())?.[1];
+  return found === undefined ? undefined : (ROLE_ALIAS[found] ?? found);
 }
 
 export function slpcRolesOf(
   members: readonly { id: string; name: string }[],
   chosen: Readonly<Record<string, SlpcRole | "none">>,
-  companySupervisorId: string | null,
+  company: { supervisor: string | null; chief: string | null },
 ): Record<string, SlpcRole | "none"> {
   const open = members.filter((member) => chosen[member.id] === undefined);
-  const holder = (role: SlpcRole) => members.find((member) => chosen[member.id] === role)?.id;
-  const unnamed = open.filter((member) => namedSlpcRole(member.name) === undefined);
-  const company = members.find((member) => member.id === companySupervisorId && chosen[member.id] === undefined)?.id;
-  const supervisor =
-    holder("supervisor") ??
-    company ??
-    (companySupervisorId === null
-      ? (open.find((member) => namedSlpcRole(member.name) === "supervisor")?.id ??
-        (members.length > 1 ? unnamed[0]?.id : undefined))
-      : undefined);
+  const chosenHolder = (role: SlpcRole) => members.find((member) => chosen[member.id] === role)?.id;
+  const named = (role: SlpcRole) => open.find((member) => namedSlpcRole(member.name) === role)?.id;
+  const companyHolder = (role: "supervisor" | "chief") =>
+    chosenHolder(role) ??
+    (company[role] === null ? named(role) : open.find((member) => member.id === company[role])?.id);
+  const supervisor = companyHolder("supervisor");
+  const chief = companyHolder("chief");
+  const free = open.filter((member) => member.id !== supervisor && member.id !== chief);
   const lead =
-    holder("lead") ??
-    open.find((member) => namedSlpcRole(member.name) === "lead")?.id ??
-    unnamed.find((member) => member.id !== supervisor)?.id ??
-    open.find((member) => member.id !== supervisor)?.id;
+    chosenHolder("lead") ??
+    free.find((member) => namedSlpcRole(member.name) === "lead")?.id ??
+    free.find((member) => namedSlpcRole(member.name) === undefined)?.id ??
+    free[0]?.id;
   return Object.fromEntries(
     members.map((member): [string, SlpcRole | "none"] => {
       if (member.id === supervisor) return [member.id, "supervisor"];
+      if (member.id === chief) return [member.id, "chief"];
       if (member.id === lead) return [member.id, "lead"];
       const role = chosen[member.id] ?? namedSlpcRole(member.name);
       return [member.id, role === "qc" || role === "none" ? role : "peer"];

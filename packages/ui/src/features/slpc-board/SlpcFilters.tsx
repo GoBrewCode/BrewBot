@@ -1,7 +1,7 @@
 import { SLPC_ROLES, SLPC_TYPES } from "@brewbot/contracts/ipc";
 import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import {
   EMPTY_SLPC_FILTER,
   isFilterEmpty,
@@ -59,6 +59,12 @@ export function SlpcFilters(props: {
   onFilterChange: (filter: SlpcBoardFilter) => void;
 }) {
   const { t } = useText();
+  const [open, setOpen] = createSignal(false);
+  const chosen = () =>
+    [props.filter.type, props.filter.role, props.filter.parentId, props.filter.assigneeAgentId].some(
+      (value) => value !== null,
+    );
+  const shown = () => open() || chosen();
   const update = (patch: Partial<SlpcBoardFilter>) => props.onFilterChange({ ...props.filter, ...patch });
   const typeChoices = () => SLPC_TYPES.map((type) => ({ value: type, label: t(TYPE_KEY[type]) }));
   const roleChoices = () => SLPC_ROLES.map((role) => ({ value: role, label: t(ROLE_KEY[role]) }));
@@ -76,34 +82,45 @@ export function SlpcFilters(props: {
         value={props.filter.text}
         onValueChange={(text) => update({ text })}
       />
-      <SlpcFilterSelect
-        name={t("slpcBoard.filter.type")}
-        allLabel={t("slpcBoard.filter.any")}
-        value={props.filter.type}
-        choices={typeChoices()}
-        onChange={(type) => update({ type: pickOption(SLPC_TYPES, type ?? "") })}
-      />
-      <SlpcFilterSelect
-        name={t("slpcBoard.filter.role")}
-        allLabel={t("slpcBoard.filter.any")}
-        value={props.filter.role}
-        choices={roleChoices()}
-        onChange={(role) => update({ role: pickOption(SLPC_ROLES, role ?? "") })}
-      />
-      <SlpcFilterSelect
-        name={t("slpcBoard.filter.parent")}
-        allLabel={t("slpcBoard.filter.any")}
-        value={parentValue()}
-        choices={parentChoices()}
-        onChange={(parent) => update({ parentId: parent === null ? null : Number(parent) })}
-      />
-      <SlpcFilterSelect
-        name={t("slpcBoard.filter.assignee")}
-        allLabel={t("slpcBoard.filter.anyOwner")}
-        value={props.filter.assigneeAgentId}
-        choices={assigneeChoices()}
-        onChange={(assigneeAgentId) => update({ assigneeAgentId })}
-      />
+      <Button
+        variant="outline"
+        size="sm"
+        aria-expanded={shown() ? "true" : "false"}
+        disabled={chosen()}
+        onClick={() => setOpen(!open())}
+      >
+        {t("slpcBoard.filters.label")}
+      </Button>
+      <Show when={shown()}>
+        <SlpcFilterSelect
+          name={t("slpcBoard.filter.type")}
+          allLabel={t("slpcBoard.filter.any")}
+          value={props.filter.type}
+          choices={typeChoices()}
+          onChange={(type) => update({ type: pickOption(SLPC_TYPES, type ?? "") })}
+        />
+        <SlpcFilterSelect
+          name={t("slpcBoard.filter.role")}
+          allLabel={t("slpcBoard.filter.any")}
+          value={props.filter.role}
+          choices={roleChoices()}
+          onChange={(role) => update({ role: pickOption(SLPC_ROLES, role ?? "") })}
+        />
+        <SlpcFilterSelect
+          name={t("slpcBoard.filter.parent")}
+          allLabel={t("slpcBoard.filter.any")}
+          value={parentValue()}
+          choices={parentChoices()}
+          onChange={(parent) => update({ parentId: parent === null ? null : Number(parent) })}
+        />
+        <SlpcFilterSelect
+          name={t("slpcBoard.filter.assignee")}
+          allLabel={t("slpcBoard.filter.anyOwner")}
+          value={props.filter.assigneeAgentId}
+          choices={assigneeChoices()}
+          onChange={(assigneeAgentId) => update({ assigneeAgentId })}
+        />
+      </Show>
       <Show when={!isFilterEmpty(props.filter)}>
         <Button
           variant="ghost"

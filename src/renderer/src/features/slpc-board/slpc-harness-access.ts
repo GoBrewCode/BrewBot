@@ -1,5 +1,4 @@
 import { createMemo } from "solid-js";
-import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { useUsage } from "../usage/usage-context";
 import { desktopSlpcBoardHost, type SlpcBoardHost } from "./slpc-board-port";
@@ -11,7 +10,7 @@ export function useActiveHarnessHost(): () => SlpcBoardHost | undefined {
   const host = createMemo(() => {
     const server = activeServer();
     const serverId = activeServerId();
-    const shown = slpcBoardAvailable(server?.kind === "local", serverCanAdminister(server), usage.slpcBoardEnabled());
+    const shown = slpcBoardAvailable(server, usage.slpcBoardEnabled());
     return shown && serverId !== "" ? desktopSlpcBoardHost(serverId) : undefined;
   });
   return () => host();
