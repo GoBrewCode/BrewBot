@@ -141,7 +141,7 @@ export const messages = {
   "customProvider.preset.description": "Выберите локальный сервер моделей, конечную точку или ACP-агента.",
   "customProvider.preset.heading": "Добавить собственное",
 
-  "customProvider.preset.subtitle": "Модели для OpenCode или Pi либо собственный агент.",
+  "customProvider.preset.subtitle": "Модели для Claude, OpenCode или Pi либо собственный агент.",
   "customProvider.preset.models": "Модели",
   "customProvider.preset.agents": "Агенты",
   "customProvider.preset.ollama": "Ollama",

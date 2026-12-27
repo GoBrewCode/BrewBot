@@ -127,7 +127,7 @@ export const messages = {
   "customProvider.preset.description":
     "ローカルのモデルサーバー、エンドポイント、または ACP エージェントを選んでください。",
   "customProvider.preset.heading": "カスタムを追加",
-  "customProvider.preset.subtitle": "OpenCode または Pi で使うモデル、または独立したエージェントです。",
+  "customProvider.preset.subtitle": "Claude、OpenCode または Pi で使うモデル、または独立したエージェントです。",
   "customProvider.preset.models": "モデル",
   "customProvider.preset.agents": "エージェント",
   "customProvider.preset.ollama": "Ollama",

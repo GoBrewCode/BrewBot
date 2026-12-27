@@ -81,7 +81,11 @@ export class CustomEndpoints {
   readonly #conversation: ConversationRuntime;
   readonly #providers: ProviderRuntime;
   readonly #hooks: CustomEndpointsHooks;
-  readonly #released: Record<CustomProviderHarness, Map<string, number>> = { opencode: new Map(), pi: new Map() };
+  readonly #released: Record<CustomProviderHarness, Map<string, number>> = {
+    opencode: new Map(),
+    claude: new Map(),
+    pi: new Map(),
+  };
   #revision = 0;
   #committedRevision = 0;
   readonly #chain = Semaphore.makeUnsafe(1);
@@ -176,7 +180,11 @@ export class CustomEndpoints {
 
   #release(providerId: string, harness: CustomProviderHarness): Record<CustomProviderHarness, number | undefined> {
     this.#revision += 1;
-    const previous = { opencode: this.#released.opencode.get(providerId), pi: this.#released.pi.get(providerId) };
+    const previous = {
+      opencode: this.#released.opencode.get(providerId),
+      claude: this.#released.claude.get(providerId),
+      pi: this.#released.pi.get(providerId),
+    };
     const saved = this.#hooks.endpointHarness(providerId) ?? harness;
     for (const target of new Set([harness, saved])) this.#released[target].set(providerId, this.#revision);
     return previous;

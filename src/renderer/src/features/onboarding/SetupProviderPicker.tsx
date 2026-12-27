@@ -254,7 +254,7 @@ export function createSetupProviders(
   const harnesses = createMemo((): CustomProviderHarnessChoice[] | undefined =>
     props.hostProviders && !props.customProviderHarnessChoice
       ? undefined
-      : CUSTOM_PROVIDER_HARNESSES.map((id) => {
+      : CUSTOM_PROVIDER_HARNESSES.filter((id) => !props.hostProviders || id !== "claude").map((id) => {
           const option = providerOptions().find((item) => item.id === id);
           return { id, ready: servesCustomProvider(option), runtime: option?.runtimeStatus };
         }),

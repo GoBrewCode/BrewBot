@@ -67,6 +67,8 @@ export const messages = defineMessages("customProvider", {
   "customProvider.field.displayNamePlaceholder": "My Provider",
   "customProvider.field.baseUrl": "Base URL",
   "customProvider.field.harness": "Runs on",
+  "customProvider.field.harnessClaudeHint":
+    "Claude Code sends the requests. The endpoint must also accept Anthropic's Messages API.",
   "customProvider.field.harnessHint": "The provider that sends the requests to this endpoint.",
   "customProvider.field.apiKey": "API key",
   "customProvider.field.apiKeyHint": "Optional. Leave empty if you manage auth via headers.",
@@ -126,7 +128,7 @@ export const messages = defineMessages("customProvider", {
   "customProvider.preset.title": "Add a provider or an agent",
   "customProvider.preset.description": "Choose a local model server, an endpoint, or an ACP agent.",
   "customProvider.preset.heading": "Add custom",
-  "customProvider.preset.subtitle": "Models for OpenCode or Pi, or an agent of its own.",
+  "customProvider.preset.subtitle": "Models for Claude, OpenCode or Pi, or an agent of its own.",
   "customProvider.preset.models": "Models",
   "customProvider.preset.agents": "Agents",
   "customProvider.preset.ollama": "Ollama",

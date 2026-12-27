@@ -135,7 +135,8 @@ interface UpdateServiceOptions {
   autoDownload: boolean;
   earlyAccess?: boolean;
   beforeInstall: (install: UpdateInstallPreparation) => Promise<void>;
-  stageInstall?(): Effect.Effect<void, UpdateOperationFailure>;
+  stageInstall?(update: { file: string | null; version: string }): Effect.Effect<void, UpdateOperationFailure>;
+  replaceApplication?: (() => Effect.Effect<void, UpdateOperationFailure>) | undefined;
   checkSiblingInstances?: (() => Effect.Effect<readonly BrewBotSiblingInstance[], SiblingScanFailed>) | undefined;
   currentUid?: number | undefined;
   platform?: NodeJS.Platform;
@@ -148,7 +149,6 @@ interface UpdateServiceOptions {
   installRecordPath?: string | undefined;
   notInstalledUpdate?: NotInstalledUpdate | null | undefined;
   openDownloadPage?: (() => Effect.Effect<void, UpdateOperationFailure>) | undefined;
-  installedByHand?: boolean;
   updaterCacheDirectory?: string | undefined;
   initialCheckDelayMs?: number;
   checkIntervalMs?: number;
@@ -563,7 +563,6 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
   downloadUpdate(): Effect.Effect<UpdateStatus, UpdateOperationFailure> {
     return Effect.gen({ self: this }, function* () {
       if (this.#managedByHost) return this.getStatus();
-      if (this.#options.installedByHand) return this.getStatus();
       if (!this.#options.enabled || this.#teardownCommitted || !this.#canDownload()) return this.getStatus();
       if (this.#downloadInFlight) return this.getStatus();
       this.#downloadInFlight = true;
@@ -597,15 +596,6 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
           }),
         ),
       );
-      return this.getStatus();
-    });
-  }
-
-  downloadOrOpenPage(): Effect.Effect<UpdateStatus, UpdateOperationFailure> {
-    return Effect.gen({ self: this }, function* () {
-      const { installedByHand, openDownloadPage } = this.#options;
-      if (!installedByHand || !openDownloadPage) return yield* this.downloadUpdate();
-      yield* openDownloadPage();
       return this.getStatus();
     });
   }
@@ -738,7 +728,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const result = Deferred.makeUnsafe<void, UpdateOperationFailure>();
       const staging = { version, result };
       this.#staging = staging;
-      return yield* Effect.suspend(stageInstall).pipe(
+      return yield* Effect.suspend(() => stageInstall({ file: this.#downloadedFile?.path ?? null, version })).pipe(
         Effect.catch(({ cause }) => {
           logUpdateFailure("BrewBot could not stage the update.", cause);
           const rejected =
@@ -820,6 +810,8 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const staged = yield* Effect.result(this.#stage());
       if (Result.isFailure(staged)) {
         if (this.#installGeneration === generation) this.#reopenInstall();
+        const { replaceApplication, openDownloadPage } = this.#options;
+        if (replaceApplication && openDownloadPage) yield* openDownloadPage().pipe(Effect.ignore);
         return yield* staged.failure;
       }
       if (this.#installGeneration !== generation) return;
@@ -852,7 +844,9 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
           if (this.#checkRequest) yield* Deferred.await(this.#checkRequest).pipe(Effect.catch(() => Effect.void));
           if (this.#installGeneration !== generation) return;
           this.#installHandedOver = true;
-          yield* updateSync(() => this.#updater.quitAndInstall(false, true));
+          const { replaceApplication } = this.#options;
+          if (replaceApplication) yield* replaceApplication();
+          else yield* updateSync(() => this.#updater.quitAndInstall(false, true));
           this.#armPhaseTimer();
         }),
       );

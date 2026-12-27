@@ -131,7 +131,7 @@ export const messages = {
   "customProvider.preset.description": "Yerel model sunucusu, uç nokta ya da ACP ajanı seçin.",
   "customProvider.preset.heading": "Özel öğe ekle",
 
-  "customProvider.preset.subtitle": "OpenCode veya Pi için modeller ya da kendine ait bir ajan.",
+  "customProvider.preset.subtitle": "Claude, OpenCode veya Pi için modeller ya da kendine ait bir ajan.",
   "customProvider.preset.models": "Modeller",
   "customProvider.preset.agents": "Ajanlar",
   "customProvider.preset.ollama": "Ollama",

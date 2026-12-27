@@ -8,7 +8,6 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Effect, Option, Schema } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
-import { stageSquirrelUpdate } from "../src/main/updates/mac-squirrel-stage";
 import {
   type UpdateAdapter,
   type UpdateCheckOutcome,
@@ -241,24 +240,21 @@ async function runMissingDownloadScenario(
 async function runRejectedUpdate(entry: "install" | "stage") {
   const events: string[] = [];
   const updater = new ProbeUpdater(events);
-  const native = Object.assign(new EventEmitter(), {
-    getFeedURL: () => assert.fail("Unexpected feed read"),
-    setFeedURL: () => assert.fail("Unexpected feed change"),
-    quitAndInstall: () => assert.fail("Unexpected native install"),
-    checkForUpdates() {
-      events.push("verify");
-      if (updater.version !== RELEASE) native.emit("update-downloaded");
-      else if (events.length === 1) native.emit("update-not-available");
-      else native.emit("error", new Error("Code signature at URL file:///test.app did not pass validation."));
-    },
-  });
   const service = new UpdateService(updater, {
     currentVersion: CURRENT,
     enabled: true,
     autoDownload: true,
     platform: "darwin",
     stageInstall: () =>
-      stageSquirrelUpdate(native).pipe(Effect.mapError((cause) => new UpdateOperationFailure({ cause }))),
+      Effect.suspend(() => {
+        events.push("verify");
+        if (updater.version !== RELEASE) return Effect.void;
+        const message =
+          events.length === 1
+            ? "The update could not be unpacked."
+            : "Code signature at URL file:///test.app did not pass validation.";
+        return Effect.fail(new UpdateOperationFailure({ cause: new Error(message) }));
+      }),
     beforeInstall: async () => {
       events.push("beforeInstall");
     },

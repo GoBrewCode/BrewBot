@@ -154,7 +154,13 @@ export function CustomProviderDialog(props: CustomProviderDialogProps) {
   );
 
   const errors = () =>
-    validateCustomProvider(draft, { taken: props.takenProviderIds, locked: props.providerIdLocked }, t, format);
+    validateCustomProvider(
+      draft,
+      // The saved list holds this id before the dialog closes.
+      { taken: props.busy || !props.open ? undefined : props.takenProviderIds, locked: props.providerIdLocked },
+      t,
+      format,
+    );
   const shown = (): CustomProviderErrors | null => (submitted() ? errors() : null);
   const busy = () => Boolean(props.busy);
   const discovery = (): ModelDiscovery => props.discovery ?? { status: "idle" };
@@ -270,7 +276,7 @@ export function CustomProviderDialog(props: CustomProviderDialogProps) {
 
   const modelEfforts = (row: ModelRow): readonly CustomProviderReasoningEffort[] => row.reasoningEfforts ?? [];
   const noEfforts = () =>
-    harness() === "pi" ? t("customProvider.model.effortsNone") : t("customProvider.model.effortsDefault");
+    harness() === "opencode" ? t("customProvider.model.effortsDefault") : t("customProvider.model.effortsNone");
 
   const modelInputs = (row: ModelRow): readonly CustomProviderInputKind[] =>
     row.inputs ?? CUSTOM_PROVIDER_DEFAULT_INPUTS[harness()];
@@ -302,7 +308,7 @@ export function CustomProviderDialog(props: CustomProviderDialogProps) {
         <ModelChoiceMenu
           label={t("customProvider.model.efforts", { number: index() + 1 })}
           empty={noEfforts()}
-          none={harness() === "pi" ? undefined : t("customProvider.model.effortsNone")}
+          none={harness() === "opencode" ? t("customProvider.model.effortsNone") : undefined}
           noneChosen={row.reasoningEfforts?.length === 0}
           onNone={(on) => setNoEffort(index(), on)}
           choices={CUSTOM_PROVIDER_REASONING_EFFORTS}
@@ -567,7 +573,11 @@ export function CustomProviderDialog(props: CustomProviderDialogProps) {
                     {(choices) => (
                       <Field
                         label={t("customProvider.field.harness")}
-                        description={t("customProvider.field.harnessHint")}
+                        description={t(
+                          harness() === "claude"
+                            ? "customProvider.field.harnessClaudeHint"
+                            : "customProvider.field.harnessHint",
+                        )}
                         error={props.harnessError || undefined}
                       >
                         <Select<CustomProviderHarness>

@@ -125,7 +125,7 @@ export const messages = {
   "customProvider.preset.title": "제공자 또는 에이전트 추가",
   "customProvider.preset.description": "로컬 모델 서버, 엔드포인트, 또는 ACP 에이전트를 선택하세요.",
   "customProvider.preset.heading": "사용자 지정 추가",
-  "customProvider.preset.subtitle": "OpenCode 또는 Pi용 모델, 또는 독립 에이전트.",
+  "customProvider.preset.subtitle": "Claude, OpenCode 또는 Pi용 모델, 또는 독립 에이전트.",
   "customProvider.preset.models": "모델",
   "customProvider.preset.agents": "에이전트",
   "customProvider.preset.ollama": "Ollama",

@@ -143,11 +143,14 @@ export function pickerModels(
     variantIds.add(model.id);
   }
   const labNames = openRouterLabNames(options);
-  const piEndpointNames = new Map(
-    endpoints
-      .filter((endpoint) => (endpoint.harness ?? DEFAULT_CUSTOM_PROVIDER_HARNESS) === "pi")
-      .map((endpoint) => [endpoint.id, endpoint.name]),
-  );
+  const endpointNames = (harness: CustomProviderHarness) =>
+    new Map(
+      endpoints
+        .filter((endpoint) => (endpoint.harness ?? DEFAULT_CUSTOM_PROVIDER_HARNESS) === harness)
+        .map((endpoint) => [endpoint.id, endpoint.name]),
+    );
+  const piEndpointNames = endpointNames("pi");
+  const claudeEndpointNames = endpointNames("claude");
   return options
     .filter((model) => !variantIds.has(model.id))
     .flatMap((model) => {
@@ -178,6 +181,7 @@ export function pickerModels(
           service = providerLabel(model.id.slice(0, separator));
         }
       }
+      if (model.provider === "claude") service = claudeEndpointNames.get(model.id.split("/", 1)[0] ?? "") ?? service;
       if (model.provider === "openrouter") {
         const lab = openRouterLab(model.id);
         service = labNames.get(lab) ?? providerLabel(lab);
