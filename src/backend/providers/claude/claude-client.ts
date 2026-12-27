@@ -860,7 +860,7 @@ interface ClaudeQuery extends AsyncIterable<ClaudeStreamMessage> {
   stopTask?(taskId: string): Promise<void>;
   reconnectMcpServer?(serverName: string): Promise<void>;
   setModel(model?: string): Promise<void>;
-  setPermissionMode(mode: PermissionMode): Promise<void>;
+  setPermissionMode(mode: PermissionMode): Promise<unknown>;
   applyFlagSettings(settings: {
     effortLevel?: ClaudeEffort | null;
     fastMode?: boolean;

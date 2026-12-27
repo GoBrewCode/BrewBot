@@ -357,7 +357,7 @@ const CHECK_CASES: CheckCase[] = [
   },
 ];
 
-function runCheck(entry: CheckCase): { calls: string[]; exitCode: number } {
+function runCheck(entry: CheckCase): { calls: string[]; exitCode: number | null } {
   const directory = mkdtempSync(join(tmpdir(), "server-safe-mode-check-"));
   try {
     const stamp = join(directory, "staged");
@@ -815,7 +815,7 @@ try {
   });
 
   await step("openbot-hosted-update check: the marker of the safe mode starts BrewBot again", async () => {
-    const results: { name: string; calls: string[]; exitCode: number }[] = [];
+    const results: { name: string; calls: string[]; exitCode: number | null }[] = [];
     for (const entry of CHECK_CASES) {
       const result = runCheck(entry);
       assert.deepEqual(result, entry.expected, `check: ${entry.name}`);
