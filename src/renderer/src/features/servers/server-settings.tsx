@@ -90,7 +90,7 @@ const ServerSettings = createSimpleContext({
         let previous = "";
         return serversPort().servers.onPresence((presence) => {
           const signature = JSON.stringify(
-            presence.members.map((member) => [member.id, member.role, member.disabled, member.online]),
+            presence.members.map((member) => [member.id, member.name, member.role, member.disabled, member.online]),
           );
           if (signature === previous) return;
           previous = signature;

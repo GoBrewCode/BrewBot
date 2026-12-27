@@ -623,6 +623,7 @@ export class HostService extends EventEmitter<HostEvents> {
       onWorkflowSpot: (event) => this.emit("workflowSpot", event),
       createInvite: (input) => this.createInvite(input),
       updateMember: (input, actor) => this.updateMember(input, actor),
+      renamesMembers: () => !this.#usesAccountDirectory(),
       removeMember: (memberId, actor) => this.removeMember(memberId, actor),
       onSessionRevoked: (sessionId) => this.#revokeWebRtcSession(sessionId),
       ...(this.#liveActivityPush === undefined ? {} : { liveActivityPush: this.#liveActivityPush }),
@@ -1678,6 +1679,7 @@ export class HostService extends EventEmitter<HostEvents> {
       const member = yield* this.#options.store.updateMember(input.memberId, {
         ...(input.role ? { role: input.role } : {}),
         ...(input.disabled === undefined ? {} : { disabled: input.disabled }),
+        ...(input.name === undefined ? {} : { name: input.name }),
       });
       if (hostId) yield* this.#auditMembers(hostId, before, { actor, memberId: input.memberId });
       if (member.disabled) {

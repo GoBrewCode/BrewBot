@@ -335,6 +335,7 @@ import { TEAM_SUBAGENTS_CAPABILITY } from "./subagents-v1";
 import { SYNC_LOG_META_CAPABILITY } from "./sync-log-meta-v1";
 import { SYNC_CAPABILITY } from "./sync-v1";
 import { T3_CODE_CAPABILITY } from "./t3-code-v1";
+import { TEAM_MEMBER_NAME_CAPABILITY } from "./team-member-name-v1";
 import { THREAD_MESSAGE_SEARCH_CAPABILITY } from "./thread-message-search-v1";
 import { TEAM_TURN_STARTED_AT_CAPABILITY } from "./turn-started-at-v1";
 import { TEAM_UI_BLOCK_AUTO_ANSWER_CAPABILITY } from "./ui-block-auto-answer-v1";
@@ -679,6 +680,7 @@ export {
   TEAM_CHANNEL_ATTENTION_CAPABILITY,
   TEAM_CONTEXT_USAGE_CAPABILITY,
   TEAM_HISTORY_EXTENT_CAPABILITY,
+  TEAM_MEMBER_NAME_CAPABILITY,
   TEAM_MEMORY_CHANGES_CAPABILITY,
   TEAM_MESSAGE_CLIENT_ID_CAPABILITY,
   TEAM_NEAR_PAYMENT_CAPABILITY,
@@ -1205,6 +1207,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [CHANNEL_APP_SUGGESTIONS_CAPABILITY, V10],
   [SLPC_BOARD_CAPABILITY, V10],
   [CLIENT_COMPUTER_GRANTS_CAPABILITY, V10],
+  [TEAM_MEMBER_NAME_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

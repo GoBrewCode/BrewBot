@@ -900,6 +900,7 @@ export interface TeamApiOptions {
   onWorkflowSpot?: ((event: WorkflowSpotEvent) => void) | undefined;
   createInvite?: OmitThisParameter<HostService["createInvite"]> | undefined;
   updateMember?: OmitThisParameter<HostService["updateMember"]> | undefined;
+  renamesMembers?: (() => boolean) | undefined;
   removeMember?: OmitThisParameter<HostService["removeMember"]> | undefined;
   onSessionRevoked?: ((sessionId: string) => Effect.Effect<void, RemoteWorkflowError>) | undefined;
   liveActivityPush?: LiveActivityPushService | undefined;

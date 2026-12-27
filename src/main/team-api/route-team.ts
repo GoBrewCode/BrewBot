@@ -3,6 +3,10 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { TeamPresenceSnapshot } from "@brewbot/contracts/ipc";
 import { isBoolean } from "@brewbot/contracts/runtime-values";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import {
+  TEAM_MEMBER_NAME_CAPABILITY,
+  TEAM_MEMBER_NAME_ROUTE,
+} from "@brewbot/contracts/team-protocol/team-member-name-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { memberAuditName } from "../host/server-audit-store";
@@ -52,7 +56,7 @@ export async function routeTeam(
     refreshPresence,
   }: TeamRouteDependencies,
 ): Promise<RouteOutcome> {
-  const { method, url, request, response, member, token, sessionId, json, empty } = context;
+  const { method, url, request, response, member, token, sessionId, capabilities, json, empty } = context;
 
   function hostChanges(memberId: string): boolean {
     const target = store.listMembers().find((candidate) => candidate.id === memberId);
@@ -155,6 +159,14 @@ export async function routeTeam(
     }
     refreshPresence();
     return json(200, updated);
+  }
+  if (method === "POST" && url.pathname === TEAM_MEMBER_NAME_ROUTE) {
+    if (!updateMember || !capabilities.has(TEAM_MEMBER_NAME_CAPABILITY)) return "unmatched";
+    const body = await readJson(request);
+    const memberId = stringField(body, "memberId");
+    if (memberId !== member.id) requireAdmin(member);
+    const name = stringField(body, "name", false, INPUT_LIMITS.accountName);
+    return json(200, await runCauseEffect(updateMember({ memberId, name }, memberAuditName(member))));
   }
   if (method === "DELETE" && memberMatch) {
     requireAdmin(member);

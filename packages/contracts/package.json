@@ -434,6 +434,7 @@
     "./team-protocol/large-agent-lists-v1": "./src/team-protocol/large-agent-lists-v1.ts",
     "./team-protocol/host-appearance-v1": "./src/team-protocol/host-appearance-v1.ts",
     "./team-protocol/host-restart-v1": "./src/team-protocol/host-restart-v1.ts",
+    "./team-protocol/team-member-name-v1": "./src/team-protocol/team-member-name-v1.ts",
     "./team-protocol/direct-join-v1": "./src/team-protocol/direct-join-v1.ts",
     "./team-protocol/server-safe-mode-v1": "./src/team-protocol/server-safe-mode-v1.ts",
     "./team-protocol/host-personality-v1": "./src/team-protocol/host-personality-v1.ts",

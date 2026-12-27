@@ -155,6 +155,7 @@ export function parseUpdateTeamMember(value: unknown): UpdateTeamMemberInput {
     memberId: requireString(value.memberId, "memberId"),
     ...(role ? { role } : {}),
     ...(disabled === undefined ? {} : { disabled }),
+    ...(value.name === undefined ? {} : { name: requireString(value.name, "name", INPUT_LIMITS.accountName) }),
   };
 }
 
