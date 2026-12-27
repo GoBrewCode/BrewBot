@@ -145,7 +145,7 @@ function ProviderSettingsSection(props: ProviderSettingsSectionProps) {
   };
   const harnesses = () =>
     props.localEndpoints || props.customProviderHarnessChoice
-      ? CUSTOM_PROVIDER_HARNESSES.map((id) => {
+      ? CUSTOM_PROVIDER_HARNESSES.filter((id) => props.localEndpoints || id !== "claude").map((id) => {
           const option = props.store.providerOptions().find((item) => item.id === id);
           return { id, ready: servesCustomProvider(option), runtime: option?.runtimeStatus };
         })
@@ -279,7 +279,7 @@ function ProviderSettingsSection(props: ProviderSettingsSectionProps) {
         usage={props.usage}
         usagePace={{ shown: layout.usagePaceShown(), onChange: layout.setUsagePaceShown }}
         customProviders={customProviders()}
-        customProviderHarnesses={Boolean(harnesses())}
+        customProviderHarnesses={harnesses()?.map((harness) => harness.id)}
         onDownloadProvider={props.onDownloadProvider ? downloadProvider : undefined}
         onCancelProviderDownload={props.onCancelProviderDownload}
         onUpdateProvider={props.onUpdateProvider}

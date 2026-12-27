@@ -997,6 +997,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         context.promptSuggestions,
         context.claudeTurnContext,
         context.claudeCompactWindow,
+        customProvidersOn(context.customProviders, "claude"),
       ),
     authState: (account) => ({ kind: "claude", email: account?.email ?? null }),
     validateAccount: () => undefined,

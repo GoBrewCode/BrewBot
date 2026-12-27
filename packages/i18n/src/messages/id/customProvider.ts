@@ -119,7 +119,7 @@ export const messages = {
   "customProvider.preset.title": "Tambah penyedia atau agen",
   "customProvider.preset.description": "Pilih server model lokal, endpoint, atau agen ACP.",
   "customProvider.preset.heading": "Tambah khusus",
-  "customProvider.preset.subtitle": "Model untuk OpenCode atau Pi, atau agen tersendiri.",
+  "customProvider.preset.subtitle": "Model untuk Claude, OpenCode atau Pi, atau agen tersendiri.",
   "customProvider.preset.models": "Model",
   "customProvider.preset.agents": "Agen",
   "customProvider.preset.ollama": "Ollama",

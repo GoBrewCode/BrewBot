@@ -245,12 +245,12 @@ export async function routeProviders(
       case PROVIDERS_RUNTIMES_V2_ROUTES.runtimesCheck:
         return json(200, wireSnapshotV2(await runCauseEffect(runtimes.checkForUpdates())));
       case PROVIDERS_ADMIN_ROUTES.customList:
-        return json(200, customProviders.list().map(wireCustomProvider));
+        return json(200, wireListed(customProviders.list()).map(wireCustomProvider));
       case CUSTOM_PROVIDER_HARNESS_ROUTES.customList:
-        return json(200, customProviders.list().map(wireHarnessCustomProvider));
+        return json(200, wireListed(customProviders.list()).map(wireHarnessCustomProvider));
       case CUSTOM_PROVIDER_EDIT_ROUTES.customList:
       case CUSTOM_PROVIDER_HARNESS_CHOICE_ROUTES.customList:
-        return json(200, customProviders.list().map(wireEditCustomProvider));
+        return json(200, wireListed(customProviders.list()).map(wireEditCustomProvider));
       case CUSTOM_PROVIDER_EDIT_ROUTES.customUpdate: {
         const result = await runCauseEffect(
           customProviders.peerUpdate(parsed(parseUpdateCustomProvider, releasedSaveBody(body))),
@@ -264,7 +264,7 @@ export async function routeProviders(
         return json(200, wireResult(url.pathname, result));
       }
       case CUSTOM_PROVIDER_MODEL_SETTINGS_ROUTES.customList:
-        return json(200, customProviders.list().map(wireModelSettingsCustomProvider));
+        return json(200, wireListed(customProviders.list()).map(wireModelSettingsCustomProvider));
       case CUSTOM_PROVIDER_MODEL_SETTINGS_ROUTES.customSave: {
         const result = await runCauseEffect(
           customProviders.save(parsed(parseSaveCustomProvider, modelSettingsBody(body))),
@@ -437,6 +437,11 @@ function wireModelSettingsCustomProvider(provider: CustomProviderSummary): Custo
   return { ...wireEditCustomProvider(provider), models: provider.models.map(wireModelSettings) };
 }
 
+// The released routes know only OpenCode and Pi, and a client refuses a list with another harness.
+function wireListed(providers: readonly CustomProviderSummary[]): CustomProviderSummary[] {
+  return providers.filter((provider) => provider.harness !== "claude");
+}
+
 function wireResult(route: string, result: CustomProviderResult): CustomProviderResult {
   const wire = MODEL_SETTINGS_ROUTES.has(route)
     ? wireModelSettingsCustomProvider
@@ -445,7 +450,7 @@ function wireResult(route: string, result: CustomProviderResult): CustomProvider
       : HARNESS_ROUTES.has(route)
         ? wireHarnessCustomProvider
         : wireCustomProvider;
-  return { ...result, providers: result.providers.map(wire) };
+  return { ...result, providers: wireListed(result.providers).map(wire) };
 }
 
 const WIRE_PROVIDERS = ["codex", "claude", "grok", "opencode"] as const satisfies readonly ManagedProviderId[];

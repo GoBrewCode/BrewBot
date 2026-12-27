@@ -451,7 +451,7 @@ function mockTurnTrace(turnId: string, endedAt: Date): ConversationTurnTrace {
 function mockCustomProviderModels(provider: CustomProviderSummary): ClientAgentModelOption[] {
   const harness = provider.harness ?? DEFAULT_CUSTOM_PROVIDER_HARNESS;
   return provider.models.map((model) => {
-    const efforts = model.reasoningEfforts ?? (harness === "pi" ? [] : (["low", "medium", "high"] as const));
+    const efforts = model.reasoningEfforts ?? (harness === "opencode" ? (["low", "medium", "high"] as const) : []);
     return {
       provider: harness,
       id: savedCustomModelId(provider.id, harness, model.id),

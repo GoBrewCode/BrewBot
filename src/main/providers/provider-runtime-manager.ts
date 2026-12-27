@@ -58,6 +58,7 @@ import {
   isVersion,
   managedStartFailure,
   olderVersion,
+  resolveClaudeCli,
   resolveOpencodeCli,
   resolvePiCli,
 } from "../../backend/providers/cli";
@@ -997,7 +998,7 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
     return this.#startMissingCli(harness).pipe(Effect.ignore, Effect.forkIn(this.#scope), Effect.asVoid);
   }
   #startMissingCli(provider: CustomProviderHarness): Effect.Effect<boolean, ProviderRuntimeFailure> {
-    const resolveCli = provider === "pi" ? resolvePiCli : resolveOpencodeCli;
+    const resolveCli = { claude: resolveClaudeCli, opencode: resolveOpencodeCli, pi: resolvePiCli }[provider];
     return Effect.suspend(() => {
       const removal = this.#removals.get(provider);
       return removal ? Fiber.await(removal) : Effect.void;

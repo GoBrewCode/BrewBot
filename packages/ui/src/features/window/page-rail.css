@@ -323,19 +323,10 @@
 .ui-action-menu.window-rail-more-menu .window-rail-more-pin[role="menuitemcheckbox"] {
   justify-content: center;
   padding: 0;
-  opacity: 0;
 }
 
-.ui-action-menu.window-rail-more-menu
-  .window-rail-more-row:is([data-pinned], :hover, :focus-within)
-  .window-rail-more-pin {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .ui-action-menu.window-rail-more-menu .window-rail-more-pin[role="menuitemcheckbox"] {
-    opacity: 1;
-  }
+.window-rail-more-menu .window-rail-more-row svg {
+  animation: none;
 }
 
 .window-rail-more-menu .window-rail-more-row[data-pinned] .window-rail-more-pin > .agent-context-icon {

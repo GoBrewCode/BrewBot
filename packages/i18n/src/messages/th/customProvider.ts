@@ -114,7 +114,7 @@ export const messages = {
   "customProvider.preset.title": "เพิ่มผู้ให้บริการหรือเอเจนต์",
   "customProvider.preset.description": "เลือกเซิร์ฟเวอร์โมเดลในเครื่อง ปลายทาง หรือเอเจนต์ ACP",
   "customProvider.preset.heading": "เพิ่มแบบกำหนดเอง",
-  "customProvider.preset.subtitle": "โมเดลสำหรับ OpenCode หรือ Pi หรือเอเจนต์ของตัวเอง",
+  "customProvider.preset.subtitle": "โมเดลสำหรับ Claude, OpenCode หรือ Pi หรือเอเจนต์ของตัวเอง",
   "customProvider.preset.models": "โมเดล",
   "customProvider.preset.agents": "เอเจนต์",
   "customProvider.preset.ollama": "Ollama",

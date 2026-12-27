@@ -128,7 +128,7 @@ export const messages = {
   "customProvider.preset.title": "Aanbieder of agent toevoegen",
   "customProvider.preset.description": "Kies een lokale modelserver, een endpoint of een ACP-agent.",
   "customProvider.preset.heading": "Eigen toevoegen",
-  "customProvider.preset.subtitle": "Modellen voor OpenCode of Pi, of een eigen agent.",
+  "customProvider.preset.subtitle": "Modellen voor Claude, OpenCode of Pi, of een eigen agent.",
   "customProvider.preset.models": "Modellen",
   "customProvider.preset.agents": "Agents",
   "customProvider.preset.ollama": "Ollama",
