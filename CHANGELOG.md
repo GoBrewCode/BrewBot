@@ -6,6 +6,13 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.105.1] - 2026-12-27
+
+### Fixed
+
+- Save changes to a group that has an icon, for example when you change who is in it or complete its
+  team. Before, the group showed "An object could not be cloned."
+
 ## [0.105.0] - 2026-12-27
 
 ### Added
