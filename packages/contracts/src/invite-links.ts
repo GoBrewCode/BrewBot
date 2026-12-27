@@ -36,6 +36,83 @@ export interface InviteLinkPayload {
   token: string;
 }
 
+export interface DirectHost {
+  hosts: string[];
+  port: number;
+  certificate: string;
+}
+
+export interface DirectInvitePayload extends DirectHost {
+  serverId: string;
+  fingerprint: string;
+  token: string;
+}
+
+const DIRECT_INVITE_FIELDS = ["certificate", "fingerprint", "hosts", "invite", "port", "server"] as const;
+const MAX_DIRECT_HOSTS = 16;
+const LOCAL_NAME_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.local$/iu;
+const PRIVATE_IPV4_PATTERN =
+  /^(?:10\.\d{1,3}|192\.168|169\.254|172\.(?:1[6-9]|2\d|3[01])|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}$/u;
+
+export function isDirectHostName(value: string): boolean {
+  return (
+    LOCAL_NAME_PATTERN.test(value) ||
+    (PRIVATE_IPV4_PATTERN.test(value) && value.split(".").every((part) => Number(part) <= 255))
+  );
+}
+
+export function isDirectHost({ hosts, port, certificate }: DirectHost): boolean {
+  return (
+    hosts.length > 0 &&
+    hosts.length <= MAX_DIRECT_HOSTS &&
+    hosts.every(isDirectHostName) &&
+    Number.isInteger(port) &&
+    port > 0 &&
+    port <= 65_535 &&
+    BASE64URL_SECRET_PATTERN.test(certificate)
+  );
+}
+
+export function createDirectInviteUrl(payload: DirectInvitePayload): string {
+  validateDirectPayload(payload);
+  const url = new URL("openbot://join");
+  url.searchParams.set("hosts", payload.hosts.join(","));
+  url.searchParams.set("port", String(payload.port));
+  url.searchParams.set("certificate", payload.certificate);
+  url.searchParams.set("server", payload.serverId);
+  url.searchParams.set("fingerprint", payload.fingerprint);
+  url.searchParams.set("invite", payload.token);
+  return url.toString();
+}
+
+export function parseDirectInviteUrl(value: string): DirectInvitePayload | null {
+  const url = URL.parse(value.trim());
+  if (url?.protocol !== "openbot:" || url.hostname !== "join" || !url.searchParams.has("hosts")) return null;
+  const payload: DirectInvitePayload = {
+    hosts: (url.searchParams.get("hosts") ?? "").split(","),
+    port: Number(url.searchParams.get("port")),
+    certificate: url.searchParams.get("certificate") ?? "",
+    serverId: url.searchParams.get("server") ?? "",
+    fingerprint: url.searchParams.get("fingerprint") ?? "",
+    token: url.searchParams.get("invite") ?? "",
+  };
+  if (!hasOnlyFields(url.searchParams, DIRECT_INVITE_FIELDS))
+    throw new Error("The BrewBot invitation link is invalid.");
+  validateDirectPayload(payload);
+  return payload;
+}
+
+function validateDirectPayload(payload: DirectInvitePayload): void {
+  if (
+    !isDirectHost(payload) ||
+    !UUID_PATTERN.test(payload.serverId) ||
+    !BASE64URL_SECRET_PATTERN.test(payload.fingerprint) ||
+    !BASE64URL_SECRET_PATTERN.test(payload.token)
+  ) {
+    throw new Error("The BrewBot invitation link is invalid.");
+  }
+}
+
 export interface InviteLinkOptions {
   allowLocalDevelopmentApiUrl?: boolean;
   selfHostedApiOrigin?: string | undefined;
@@ -120,7 +197,7 @@ export function parseInviteUrl(value: string, options: InviteLinkOptions = {}): 
     url.password !== "" ||
     url.port !== "" ||
     url.hash !== "" ||
-    !hasOnlyInviteFields(url.searchParams)
+    !hasOnlyFields(url.searchParams, INVITE_FIELDS)
   ) {
     throw new Error("The BrewBot invitation link is invalid.");
   }
@@ -184,10 +261,10 @@ function writePayload(url: URL, payload: InviteLinkPayload): void {
   url.searchParams.set("invite", payload.token);
 }
 
-function hasOnlyInviteFields(search: URLSearchParams): boolean {
+function hasOnlyFields(search: URLSearchParams, fields: readonly string[]): boolean {
   const keys = [...search.keys()].sort();
   return (
-    keys.length === INVITE_FIELDS.length &&
-    INVITE_FIELDS.every((field, index) => keys[index] === field && search.getAll(field).length === 1)
+    keys.length === fields.length &&
+    fields.every((field, index) => keys[index] === field && search.getAll(field).length === 1)
   );
 }

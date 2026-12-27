@@ -43,6 +43,7 @@ export interface ActiveSelection {
 
 export interface RemoteServerPatch {
   name?: string;
+  apiUrl?: string;
   username?: string;
   role?: TeamRole;
   encryptedToken?: string;
@@ -153,7 +154,11 @@ export class RemoteServerStore implements RemoteServerDirectory {
   }
 
   token(server: StoredRemoteServerView): string {
-    return this.#cipher.decrypt(Buffer.from(server.encryptedToken, "base64"));
+    return this.openSealed(server.encryptedToken);
+  }
+
+  openSealed(sealed: string): string {
+    return this.#cipher.decrypt(Buffer.from(sealed, "base64"));
   }
 
   sealToken(sessionToken: string): string {

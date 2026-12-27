@@ -504,6 +504,8 @@ export const messages = {
   "server.settings.remoteOnline": "L’host è online. La pubblicazione è controllata dal suo proprietario.",
   "server.settings.remoteOffline": "L’host è offline. La pubblicazione è controllata dal suo proprietario.",
   "server.settings.reachable": "Raggiungibile da internet. Possono accedere solo le persone invitate.",
+  "server.settings.reachableDirect":
+    "Le persone invitate possono entrare finché BrewBot è aperto qui. Servono la stessa rete Wi-Fi o la stessa rete Tailscale.",
   "server.settings.notReachable": "Non raggiungibile da internet. I membri e gli inviti già presenti restano.",
   "server.settings.notPublished": "Non raggiungibile online.",
   "server.settings.generatedName": "Server di {name}",
@@ -651,6 +653,8 @@ export const messages = {
     "Il membro è entrato in questo server. Per invitare un’altra persona, crea un nuovo link.",
   "server.invite.expiredDescription": "Per invitare qualcuno, crea un nuovo link.",
   "server.invite.linkReadyDescription": "Condividi il link o scansiona il codice QR in BrewBot Mobile.",
+  "server.invite.linkReadyDirect":
+    "Invia il link a una persona. Lo incolla in “Aggiungi server remoto” nel suo BrewBot.",
   "server.invite.pendingTitle": "Inviti da accettare",
   "server.invite.pendingCount": "{total} da accettare",
   "server.invite.noPending": "Nessun invito da accettare.",

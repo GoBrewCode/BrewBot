@@ -492,6 +492,8 @@ export const messages = {
   "server.settings.remoteOnline": "主機線上。發布狀態由其所有者控制。",
   "server.settings.remoteOffline": "主機離線。發布狀態由其所有者控制。",
   "server.settings.reachable": "可透過網路存取。只有受邀的人可以登入。",
+  "server.settings.reachableDirect":
+    "BrewBot 在此處開啟時，你邀請的人可以加入。他們需要連線同一 Wi-Fi 或同一 Tailscale 網路。",
   "server.settings.notReachable": "無法透過網路存取。現有成員和邀請仍然保留。",
   "server.settings.notPublished": "無法透過網路存取。",
   "server.settings.generatedName": "{name} 的專屬伺服器",
@@ -654,6 +656,7 @@ export const messages = {
   "server.invite.acceptedDescription": "該成員已加入此伺服器。要邀請其他人，請建立新連結。",
   "server.invite.expiredDescription": "建立新連結來邀請他人。",
   "server.invite.linkReadyDescription": "分享連結，或在 BrewBot 手機版中掃描QR 碼。",
+  "server.invite.linkReadyDirect": "將連結傳送給一個人。對方在自己的 BrewBot 中貼上到「新增遠端伺服器」。",
   "server.invite.pendingTitle": "尚未接受的邀請",
   "server.invite.pendingCount": "待接受 {total} 個",
   "server.invite.noPending": "沒有尚未接受的邀請。",

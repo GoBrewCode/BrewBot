@@ -200,7 +200,7 @@ export function useServerActions() {
     orderedServers,
     reorder,
     select,
-    add: () => (localAccount() ? undefined : add),
+    add,
     createLocal,
     addMenuCreateLocal,
     installServer,

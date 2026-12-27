@@ -550,6 +550,8 @@ export const messages = {
   "server.settings.remoteOnline": "המארח מחובר. הפרסום נשלט על ידי הבעלים שלו.",
   "server.settings.remoteOffline": "המארח אינו מחובר. הפרסום נשלט על ידי הבעלים שלו.",
   "server.settings.reachable": "נגיש ברשת. רק אנשים שהוזמנו יכולים להתחבר.",
+  "server.settings.reachableDirect":
+    "אנשים שהזמנת יכולים להצטרף כל עוד BrewBot פתוח כאן. עליהם להיות באותה רשת Wi-Fi או באותה רשת Tailscale.",
   "server.settings.notReachable": "אינו נגיש ברשת. חברים והזמנות קיימים נשארים.",
   "server.settings.notPublished": "אינו נגיש ברשת.",
   "server.settings.generatedName": "השרת של {name}",
@@ -718,6 +720,7 @@ export const messages = {
   "server.invite.acceptedDescription": "החבר הצטרף לשרת הזה. יש ליצור קישור חדש כדי להזמין מישהו אחר.",
   "server.invite.expiredDescription": "יש ליצור קישור חדש כדי להזמין מישהו.",
   "server.invite.linkReadyDescription": "אפשר לשתף את הקישור או לסרוק את קוד ה-QR ב-BrewBot Mobile.",
+  "server.invite.linkReadyDirect": "יש לשלוח את הקישור לאדם אחד. מדביקים אותו תחת „הוספת שרת מרוחק” ב-BrewBot שלו.",
   "server.invite.pendingTitle": "הזמנות ממתינות",
   "server.invite.pendingCount": "{total} ממתינות",
   "server.invite.noPending": "אין הזמנות ממתינות.",

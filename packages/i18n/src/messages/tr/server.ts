@@ -504,6 +504,8 @@ export const messages = {
   "server.settings.remoteOnline": "Ana makine çevrimiçi. Yayını sahibi denetler.",
   "server.settings.remoteOffline": "Ana makine çevrimdışı. Yayını sahibi denetler.",
   "server.settings.reachable": "Çevrim içi erişilebilir. Yalnızca davet edilen kişiler oturum açabilir.",
+  "server.settings.reachableDirect":
+    "Davet ettiğin kişiler, BrewBot burada açıkken katılabilir. Aynı Wi-Fi veya aynı Tailscale ağında olmaları gerekir.",
   "server.settings.notReachable": "Çevrimiçi erişilemiyor. Mevcut üyeler ve davetler kalır.",
   "server.settings.notPublished": "Çevrim içi erişilemez.",
   "server.settings.generatedName": "{name} sunucusu",
@@ -648,6 +650,8 @@ export const messages = {
   "server.invite.acceptedDescription": "Katılımcı sunucuya girdi. Bir başkasını çağırmak için yeni bir link üretin.",
   "server.invite.expiredDescription": "Birini çağırmak için yeni bir link üretin.",
   "server.invite.linkReadyDescription": "Bağlantıyı paylaşın veya QR kodunu BrewBot Mobile'da tarayın.",
+  "server.invite.linkReadyDirect":
+    "Bağlantıyı bir kişiye gönder. Kendi BrewBot'unda “Uzak sunucu bağla” bölümüne yapıştırır.",
   "server.invite.pendingTitle": "Cevap bekleyen davetler",
   "server.invite.pendingCount": "{total} davet bekliyor",
   "server.invite.noPending": "Cevap bekleyen davet yok.",

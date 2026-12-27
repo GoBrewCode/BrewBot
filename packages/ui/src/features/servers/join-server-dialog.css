@@ -51,11 +51,11 @@
 }
 
 .join-server-pages[data-page="2"] {
-  height: 292px;
+  height: 300px;
 }
 
 .join-server-pages[data-page="2"][data-error] {
-  height: calc(364px + var(--join-server-reference));
+  height: calc(372px + var(--join-server-reference));
 }
 
 .join-server-page {

@@ -1,6 +1,6 @@
 import { parseAgentTemplateUrl } from "@brewbot/contracts/agent-template-links";
 import { type EmailLink, parseBrewBotEmailUrl } from "@brewbot/contracts/email-links";
-import { type InviteLinkOptions, parseInviteUrl } from "@brewbot/contracts/invite-links";
+import { type InviteLinkOptions, parseDirectInviteUrl, parseInviteUrl } from "@brewbot/contracts/invite-links";
 import { type MarketplaceListingLink, parseMarketplaceUrl } from "@brewbot/contracts/marketplace-links";
 import { type McpInstallRequest, parseMcpInstallUrl } from "@brewbot/contracts/mcp-install-links";
 import { parsePluginUrl } from "@brewbot/contracts/plugin-links";
@@ -26,7 +26,7 @@ const DISCORD_GUILD_HOST = "discord-guild";
 
 export function parseDeepLink(value: string, options: InviteLinkOptions = {}): DeepLink | null {
   try {
-    parseInviteUrl(value, options);
+    if (!parseDirectInviteUrl(value)) parseInviteUrl(value, options);
     return { kind: "invite", url: value };
   } catch {}
 

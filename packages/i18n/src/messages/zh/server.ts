@@ -491,6 +491,8 @@ export const messages = {
   "server.settings.remoteOnline": "主机在线。发布状态由其所有者控制。",
   "server.settings.remoteOffline": "主机离线。发布状态由其所有者控制。",
   "server.settings.reachable": "可通过网络访问。只有受邀的人可以登录。",
+  "server.settings.reachableDirect":
+    "BrewBot 在此处打开时，你邀请的人可以加入。他们需要连接同一 Wi-Fi 或同一 Tailscale 网络。",
   "server.settings.notReachable": "无法通过网络访问。现有成员和邀请仍然保留。",
   "server.settings.notPublished": "无法通过网络访问。",
   "server.settings.generatedName": "{name} 的专属服务器",
@@ -653,6 +655,7 @@ export const messages = {
   "server.invite.acceptedDescription": "该成员已加入此服务器。要邀请其他人，请创建新链接。",
   "server.invite.expiredDescription": "创建新链接来邀请他人。",
   "server.invite.linkReadyDescription": "分享链接，或在 BrewBot 手机版中扫描二维码。",
+  "server.invite.linkReadyDirect": "将链接发送给一个人。对方在自己的 BrewBot 中粘贴到“新增远程服务器”。",
   "server.invite.pendingTitle": "尚未接受的邀请",
   "server.invite.pendingCount": "待接受 {total} 个",
   "server.invite.noPending": "没有尚未接受的邀请。",

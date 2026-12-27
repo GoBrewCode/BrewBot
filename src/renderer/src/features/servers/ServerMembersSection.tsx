@@ -116,7 +116,7 @@ export function createServerMembersSection(
       email: "",
       emailError: null,
       link: "",
-      mode: "email",
+      mode: untrack(() => props.localAccount) ? "link" : "email",
       result: null,
       showQr: false,
       role: "member",
@@ -338,7 +338,7 @@ export function createServerMembersSection(
 
   function accessDescription() {
     if (!local()) return published() ? t("server.settings.remoteOnline") : t("server.settings.remoteOffline");
-    if (published()) return t("server.settings.reachable");
+    if (published()) return t(props.localAccount ? "server.settings.reachableDirect" : "server.settings.reachable");
     if (props.hostStatus?.message === sourceText("status.host.removed")) return t("status.host.removed");
     return configured() ? t("server.settings.notReachable") : t("server.settings.notPublished");
   }
@@ -495,7 +495,9 @@ export function createServerMembersSection(
           description={t("server.invite.description")}
           actions={
             <SlidingTabs.List aria-label={t("server.invite.method")}>
-              <SlidingTabs.Trigger value="email">{t("server.invite.email")}</SlidingTabs.Trigger>
+              <Show when={!props.localAccount}>
+                <SlidingTabs.Trigger value="email">{t("server.invite.email")}</SlidingTabs.Trigger>
+              </Show>
               <SlidingTabs.Trigger value="link">{t("server.invite.link")}</SlidingTabs.Trigger>
               <Show when={permanentSupported()}>
                 <SlidingTabs.Trigger value="perma">{t("server.invite.permaLink")}</SlidingTabs.Trigger>
@@ -626,20 +628,22 @@ export function createServerMembersSection(
                         onCopy={() => trackInvite("invite_link_copied")}
                         onCopyError={host.showCopyError}
                       />
-                      <Button
-                        size="icon-sm"
-                        variant="default"
-                        aria-label={t("server.invite.showQr")}
-                        aria-expanded={panels.invite.showQr ? "true" : "false"}
-                        onClick={() => {
-                          if (!panels.invite.showQr) trackInvite("invite_qr_shown");
-                          setPanels((state) => {
-                            state.invite.showQr = !state.invite.showQr;
-                          });
-                        }}
-                      >
-                        <ScanLine />
-                      </Button>
+                      <Show when={!props.localAccount}>
+                        <Button
+                          size="icon-sm"
+                          variant="default"
+                          aria-label={t("server.invite.showQr")}
+                          aria-expanded={panels.invite.showQr ? "true" : "false"}
+                          onClick={() => {
+                            if (!panels.invite.showQr) trackInvite("invite_qr_shown");
+                            setPanels((state) => {
+                              state.invite.showQr = !state.invite.showQr;
+                            });
+                          }}
+                        >
+                          <ScanLine />
+                        </Button>
+                      </Show>
                     </Show>
                   </div>
                 )}
@@ -694,7 +698,12 @@ export function createServerMembersSection(
                         ? t("server.invite.acceptedDescription")
                         : inviteExpired()
                           ? t("server.invite.expiredDescription")
-                          : result().email || t("server.invite.linkReadyDescription")}
+                          : result().email ||
+                            t(
+                              props.localAccount
+                                ? "server.invite.linkReadyDirect"
+                                : "server.invite.linkReadyDescription",
+                            )}
                     </AlertDescription>
                     <Show when={result().email && !inviteUsed() && !inviteExpired()}>
                       <CopyButton
@@ -722,7 +731,9 @@ export function createServerMembersSection(
       <Item class="server-settings-member-row" data-disabled={member.disabled ? "" : undefined}>
         <ItemContent>
           <ItemTitle>{teamMemberName(member)}</ItemTitle>
-          <ItemDescription class="server-settings-member-meta">{member.email ?? member.username}</ItemDescription>
+          <ItemDescription class="server-settings-member-meta">
+            {props.localAccount && member.email ? null : (member.email ?? member.username)}
+          </ItemDescription>
         </ItemContent>
         <ItemActions class="server-settings-member-actions">
           <Show when={member.role !== "owner"} fallback={<Badge variant="primary-light">{t(ROLE_LABELS.owner)}</Badge>}>

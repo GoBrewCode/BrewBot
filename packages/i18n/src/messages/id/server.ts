@@ -615,6 +615,8 @@ export const messages = {
   "server.settings.remoteOnline": "Host online. Pemilik host mengatur publikasi.",
   "server.settings.remoteOffline": "Host offline. Pemilik host mengatur publikasi.",
   "server.settings.reachable": "Dapat diakses secara online. Hanya orang yang diundang yang dapat masuk.",
+  "server.settings.reachableDirect":
+    "Orang yang Anda undang dapat bergabung selama BrewBot terbuka di sini. Mereka memerlukan Wi-Fi atau jaringan Tailscale yang sama.",
   "server.settings.notReachable":
     "Tidak dapat diakses secara online. Anggota dan undangan yang sudah ada tetap tersimpan.",
   "server.settings.notPublished": "Tidak dapat diakses secara online.",
@@ -782,6 +784,8 @@ export const messages = {
     "Anggota tersebut telah bergabung ke server ini. Buat tautan baru untuk mengundang orang lain.",
   "server.invite.expiredDescription": "Buat tautan baru untuk mengundang seseorang.",
   "server.invite.linkReadyDescription": "Bagikan tautan atau pindai kode QR di BrewBot Mobile.",
+  "server.invite.linkReadyDirect":
+    "Kirim tautan ke satu orang. Ia menempelkannya di “Tambahkan server jarak jauh” di BrewBot miliknya.",
   "server.invite.pendingTitle": "Undangan tertunda",
   "server.invite.pendingCount": "{total} tertunda",
   "server.invite.noPending": "Tidak ada undangan tertunda.",

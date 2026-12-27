@@ -120,6 +120,7 @@ mac:
   extendInfo:
     ElectronTeamID: ZTRDTUL87R
     NSMicrophoneUsageDescription: BrewBot uses the microphone to transcribe voice prompts locally on this Mac.
+    NSLocalNetworkUsageDescription: BrewBot connects to the BrewBot of the people you work with on your network.
     NSLocationUsageDescription: BrewBot shares the location of this Mac with a page in the BrewBot browser only when you allow it.
     NSLocationWhenInUseUsageDescription: BrewBot shares the location of this Mac with a page in the BrewBot browser only when you allow it.
     NSScreenCaptureUsageDescription: BrewBot captures the screen so an agent can see the app windows you ask it to control.

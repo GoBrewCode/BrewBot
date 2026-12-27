@@ -1229,7 +1229,9 @@ export class TeamStore {
       token: string,
       username: string,
       password: string,
+      name: string | null = null,
     ): Effect.fn.Return<AuthenticatedMember, RemoteWorkflowError, TeamStoreFiles> {
+      const displayName = yield* remoteDecode(() => normalizeName(name));
       yield* remoteDecode(() => validateUsername(username));
       yield* remoteDecode(() => validatePassword(password));
       const state = yield* remoteDecode(() => this.#requireState());
@@ -1252,7 +1254,7 @@ export class TeamStore {
         id: randomUUID(),
         username: normalizedUsername,
         email: null,
-        name: null,
+        name: displayName,
         avatarUrl: null,
         role: invite.role,
         disabled: false,

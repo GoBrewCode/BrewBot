@@ -625,6 +625,8 @@ export const messages = defineMessages("server", {
   "server.settings.remoteOnline": "The host is online. Publication is controlled by its owner.",
   "server.settings.remoteOffline": "The host is offline. Publication is controlled by its owner.",
   "server.settings.reachable": "Reachable online. Only invited people can sign in.",
+  "server.settings.reachableDirect":
+    "People you invite can join while BrewBot is open here. They need the same Wi-Fi or the same Tailscale network.",
   "server.settings.notReachable": "Not reachable online. Existing members and invitations remain.",
   "server.settings.notPublished": "Not reachable online.",
   "server.settings.generatedName": "{name}’s server",
@@ -788,6 +790,7 @@ export const messages = defineMessages("server", {
   "server.invite.acceptedDescription": "The member joined this server. Create a new link to invite someone else.",
   "server.invite.expiredDescription": "Create a new link to invite someone.",
   "server.invite.linkReadyDescription": "Share the link or scan the QR code in BrewBot Mobile.",
+  "server.invite.linkReadyDirect": "Send the link to one person. They paste it in Add remote server in their BrewBot.",
   "server.invite.pendingTitle": "Pending invitations",
   "server.invite.pendingCount": "{total} pending",
   "server.invite.noPending": "No pending invitations.",

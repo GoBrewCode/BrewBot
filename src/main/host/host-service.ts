@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { dirname, join } from "node:path";
 import type { HostKeyHandover } from "@brewbot/contracts/host-key-handover";
-import { createInviteUrl, selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
+import { createDirectInviteUrl, createInviteUrl, selfHostedApiOrigin } from "@brewbot/contracts/invite-links";
 import type {
   AgentEvent,
   AgentTaskReadState,
@@ -87,6 +87,7 @@ import { type AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "../age
 import { OWNER_PIN_KEY, type SidebarPinStore } from "../app-settings/sidebar-pin-store";
 import { BrowserViewGateway } from "../browser/browser-view-gateway";
 import { appendRemoteDiagnosticLog } from "../diagnostics/remote-diagnostics";
+import type { DirectGateway } from "../direct-connect/direct-gateway";
 import { LiveActivityPushService, LiveActivitySendFailure } from "../notifications/live-activity-push";
 import { notificationRulesQuietAgents } from "../notifications/notification-rule-filters";
 import type { NotificationRulesStore } from "../notifications/notification-rules-store";
@@ -222,6 +223,7 @@ interface HostServiceOptions {
   browser: ForwardedApiOptions["browser"];
   chat?: TeamChatStore;
   localDevelopmentHost?: boolean;
+  directGateway?: DirectGateway;
   passwordOwner?: boolean;
   logDirectory?: string;
   removeLegacyRemoteDesktopCredential?: () => Effect.Effect<void, RemoteWorkflowError>;
@@ -1132,6 +1134,10 @@ export class HostService extends EventEmitter<HostEvents> {
     return this.#options.store.getIdentity()?.serverId === serverId;
   }
 
+  connectsDirectly(): boolean {
+    return this.#options.directGateway?.used ?? false;
+  }
+
   readonly start = Effect.fn("HostService.start")(function* (this: HostService, automatic = false) {
     if (this.#startOperation) {
       const joined = yield* Fiber.join(this.#startOperation);
@@ -1158,7 +1164,11 @@ export class HostService extends EventEmitter<HostEvents> {
     const optionalListRemoteMembers = this.#options.listRemoteMembers;
     if (!this.#options.store.configured)
       return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.host.nameBeforePublish")) });
-    if ((this.#status.phase === "online" && this.#webRtcOnline) || this.#status.phase === "starting") {
+    const directGateway = this.#options.directGateway;
+    if (
+      (this.#status.phase === "online" && (this.#webRtcOnline || directGateway)) ||
+      this.#status.phase === "starting"
+    ) {
       return this.getStatus();
     }
     if (this.#status.phase === "stopping") return this.getStatus();
@@ -1174,6 +1184,20 @@ export class HostService extends EventEmitter<HostEvents> {
       const identity = this.#options.store.getIdentity();
       if (!identity)
         return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.host.nameBeforePublish")) });
+      if (directGateway) {
+        yield* directGateway.start(apiPort);
+        if (yield* this.#cancelSupersededStartEffect(generation)) return this.getStatus();
+        yield* this.#options.store.setEnabledOnLaunch(identity.serverId, true);
+        if (yield* this.#cancelSupersededStartEffect(generation)) return this.getStatus();
+        this.#setStatus({
+          phase: "online",
+          enabledOnLaunch: true,
+          apiUrl: null,
+          apiOnline: true,
+          message: null,
+        });
+        return this.getStatus();
+      }
       if (!gateway || !optionalRegisterRemoteHost || !optionalIssueRemoteHostTicket) {
         return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.host.webRtcNotConfigured")) });
       }
@@ -1951,7 +1975,7 @@ export class HostService extends EventEmitter<HostEvents> {
   });
 
   #usesAccountDirectory(): boolean {
-    return !this.#options.localDevelopmentHost;
+    return !this.#options.localDevelopmentHost && !this.#options.directGateway;
   }
 
   #remoteInviteApiUrl(): string | null {
@@ -2023,20 +2047,20 @@ export class HostService extends EventEmitter<HostEvents> {
       const localApiUrl = this.#localApiUrl();
       if (!localApiUrl)
         return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.host.publishBeforeInvite")) });
+      const directGateway = this.#options.directGateway;
+      const directHost = directGateway ? yield* remoteDecode(() => directGateway.host()) : null;
       const invite = yield* this.#options.store.createInvite(
         input.role,
         input.email,
         input.permanent === undefined ? {} : { permanent: input.permanent },
       );
-      const inviteUrl = createInviteUrl(
-        {
-          apiUrl: localApiUrl,
-          serverId: identity.serverId,
-          fingerprint: identity.fingerprint,
-          token: invite.token,
-        },
-        { allowLocalDevelopmentApiUrl: this.#options.localDevelopmentHost },
-      );
+      const { serverId, fingerprint } = identity;
+      const inviteUrl = directHost
+        ? createDirectInviteUrl({ ...directHost, serverId, fingerprint, token: invite.token })
+        : createInviteUrl(
+            { apiUrl: localApiUrl, serverId, fingerprint, token: invite.token },
+            { allowLocalDevelopmentApiUrl: this.#options.localDevelopmentHost },
+          );
       const result: InviteSummary = {
         id: invite.id,
         role: input.role,
@@ -2162,7 +2186,8 @@ export class HostService extends EventEmitter<HostEvents> {
     );
     return yield* Effect.acquireUseRelease(
       Effect.void,
-      () => this.#webrtcGateway?.stop() ?? Effect.void,
+      () =>
+        Effect.andThen(this.#options.directGateway?.stop() ?? Effect.void, this.#webrtcGateway?.stop() ?? Effect.void),
       () => this.#api.stop().pipe(Effect.ensuring(Fiber.await(pendingPushes))),
     );
   }, Effect.uninterruptible);

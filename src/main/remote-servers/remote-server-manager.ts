@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { open } from "node:fs/promises";
 import { hostname } from "node:os";
@@ -7,7 +7,13 @@ import type { AccountLivePresence } from "@brewbot/contracts/account-live";
 import { isValidAvatarImage } from "@brewbot/contracts/avatar-images";
 import type { BillingPlanId } from "@brewbot/contracts/billing";
 import { FEEDBACK_CHECK_CAPABILITY, feedbackChatPath } from "@brewbot/contracts/feedback";
-import { type InviteLinkOptions, type InviteLinkPayload, parseInviteUrl } from "@brewbot/contracts/invite-links";
+import {
+  type DirectInvitePayload,
+  type InviteLinkOptions,
+  type InviteLinkPayload,
+  parseDirectInviteUrl,
+  parseInviteUrl,
+} from "@brewbot/contracts/invite-links";
 import type {
   AgentEvent,
   AgentImportPreview,
@@ -46,6 +52,7 @@ import type {
   MarkDirectReadInput,
   RemoteDesktopSession,
   SendDirectMessageInput,
+  ServerCompatibility,
   ServerNotificationLevel,
   ServerSummary,
   SetAgentChatColorInput,
@@ -125,6 +132,7 @@ import {
   COMPUTER_ACTIVITY_ROUTES,
 } from "@brewbot/contracts/team-protocol/computer-activity-v1";
 import { TEAM_MEMBER_LEAVE_CAPABILITY, type TeamCurrentCapability } from "@brewbot/contracts/team-protocol/current";
+import { DIRECT_JOIN_ROUTE } from "@brewbot/contracts/team-protocol/direct-join-v1";
 import { EMAIL_ROUTES } from "@brewbot/contracts/team-protocol/email-v1";
 import { FOCUS_USE_CAPABILITY, FOCUS_USE_ROUTES } from "@brewbot/contracts/team-protocol/focus-use-v1";
 import type { GeminiLiveVoiceEvent } from "@brewbot/contracts/team-protocol/gemini-live-voice-v1";
@@ -170,6 +178,7 @@ import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { Deferred, Effect, Exit, Layer, Option, Result, Scope, Semaphore } from "effect";
 import type { CentralAuthOperationError } from "../account/central-auth-effects";
 import { ComputerActivityReport } from "../computer-use/computer-activity-report";
+import { type DirectTunnel, openDirectTunnel } from "../direct-connect/direct-tunnel";
 import { contentDispositionFileName } from "../files/content-disposition";
 import type { HostedServerDesktopService } from "../host/hosted-server-service";
 import { fingerprint } from "../host/team-store";
@@ -278,6 +287,7 @@ const ATTACHMENT_PROGRESS_INTERVAL_MS = 100;
 interface CentralAccountSession {
   createTeamAuthTicket: (serverId: string) => Effect.Effect<string, CentralAuthOperationError>;
   getEmail: () => string;
+  getName?: () => string | null;
   sendTeamInviteEmail?: (input: {
     email: string;
     serverName: string;
@@ -423,6 +433,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
   readonly #computerActivity: ComputerActivityReport | null;
   readonly #headlessHost: boolean;
   readonly #remoteViewerProxy: RemoteViewerProxy | null;
+  readonly #tunnels = new Map<string, DirectTunnel>();
   #selections = Semaphore.makeUnsafe(1);
   readonly #directory = {
     ready: Deferred.makeUnsafe<void>(),
@@ -578,7 +589,10 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
       agents: this.#refresh,
       transport: this.#webrtcTransport,
       onServerIdentity: (serverId, identity) => this.#applyServerIdentity(serverId, identity),
-      onPresence: (serverId, snapshot) => this.#presence.accept(serverId, snapshot),
+      onPresence: (serverId, snapshot) => {
+        this.#presence.accept(serverId, snapshot);
+        this.#followDirectRole(serverId, snapshot);
+      },
       onDirectMessage: (serverId, event) => this.emit("directMessage", serverId, event),
       onDirectTyping: (serverId, event) => this.emit("directTyping", serverId, event),
       onHostRestart: (serverId, event) => this.#applyHostRestart(serverId, event),
@@ -825,6 +839,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
 
       yield* this.#store.load();
       this.#scheduleMuteExpiry();
+      yield* Effect.forEach(this.#store.servers, (server) => this.#openStoredTunnel(server), { discard: true });
       this.#registerStoredServers();
       if (transport) this.#startDirectory(transport);
       else yield* Deferred.succeed(this.#directory.ready, undefined);
@@ -1433,6 +1448,8 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
     ): Effect.fn.Return<ServerSummary, RemoteWorkflowError, RemoteRequest> {
       const transport = this.#webrtcTransport;
 
+      const direct = yield* remoteDecode(() => parseDirectInviteUrl(input.inviteUrl));
+      if (direct) return yield* this.#joinDirect(direct);
       const invite = yield* remoteDecode(() => this.#parseInvite(input.inviteUrl));
       if (transport && !isLocalDevelopmentApi(invite.apiUrl)) {
         const preview = yield* transport.previewInvite(invite.token);
@@ -1536,6 +1553,142 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
     },
     (operation) => this.#owned(operation),
   ).bind(this);
+
+  readonly #joinDirect = Effect.fn("RemoteManager.joinDirect")(function* (
+    this: RemoteServerManager,
+    invite: DirectInvitePayload,
+  ): Effect.fn.Return<ServerSummary, RemoteWorkflowError, RemoteRequest> {
+    if (invite.serverId === this.#getLocalHostId()) {
+      this.#store.setActiveServerId(LOCAL_SERVER_ID);
+      yield* this.#store.persist();
+      this.#emitChanged();
+      return yield* remoteDecode(() => requiredServerSummary(this.list(), LOCAL_SERVER_ID));
+    }
+    const tunnel = yield* remoteCall(() => openDirectTunnel(invite));
+    const { stored, compatibility } = yield* Effect.gen({ self: this }, function* () {
+      const identity = yield* this.#client.verifyIdentity(tunnel.url, invite.serverId, invite.fingerprint);
+      const known = this.#store.find(invite.serverId);
+      const knownPassword = known?.direct?.encryptedPassword;
+      const signedIn =
+        known && knownPassword
+          ? yield* this.#directSession(tunnel.url, TEAM_API_ROUTES.auth.login, identity.compatibility, {
+              username: known.username,
+              password: yield* remoteDecode(() => this.#store.openSealed(knownPassword)),
+            }).pipe(Effect.catch(() => Effect.succeed(null)))
+          : null;
+      const name = this.#centralAccount.getName?.()?.trim() || null;
+      const password = randomBytes(32).toString("base64url");
+      const username = signedIn && known ? known.username : directUsername(name);
+      const session =
+        signedIn ??
+        (yield* this.#directSession(tunnel.url, DIRECT_JOIN_ROUTE, identity.compatibility, {
+          inviteToken: invite.token,
+          username,
+          password,
+          name,
+        }));
+      const stored: StoredRemoteServer = yield* remoteDecode(() => ({
+        id: invite.serverId,
+        name: identity.serverName,
+        apiUrl: tunnel.url,
+        fingerprint: invite.fingerprint,
+        publicKey: identity.publicKey,
+        username,
+        encryptedToken: this.#store.sealToken(session.sessionToken),
+        remoteDesktopAvailable: false,
+        logoVersion: identity.logoVersion,
+        role: session.member.role,
+        direct: {
+          hosts: invite.hosts,
+          port: invite.port,
+          certificate: invite.certificate,
+          encryptedPassword: signedIn && knownPassword ? knownPassword : this.#store.sealToken(password),
+        },
+      }));
+      yield* this.#store.adopt(stored);
+      return { stored, compatibility: identity.compatibility };
+    }).pipe(Effect.onError(() => Effect.sync(() => tunnel.close())));
+    this.#keepTunnel(stored.id, tunnel);
+    this.#connections.setCompatibility(stored.id, compatibility);
+    this.#connections.clearIssue(stored.id);
+    this.#connections.setState(stored.id, "online");
+    this.#events.syncScopes();
+    this.#emitChanged();
+    yield* this.#events.restart(stored.id, true);
+    return yield* remoteDecode(() => requiredServerSummary(this.list(), stored.id));
+  });
+
+  #directSession(
+    apiUrl: string,
+    path: string,
+    compatibility: ServerCompatibility,
+    body: Record<string, string | null>,
+  ) {
+    return requestJson(apiUrl, path, decodeJoinResult, {
+      method: "POST",
+      body,
+      ...this.#client.requestProtocol(compatibility),
+    }).pipe(
+      Effect.mapError(
+        (failure) =>
+          new RemoteWorkflowError({
+            cause:
+              failure instanceof RemoteRequestError || failure instanceof RemoteProtocolError ? failure : failure.cause,
+          }),
+      ),
+    );
+  }
+
+  #followDirectRole(serverId: string, snapshot: TeamPresenceSnapshot): void {
+    const server = this.#store.find(serverId);
+    if (!server?.direct) return;
+    const role = snapshot.members.find((member) => member.username === server.username)?.role;
+    if (!role || role === server.role) return;
+    this.#background(
+      this.#owned(
+        this.#store.update(serverId, { role }).pipe(
+          Effect.tap(() => Effect.sync(() => this.#emitChanged())),
+          Effect.catch(() => Effect.void),
+        ),
+      ),
+    );
+  }
+
+  readonly #renewDirectSession = Effect.fn("RemoteManager.renewDirectSession")(function* (
+    this: RemoteServerManager,
+    server: StoredRemoteServerView,
+    encryptedPassword: string,
+  ) {
+    const identity = yield* this.#client.verifyIdentity(server.apiUrl, server.id, server.fingerprint);
+    const session = yield* this.#directSession(server.apiUrl, TEAM_API_ROUTES.auth.login, identity.compatibility, {
+      username: server.username,
+      password: yield* remoteDecode(() => this.#store.openSealed(encryptedPassword)),
+    });
+    yield* this.#store.update(server.id, {
+      role: session.member.role,
+      encryptedToken: yield* remoteDecode(() => this.#store.sealToken(session.sessionToken)),
+    });
+  });
+
+  readonly #openStoredTunnel = Effect.fn("RemoteManager.openStoredTunnel")(function* (
+    this: RemoteServerManager,
+    { id, direct }: StoredRemoteServerView,
+  ) {
+    if (!direct) return;
+    const tunnel = yield* remoteCall(() => openDirectTunnel(direct));
+    this.#keepTunnel(id, tunnel);
+    yield* this.#store.update(id, { apiUrl: tunnel.url });
+  });
+
+  #keepTunnel(serverId: string, tunnel: DirectTunnel): void {
+    this.#closeTunnel(serverId);
+    this.#tunnels.set(serverId, tunnel);
+  }
+
+  #closeTunnel(serverId: string): void {
+    this.#tunnels.get(serverId)?.close();
+    this.#tunnels.delete(serverId);
+  }
 
   readonly connectDevelopmentServer = Effect.fn("RemoteManager.connectDevelopmentServer")(
     function* (
@@ -1671,6 +1824,16 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
     ): Effect.fn.Return<InvitePreview, RemoteWorkflowError, RemoteRequest> {
       const transport = this.#webrtcTransport;
 
+      const direct = yield* remoteDecode(() => parseDirectInviteUrl(input.inviteUrl));
+      if (direct)
+        return yield* Effect.acquireUseRelease(
+          remoteCall(() => openDirectTunnel(direct)),
+          ({ url }) =>
+            this.#previewInviteAt({ ...direct, apiUrl: url }).pipe(
+              Effect.map((preview) => ({ ...preview, apiHostname: direct.hosts[0] ?? "" })),
+            ),
+          (tunnel) => Effect.sync(() => tunnel.close()),
+        );
       const invite = yield* remoteDecode(() => this.#parseInvite(input.inviteUrl));
       if (transport && !isLocalDevelopmentApi(invite.apiUrl)) {
         const preview = yield* transport.previewInvite(invite.token);
@@ -1692,31 +1855,36 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
           permanent: preview.permanent,
         };
       }
-      const identity = yield* this.#client.verifyIdentity(invite.apiUrl, invite.serverId, invite.fingerprint);
-      const preview = yield* requestJson(invite.apiUrl, TEAM_API_ROUTES.join.invitationPreview, decodeInvitePreview, {
-        method: "POST",
-        body: { inviteToken: invite.token },
-        ...this.#client.requestProtocol(identity.compatibility),
-      }).pipe(
-        Effect.mapError(
-          (failure) =>
-            new RemoteWorkflowError({
-              cause:
-                failure instanceof RemoteRequestError || failure instanceof RemoteProtocolError
-                  ? failure
-                  : failure.cause,
-            }),
-        ),
-      );
-      return {
-        serverId: invite.serverId,
-        serverName: identity.serverName,
-        apiHostname: new URL(invite.apiUrl).hostname,
-        ...preview,
-      };
+      return yield* this.#previewInviteAt(invite);
     },
     (operation) => this.#owned(operation),
   ).bind(this);
+
+  readonly #previewInviteAt = Effect.fn("RemoteManager.previewInviteAt")(function* (
+    this: RemoteServerManager,
+    invite: InviteLinkPayload,
+  ): Effect.fn.Return<InvitePreview, RemoteWorkflowError> {
+    const identity = yield* this.#client.verifyIdentity(invite.apiUrl, invite.serverId, invite.fingerprint);
+    const preview = yield* requestJson(invite.apiUrl, TEAM_API_ROUTES.join.invitationPreview, decodeInvitePreview, {
+      method: "POST",
+      body: { inviteToken: invite.token },
+      ...this.#client.requestProtocol(identity.compatibility),
+    }).pipe(
+      Effect.mapError(
+        (failure) =>
+          new RemoteWorkflowError({
+            cause:
+              failure instanceof RemoteRequestError || failure instanceof RemoteProtocolError ? failure : failure.cause,
+          }),
+      ),
+    );
+    return {
+      serverId: invite.serverId,
+      serverName: identity.serverName,
+      apiHostname: new URL(invite.apiUrl).hostname,
+      ...preview,
+    };
+  });
 
   readonly login = Effect.fn("RemoteManager.login")(
     function* (
@@ -1818,6 +1986,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
         if (online) return yield* remoteDecode(() => requiredServerSummary(this.list(), serverId));
         this.#connections.setState(serverId, "connecting");
         this.#emitChanged();
+        if (server.direct) yield* this.#renewDirectSession(server, server.direct.encryptedPassword);
         yield* this.#client.ensureCompatibility(server, true);
         yield* this.#events.restart(serverId, true);
       }).pipe(Effect.result);
@@ -1857,6 +2026,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
       this.#clearServerConnectionState(serverId);
       this.#forgetPictures(serverId);
       yield* this.#store.remove(serverId);
+      this.#closeTunnel(serverId);
       this.#emitChanged();
     },
     (operation) => this.#owned(operation),
@@ -3194,6 +3364,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
       this.#focusUse.dispose();
       this.#computerActivity?.dispose();
       yield* this.#events.stop();
+      for (const serverId of [...this.#tunnels.keys()]) this.#closeTunnel(serverId);
       this.sync.stop();
       this.#refresh.clear();
       this.#client.clear();
@@ -3393,6 +3564,15 @@ function sameAppearance(left: ServerAppearance | null | undefined, right: Server
 function isOwnServerInvitation(error: RemoteWorkflowError): boolean {
   const { cause } = error;
   return typeof cause === "object" && cause !== null && "code" in cause && cause.code === "owner_membership_protected";
+}
+
+function directUsername(name: string | null): string {
+  const base = (name ?? "")
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/gu, "")
+    .slice(0, 20);
+  return `${base || "member"}-${randomBytes(4).toString("hex")}`;
 }
 
 function requiredServerSummary(servers: ServerSummary[], serverId: string): ServerSummary {

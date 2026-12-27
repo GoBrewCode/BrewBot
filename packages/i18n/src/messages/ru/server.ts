@@ -518,6 +518,8 @@ export const messages = {
   "server.settings.remoteOnline": "Хост в сети. Публикацией распоряжается его владелец.",
   "server.settings.remoteOffline": "Хост не в сети. Публикацией распоряжается его владелец.",
   "server.settings.reachable": "Доступен через интернет. Войти могут только приглашённые люди.",
+  "server.settings.reachableDirect":
+    "Приглашённые могут присоединиться, пока BrewBot открыт здесь. Им нужна та же сеть Wi-Fi или та же сеть Tailscale.",
   "server.settings.notReachable": "Недоступен из интернета. Текущие участники и приглашения сохраняются.",
   "server.settings.notPublished": "Недоступен из интернета.",
   "server.settings.generatedName": "Сервер: {name}",
@@ -686,6 +688,8 @@ export const messages = {
     "Участник присоединился к серверу. Чтобы пригласить кого-то ещё, создайте новую ссылку.",
   "server.invite.expiredDescription": "Чтобы пригласить человека, создайте новую ссылку.",
   "server.invite.linkReadyDescription": "Отправьте ссылку или отсканируйте QR-код в BrewBot Mobile.",
+  "server.invite.linkReadyDirect":
+    "Отправьте ссылку одному человеку. Он вставит её в «Подключить удалённый сервер» в своём BrewBot.",
   "server.invite.pendingTitle": "Приглашения в ожидании",
   "server.invite.pendingCount": "В ожидании: {total}",
   "server.invite.noPending": "Нет приглашений в ожидании.",
