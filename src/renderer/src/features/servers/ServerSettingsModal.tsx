@@ -168,6 +168,7 @@ export interface ServerSettingsModalProps {
   onDownloadDesktopApp?: (() => void) | undefined;
   onContactUs?: () => void;
   onUpdateMember: (input: UpdateTeamMemberInput) => Promise<void>;
+  onRenameOwner?: ((name: string) => Promise<void>) | undefined;
   onRemoveMember: (memberId: string) => Promise<void>;
   onRevokeInvite: (inviteId: string) => Promise<void>;
   onLeaveServer?: () => Promise<void>;

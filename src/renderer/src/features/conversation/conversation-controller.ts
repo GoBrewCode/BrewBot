@@ -153,7 +153,7 @@ export function createStableConversationState(
   const [editingPendingSave, setEditingPendingSave] = createSignal<StoredQueueEdit["pendingSave"] | null>(
     restoredEdit?.pendingSave ?? null,
   );
-  const [composerFocusRequest, setComposerFocusRequest] = createSignal(0);
+  const [composerFocusRequest, setComposerFocusRequest] = createSignal(0, { ownedWrite: true });
   const [feedbackFixes, setFeedbackFixes] = createSignal<Record<string, FeedbackFix>>({});
   createEffect(
     () => {

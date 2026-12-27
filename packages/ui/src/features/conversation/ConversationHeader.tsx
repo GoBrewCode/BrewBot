@@ -166,6 +166,14 @@ export function ConversationHeader(props: ConversationHeaderProps) {
   const titleSelected = () => (props.titleSelected ? "" : undefined);
   let header: HTMLElement | undefined;
   onSettled(() => (header ? fitHeaderPicker(header) : undefined));
+  // The model values follow the agent one effect later, so the picker waits for them and opens without a swap.
+  const [pickerAgentId, setPickerAgentId] = createSignal<string>();
+  createEffect(
+    () => props.agent?.id,
+    (id) => {
+      setPickerAgentId(id);
+    },
+  );
   return (
     <header ref={header} class="window-drag conversation-header">
       <div class="conversation-heading-group">
@@ -183,7 +191,9 @@ export function ConversationHeader(props: ConversationHeaderProps) {
               onFocus={() => props.onOpenChat || props.onSettingsIntent()}
               onClick={() => (props.onOpenChat ?? props.onOpenSettings)()}
             >
-              <AgentAvatar agent={agent()} />
+              <Show when={agent().id} keyed>
+                {(_id) => <AgentAvatar agent={agent()} />}
+              </Show>
               <h1 class="conversation-title-heading conversation-agent-heading" dir="auto">
                 <span class="conversation-agent-name">{agent().name}</span>
                 <Show when={agent().title.trim()}>{(title) => <AgentTitle title={title()} />}</Show>
@@ -208,8 +218,8 @@ export function ConversationHeader(props: ConversationHeaderProps) {
             </Show>
           )}
         </Show>
-        <Show when={props.agent}>
-          <ProviderModelPicker {...props.modelPicker} />
+        <Show when={pickerAgentId()} keyed>
+          {(_id) => <ProviderModelPicker {...props.modelPicker} />}
         </Show>
         <Show when={props.remoteControl}>
           {(control) => (

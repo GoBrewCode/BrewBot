@@ -1,5 +1,6 @@
 import type { AgentStatus, BrowserTakeoverRequest, CentralAuthUser } from "@brewbot/contracts/ipc";
 import { WorkThreadFilter } from "@brewbot/ui/features/channels/WorkThread";
+import { teamMemberName } from "@brewbot/ui/features/team/TeamPersonAvatar";
 import { createMemo, Show } from "solid-js";
 import { useNavigation } from "../../navigation";
 import { usePlatform } from "../../platform";
@@ -122,6 +123,10 @@ function DesktopChannelConversation(props: { channelId: string; account: () => C
   const view = createChannelConversation({
     channelId: props.channelId,
     isOwnSender,
+    memberName: (memberId) => {
+      const member = teamPresence().members.find((candidate) => candidate.id === memberId);
+      return member && teamMemberName(member);
+    },
     connectionReady: () => scope.loaded(),
     invitePeople: () => {
       const server = activeServer();

@@ -8,6 +8,7 @@ import {
   licenseMonthlyAmount,
   licensePlanOf,
 } from "@brewbot/contracts/license";
+import { TEAM_MEMBER_NAME_CAPABILITY } from "@brewbot/contracts/team-protocol/team-member-name-v1";
 import { normalizeEmailAddress } from "@brewbot/contracts/validation";
 import type { AppTextKey } from "@brewbot/i18n";
 import { sourceText } from "@brewbot/i18n/source";
@@ -34,6 +35,7 @@ import {
   ItemDescription,
   ItemGroup,
   ItemTitle,
+  Pencil,
   QrCode,
   RefreshCw,
   ScanLine,
@@ -60,7 +62,7 @@ import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Sh
 import { desktopAnalytics } from "../../analytics";
 import { ServerInvitesEmpty } from "./ServerInvitesEmpty";
 import type { ServerRolesSection } from "./ServerRolesSection";
-import { serverRoleCanAdminister } from "./server-capabilities";
+import { serverRoleCanAdminister, serverSupportsCapability } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 type InviteMode = "link" | "email" | "perma";
@@ -87,6 +89,7 @@ interface InvitePanel {
 
 interface MembersPanel {
   removeId: string | null;
+  rename: { member: TeamPresenceMember; name: string } | null;
   roleChange: { memberId: string; role: InviteRole } | null;
   revokeInviteId: string | null;
   search: string;
@@ -121,7 +124,7 @@ export function createServerMembersSection(
       showQr: false,
       role: "member",
     },
-    members: { removeId: null, roleChange: null, revokeInviteId: null, search: "" },
+    members: { removeId: null, rename: null, roleChange: null, revokeInviteId: null, search: "" },
     offerRemoteDesktopSetup: false,
   });
   const [now, setNow] = createSignal(Date.now());
@@ -726,6 +729,16 @@ export function createServerMembersSection(
     );
   }
 
+  const canRename = (member: TeamPresenceMember) => {
+    if (!actionsAvailable() || member.disabled) return false;
+    if (member.role === "owner") return props.onRenameOwner !== undefined;
+    if (local()) return props.localAccount === true;
+    return (
+      serverSupportsCapability(props.server, TEAM_MEMBER_NAME_CAPABILITY) &&
+      (canManage() || member.username === props.server.username)
+    );
+  };
+
   function memberRow(member: TeamPresenceMember) {
     return (
       <Item class="server-settings-member-row" data-disabled={member.disabled ? "" : undefined}>
@@ -765,18 +778,32 @@ export function createServerMembersSection(
                 />
               )}
             </Show>
-            <Show when={canManage() && actionsAvailable()}>
-              <MemberActionsMenu
-                member={member}
-                mount={host.menuMount()}
-                onRemove={(trigger) => {
-                  trigger.focus({ preventScroll: true });
-                  setPanels((state) => {
-                    state.members.removeId = member.id;
-                  });
-                }}
-              />
-            </Show>
+          </Show>
+          <Show when={canRename(member) || (member.role !== "owner" && canManage() && actionsAvailable())}>
+            <MemberActionsMenu
+              member={member}
+              mount={host.menuMount()}
+              onRename={
+                canRename(member)
+                  ? (trigger) => {
+                      trigger.focus({ preventScroll: true });
+                      setPanels((state) => {
+                        state.members.rename = { member, name: member.name ?? "" };
+                      });
+                    }
+                  : undefined
+              }
+              onRemove={
+                member.role !== "owner" && canManage()
+                  ? (trigger) => {
+                      trigger.focus({ preventScroll: true });
+                      setPanels((state) => {
+                        state.members.removeId = member.id;
+                      });
+                    }
+                  : undefined
+              }
+            />
           </Show>
         </ItemActions>
       </Item>
@@ -868,6 +895,7 @@ export function createServerMembersSection(
     return (
       <>
         <RemoveDialog />
+        <RenameDialog />
         <RoleDialog />
         <RevokeInviteDialog />
         <LicenseUserDialog />
@@ -971,6 +999,62 @@ export function createServerMembersSection(
     );
   }
 
+  const closeRename = () =>
+    setPanels((state) => {
+      state.members.rename = null;
+    });
+
+  async function saveMemberName(): Promise<void> {
+    const change = panels.members.rename;
+    const name = change?.name.trim();
+    if (!change || !name || busy()) return;
+    const { id, role } = change.member;
+    await run(`rename:${id}`, async () => {
+      if (role === "owner") await props.onRenameOwner?.(name);
+      else await props.onUpdateMember({ memberId: id, name });
+      closeRename();
+    });
+  }
+
+  function RenameDialog() {
+    return (
+      <Show when={panels.members.rename}>
+        {(change) => (
+          <ConfirmDialog
+            open
+            tone="default"
+            icon={<Pencil />}
+            initialFocus="field"
+            pending={busy() === `rename:${change().member.id}`}
+            title={t("settings.profile.name.title")}
+            description={t("settings.profile.name.description")}
+            confirmLabel={t("common.save")}
+            onCancel={closeRename}
+            onConfirm={saveMemberName}
+          >
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                void saveMemberName();
+              }}
+            >
+              <Input
+                aria-label={t("settings.profile.name.title")}
+                maxlength={INPUT_LIMITS.accountName}
+                value={change().name}
+                onValueChange={(name) =>
+                  setPanels((state) => {
+                    if (state.members.rename) state.members.rename.name = name;
+                  })
+                }
+              />
+            </form>
+          </ConfirmDialog>
+        )}
+      </Show>
+    );
+  }
+
   function LicenseUserDialog() {
     const { errorMessage } = useText();
     return (
@@ -1060,7 +1144,8 @@ export function createServerMembersSection(
 function MemberActionsMenu(props: {
   member: TeamPresenceMember;
   mount: HTMLElement | undefined;
-  onRemove: (trigger: HTMLElement) => void;
+  onRename: ((trigger: HTMLElement) => void) | undefined;
+  onRemove: ((trigger: HTMLElement) => void) | undefined;
 }) {
   const { t } = useText();
   const name = () => teamMemberName(props.member);
@@ -1076,13 +1161,21 @@ function MemberActionsMenu(props: {
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal mount={props.mount ?? document.body}>
         <DropdownMenu.Content class="server-settings-member-menu">
-          <DropdownMenu.Item
-            class="ui-action-menu-danger"
-            onSelect={() => triggerElement && props.onRemove(triggerElement)}
-          >
-            <Trash2 aria-hidden="true" />
-            {t("server.members.remove")}
-          </DropdownMenu.Item>
+          <Show when={props.onRename}>
+            <DropdownMenu.Item onSelect={() => triggerElement && props.onRename?.(triggerElement)}>
+              <Pencil aria-hidden="true" />
+              {t("common.rename")}
+            </DropdownMenu.Item>
+          </Show>
+          <Show when={props.onRemove}>
+            <DropdownMenu.Item
+              class="ui-action-menu-danger"
+              onSelect={() => triggerElement && props.onRemove?.(triggerElement)}
+            >
+              <Trash2 aria-hidden="true" />
+              {t("server.members.remove")}
+            </DropdownMenu.Item>
+          </Show>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

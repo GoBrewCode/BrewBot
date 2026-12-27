@@ -1039,6 +1039,11 @@ for a request that advertises the capability, so released peers see the same `ch
 save from such a peer keeps the setting. Without the capability a client hides the Browser select for
 that host.
 
+The optional `team-member-name-v1` capability (protocol 10 only) adds `POST /v1/team/member-name`
+(`memberId`, `name`). A member can rename themselves; an admin can rename every person but the owner. The
+host advertises it only when it keeps the member list itself (direct invites), because the account service
+owns the names elsewhere. `src/main/team-api/route-team.ts` owns the authorization.
+
 Team API failures use a JSON error envelope with `error` and a stable `code`. Compatibility codes are `client_update_required`, `host_update_required`, and `protocol_error`. Authentication and network failures are projected to `authentication_required` and `network_unavailable` in the desktop connection state. A confirmed compatibility or protocol error stops data-plane requests and automatic reconnect until the user selects `Retry`, restarts, or updates.
 
 Protocol support follows the support window in the root `AGENTS.md`: the releases of the last 60 days. A protocol that no release in the window speaks can be deleted. The PR that deletes it raises the minimum protocol and, when old apps must update, the minimum app version; a CI check refuses a minimum app version that is less than 60 days old. The PR also includes a changelog entry and tests for the old-client/new-host and new-client/old-host directions.

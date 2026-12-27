@@ -21,6 +21,12 @@ A server can have three people, the owner included.
 The server stays in the server menu. It is online while BrewBot is open on the computer of the owner, and it
 connects again by itself.
 
+## Change a name
+
+In **Members**, open the menu of the person and select **Rename**. A member can rename themselves, and an admin can
+rename each member. Only the owner can change the name of the owner, on their own computer. Both computers need a
+version of BrewBot with this function.
+
 ## Remove a person
 
 In **Members**, open the menu of the person and remove them. The other people keep their access. Turn off

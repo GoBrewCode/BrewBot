@@ -6,6 +6,7 @@ import type {
   UpdateTeamMemberInput,
 } from "@brewbot/contracts/ipc";
 import { TEAM_API_ROUTES } from "@brewbot/contracts/team-api-routes";
+import { TEAM_MEMBER_NAME_ROUTE } from "@brewbot/contracts/team-protocol/team-member-name-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import type { CentralAuthOperationError } from "../account/central-auth-effects";
@@ -117,6 +118,14 @@ export class RemoteTeamDirectory {
           return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.host.memberNotFound")) });
         return updated;
       }
+      const { memberId, name } = input;
+      if (name !== undefined)
+        return yield* RemoteRequest.use((service) =>
+          service.request(serverId, TEAM_MEMBER_NAME_ROUTE, decodeTeamMember, {
+            method: "POST",
+            body: { memberId, name },
+          }),
+        );
       return yield* RemoteRequest.use((service) =>
         service.request(serverId, TEAM_API_ROUTES.team.member(input.memberId), decodeTeamMember, {
           method: "PATCH",

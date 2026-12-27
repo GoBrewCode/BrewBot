@@ -701,6 +701,10 @@ export const MembersWithRoles: Story = {
   args: { initialSection: "members", agentAccess: storyAgentAccess() },
 };
 
+export const MembersLocalAccount: Story = {
+  args: { initialSection: "members", localAccount: true, onRenameOwner: fn(async () => undefined) },
+};
+
 export const MembersEmpty: Story = {
   args: {
     initialSection: "members",

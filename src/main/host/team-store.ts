@@ -1350,7 +1350,7 @@ export class TeamStore {
     function* (
       this: TeamStore,
       memberId: string,
-      patch: { role?: Exclude<TeamRole, "owner">; disabled?: boolean },
+      patch: { role?: Exclude<TeamRole, "owner">; disabled?: boolean; name?: string },
     ): Effect.fn.Return<TeamMemberSummary, RemoteWorkflowError, TeamStoreFiles> {
       const state = yield* remoteDecode(() => this.#requireState());
       const member = state.members.find((candidate) => candidate.id === memberId);
@@ -1360,6 +1360,8 @@ export class TeamStore {
         return yield* new RemoteWorkflowError({
           cause: new TeamStoreError(sourceText("error.team.ownerCannotChange")),
         });
+      const name =
+        patch.name === undefined ? member.name : yield* remoteDecode(() => normalizeName(patch.name ?? null));
       if (patch.disabled === false && member.disabled) yield* remoteDecode(() => requireMemberSeat(state));
       if (patch.role !== undefined) {
         if (patch.role !== "admin" && patch.role !== "member")
@@ -1367,6 +1369,7 @@ export class TeamStore {
         member.role = patch.role;
       }
       if (patch.disabled !== undefined) member.disabled = patch.disabled;
+      member.name = name;
       if (member.disabled) {
         state.sessions = state.sessions.filter((session) => session.memberId !== member.id);
       }

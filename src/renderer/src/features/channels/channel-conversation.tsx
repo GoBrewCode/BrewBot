@@ -68,6 +68,7 @@ import { useChannels } from "./channels-context";
 export interface ChannelConversationEnvironment {
   channelId: string;
   isOwnSender: (senderId: string) => boolean;
+  memberName?: (memberId: string) => string | undefined;
   connectionReady: () => boolean;
   invitePeople?: () => (() => void) | undefined;
   routines: ChannelRoutineHost;
@@ -408,7 +409,7 @@ export function createChannelConversation(env: ChannelConversationEnvironment) {
     if (message.author === "you") {
       const member = ownRow(message) ? undefined : message.senderMember;
       return member
-        ? { kind: "member", name: member.name, avatarSeed: member.id }
+        ? { kind: "member", name: env.memberName?.(member.id) ?? member.name, avatarSeed: member.id }
         : { kind: "you", name: t("chat.message.you") };
     }
     const id = message.senderAgentId ?? "";

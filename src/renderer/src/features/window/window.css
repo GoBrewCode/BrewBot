@@ -849,10 +849,6 @@
   --top-row-tabs-start: var(--top-row-tabs-base);
 }
 
-.app-frame[data-window-page="slpcBoard"] > .app-frame-panes {
-  display: none;
-}
-
 .app-frame[data-window-page="slpcBoard"] > .window-page {
   grid-column: -2 / -1;
   grid-row: 1;

@@ -481,6 +481,7 @@ import {
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
 } from "@brewbot/contracts/team-protocol/sync-logs";
 import { decodeSyncClientMessage, SYNC_CAPABILITY, syncName } from "@brewbot/contracts/team-protocol/sync-v1";
+import { TEAM_MEMBER_NAME_CAPABILITY } from "@brewbot/contracts/team-protocol/team-member-name-v1";
 import {
   TEAM_UI_BLOCK_AUTO_ANSWER_CAPABILITY,
   withUiBlockAutoAnswers,
@@ -4312,6 +4313,7 @@ export class TeamApiServer {
         if (capability === WORKFLOW_FOLDERS_CAPABILITY)
           return this.#options.workflows !== undefined && this.#options.workflowFolders !== undefined;
         if (capability === CRM_CAPABILITY) return this.#options.crm !== undefined;
+        if (capability === TEAM_MEMBER_NAME_CAPABILITY) return this.#options.renamesMembers?.() === true;
         if (capability === SLPC_BOARD_CAPABILITY) return this.#options.slpcBoard !== undefined;
         if (
           capability === EMAIL_CAPABILITY ||

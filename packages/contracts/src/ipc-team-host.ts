@@ -469,6 +469,7 @@ export interface UpdateTeamMemberInput {
   memberId: string;
   role?: Exclude<TeamRole, "owner">;
   disabled?: boolean;
+  name?: string;
 }
 
 export interface RemoteDesktopDisplay {

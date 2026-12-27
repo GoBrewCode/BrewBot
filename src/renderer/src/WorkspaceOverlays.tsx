@@ -629,7 +629,7 @@ function ServerSettings() {
   const windowPage = useWindowPage();
   const usageRows = usePlanLimitRows();
   const platform = usePlatform();
-  const { localAccount } = useAuth();
+  const { localAccount, updateAccountName } = useAuth();
   const {
     servers,
     activeServer,
@@ -1067,6 +1067,7 @@ function ServerSettings() {
           }
           onContactUs={() => void appPort().openExternal("hosted-server-contact")}
           onUpdateMember={updateServerMember}
+          onRenameOwner={localAccount() && server().kind === "local" ? updateAccountName : undefined}
           onRemoveMember={removeServerMember}
           onRevokeInvite={revokeServerInvite}
           onLeaveServer={leaveServer}
