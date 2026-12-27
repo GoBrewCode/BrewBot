@@ -103,6 +103,15 @@ The listing runs the community server `outline-mcp-server`
 old to have its own MCP server. It can change documents, so the version is pinned. Move it only in a
 reviewed commit.
 
+## Facebook and Threads
+
+The listings run the community servers `@ivanbaev/facebook-mcp`
+(<https://github.com/IvanBBaev/facebook-mcp>, MIT) and `@endwaterlab/threads-mcp`
+(<https://github.com/endwaterlab/threads-mcp>, MIT). Both call Meta's official API and no other
+host. They can publish, so the versions are pinned. Move them only in a reviewed commit.
+`FB_TOOL_PACKAGES` leaves out ads and insights to keep the tool list small. The API covers Facebook
+Pages and Threads posts, not personal profiles, private chats or Threads messages.
+
 ## Obsidian
 
 The listing runs `npx -y obsidian-mcp-server@3.7.2`

@@ -254,6 +254,113 @@ export const MOBILE_PLUGINS: readonly MobilePlugin[] = [
     ],
   },
   {
+    slug: "facebook",
+    name: "Facebook",
+    tagline: "Page posts, comments and messages",
+    description:
+      "Facebook lets agents read the posts, Reels and comments of a Page that you manage, answer comments and Messenger messages, and publish posts after you approve them. You connect it with an access token from your own Meta app. Meta gives no access to personal profiles or private chats. It runs a community MCP server on this computer, not one from Meta.",
+    category: "productivity",
+    creatorName: "IvanBBaev",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-comments", text: "Which comments on my Page still need an answer?" },
+      { id: "prompt-reels", text: "List the latest Reels on my Page." },
+      { id: "prompt-draft", text: "Draft a Page post about our new release and show it to me first." },
+    ],
+    websiteUrl: "https://www.facebook.com",
+    privacyPolicyUrl: "https://www.facebook.com/privacy/policy/",
+    termsUrl: "https://www.facebook.com/legal/terms",
+    featured: false,
+    apps: [
+      {
+        id: "app-facebook-mcp",
+        name: "Facebook",
+        description:
+          "Page posts, Reels, comments and Messenger messages, over a local MCP server with an access token.",
+        server: {
+          name: "facebook",
+          transport: "stdio",
+          command: "npx",
+          args: ["-y", "@ivanbaev/facebook-mcp@0.8.0"],
+          env: { FB_TOOL_PACKAGES: "reader,posts,moderation,messages" },
+          auth: [
+            {
+              id: "facebook-token",
+              kind: "key",
+              label: "Access token",
+              fields: [
+                {
+                  id: "token",
+                  label: "Access token",
+                  env: "FB_ACCESS_TOKEN",
+                  hint: "In Graph API Explorer, choose your Meta app and create a user token for your Page.",
+                },
+                {
+                  id: "page-id",
+                  label: "Page ID",
+                  env: "FB_PAGE_ID",
+                  hint: "The Page that agents use when you do not name one.",
+                  optional: true,
+                },
+              ],
+              docsUrl: "https://developers.facebook.com/docs/pages-api/getting-started",
+              docsLabel: "Read the Pages API guide",
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "threads",
+    name: "Threads",
+    tagline: "Posts, replies and mentions",
+    description:
+      "Threads lets agents publish posts on your account, read and answer replies, find mentions, and check how posts perform. You connect it with an access token from your own Meta app. Meta gives no access to Threads messages. It runs a community MCP server on this computer, not one from Meta.",
+    category: "productivity",
+    creatorName: "endwaterlab",
+    version: "1.0.0",
+    prompts: [
+      { id: "prompt-replies", text: "Summarize the new replies to my latest post." },
+      { id: "prompt-mentions", text: "Who mentioned me on Threads this week?" },
+      { id: "prompt-draft", text: "Draft a short Threads post about this change, but do not publish it." },
+    ],
+    websiteUrl: "https://www.threads.com",
+    privacyPolicyUrl: "https://www.facebook.com/privacy/policy/",
+    termsUrl: "https://help.instagram.com/769983657850450",
+    featured: false,
+    apps: [
+      {
+        id: "app-threads-mcp",
+        name: "Threads",
+        description: "Posts, replies, mentions and insights, over a local MCP server with an access token.",
+        server: {
+          name: "threads",
+          transport: "stdio",
+          command: "npx",
+          args: ["-y", "@endwaterlab/threads-mcp@0.1.1"],
+          auth: [
+            {
+              id: "threads-token",
+              kind: "key",
+              label: "Access token",
+              fields: [
+                {
+                  id: "token",
+                  label: "Access token",
+                  env: "THREADS_ACCESS_TOKEN",
+                  hint: "Use a long-lived token from your Meta app. It expires after 60 days.",
+                },
+              ],
+              docsUrl: "https://developers.facebook.com/docs/threads/get-started",
+              docsLabel: "Read the Threads API guide",
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
     slug: "aave",
     name: "Aave",
     tagline: "Aave data and transactions",

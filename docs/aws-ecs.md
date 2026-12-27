@@ -64,7 +64,7 @@ the profile of that version again.
   "containerDefinitions": [
     {
       "name": "openbot",
-      "image": "ghcr.io/gobrewcode/brewbot:<version>",
+      "image": "ghcr.io/gobrewcode/brewbot-server:<version>",
       "essential": true,
       "memory": 4096,
       "linuxParameters": { "sharedMemorySize": 1024 },

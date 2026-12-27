@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       push_image:
-        description: Push the Docker image to ghcr.io/gobrewcode/brewbot. The run builds it without pushing when this is off.
+        description: Push the Docker image to ghcr.io/gobrewcode/brewbot-server. The run builds it without pushing when this is off.
         type: boolean
         default: false
 
@@ -143,7 +143,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/gobrewcode/brewbot
+      IMAGE: ghcr.io/gobrewcode/brewbot-server
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
