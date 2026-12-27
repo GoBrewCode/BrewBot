@@ -226,6 +226,12 @@
   margin-top: 0;
 }
 
+.composer-stack[data-still],
+.composer-stack[data-still] > :is(.composer-stack-card, .agent-queue-slot),
+.composer-stack[data-still] .composer-stack-card-inner {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .composer-stack {
     --composer-stack-duration: 1ms;

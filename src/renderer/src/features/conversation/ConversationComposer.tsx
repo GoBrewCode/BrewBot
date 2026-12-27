@@ -91,6 +91,8 @@ import { voiceStopNoticeText } from "./voice-status";
 const [dismissedCompactions, setDismissedCompactions] = createSignal<Record<string, string>>({});
 const [dismissedUsageLimits, setDismissedUsageLimits] = createStore<Record<string, Record<string, string>>>({});
 
+const CHAT_SWITCH_STILL_MS = 200;
+
 export function ConversationComposer() {
   const {
     agentReady,
@@ -291,6 +293,14 @@ export function ConversationComposer() {
   createEffect(currentChatConversationKey, (key) => {
     if (!key) return;
     return () => controller.clearPromptSuggestion(key);
+  });
+  let composerStack: HTMLDivElement | undefined;
+  createEffect(currentChatConversationKey, () => {
+    const stack = composerStack;
+    if (!stack) return;
+    stack.dataset.still = "";
+    const timer = setTimeout(() => delete stack.dataset.still, CHAT_SWITCH_STILL_MS);
+    return () => clearTimeout(timer);
   });
   const awaitingVisible = () => awaitingReplies().length > 0;
   const waitItems = createMemo(() => openWaitItems(props.waits ?? [], props.queue));
@@ -710,7 +720,7 @@ export function ConversationComposer() {
             />
           )}
         </Show>
-        <div class="composer-stack">
+        <div ref={composerStack} class="composer-stack">
           <ComposerStackCard when={awaitingVisible() && awaitingReplies()}>
             {(items) => (
               <AwaitingReplies

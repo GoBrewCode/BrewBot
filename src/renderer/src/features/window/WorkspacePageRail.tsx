@@ -9,7 +9,16 @@ import { useText } from "@brewbot/ui/text";
 import { createEffect, Show } from "solid-js";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
-import { AgentUsagePanel, LibraryPanel, WorkflowsPage } from "../../lazy-views";
+import {
+  AgentUsagePanel,
+  DashboardPage,
+  LibraryPanel,
+  MarketplaceModal,
+  ServerSettingsModal,
+  SettingsModal,
+  SlpcBoardPage,
+  WorkflowsPage,
+} from "../../lazy-views";
 import { usePlatform } from "../../platform";
 import { useAuth } from "../account/account-context";
 import { useAgents } from "../agents/agents-context";
@@ -35,6 +44,16 @@ import { desktopMediaCredits } from "../workflows/workflows-port";
 import { useWrapped } from "../wrapped/wrapped-context";
 import { createRailServerResources } from "./rail-server-resources";
 import { openWindowPage, useWindowPage } from "./window-page-context";
+
+const RAIL_PAGES = [
+  SlpcBoardPage,
+  DashboardPage,
+  MarketplaceModal,
+  LibraryPanel,
+  WorkflowsPage,
+  SettingsModal,
+  ServerSettingsModal,
+];
 
 export function WorkspacePageRail(props: { hidden: boolean }) {
   const text = useText();
@@ -65,7 +84,10 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
     () => (props.hidden ? undefined : readyUsageServerId()),
     (serverId) => {
       if (!serverId) return;
-      const timer = setTimeout(() => preloadUsage(serverId), USAGE_WARM_UP_DELAY_MS);
+      const timer = setTimeout(() => {
+        preloadUsage(serverId);
+        for (const page of RAIL_PAGES) void page.preload();
+      }, USAGE_WARM_UP_DELAY_MS);
       return () => clearTimeout(timer);
     },
   );
