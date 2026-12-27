@@ -522,6 +522,8 @@ export const messages = {
   "server.settings.remoteOnline": "De host is online. De publicatie wordt beheerd door de eigenaar.",
   "server.settings.remoteOffline": "De host is offline. De publicatie wordt beheerd door de eigenaar.",
   "server.settings.reachable": "Online bereikbaar. Alleen uitgenodigde mensen kunnen inloggen.",
+  "server.settings.reachableDirect":
+    "Mensen die je uitnodigt, kunnen meedoen zolang BrewBot hier open is. Ze hebben dezelfde wifi of hetzelfde Tailscale-netwerk nodig.",
   "server.settings.notReachable": "Niet online bereikbaar. Bestaande leden en uitnodigingen blijven.",
   "server.settings.notPublished": "Niet online bereikbaar.",
   "server.settings.generatedName": "Server van {name}",
@@ -688,6 +690,8 @@ export const messages = {
     "Het lid is bij deze server gekomen. Maak een nieuwe link om iemand anders uit te nodigen.",
   "server.invite.expiredDescription": "Maak een nieuwe link om iemand uit te nodigen.",
   "server.invite.linkReadyDescription": "Deel de link of scan de QR-code in BrewBot Mobile.",
+  "server.invite.linkReadyDirect":
+    "Stuur de link naar één persoon. Diegene plakt hem in ‘Externe server toevoegen’ in de eigen BrewBot.",
   "server.invite.pendingTitle": "Openstaande uitnodigingen",
   "server.invite.pendingCount": "{total} openstaand",
   "server.invite.noPending": "Geen openstaande uitnodigingen.",

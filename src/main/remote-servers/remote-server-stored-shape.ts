@@ -1,4 +1,5 @@
 import { type CustomServerPlan, optionalCustomServerPayment } from "@brewbot/contracts/custom-server-plans";
+import { type DirectHost, isDirectHost } from "@brewbot/contracts/invite-links";
 import type { ServerNotificationLevel, TeamRole } from "@brewbot/contracts/ipc";
 import { LOCAL_SERVER_ID, SERVER_NOTIFICATION_LEVELS } from "@brewbot/contracts/ipc";
 import {
@@ -38,8 +39,13 @@ export interface StoredRemoteServer {
   hosted?: boolean;
   restartAvailable?: boolean;
   storageGb?: number;
+  direct?: StoredDirectHost;
   paymentRequired?: true;
   customPlan?: CustomServerPlan;
+}
+
+export interface StoredDirectHost extends DirectHost {
+  encryptedPassword: string;
 }
 
 interface PreservedRemoteServer {
@@ -247,8 +253,23 @@ function readStoredRemoteServer(value: unknown): StoredRemoteServer | null {
     ...(isBoolean(value.restartAvailable) ? { restartAvailable: value.restartAvailable } : {}),
     ...(isPositiveInteger(value.storageGb) ? { storageGb: value.storageGb } : {}),
     ...optionalCustomServerPayment(value),
+    ...optionalDirectHost(value.direct),
     ...optionalServerAppearanceField(value.appearance),
   };
+}
+
+function optionalDirectHost(value: unknown): { direct?: StoredDirectHost } {
+  if (
+    !isDynamicRecord(value) ||
+    !Array.isArray(value.hosts) ||
+    !value.hosts.every(isString) ||
+    !isNumber(value.port) ||
+    !isString(value.certificate) ||
+    !isString(value.encryptedPassword)
+  )
+    return {};
+  const { hosts, port, certificate, encryptedPassword } = value;
+  return isDirectHost({ hosts, port, certificate }) ? { direct: { hosts, port, certificate, encryptedPassword } } : {};
 }
 
 function isPositiveInteger(value: unknown): value is number {

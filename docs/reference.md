@@ -50,6 +50,7 @@ the original project, not BrewBot releases.
 - Local data and privacy-safe diagnostics exports from the account menu.
 - No sign-in: BrewBot makes a local profile on this computer. Set `BREWBOT_AUTH_API_URL` to use accounts
   with one-time email codes on your own [account service](self-hosting.md).
+- Invite links between two computers, without an account service. See [Invite people](direct-invite.md).
 
 BrewBot is local-first, not offline-only. Codex connects to OpenAI, Claude connects to Anthropic,
 Grok connects to xAI, Gemini connects to Google, Cursor connects to Cursor, Cline connects to Cline,

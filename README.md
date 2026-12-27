@@ -51,7 +51,9 @@ Your bots build pages from their work, and show what needs your OK.
 
 - **Bots**: each bot has its own chat, model, instructions, memory and folder.
 - **Harness**: all the work of your projects, from plan and approval to QC and close, as a list or a board.
-- **Shared work**: invite people to your server. An admin can use Office, Work and Harness there.
+- **Shared work**: send an invite link, and another person joins your server from their own BrewBot, on the same
+  Wi-Fi or through Tailscale. An admin can use Office, Work and Harness there. See
+  [Invite people](docs/direct-invite.md).
 - **Phone chat**: use your bots from the browser of your phone, on the same Wi-Fi or through Tailscale. It is
   off until you turn it on. See [Phone chat](docs/phone-chat.md).
 - **Workflows and Schedule**: connect steps on a canvas, and run work at set times.

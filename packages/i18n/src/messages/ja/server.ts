@@ -495,6 +495,8 @@ export const messages = {
   "server.settings.remoteOnline": "ホストはオンラインです。公開設定はオーナーが管理しています。",
   "server.settings.remoteOffline": "ホストはオフラインです。公開設定はオーナーが管理しています。",
   "server.settings.reachable": "オンラインでアクセスできます。招待されたユーザーのみがサインインできます。",
+  "server.settings.reachableDirect":
+    "ここで BrewBot が開いている間、招待した人が参加できます。同じ Wi-Fi または同じ Tailscale ネットワークが必要です。",
   "server.settings.notReachable": "オンラインでアクセスできません。既存のメンバーと招待はそのまま残ります。",
   "server.settings.notPublished": "オンラインでアクセスできません。",
   "server.settings.generatedName": "{name} のサーバー",
@@ -633,6 +635,8 @@ export const messages = {
     "メンバーがこのサーバーに参加しました。別のユーザーを招待するには、新しいリンクを作成してください。",
   "server.invite.expiredDescription": "ユーザーを招待するには、新しいリンクを作成してください。",
   "server.invite.linkReadyDescription": "リンクを共有するか、BrewBot Mobile で QR コードをスキャンしてください。",
+  "server.invite.linkReadyDirect":
+    "リンクを 1 人に送ってください。相手は自分の BrewBot の「リモートサーバーを追加」に貼り付けます。",
   "server.invite.pendingTitle": "保留中の招待",
   "server.invite.pendingCount": "保留中 {total} 件",
   "server.invite.noPending": "保留中の招待はありません。",

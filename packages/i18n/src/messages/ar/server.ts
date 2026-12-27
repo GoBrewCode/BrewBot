@@ -587,6 +587,8 @@ export const messages = {
   "server.settings.remoteOnline": "المضيف متصل. يتحكم مالكه في النشر.",
   "server.settings.remoteOffline": "المضيف غير متصل. يتحكم مالكه في النشر.",
   "server.settings.reachable": "يمكن الوصول إليه عبر الإنترنت. لا يمكن تسجيل الدخول إلا للمدعوين.",
+  "server.settings.reachableDirect":
+    "يمكن لمن تدعوهم الانضمام ما دام BrewBot مفتوحًا هنا. يجب أن يكونوا على شبكة Wi-Fi نفسها أو شبكة Tailscale نفسها.",
   "server.settings.notReachable": "لا يمكن الوصول إليه عبر الإنترنت. يبقى الأعضاء الحاليون والدعوات.",
   "server.settings.notPublished": "لا يمكن الوصول إليه عبر الإنترنت.",
   "server.settings.generatedName": "خادم {name}",
@@ -801,6 +803,7 @@ export const messages = {
   "server.invite.acceptedDescription": "انضم العضو إلى هذا الخادم. أنشئ رابطًا جديدًا لدعوة شخص آخر.",
   "server.invite.expiredDescription": "أنشئ رابطًا جديدًا لدعوة شخص.",
   "server.invite.linkReadyDescription": "شارك الرابط أو امسح رمز QR في BrewBot Mobile.",
+  "server.invite.linkReadyDirect": "أرسل الرابط إلى شخص واحد. يلصقه في «إضافة خادم بعيد» داخل BrewBot لديه.",
   "server.invite.pendingTitle": "الدعوات المعلّقة",
   "server.invite.pendingCount": "{total} معلّقة",
   "server.invite.noPending": "لا دعوات معلّقة.",

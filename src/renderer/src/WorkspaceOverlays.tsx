@@ -1054,7 +1054,7 @@ function ServerSettings() {
           localAccount={localAccount()}
           onCreateInvite={createServerInvite}
           license={appPort().license}
-          companySignIn={appPort().auth}
+          companySignIn={localAccount() ? undefined : appPort().auth}
           ownerTransfer={
             server().kind === "remote" &&
             server().hosted !== true &&

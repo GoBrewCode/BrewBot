@@ -316,6 +316,7 @@ import {
   DASHBOARD_REFRESH_CAPABILITY,
   DASHBOARD_SPARKLINE_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/dashboard-v1";
+import { DIRECT_JOIN_ROUTE } from "@brewbot/contracts/team-protocol/direct-join-v1";
 import { EMAIL_DRAFTS_CAPABILITY } from "@brewbot/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_BCC_CAPABILITY,
@@ -592,6 +593,7 @@ import {
   firstHeaderValue,
   JSON_LIMIT,
   markerSupported,
+  nullableString,
   pathIdentifier,
   readJson,
   requestCapabilities,
@@ -1699,7 +1701,7 @@ export class TeamApiServer {
           this.#options.store.previewInvite(stringField(body, "inviteToken", false, INPUT_LIMITS.identifier)),
         );
       }
-      if (method === "POST" && url.pathname === TEAM_API_ROUTES.join.server) {
+      if (method === "POST" && (url.pathname === TEAM_API_ROUTES.join.server || url.pathname === DIRECT_JOIN_ROUTE)) {
         const body = await readJson(request);
         const username = stringField(body, "username", false, 64);
         this.#assertRateLimit(request, username);
@@ -1708,6 +1710,7 @@ export class TeamApiServer {
             stringField(body, "inviteToken", false, INPUT_LIMITS.identifier),
             username,
             stringField(body, "password", false, 256),
+            url.pathname === DIRECT_JOIN_ROUTE ? nullableString(body, "name", INPUT_LIMITS.accountName) : null,
           ),
         );
         this.#clearRateLimit(request, username);

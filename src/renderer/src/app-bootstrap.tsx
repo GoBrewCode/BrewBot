@@ -9,7 +9,7 @@ import { useSettings } from "./features/settings/settings-context";
 import { SelectionSpeechHost } from "./features/speech/SelectionSpeechHost";
 
 export function AppBootstrap() {
-  const { centralAuth, localAccount, visibleSignedInAccount } = useAuth();
+  const { centralAuth, visibleSignedInAccount } = useAuth();
   const { setupState, pendingInviteUrl, setPendingInviteUrl } = useSetup();
   const { setJoinServerOpen } = useServers();
   const {
@@ -23,7 +23,6 @@ export function AppBootstrap() {
 
   onSettled(() => {
     const receiveInvite = (inviteUrl: string) => {
-      if (localAccount()) return;
       flush(() => {
         setPendingInviteUrl(inviteUrl);
         if (setupState()?.completed === true && centralAuth().status === "signed_in") setJoinServerOpen(true);
@@ -95,7 +94,7 @@ export function AppBootstrap() {
     () => ({
       inviteUrl: pendingInviteUrl(),
       setupCompleted: setupState()?.completed === true,
-      signedIn: centralAuth().status === "signed_in" && !localAccount(),
+      signedIn: centralAuth().status === "signed_in",
     }),
     ({ inviteUrl, setupCompleted, signedIn }) => {
       if (inviteUrl && setupCompleted && signedIn) {

@@ -359,6 +359,7 @@ import { StatementTimings } from "./diagnostics/resource-summary";
 import { AGENT_PROCESS_VARIABLE, agentProcessEnvironment, ServerMemory } from "./diagnostics/server-memory";
 import { StartupTiming } from "./diagnostics/startup-timing";
 import { TraceFile } from "./diagnostics/trace-file";
+import { DirectGateway } from "./direct-connect/direct-gateway";
 import type { EmailError, EmailService } from "./email/email-operations";
 import { createEmailService } from "./email/email-service";
 import type { EmailArrival } from "./email/email-watcher";
@@ -713,6 +714,7 @@ const ANALYTICS_INVENTORY_FILE = "openbot-analytics-inventory-v1.json";
 const APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v3.json";
 const V2_APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v2.json";
 const ROUTINE_FEED_FILE = "openbot-routine-feed-v1.json";
+const DIRECT_GATEWAY_FILE = "brewbot-direct-gateway-v1.json";
 const PHONE_CHAT_FILE = "brewbot-phone-chat-v1.json";
 const LEGACY_APPROVAL_AUTOMATION_FILE = "openbot-approval-automation-v1.json";
 const LANGUAGE_PREFERENCE_FILE = "openbot-language-preference-v1.json";
@@ -1733,6 +1735,7 @@ export async function createApplicationServices({
             AGENT_ACCESS_FILE,
             ROUTINE_FEED_FILE,
             PHONE_CHAT_FILE,
+            DIRECT_GATEWAY_FILE,
             MESSAGING_CREDENTIAL_FILE,
             INGRESS_QUEUE_KEY_FILE,
             "whatsapp",
@@ -4872,6 +4875,14 @@ export async function createApplicationServices({
     removeRemoteMember: (hostId, membershipId) =>
       centralAuth.removeRemoteMember(hostId, membershipId).pipe(toRemoteWorkflowError),
     ...(centralAuth.local ? {} : accountHostUpdates),
+    ...(centralAuth.local && !localServerChild && developmentRemoteRole !== "host"
+      ? {
+          directGateway: new DirectGateway({
+            path: join(workspaceData, DIRECT_GATEWAY_FILE),
+            cipher: secretCipher,
+          }),
+        }
+      : {}),
     localDevelopmentHost: developmentRemoteRole === "host",
     passwordOwner: localServerChild !== null,
     logDirectory: join(app.getPath("userData"), "logs", "remote"),
@@ -5225,6 +5236,7 @@ export async function createApplicationServices({
     {
       createTeamAuthTicket: (serverId) => centralAuth.createTeamAuthTicket(serverId),
       getEmail: () => centralAuth.getSignedInUser().email,
+      getName: () => centralAuth.getSignedInUser().name,
       sendTeamInviteEmail: (input) => centralAuth.sendTeamInviteEmail(input),
     },
     {
@@ -5999,7 +6011,7 @@ export async function createApplicationServices({
             !shouldAutoStartHost({
               ...host.getStatus(),
               remoteRole: developmentRemoteRole,
-              localAccount: centralAuth.local,
+              localAccount: centralAuth.local && !host.connectsDirectly(),
             })
           )
             return;

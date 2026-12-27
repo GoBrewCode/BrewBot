@@ -502,6 +502,8 @@ export const messages = {
   "server.settings.remoteOnline": "호스트가 온라인이에요. 게시 여부는 소유자가 정해요.",
   "server.settings.remoteOffline": "호스트가 오프라인이에요. 게시 여부는 소유자가 정해요.",
   "server.settings.reachable": "온라인에서 접속할 수 있어요. 초대받은 사람만 로그인할 수 있어요.",
+  "server.settings.reachableDirect":
+    "여기에서 BrewBot이 열려 있는 동안 초대한 사람이 참여할 수 있습니다. 같은 Wi-Fi 또는 같은 Tailscale 네트워크가 필요합니다.",
   "server.settings.notReachable": "온라인에서 접속할 수 없어요. 기존 멤버와 초대는 유지돼요.",
   "server.settings.notPublished": "온라인에서 접속할 수 없어요.",
   "server.settings.generatedName": "{name} 님의 서버",
@@ -662,6 +664,8 @@ export const messages = {
   "server.invite.acceptedDescription": "멤버가 이 서버에 참여했어요. 다른 사람을 초대하려면 새 링크를 만드세요.",
   "server.invite.expiredDescription": "사람을 초대하려면 새 링크를 만드세요.",
   "server.invite.linkReadyDescription": "링크를 공유하거나 BrewBot 모바일에서 QR 코드를 스캔하세요.",
+  "server.invite.linkReadyDirect":
+    "링크를 한 사람에게 보내세요. 받은 사람은 자신의 BrewBot에서 ‘원격 서버 추가’에 붙여넣습니다.",
   "server.invite.pendingTitle": "대기 중인 초대",
   "server.invite.pendingCount": "대기 중 {total}건",
   "server.invite.noPending": "대기 중인 초대가 없어요.",

@@ -89,6 +89,7 @@ import { CUSTOM_PROVIDER_MODEL_SETTINGS_CODECS } from "./custom-provider-model-s
 import { CUSTOM_WIDGETS_CODECS } from "./custom-widgets-v1";
 import { DASHBOARD_PAGES_CODECS } from "./dashboard-pages-v1";
 import { DASHBOARD_CODECS } from "./dashboard-v1";
+import { DIRECT_JOIN_CODECS } from "./direct-join-v1";
 import { DISCORD_ACCESS_CODECS } from "./discord-access-v1";
 import { EMAIL_DRAFTS_CODECS } from "./email-drafts-v1";
 import { EMAIL_CODECS } from "./email-v1";
@@ -510,6 +511,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...ROUTINE_CALENDAR_PAGE_CODECS,
   ...ROUTINE_CALENDAR_WORKFLOWS_CODECS,
   ...AGENT_BACKGROUND_WORK_STOP_CODECS,
+  ...DIRECT_JOIN_CODECS,
 ]);
 
 export function optionalRouteCodec(path: string): OptionalRouteCodec | undefined {

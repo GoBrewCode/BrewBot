@@ -1537,7 +1537,7 @@ function forwardCentralAuth(state: CentralAuthState): void {
           shouldAutoStartHost({
             ...host.getStatus(),
             remoteRole: developmentRemoteRole,
-            localAccount: state.local === true,
+            localAccount: state.local === true && !host.connectsDirectly(),
           })
         )
           yield* host.start(true);
@@ -2069,7 +2069,7 @@ if (!hasSingleInstanceLock) {
             configured: Boolean(teamIdentity),
             enabledOnLaunch: teamIdentity?.enabledOnLaunch ?? false,
             remoteRole: developmentRemoteRole,
-            localAccount: built.centralAuth.local,
+            localAccount: built.centralAuth.local && !host.connectsDirectly(),
           })
         ) {
           void runCauseEffect(built.centralAuthInitialization.pipe(Effect.flatMap(() => host.start(true)))).catch(

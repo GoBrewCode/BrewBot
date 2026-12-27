@@ -517,6 +517,8 @@ export const messages = {
   "server.settings.remoteOnline": "โฮสต์ออนไลน์อยู่ เจ้าของเป็นผู้ควบคุมการเผยแพร่",
   "server.settings.remoteOffline": "โฮสต์ออฟไลน์อยู่ เจ้าของเป็นผู้ควบคุมการเผยแพร่",
   "server.settings.reachable": "เข้าถึงได้ทางออนไลน์ เฉพาะผู้ที่ได้รับเชิญเท่านั้นที่ลงชื่อเข้าใช้ได้",
+  "server.settings.reachableDirect":
+    "คนที่คุณเชิญเข้าร่วมได้ขณะที่ BrewBot เปิดอยู่ที่นี่ โดยต้องใช้ Wi-Fi เดียวกันหรือเครือข่าย Tailscale เดียวกัน",
   "server.settings.notReachable": "เข้าถึงทางออนไลน์ไม่ได้ สมาชิกและคำเชิญที่มีอยู่ยังคงอยู่",
   "server.settings.notPublished": "เข้าถึงทางออนไลน์ไม่ได้",
   "server.settings.generatedName": "เซิร์ฟเวอร์ของ {name}",
@@ -673,6 +675,7 @@ export const messages = {
   "server.invite.acceptedDescription": "สมาชิกเข้าร่วมเซิร์ฟเวอร์นี้แล้ว สร้างลิงก์ใหม่เพื่อเชิญคนอื่น",
   "server.invite.expiredDescription": "สร้างลิงก์ใหม่เพื่อเชิญผู้อื่น",
   "server.invite.linkReadyDescription": "แชร์ลิงก์หรือสแกนคิวอาร์โค้ดใน BrewBot Mobile",
+  "server.invite.linkReadyDirect": "ส่งลิงก์ให้หนึ่งคน แล้วให้วางใน “เพิ่มเซิร์ฟเวอร์ระยะไกล” ใน BrewBot ของเขา",
   "server.invite.pendingTitle": "คำเชิญที่รอดำเนินการ",
   "server.invite.pendingCount": "รอดำเนินการ {total} รายการ",
   "server.invite.noPending": "ไม่มีคำเชิญที่รอดำเนินการ",

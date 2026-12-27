@@ -201,7 +201,10 @@ export function reconcileWebRtcHosts(input: WebRtcHostReconciliationInput): WebR
   const staleTransportHostIds: string[] = [];
   const servers = input.servers.flatMap((server) => {
     if (server.transport !== "webrtc-v2") {
-      if ((input.keepOtherTransports || input.isThisComputer?.(server.id)) && !listedById.has(server.id))
+      if (
+        (input.keepOtherTransports || server.direct || input.isThisComputer?.(server.id)) &&
+        !listedById.has(server.id)
+      )
         return [{ ...server }];
       staleTransportHostIds.push(server.id);
       return [];
