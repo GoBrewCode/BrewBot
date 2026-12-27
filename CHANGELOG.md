@@ -6,6 +6,16 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.103.0] - 2026-12-27
+
+### Added
+
+- Connect a Facebook Page and Threads from Marketplace with an access token.
+
+### Changed
+
+- New Docker releases are in `ghcr.io/gobrewcode/brewbot-server`.
+
 ## [0.102.0] - 2026-12-27
 
 ### Added
