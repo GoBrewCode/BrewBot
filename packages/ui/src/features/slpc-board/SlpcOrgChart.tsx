@@ -27,7 +27,7 @@ export interface SlpcOrgChartProps {
   positions?: Readonly<Record<string, SlpcOrgPoint>> | undefined;
   onPositions?: ((positions: Record<string, SlpcOrgPoint>) => void) | undefined;
   onSetRole: (channelId: string, agentId: string, role: SlpcRole | null) => void;
-  onSetChief: (agentId: string) => void;
+  onSetCompany: (role: SlpcCompanyRole, agentId: string) => void;
   onSetMember?: ((channelId: string, agentId: string, member: boolean) => void) | undefined;
   onComplete?: ((channelId: string) => void) | undefined;
   onNewDepartment?: (() => void) | undefined;
@@ -60,6 +60,7 @@ const MIN_SCALE = 0.3;
 const MAX_SCALE = 1.5;
 const FIT_MARGIN = 32;
 const ZOOM_STEP = 1.2;
+const TEAM_ROW_GAP = 24;
 const HOME: SlpcOrgPoint = { x: 0, y: 0 };
 
 const roleText = (role: SlpcRole | null) => (role === null ? "slpcBoard.role.none" : ROLE_KEY[role]);
@@ -68,9 +69,10 @@ const across = (from: SlpcOrgPoint, to: SlpcOrgPoint) => {
   const bend = Math.max(40, Math.abs(to.x - from.x) / 2) * (to.x < from.x ? -1 : 1);
   return `M ${from.x} ${from.y} C ${from.x + bend} ${from.y}, ${to.x - bend} ${to.y}, ${to.x} ${to.y}`;
 };
-const down = (from: SlpcOrgPoint, to: SlpcOrgPoint) => {
-  const middle = (from.y + to.y) / 2;
-  return `M ${from.x} ${from.y} C ${from.x} ${middle}, ${to.x} ${middle}, ${to.x} ${to.y}`;
+const down = (from: SlpcOrgPoint, to: SlpcOrgPoint, bend = Number.POSITIVE_INFINITY) => {
+  const turn = Math.max(from.y, to.y - bend);
+  const middle = (turn + to.y) / 2;
+  return `M ${from.x} ${from.y} V ${turn} C ${from.x} ${middle}, ${to.x} ${middle}, ${to.x} ${to.y}`;
 };
 
 export function SlpcOrgChart(props: SlpcOrgChartProps) {
@@ -88,13 +90,15 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     department.roles.find((entry) => entry.agentId === agentId)?.role ?? null;
   const membersWith = (department: SlpcDepartment, role: SlpcRole | null) =>
     props.agents.filter((agent) => department.memberIds.includes(agent.id) && roleIn(department, agent.id) === role);
+  const supervisorId = () => slpcCompanyHolder(props.departments, "supervisor");
   const connectable = () => props.onConnect !== undefined && props.departments.length > 1;
   const placeOf = (id: string): SlpcOrgPoint => {
     const drag = moving();
     return drag?.id === id ? drag : (props.positions?.[id] ?? HOME);
   };
   const seatCard = (seat: SlpcSeat) =>
-    tree?.querySelector<HTMLElement>(`[data-org-seat="${CSS.escape(seatKey(seat))}"]`);
+    tree?.querySelector(`[data-org-seat="${CSS.escape(seatKey(seat))}"]`) ??
+    tree?.querySelector(`[data-org-department="${CSS.escape(seat.channelId)}"]`);
   const toneOf = (element: Element) => getComputedStyle(element).getPropertyValue("--slpc-org-tone");
   const inTree = (point: SlpcOrgPoint): SlpcOrgPoint => {
     const origin = tree?.getBoundingClientRect();
@@ -106,17 +110,21 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
   const measure = () => {
     if (!tree) return;
     const next: OrgLine[] = [];
-    const chief = tree.querySelector("[data-org-chief]")?.getBoundingClientRect();
-    for (const area of tree.querySelectorAll("[data-org-department]")) {
-      if (!chief) break;
-      const box = area.getBoundingClientRect();
+    const [chief, supervisor] = tree.querySelectorAll("[data-org-company]");
+    const link = (from: Element, to: Element) => {
+      const start = from.getBoundingClientRect();
+      const end = to.getBoundingClientRect();
       next.push({
         path: down(
-          inTree({ x: chief.left + chief.width / 2, y: chief.bottom }),
-          inTree({ x: box.left + box.width / 2, y: box.top }),
+          inTree({ x: start.left + start.width / 2, y: start.bottom }),
+          inTree({ x: end.left + end.width / 2, y: end.top }),
         ),
-        tone: toneOf(area),
+        tone: toneOf(to),
       });
+    };
+    if (chief && supervisor) {
+      link(chief, supervisor);
+      for (const area of tree.querySelectorAll("[data-org-department]")) link(supervisor, area);
     }
     for (const area of tree.querySelectorAll("[data-org-department]")) {
       const lead = area.querySelector("[data-org-lead]")?.getBoundingClientRect();
@@ -127,6 +135,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
           path: down(
             inTree({ x: lead.left + lead.width / 2, y: lead.bottom }),
             inTree({ x: box.left + box.width / 2, y: box.top }),
+            TEAM_ROW_GAP,
           ),
           tone: toneOf(area),
         });
@@ -166,7 +175,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
 
   const fitView = () => {
     if (!canvas || !tree) return;
-    const boxes = [...tree.querySelectorAll("[data-org-chief], [data-org-department]")].map((node) =>
+    const boxes = [...tree.querySelectorAll("[data-org-company], [data-org-department]")].map((node) =>
       node.getBoundingClientRect(),
     );
     if (boxes.length === 0 || canvas.clientWidth === 0) return;
@@ -282,7 +291,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
       const current = selection();
       return (
         current !== null &&
-        current !== "chief" &&
+        typeof current === "object" &&
         "channelId" in current &&
         current.channelId === department().id &&
         current.agentId === agent().id
@@ -372,7 +381,9 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
         </For>
         <ul class="slpc-org-team">
           <For
-            each={(["supervisor", "peer", "qc"] as const).flatMap((role) => membersWith(department(), role))}
+            each={(["supervisor", "peer", "qc"] as const)
+              .flatMap((role) => membersWith(department(), role))
+              .filter((agent) => roleIn(department(), agent.id) !== "supervisor" || agent.id !== supervisorId())}
             keyed={(agent) => agent.id}
           >
             {(agent) => <li>{person(department, agent)}</li>}
@@ -397,9 +408,30 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
   );
   const openLine = () => {
     const current = selection();
-    return current !== null && current !== "chief" && "workflowId" in current ? current.workflowId : undefined;
+    return current !== null && typeof current === "object" && "workflowId" in current ? current.workflowId : undefined;
   };
-  const chief = () => props.agents.find((agent) => agent.id === props.chiefId);
+  const company = (role: SlpcCompanyRole) => {
+    const holder = () => props.agents.find((agent) => agent.id === (role === "chief" ? props.chiefId : supervisorId()));
+    return (
+      <div class="slpc-org-person" data-org-company={role}>
+        <Show when={holder()}>{(agent) => <AgentToon agent={agent()} seed={agent().id} size="md" />}</Show>
+        <Button
+          variant="ghost"
+          class="slpc-org-card"
+          aria-pressed={selection() === role ? "true" : "false"}
+          onClick={() => setSelection(role)}
+        >
+          <span class="slpc-org-name">
+            <Show when={role === "chief"}>
+              <Star aria-hidden="true" />
+            </Show>
+            <span>{holder()?.name ?? t("slpcBoard.org.choose")}</span>
+          </span>
+          <span class="slpc-muted">{t(ROLE_KEY[role])}</span>
+        </Button>
+      </div>
+    );
+  };
   return (
     <section class="slpc-org" aria-label={t("slpcBoard.org.label")}>
       <div
@@ -466,21 +498,8 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
                 )}
               </Show>
             </svg>
-            <div class="slpc-org-person" data-org-chief="">
-              <Show when={chief()}>{(agent) => <AgentToon agent={agent()} seed={agent().id} size="md" />}</Show>
-              <Button
-                variant="ghost"
-                class="slpc-org-card"
-                aria-pressed={selection() === "chief" ? "true" : "false"}
-                onClick={() => setSelection("chief")}
-              >
-                <span class="slpc-org-name">
-                  <Star aria-hidden="true" />
-                  <span>{chief()?.name ?? t("slpcBoard.org.choose")}</span>
-                </span>
-                <span class="slpc-muted">{t("slpcBoard.role.chief")}</span>
-              </Button>
-            </div>
+            {company("chief")}
+            {company("supervisor")}
             <ul class="slpc-org-departments">
               <For each={props.departments} keyed={(department) => department.id}>
                 {area}
@@ -527,6 +546,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
         {...props}
         selection={selection()}
         connectable={connectable()}
+        supervisorId={supervisorId()}
         onSelect={setSelection}
         onDragBot={dragBot}
       />

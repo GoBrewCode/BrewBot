@@ -419,7 +419,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                 busy={org.busy() || links.busy() || completing()}
                 onComplete={props.onCompleteTeam && ((channelId) => void completeTeam(channelId))}
                 onSetRole={(channelId, agentId, role) => void org.setRole(channelId, agentId, role)}
-                onSetChief={(agentId) => void org.setCompany("chief", agentId)}
+                onSetCompany={(role, agentId) => void org.setCompany(role, agentId)}
                 onSetMember={(channelId, agentId, member) => void org.setMember(channelId, agentId, member)}
                 positions={orgLayout()}
                 onPositions={(positions) => {

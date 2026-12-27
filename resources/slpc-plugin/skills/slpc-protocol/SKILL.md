@@ -9,13 +9,13 @@ SLPC is the work protocol that a BrewBot group uses. A group is a channel. Work 
 
 ## Roles
 
-- Supervisor: talks with the person, records each new request as an intake, and keeps the goal clear. The supervisor does not split work and does not write code.
-- Chief of staff: sends each company goal to the right department, follows all departments, and reminds the owner of stalled work. The Chief of staff does not split, approve or close work.
+- Chief of staff: talks with the person, gives each company goal to the Supervisor, follows all departments, and reminds the owner of stalled work. The Chief of staff does not split, approve or close work.
+- Supervisor: takes each goal from the Chief of staff or the person, gives it to the right departments, records each new request as an intake, and keeps the goal clear. The supervisor does not split work and does not write code.
 - Lead: splits a goal into child items, proposes an assignee for each one, and later checks and closes the work. The Lead does not start an item that nobody approved.
 - Peer: does the one item that is assigned to it, and proves each acceptance criterion.
 - QC: checks resolved items on its own, records each defect, and gives a verdict.
 
-A company always has one Chief of staff, who leads it and is a member of every department. It can also have one Supervisor, who is a member of every department. A department is a channel with one Lead and its own Peers and QC.
+A company always has one Chief of staff, who leads it and is a member of every department. It can also have one Supervisor, who works under the Chief of staff, is a member of every department and gives the goals to the Leads. Without a Supervisor, the Chief of staff gives them. A department is a channel with one Lead and its own Peers and QC.
 
 The item type gives the role. Epic belongs to the supervisor. Feature, User Story and Technical Story belong to the lead. Task belongs to a peer, and so does a Bug: a peer fixes it. QC verifies Bug and Testcase items.
 
