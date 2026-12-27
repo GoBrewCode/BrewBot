@@ -1492,6 +1492,19 @@
   white-space: nowrap;
 }
 
+.slpc-stage .slpc-state-stand:hover:not(:disabled) {
+  background: none;
+  color: var(--brewbot-stage-text);
+}
+
+.slpc-state-stand:hover .toon-podium {
+  filter: brightness(1.08);
+}
+
+.slpc-state-stand:hover .slpc-state-name {
+  opacity: 1;
+}
+
 .slpc-state-stand[aria-pressed="true"] .toon-podium::before {
   box-shadow: 0 0 0 3px var(--brewbot-stage-text);
 }
