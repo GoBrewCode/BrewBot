@@ -21,6 +21,18 @@
       "detailSha256": "7c4f1045a44ff2f8e182a59a7447c464927c86b2f44280434c91b1abce1b6fee"
     },
     {
+      "slug": "facebook",
+      "version": "1.0.0",
+      "featured": false,
+      "detailSha256": "c87cfbec303f83ebe635d2265b741e1878b500c39d5df7f128e7e8767e9ab36a"
+    },
+    {
+      "slug": "threads",
+      "version": "1.0.0",
+      "featured": false,
+      "detailSha256": "d4083c0bf32a22f72774b3a61163d1ff1fae1113309fb7642e809068ca360358"
+    },
+    {
       "slug": "aave",
       "version": "1.0.0",
       "featured": true,

@@ -99,8 +99,8 @@ Check access with an empty Docker configuration, so a saved login cannot hide th
 
 ```sh
 anonymous_config=$(mktemp -d)
-docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot:latest
-docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot:0.30.0
+docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot-server:latest
+docker --config "$anonymous_config" manifest inspect ghcr.io/gobrewcode/brewbot-server:0.30.0
 rm -rf "$anonymous_config"
 ```
 
@@ -734,7 +734,7 @@ The workflow:
 10. builds a Docker image (`docker/Dockerfile`) from each Linux AppImage on a runner of that
     architecture, after it checks the AppImage against its `SHA256SUMS` file. It starts each image
     with `docker/seccomp.json`, waits for `openbot status`, and stops it, which must exit with 0;
-11. after the GitHub Release is published, pushes both images to `ghcr.io/gobrewcode/brewbot`
+11. after the GitHub Release is published, pushes both images to `ghcr.io/gobrewcode/brewbot-server`
     with the tags `<version>-amd64` and `<version>-arm64`, joins them under `<version>`, `v<version>`,
     `latest` and `sha-<commit>`, and attests the build provenance of that image. It then checks
     anonymous access to both architectures. See [Docker](docker.md).

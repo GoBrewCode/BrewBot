@@ -2,7 +2,7 @@
 
 The BrewBot image is the Linux release, run as a [self-hosted server](self-hosted-server.md) in a
 container. It is a normal Remote host of your account. You use it from the desktop app, the iPhone
-app or `openbot.run/app`. The image is `ghcr.io/gobrewcode/brewbot`, for `linux/amd64` and
+app or `openbot.run/app`. The image is `ghcr.io/gobrewcode/brewbot-server`, for `linux/amd64` and
 `linux/arm64`.
 
 ## Run
@@ -24,7 +24,7 @@ docker run -d --name openbot --restart unless-stopped \
   --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
   --shm-size 1g --stop-timeout 60 \
   -v brewbot-data:/data \
-  ghcr.io/gobrewcode/brewbot:latest
+  ghcr.io/gobrewcode/brewbot-server:latest
 docker exec -it openbot openbot login
 ```
 
@@ -36,8 +36,8 @@ curl -fsSLO https://raw.githubusercontent.com/GoBrewCode/BrewBot/v0.76.1/docker/
 curl -fsSLO https://raw.githubusercontent.com/GoBrewCode/BrewBot/v0.76.1/docker/seccomp.json
 ```
 
-Then set `image: ghcr.io/gobrewcode/brewbot:0.76.1` in `compose.yaml`, or use
-`ghcr.io/gobrewcode/brewbot:0.76.1` in `docker run`.
+Then set `image: ghcr.io/gobrewcode/brewbot-server:0.76.1` in `compose.yaml`, or use
+`ghcr.io/gobrewcode/brewbot-server:0.76.1` in `docker run`.
 
 `openbot login` asks for your email and the code that BrewBot sends to it. An operator who sets up
 the container for somebody else can use `openbot login --claim` instead (see
@@ -509,7 +509,7 @@ environment of BrewBot, so they can read these values.
   release:
 
   ```sh
-  gh attestation verify oci://ghcr.io/gobrewcode/brewbot:<version> \
+  gh attestation verify oci://ghcr.io/gobrewcode/brewbot-server:<version> \
     --repo GoBrewCode/BrewBot \
     --signer-workflow GoBrewCode/BrewBot/.github/workflows/release.yml \
     --source-ref refs/tags/v<version>
@@ -535,7 +535,7 @@ user namespace.
 ```sh
 sudo docker version --format '{{.Server.Version}}'
 sysctl user.max_user_namespaces kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns
-sudo docker run --rm --security-opt seccomp=seccomp.json --entrypoint unshare ghcr.io/gobrewcode/brewbot:<version> --user --map-root-user true
+sudo docker run --rm --security-opt seccomp=seccomp.json --entrypoint unshare ghcr.io/gobrewcode/brewbot-server:<version> --user --map-root-user true
 sudo journalctl -k | grep 'apparmor="DENIED"' | grep -i userns
 ```
 

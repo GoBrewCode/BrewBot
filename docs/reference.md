@@ -168,7 +168,7 @@ curl -fsSLO https://raw.githubusercontent.com/GoBrewCode/BrewBot/main/docker/sec
 docker run -d --name openbot --restart unless-stopped \
   --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
   --shm-size 1g --stop-timeout 60 -v brewbot-data:/data \
-  ghcr.io/gobrewcode/brewbot:latest
+  ghcr.io/gobrewcode/brewbot-server:latest
 docker exec -it openbot openbot login
 ```
 
@@ -780,7 +780,7 @@ Releases are tag-driven. `bun run release:patch`, `release:minor`, or `release:m
 version and changelog. After review, commit, preflight, and tag the release; pushing the tag builds a
 signed and notarized macOS ARM64 and x64 release, a signed Windows x64 release, and unsigned Linux x64
 and arm64 AppImages in GitHub Actions. After the release is published, the workflow pushes the Docker
-image to `ghcr.io/gobrewcode/brewbot`.
+image to `ghcr.io/gobrewcode/brewbot-server`.
 Installed builds check GitHub Releases for updates and expose download/restart controls in the account
 popover. Release signing secrets and the complete procedure are documented in
 [docs/RELEASING.md](RELEASING.md).
