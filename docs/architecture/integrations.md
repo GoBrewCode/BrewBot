@@ -1326,7 +1326,7 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   `rename_machine` sends the `rename` command, which needs the same approval as the other actions. A
   rename to the current name answers on the host, and a name that another shared computer has fails
   there. A turn of many people, a routine run or a message from another agent reaches no
-  computer. A failure text that the computer sends is redacted before the model sees it.
+  computer. A group turn has its own rules (**Groups**, below). A failure text that the computer sends is redacted before the model sees it.
 - **Approval.** In "Ask each time" mode, the desktop shows one native question at a time (Deny / Allow /
   "Always allow this agent") with the agent, the server and the full command, target or written text. The question never cuts
   the text: a `run` command, an `open` target or a `write_file` text longer than 1,500 characters, or a
@@ -1354,6 +1354,21 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   limits where it starts, not what it can reach, and the setting says so. The desktop trusts the server for the
   identity of the requester, so the people who control the server can use every grant and, in "Full access" mode,
   the computer.
+- **Groups** (`client-computer-channels-v1`). "Use in groups" under the setting (`computerChannelServerIds` in the
+  stored servers file) is off by default, and only the person who shares the computer can turn it on, for each
+  server. Sharing for direct chats does not turn it on, because all members of a group read what an agent posts
+  there. The desktop sends `channels: true` in its presence. The hub sets `channel: true` on a command from a
+  group, and refuses it for a computer without the flag. The desktop checks its own setting again, before the
+  question and before it runs the command. The question says that the command is from a group. "Always allow this
+  agent" in a direct chat does not cover groups, and the reverse. Turning the setting off stops the running group
+  commands and removes their "Always allow"; direct chats continue.
+  The host finds the person from the stored group request, not from what the agent says
+  (`soleRequesterId`, `channel-management.ts`): the request and all its sources and parent tasks must come from
+  one person. Thus an agent that the lead gives a part to can use the same computers. A request that a second
+  person changed, a request with more than 30 sources, a routine, an SLPC board item, a message from another
+  agent and a question between agents reach no computer. Grants and the approval mode apply as in a direct chat.
+  Agents read the text of other members in the group, and that text can try to change what an agent does; "Ask
+  each time" is the protection against this. The desktop trusts the server for the requester and the group flag.
 - **Execution.** `run` starts the user's login shell (`$SHELL -lc`, `/bin/sh` when `SHELL` is not an
   absolute path; PowerShell on Windows) in its own process group, with no input. At the deadline it
   ends the whole group (`SIGTERM`, then `SIGKILL` after 2 s; `taskkill /T` on Windows). The result has

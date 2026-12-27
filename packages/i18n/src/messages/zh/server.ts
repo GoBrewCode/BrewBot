@@ -886,6 +886,9 @@ export const messages = {
     "BrewBot 会在每次操作前询问你。你可以始终允许某个助手，直到你关闭共享或退出 BrewBot。",
   "server.settings.computerAccessFullDescription":
     "助手无需询问即可执行操作。仅在你信任的服务器上使用：控制该服务器的人随后也能控制这台电脑。",
+  "server.settings.computerChannels": "在群组中使用",
+  "server.settings.computerChannelsDescription":
+    "当你或你在下方添加的人在群组中提出请求时，该群组中的代理可以使用这台电脑。群组的所有成员都能看到代理发布的内容。",
   "server.settings.computerGrants": "其他人",
   "server.settings.computerGrantsDescription":
     "让此服务器上的其他人通过助手在这台电脑的某个文件夹中工作。他们永远无法使用你的应用、屏幕、鼠标或键盘。",
@@ -901,6 +904,7 @@ export const messages = {
   "server.computer.approve.title": "助手想要使用这台电脑",
   "server.computer.approve.message": "{server} 上的 {agent} 想在你的电脑上执行以下操作：",
   "server.computer.approve.messageFor": "{person} 请 {server} 上的 {agent} 在你的电脑上执行以下操作：",
+  "server.computer.approve.channel": "此请求来自群组。群组的所有成员都能看到代理发布的内容。",
   "server.computer.approve.run": "在 {folder} 中运行命令：\n\n{command}",
   "server.computer.approve.readFile": "读取文件 {path}",
   "server.computer.approve.writeFile": "写入文件 {path}：\n\n{text}",

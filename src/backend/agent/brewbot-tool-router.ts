@@ -1359,11 +1359,18 @@ export class BrewBotToolRouter {
               const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
               if (!agentId) throw new Error("The BrewBot agent is unknown.");
               const agent = this.#conversation.requireKnownAgent(agentId);
+              const threadId = this.#conversation.publicThreadId(agentId, toolRequest.params.threadId);
+              const channelId = threadId === null ? null : this.#channels.store.channelForThread(threadId);
+              const requesters =
+                channelId === null
+                  ? this.#computerRequesters(agentId, toolRequest.params.turnId)
+                  : yield* this.#channelComputerRequesters(channelId, agentId, toolRequest.params.turnId);
               const result = yield* runUserComputerTool(
                 this.#clientComputer,
-                this.#computerRequesters(agentId, toolRequest.params.turnId),
+                requesters,
                 { id: agentId, name: agent.name },
                 toolRequest.params.arguments,
+                channelId === null ? "chat" : "channel",
               ).pipe(Effect.raceFirst(requestAborted(signal)));
               if (!signal?.aborted && client.running)
                 client.respond(toolRequest.id, this.#observeTool(toolRequest.params, result));
@@ -4485,6 +4492,13 @@ export class BrewBotToolRouter {
     if (members.size > 1) return null;
     const [memberId] = [...members];
     return memberId === undefined ? [] : [memberId];
+  }
+
+  #channelComputerRequesters(channelId: string, agentId: string, turnId: string): Effect.Effect<string[] | null> {
+    return this.#channels.computerRequesterId(channelId, agentId, turnId).pipe(
+      Effect.map((memberId) => (memberId === null ? null : [memberId])),
+      Effect.orElseSucceed(() => null),
+    );
   }
 
   #chromeRequesters(agentId: string, turnId: string): string[] {

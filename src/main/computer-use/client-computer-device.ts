@@ -114,7 +114,9 @@ export function electronComputerDevice(options: ClientComputerDeviceOptions): Cl
                 agent: request.agentName,
                 server: request.serverName,
               }),
-        detail: approvalDetail(t, request.command),
+        detail: request.channel
+          ? `${t("server.computer.approve.channel")}\n\n${approvalDetail(t, request.command)}`
+          : approvalDetail(t, request.command),
         buttons: [
           t("server.computer.approve.deny"),
           t("server.computer.approve.allow"),

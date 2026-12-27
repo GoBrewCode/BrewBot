@@ -18,6 +18,7 @@ import { Effect } from "effect";
 import {
   type ClientComputer,
   ClientComputerFailed,
+  type ComputerPlace,
   guestMayUse,
   type SharedComputer,
 } from "../../backend/agent/client-computer-tools";
@@ -140,11 +141,14 @@ export class ClientComputerHub implements ClientComputer {
     computerId: string,
     agent: { id: string; name: string },
     command: ClientComputerCommand,
+    place: ComputerPlace = "chat",
   ): Effect.Effect<ClientComputerResult, ClientComputerFailed> {
     return Effect.suspend(() => {
       const current = this.#sessions(memberId).find(({ presence }) => presence.computer.id === computerId);
       if (!current) return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
       const ownerId = current.presence.memberId;
+      if (place === "channel" && current.presence.computer.channels !== true)
+        return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
       if (ownerId !== memberId && !guestMayUse(command))
         return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
       if (clientComputerNeedsComputerUse(command) && current.presence.computer.computerUse !== true)
@@ -156,6 +160,7 @@ export class ClientComputerHub implements ClientComputer {
         agentName: agent.name.slice(0, CLIENT_COMPUTER_LIMITS.agentName),
         agentColor: clientComputerAgentColor(this.#agentColor(agent.id)),
         ...(ownerId === memberId ? {} : { requesterId: memberId }),
+        ...(place === "channel" ? { channel: true as const } : {}),
         command,
       };
       const { sessionId } = current;

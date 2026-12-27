@@ -70,6 +70,7 @@ export interface StoredRemoteServers {
   browserEgressServerIds: string[];
   computerSharing: Record<string, ClientComputerAccess>;
   computerGrants: Record<string, ClientComputerGrant[]>;
+  computerChannelServerIds: string[];
   computerId: string | null;
   computerName: string | null;
   unreadableServers: PreservedRemoteServer[];
@@ -120,6 +121,7 @@ export function emptyStoredRemoteServers(): StoredRemoteServers {
     browserEgressServerIds: [],
     computerSharing: {},
     computerGrants: {},
+    computerChannelServerIds: [],
     computerId: null,
     computerName: null,
     unreadableServers: [],
@@ -160,6 +162,9 @@ export function readStoredRemoteServers(value: unknown): StoredRemoteServers | n
       : [],
     computerSharing: readComputerSharing(value.computerSharing),
     computerGrants: readComputerGrants(value.computerGrants),
+    computerChannelServerIds: Array.isArray(value.computerChannelServerIds)
+      ? value.computerChannelServerIds.filter(isString)
+      : [],
     computerId: readComputerId(value.computerId),
     computerName: readComputerName(value.computerName),
     unreadableServers,
@@ -177,6 +182,7 @@ export function serializeStoredRemoteServers(state: StoredRemoteServers): {
   browserEgressServerIds: string[];
   computerSharing: Record<string, ClientComputerAccess>;
   computerGrants: Record<string, ClientComputerGrant[]>;
+  computerChannelServerIds: string[];
   computerId?: string;
   computerName?: string;
 } {
@@ -210,6 +216,7 @@ export function serializeStoredRemoteServers(state: StoredRemoteServers): {
     browserEgressServerIds: state.browserEgressServerIds,
     computerSharing: state.computerSharing,
     computerGrants: state.computerGrants,
+    computerChannelServerIds: state.computerChannelServerIds,
     ...(state.computerId === null ? {} : { computerId: state.computerId }),
     ...(state.computerName === null ? {} : { computerName: state.computerName }),
   };

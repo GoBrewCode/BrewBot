@@ -904,6 +904,9 @@ export const messages = {
     "BrewBot이 작업마다 먼저 물어봐요. 공유를 끄거나 BrewBot을 종료할 때까지 에이전트를 항상 허용할 수도 있어요.",
   "server.settings.computerAccessFullDescription":
     "에이전트가 묻지 않고 작업해요. 신뢰하는 서버에서만 사용하세요. 그 서버를 제어하는 사람이 이 컴퓨터도 제어할 수 있게 돼요.",
+  "server.settings.computerChannels": "그룹에서 사용",
+  "server.settings.computerChannelsDescription":
+    "나 또는 아래에 추가한 사람이 그룹에서 요청하면 그 그룹의 에이전트가 이 컴퓨터를 사용할 수 있어요. 에이전트가 올리는 내용은 그룹의 모든 멤버가 읽을 수 있어요.",
   "server.settings.computerGrants": "다른 사람",
   "server.settings.computerGrantsDescription":
     "이 서버의 다른 사람이 에이전트를 통해 이 컴퓨터의 폴더에서 작업할 수 있게 해요. 내 앱, 화면, 마우스, 키보드는 절대 쓸 수 없어요.",
@@ -919,6 +922,8 @@ export const messages = {
   "server.computer.approve.title": "에이전트가 이 컴퓨터를 사용하려고 해요",
   "server.computer.approve.message": "{server}의 {agent}이(가) 내 컴퓨터에서 다음 작업을 하려고 해요:",
   "server.computer.approve.messageFor": "{person}이(가) {server}의 {agent}에게 내 컴퓨터에서 다음 작업을 요청했어요:",
+  "server.computer.approve.channel":
+    "이 요청은 그룹에서 왔어요. 에이전트가 올리는 내용은 그룹의 모든 멤버가 읽을 수 있어요.",
   "server.computer.approve.run": "{folder}에서 명령 실행:\n\n{command}",
   "server.computer.approve.readFile": "{path} 파일 읽기",
   "server.computer.approve.writeFile": "{path} 파일 쓰기:\n\n{text}",

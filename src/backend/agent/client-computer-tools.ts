@@ -35,6 +35,8 @@ export class ClientComputerFailed extends Schema.TaggedError<ClientComputerFaile
   message: Schema.String,
 }) {}
 
+export type ComputerPlace = "chat" | "channel";
+
 export type SharedComputer = ClientComputerInfo & { guest?: true };
 
 export function guestMayUse(command: ClientComputerCommand): boolean {
@@ -53,6 +55,7 @@ export interface ClientComputer {
     computerId: string,
     agent: { id: string; name: string },
     command: ClientComputerCommand,
+    place?: ComputerPlace,
   ): Effect.Effect<ClientComputerResult, ClientComputerFailed>;
 }
 
@@ -61,6 +64,12 @@ const NOT_REACHABLE =
 
 const NOT_PERSON_TURN =
   "This turn cannot use the person's computer, and sharing is not the cause. A shared computer works only in a turn whose messages all come from one person who can use it, and this turn did not come only from that person (for example, it also holds a message from another agent, a routine or another person). Tell the person to send the request again in their own message. Do not try another way to reach their computer.";
+
+const NOT_CHANNEL_PERSON_TURN =
+  "This group work cannot use a person's computer, and sharing is not the cause. In a group, a shared computer works only for work that comes from the messages of one person. This work holds messages of more than one person, or it comes from a routine, a board item or another agent's own request. Tell the person to send a new request in the group in their own message. Do not try another way to reach their computer.";
+
+const CHANNELS_OFF =
+  "The computer that this person can use is shared only for direct chats with agents, not for groups. The owner of that computer can turn on Server Settings > General > Use in groups in BrewBot on that computer. Tell the person this, or tell them to ask in a direct chat with you. Do not try another way to reach their computer.";
 
 const FAILURES: Record<ClientComputerFailureCode, string> = {
   denied: "The person denied this action on their computer. Do not try it again in another way; tell the person.",
@@ -233,15 +242,21 @@ function computerUseMissing(computer: ClientComputerInfo): string {
 const GUEST_LIMITS =
   "On another member's computer you can only use run, read_file, write_file and list_directory, inside the listed folders, with full paths; run also needs cwd in a folder with that permission.";
 
-export function userComputerTurnNote(computers: readonly SharedComputer[]): string {
+const CHANNEL_NOTE =
+  "This is a group: all its members can read what you post, and the owner of the computer allowed its use in groups. Post only the parts of a file or an output that the request needs, and never post a password, a key or a token.";
+
+export function channelComputers(computers: readonly SharedComputer[]): readonly SharedComputer[] {
+  return computers.filter((computer) => computer.channels === true);
+}
+
+export function userComputerTurnNote(computers: readonly SharedComputer[], place: ComputerPlace = "chat"): string {
+  const person = place === "channel" ? "The person who asked for this group work" : "The person who sent this message";
   const own = computers.filter((computer) => !computer.guest);
   const guest = computers.filter((computer) => computer.guest);
   const list = (shown: readonly SharedComputer[]) => shown.map(describedComputer).join("; ");
   return [
-    ...(own.length === 1 ? [`The person who sent this message shares their own computer with you: ${list(own)}.`] : []),
-    ...(own.length > 1
-      ? [`The person who sent this message shares ${own.length} of their own computers with you: ${list(own)}.`]
-      : []),
+    ...(own.length === 1 ? [`${person} shares their own computer with you: ${list(own)}.`] : []),
+    ...(own.length > 1 ? [`${person} shares ${own.length} of their own computers with you: ${list(own)}.`] : []),
     ...(guest.length
       ? [`Other members let this person use folders on their computers: ${list(guest)}. ${GUEST_LIMITS}`]
       : []),
@@ -249,6 +264,7 @@ export function userComputerTurnNote(computers: readonly SharedComputer[]): stri
     `To use it, call openbot.tool_call with tool "openbot.${USER_COMPUTER_TOOL}" and an action: run (a shell command), read_file, write_file, list_directory, open (a URL or a file in the person's apps), screenshot, list_machines, or rename_machine (with name) when the person asks to rename a computer.`,
     "Your own shell, files and browser are on the server, not on these computers. Use user_computer when the person asks about their computer, its files, apps or browser. A denied action is final.",
     ...(computers.some((computer) => computer.computerUse) ? [COMPUTER_USE_NOTE] : []),
+    ...(place === "channel" ? [CHANNEL_NOTE] : []),
   ].join(" ");
 }
 
@@ -257,12 +273,15 @@ export const runUserComputerTool = Effect.fn("runUserComputerTool")(function* (
   requesters: readonly string[] | null,
   agent: { id: string; name: string },
   args: unknown,
+  place: ComputerPlace = "chat",
 ) {
   if (!computer) return failure(NOT_REACHABLE);
-  if (!personTurn(requesters)) return failure(NOT_PERSON_TURN);
+  if (!personTurn(requesters)) return failure(place === "channel" ? NOT_CHANNEL_PERSON_TURN : NOT_PERSON_TURN);
   const [memberId] = requesters;
-  const computers = memberId === undefined ? [] : computer.computers(memberId);
-  if (memberId === undefined || computers.length === 0) return failure(NOT_REACHABLE);
+  const reachable = memberId === undefined ? [] : computer.computers(memberId);
+  if (memberId === undefined || reachable.length === 0) return failure(NOT_REACHABLE);
+  const computers = place === "channel" ? channelComputers(reachable) : reachable;
+  if (computers.length === 0) return failure(CHANNELS_OFF);
   if (isRecord(args) && args.action === "list_machines")
     return { success: true, contentItems: [{ type: "inputText", text: machinesText(computers) }] };
   const command = userComputerCommand(args);
@@ -275,7 +294,7 @@ export const runUserComputerTool = Effect.fn("runUserComputerTool")(function* (
     const renamed = renameCheck(computers, target, command.name);
     if (renamed) return renamed;
   }
-  return yield* computer.call(memberId, target.id, agent, command).pipe(
+  return yield* computer.call(memberId, target.id, agent, command, place).pipe(
     Effect.map((result): DynamicToolResult => {
       const items = resultItems(result);
       return { success: true, contentItems: items.length ? items : [{ type: "inputText", text: "Done." }] };

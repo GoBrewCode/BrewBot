@@ -1040,6 +1040,9 @@ export const messages = defineMessages("server", {
     "BrewBot asks you before each action. You can always allow an agent until you turn sharing off or quit BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Agents do actions without a question. Use this only on a server that you trust: the people who control it can then control this computer.",
+  "server.settings.computerChannels": "Use in groups",
+  "server.settings.computerChannelsDescription":
+    "Agents in a group can use this computer when you, or a person you add below, ask them there. All members of the group can read what the agents post.",
   "server.settings.computerGrants": "Other people",
   "server.settings.computerGrantsDescription":
     "Let another person on this server work in a folder of this computer through agents. They never get your apps, screen, mouse or keyboard.",
@@ -1055,6 +1058,7 @@ export const messages = defineMessages("server", {
   "server.computer.approve.title": "Agent wants to use this computer",
   "server.computer.approve.message": "{agent} on {server} wants to do this on your computer:",
   "server.computer.approve.messageFor": "{person} asked {agent} on {server} to do this on your computer:",
+  "server.computer.approve.channel": "This request comes from a group. All its members can read what the agent posts.",
   "server.computer.approve.run": "Run a command in {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Read the file {path}",
   "server.computer.approve.writeFile": "Write the file {path}:\n\n{text}",

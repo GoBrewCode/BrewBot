@@ -10,13 +10,19 @@ import {
   decodeClientComputerPresence,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Fiber } from "effect";
-import { runUserComputerTool, userComputerTurnNote } from "../src/backend/agent/client-computer-tools";
+import {
+  channelComputers,
+  runUserComputerTool,
+  userComputerTurnNote,
+} from "../src/backend/agent/client-computer-tools";
+import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
   type ClientComputerApproval,
   type ClientComputerApprovalRequest,
   ClientComputerClient,
 } from "../src/main/computer-use/client-computer-client";
 import { ClientComputerHub } from "../src/main/computer-use/client-computer-hub";
+import { RemoteServerStore } from "../src/main/remote-servers/remote-server-store";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "client-computer-e2e");
@@ -73,10 +79,16 @@ async function until(ready: () => boolean | Promise<boolean>, ms = 5_000): Promi
 
 async function main() {
   const home = await mkdtemp(join(tmpdir(), "openbot-client-computer-"));
-  const settings: { sharing: boolean; access: ClientComputerAccess; grants: ClientComputerGrant[] } = {
+  const settings: {
+    sharing: boolean;
+    access: ClientComputerAccess;
+    grants: ClientComputerGrant[];
+    channels: boolean;
+  } = {
     sharing: true,
     access: "ask",
     grants: [],
+    channels: false,
   };
   const hub = new ClientComputerHub({ presenceMs: 60_000, reconnectMs: 3_000, waitMs: () => 15_000 });
   const posts: { route: string; body: unknown; accepted: boolean }[] = [];
@@ -101,6 +113,7 @@ async function main() {
       computerUseHost: () => false,
       access: (serverId) => (serverId === SERVER_ID && settings.sharing ? settings.access : null),
       grants: () => settings.grants,
+      channels: () => settings.channels,
       memberName: () => "Eve",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>
@@ -158,6 +171,7 @@ async function main() {
       computerUseHost: () => false,
       access: () => "full",
       grants: () => [],
+      channels: () => false,
       memberName: () => "Eve",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>
@@ -588,6 +602,157 @@ async function main() {
       { revoked, guestPid, afterRevoke, deniedAgain },
     );
     await grant();
+
+    const groupTool = (args: unknown, requesters: readonly string[] | null = [MEMBER_ID]) =>
+      Effect.runPromise(runUserComputerTool(hub, requesters, AGENT, args, "channel"));
+    const setGroups = async (channels: boolean) => {
+      settings.channels = channels;
+      client.reconcile();
+      await until(() => (shared()?.channels === true) === channels);
+    };
+    const beforeGroup = asked.length;
+    const directAlways = await tool({ action: "run", command: "echo direct" });
+    const groupOff = await groupTool({ action: "run", command: "echo no" });
+    const groupOffList = await groupTool({ action: "list_machines" });
+    const groupOffHub = await Effect.runPromise(
+      Effect.result(hub.call(MEMBER_ID, machine.id, AGENT, { kind: "screenshot" }, "channel")),
+    );
+    const resultsBeforeGroup = results();
+    client.receive(SERVER_ID, {
+      type: "client-computer-command",
+      id: "forced-group-command",
+      agentId: AGENT.id,
+      agentName: AGENT.name,
+      agentColor: null,
+      channel: true,
+      command: { kind: "run", command: `touch "${join(home, "forced.txt")}"`, cwd: null, timeoutMs: 5_000 },
+    });
+    const forcedAnswered = await until(() => results() === resultsBeforeGroup + 1);
+    const forcedRan = await readFile(join(home, "forced.txt")).then(
+      () => true,
+      () => false,
+    );
+    check(
+      "with the group setting off, a group reaches no computer: the tool names the setting, the host sends nothing, and the computer itself refuses a group command",
+      !groupOff.success &&
+        text(groupOff).includes("Use in groups") &&
+        !text(groupOff).includes(machine.name) &&
+        !groupOffList.success &&
+        groupOffHub._tag === "Failure" &&
+        forcedAnswered &&
+        !forcedRan &&
+        directAlways.success &&
+        asked.length === beforeGroup,
+      { directAlways, groupOff, groupOffList, forcedAnswered, forcedRan },
+    );
+
+    await setGroups(true);
+    answers.push("allow");
+    const groupRun = await groupTool({ action: "run", command: "echo group" });
+    const groupQuestion = asked.at(-1);
+    const groupList = await groupTool({ action: "list_machines" });
+    const groupNobody = await groupTool({ action: "run", command: "echo no" }, null);
+    const groupStranger = await groupTool({ action: "run", command: "echo no" }, [GUEST_ID]);
+    const groupNote = userComputerTurnNote(channelComputers(hub.computers(MEMBER_ID)), "channel");
+    check(
+      "with the group setting on, a group command runs after its own question that names the group, also after always-allow in the direct chat; no single person or a person with no grant is refused, and only computers with the setting show",
+      groupRun.success &&
+        text(groupRun).includes("group") &&
+        groupQuestion?.channel === true &&
+        asked.length === beforeGroup + 1 &&
+        text(groupList).includes(machine.id) &&
+        !text(groupList).includes("machine-bob-linux") &&
+        !groupNobody.success &&
+        text(groupNobody).includes("the messages of one person") &&
+        !groupStranger.success &&
+        groupNote.includes("all its members can read"),
+      { groupRun, groupQuestion, groupList, groupNobody, groupStranger, groupNote },
+    );
+
+    await grant({ memberId: GUEST_ID, path: project, level: "read" });
+    answers.push("allow");
+    const groupGuest = await groupTool({ action: "list_directory", path: project }, [GUEST_ID]);
+    const groupGuestRefused = await Promise.all([
+      groupTool({ action: "read_file", path: join(other, "secret.txt") }, [GUEST_ID]),
+      groupTool({ action: "run", command: "pwd", cwd: project }, [GUEST_ID]),
+      groupTool({ action: "screenshot" }, [GUEST_ID]),
+    ]);
+    check(
+      "in a group the folder and level of another person's grant still apply",
+      groupGuest.success && groupGuestRefused.every((result) => !result.success),
+      { groupGuest, groupGuestRefused },
+    );
+    await grant();
+
+    answers.push("always");
+    const groupLong = groupTool({
+      action: "run",
+      command: `sleep 30 & echo $! > "${join(home, "group.pid")}"; wait`,
+    });
+    const groupPid = await pidFile("group.pid");
+    await setGroups(false);
+    const groupStopped = await groupLong;
+    const groupEnded = groupPid !== null && (await until(() => !alive(groupPid)));
+    const directBefore = asked.length;
+    const directStill = await tool({ action: "run", command: "echo direct" });
+    const directQuestions = asked.length - directBefore;
+    await setGroups(true);
+    answers.push("deny");
+    const groupDenied = await groupTool({ action: "run", command: "echo again" });
+    check(
+      "turning the group setting off stops the running group command and ends its always-allow, and the direct chat keeps its own",
+      !groupStopped.success &&
+        groupEnded &&
+        directStill.success &&
+        directQuestions === 0 &&
+        !groupDenied.success &&
+        text(groupDenied).includes("denied"),
+      { groupStopped, groupPid, directStill, directQuestions, groupDenied },
+    );
+    await setGroups(false);
+
+    const storedFile = join(home, "servers.json");
+    const openStore = async () => {
+      const store = new RemoteServerStore({
+        path: storedFile,
+        cipher: { encrypt: (value) => Buffer.from(value), decrypt: (value) => value.toString() },
+      });
+      await runCauseEffect(store.load());
+      return store;
+    };
+    const storedServer = (id: string) => ({
+      id,
+      name: id,
+      apiUrl: `webrtc://${id}`,
+      username: "bob@example.com",
+      encryptedToken: "",
+      transport: "webrtc-v2" as const,
+      role: "member" as const,
+      publicKey: "key",
+      fingerprint: "fingerprint",
+      remoteDesktopAvailable: false,
+    });
+    const firstStore = await openStore();
+    await runCauseEffect(firstStore.replaceServers([storedServer("one"), storedServer("two")]));
+    await runCauseEffect(firstStore.setComputerSharing("one", "ask", [], false));
+    await runCauseEffect(firstStore.setComputerSharing("two", "ask", [], false));
+    const storedOff = (await openStore()).computerChannels("one");
+    await runCauseEffect(firstStore.setComputerSharing("one", "ask", [], true));
+    const reopened = await openStore();
+    const storedOn = [reopened.computerChannels("one"), reopened.computerChannels("two")];
+    const { computerChannelServerIds: storedIds, ...older } = JSON.parse(await readFile(storedFile, "utf8"));
+    await writeFile(storedFile, JSON.stringify(older));
+    const fromOlder = await openStore();
+    check(
+      "the group setting starts off, stays after a restart for its own server only, and is off for a file of an older version that shares the computer",
+      !storedOff &&
+        storedOn[0] === true &&
+        storedOn[1] === false &&
+        storedIds.length === 1 &&
+        fromOlder.computerSharing("one") === "ask" &&
+        !fromOlder.computerChannels("one"),
+      { storedOff, storedOn, older: fromOlder.computerChannels("one") },
+    );
 
     settings.access = "full";
     client.reconcile();

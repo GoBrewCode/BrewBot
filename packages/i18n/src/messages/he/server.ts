@@ -962,6 +962,9 @@ export const messages = {
     "BrewBot שואל לפני כל פעולה. אפשר לאשר סוכן תמיד עד לכיבוי השיתוף או ליציאה מ-BrewBot.",
   "server.settings.computerAccessFullDescription":
     "סוכנים מבצעים פעולות בלי לשאול. יש להשתמש בזה רק בשרת מהימן: מי ששולט בו יוכל לשלוט גם במחשב הזה.",
+  "server.settings.computerChannels": "שימוש בקבוצות",
+  "server.settings.computerChannelsDescription":
+    "סוכנים בקבוצה יכולים להשתמש במחשב הזה כשמבקשים מהם שם, אתם או אדם שתוסיפו למטה. כל חברי הקבוצה יכולים לקרוא את מה שהסוכנים מפרסמים.",
   "server.settings.computerGrants": "אנשים אחרים",
   "server.settings.computerGrantsDescription":
     "אפשר לאדם אחר בשרת הזה לעבוד בתיקייה במחשב הזה דרך סוכנים. אין לו אף פעם גישה לאפליקציות, למסך, לעכבר או למקלדת שלך.",
@@ -977,6 +980,7 @@ export const messages = {
   "server.computer.approve.title": "סוכן רוצה להשתמש במחשב הזה",
   "server.computer.approve.message": "{agent} בשרת {server} רוצה לבצע את הפעולה הזו במחשב שלך:",
   "server.computer.approve.messageFor": "{person} ביקש מ-{agent} בשרת {server} לבצע את הפעולה הזו במחשב שלך:",
+  "server.computer.approve.channel": "הבקשה הזו מגיעה מקבוצה. כל חבריה יכולים לקרוא את מה שהסוכן מפרסם.",
   "server.computer.approve.run": "הרצת פקודה בתיקייה {folder}:\n\n{command}",
   "server.computer.approve.readFile": "קריאת הקובץ {path}",
   "server.computer.approve.writeFile": "כתיבת הקובץ {path}:\n\n{text}",

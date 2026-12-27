@@ -1048,6 +1048,9 @@ export const messages = {
     "يسألك BrewBot قبل كل إجراء. يمكنك السماح دائمًا لوكيل حتى توقف المشاركة أو تُغلق BrewBot.",
   "server.settings.computerAccessFullDescription":
     "ينفّذ الوكلاء الإجراءات دون سؤال. لا تستخدم هذا الخيار إلا على خادم تثق به: فمن يتحكم فيه يمكنه عندها التحكم في هذا الحاسوب.",
+  "server.settings.computerChannels": "الاستخدام في المجموعات",
+  "server.settings.computerChannelsDescription":
+    "يمكن للوكلاء في مجموعة استخدام هذا الحاسوب عندما تطلب منهم ذلك هناك أنت أو شخص تضيفه أدناه. يمكن لجميع أعضاء المجموعة قراءة ما ينشره الوكلاء.",
   "server.settings.computerGrants": "أشخاص آخرون",
   "server.settings.computerGrantsDescription":
     "اسمح لشخص آخر في هذا الخادم بالعمل في مجلد على هذا الحاسوب عبر الوكلاء. لا يحصل أبدًا على تطبيقاتك أو شاشتك أو الفأرة أو لوحة المفاتيح.",
@@ -1063,6 +1066,7 @@ export const messages = {
   "server.computer.approve.title": "وكيل يريد استخدام هذا الحاسوب",
   "server.computer.approve.message": "يريد {agent} على {server} تنفيذ ما يلي على حاسوبك:",
   "server.computer.approve.messageFor": "طلب {person} من {agent} على {server} تنفيذ ما يلي على حاسوبك:",
+  "server.computer.approve.channel": "يأتي هذا الطلب من مجموعة. يمكن لجميع أعضائها قراءة ما ينشره الوكيل.",
   "server.computer.approve.run": "تشغيل أمر في {folder}:\n\n{command}",
   "server.computer.approve.readFile": "قراءة الملف {path}",
   "server.computer.approve.writeFile": "كتابة الملف {path}:\n\n{text}",

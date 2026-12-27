@@ -335,6 +335,7 @@ export interface ComputerAccessSetting {
   access: ClientComputerAccess;
   name: string;
   grants: ClientComputerGrant[];
+  channels: boolean;
 }
 
 export function decodeComputerAccessSetting(value: unknown): ComputerAccessSetting {
@@ -342,6 +343,7 @@ export function decodeComputerAccessSetting(value: unknown): ComputerAccessSetti
     !isDynamicRecord(value) ||
     typeof value.sharing !== "boolean" ||
     !isOneOf(CLIENT_COMPUTER_ACCESS, value.access) ||
+    typeof value.channels !== "boolean" ||
     typeof value.name !== "string" ||
     value.name.length > CLIENT_COMPUTER_LIMITS.name * 2
   )
@@ -351,6 +353,7 @@ export function decodeComputerAccessSetting(value: unknown): ComputerAccessSetti
     access: value.access,
     name: value.name,
     grants: decodeClientComputerGrants(value.grants),
+    channels: value.channels,
   };
 }
 

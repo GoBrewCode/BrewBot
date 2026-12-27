@@ -47,6 +47,7 @@ export interface ClientComputerApprovalRequest {
   serverName: string;
   agentName: string;
   personName: string | null;
+  channel: boolean;
   command: ClientComputerCommand;
 }
 
@@ -64,6 +65,7 @@ export interface ClientComputerServers {
   sharedServerIds(): readonly string[];
   access(serverId: string): ClientComputerAccess | null;
   grants(serverId: string): readonly ClientComputerGrant[];
+  channels(serverId: string): boolean;
   memberName(serverId: string, memberId: string): string;
   computerUseHost(serverId: string): boolean;
   serverName(serverId: string): string;
@@ -380,8 +382,11 @@ type ClientComputerDeviceCommand = Exclude<
   { kind: "rename" } | { kind: "computer_use" } | { kind: "computer_tools" }
 >;
 
+const CHANNEL_KEY_SUFFIX = "\nchannel";
+
 function allowedKey(event: ClientComputerCommandEvent): string {
-  return event.requesterId === undefined ? event.agentId : `${event.requesterId}\n${event.agentId}`;
+  const person = event.requesterId === undefined ? event.agentId : `${event.requesterId}\n${event.agentId}`;
+  return event.channel ? `${person}${CHANNEL_KEY_SUFFIX}` : person;
 }
 
 function runKey(serverId: string, id: string): string {
@@ -522,6 +527,7 @@ export class ClientComputerClient {
       shell: shellCommand(this.#machine).name.slice(0, CLIENT_COMPUTER_LIMITS.shell),
       access,
       ...(this.#computerUseOn(serverId) ? { computerUse: true as const } : {}),
+      ...(this.#servers.channels(serverId) ? { channels: true as const } : {}),
       grants: [...this.#servers.grants(serverId)],
     };
   }
@@ -538,6 +544,7 @@ export class ClientComputerClient {
       const computer = access === null ? null : this.#info(serverId, access);
       if (computer === null) continue;
       this.#stopRevoked(serverId, this.#servers.grants(serverId));
+      if (!this.#servers.channels(serverId)) this.#stopChannels(serverId);
       const presence: ClientComputerPresence = { sharing: true, computer };
       const body = JSON.stringify(presence);
       if (!refresh && this.#sent.get(serverId) === body) continue;
@@ -575,8 +582,18 @@ export class ClientComputerClient {
     if (revoked.size === 0) return;
     for (const key of this.#allowed.get(serverId) ?? [])
       if (revoked.has(key.split("\n")[0] ?? "") && key.includes("\n")) this.#allowed.get(serverId)?.delete(key);
+    this.#refuseRunning(serverId, (event) => event.requesterId !== undefined && revoked.has(event.requesterId));
+  }
+
+  #stopChannels(serverId: string): void {
+    for (const key of this.#allowed.get(serverId) ?? [])
+      if (key.endsWith(CHANNEL_KEY_SUFFIX)) this.#allowed.get(serverId)?.delete(key);
+    this.#refuseRunning(serverId, (event) => event.channel === true);
+  }
+
+  #refuseRunning(serverId: string, refused: (event: ClientComputerCommandEvent) => boolean): void {
     for (const [key, { serverId: runServer, event }] of [...this.#running]) {
-      if (runServer !== serverId || event.requesterId === undefined || !revoked.has(event.requesterId)) continue;
+      if (runServer !== serverId || !refused(event)) continue;
       this.#interrupt(key);
       Effect.runFork(
         this.#post(serverId, CLIENT_COMPUTER_ROUTES.result, answerFor(event.id, failed("not-shared", ""))),
@@ -608,6 +625,12 @@ export class ClientComputerClient {
     );
   }
 
+  #shared(serverId: string, event: ClientComputerCommandEvent): Effect.Effect<void, ClientComputerFailed> {
+    const shared =
+      this.#servers.access(serverId) !== null && (event.channel !== true || this.#servers.channels(serverId));
+    return shared ? Effect.void : Effect.fail(failed("not-shared", ""));
+  }
+
   #answer(
     serverId: string,
     event: ClientComputerCommandEvent,
@@ -615,12 +638,12 @@ export class ClientComputerClient {
   ): Effect.Effect<ClientComputerResult, ClientComputerFailed> {
     const self = this;
     return Effect.gen(function* () {
-      if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
+      yield* self.#shared(serverId, event);
       const command = event.command;
       if (event.requesterId !== undefined) {
         const granted = yield* self.#granted(serverId, event.requesterId, command);
         yield* self.#approve(serverId, { ...event, command: granted }, deadline);
-        if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
+        yield* self.#shared(serverId, event);
         const current = yield* self.#granted(serverId, event.requesterId, command);
         if (!isDeepStrictEqual(current, granted)) return yield* failed("failed", "The path changed. Try again.");
         return yield* runClientComputerCommand(self.#machine, self.#device, current);
@@ -635,11 +658,11 @@ export class ClientComputerClient {
         const refused = computerUse.refusal(agent, command.tool);
         if (refused !== null) return yield* refused;
         yield* self.#approve(serverId, event, deadline);
-        if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
+        yield* self.#shared(serverId, event);
         return yield* computerUse.call(agent, command.tool, command.arguments, deadline);
       }
       yield* self.#approve(serverId, event, deadline);
-      if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
+      yield* self.#shared(serverId, event);
       if (command.kind === "rename") return yield* self.#rename(command.name);
       return yield* runClientComputerCommand(self.#machine, self.#device, command);
     });
@@ -746,6 +769,7 @@ export class ClientComputerClient {
         serverName: this.#servers.serverName(serverId),
         agentName: event.agentName,
         personName: event.requesterId === undefined ? null : this.#servers.memberName(serverId, event.requesterId),
+        channel: event.channel === true,
         command: event.command,
       };
       this.#device.approve(request, controller.signal).then(

@@ -90,6 +90,7 @@ import {
   PERSON_CANCEL_REQUIRED,
   PERSON_REQUEST_REQUIRED,
   requestPerson,
+  soleRequesterId,
 } from "./channel-management";
 import {
   CHANNEL_REPLY_CHARACTERS,
@@ -3658,6 +3659,28 @@ export class ChannelService {
       ),
     ];
   });
+
+  readonly computerRequesterId = Effect.fn("ChannelService.computerRequesterId")(function* (
+    this: ChannelService,
+    channelId: string,
+    agentId: string,
+    turnId: string,
+  ) {
+    const { task, tasks } = yield* this.#runningTask(channelId, agentId, turnId);
+    return yield* channelSync(() =>
+      soleRequesterId(task, tasks, (messageId) => this.store.message(channelId, messageId)),
+    );
+  });
+
+  deliveryRequesterId(deliveryId: string): string | null {
+    const assignment = this.store.assignmentForDelivery(deliveryId);
+    if (!assignment) return null;
+    const tasks = this.store.tasks(assignment.channelId);
+    const task = tasks.find((item) => item.id === assignment.taskId);
+    return task
+      ? soleRequesterId(task, tasks, (messageId) => this.store.message(assignment.channelId, messageId))
+      : null;
+  }
 
   readonly localRequestHolds = Effect.fn("ChannelService.localRequestHolds")(function* (
     this: ChannelService,

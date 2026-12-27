@@ -232,6 +232,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
     this.#state.browserEgressServerIds = this.#state.browserEgressServerIds.filter((id) => id !== serverId);
     delete this.#state.computerSharing[serverId];
     delete this.#state.computerGrants[serverId];
+    this.#state.computerChannelServerIds = this.#state.computerChannelServerIds.filter((id) => id !== serverId);
     if (this.#state.activeServerId === serverId) this.setActiveServerId(LOCAL_SERVER_ID);
     this.#selectFallback();
     yield* this.persist();
@@ -286,6 +287,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
     this.#state.computerGrants = Object.fromEntries(
       Object.entries(this.#state.computerGrants).filter(([serverId]) => this.has(serverId)),
     );
+    this.#state.computerChannelServerIds = this.#state.computerChannelServerIds.filter((id) => this.has(id));
     if (this.#state.activeServerId !== LOCAL_SERVER_ID && !this.has(this.#state.activeServerId)) {
       this.setActiveServerId(LOCAL_SERVER_ID);
     }
@@ -386,6 +388,10 @@ export class RemoteServerStore implements RemoteServerDirectory {
     return this.#state.computerGrants[serverId] ?? [];
   }
 
+  computerChannels(serverId: string): boolean {
+    return this.#state.computerChannelServerIds.includes(serverId);
+  }
+
   sharedComputerServerIds(): string[] {
     return Object.keys(this.#state.computerSharing).filter((serverId) => this.has(serverId));
   }
@@ -419,6 +425,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
     serverId: string,
     access: ClientComputerAccess | null,
     grants: readonly ClientComputerGrant[],
+    channels: boolean,
   ): Effect.fn.Return<void, RemoteWorkflowError> {
     yield* this.#writes.withPermit(
       Effect.uninterruptible(
@@ -429,10 +436,19 @@ export class RemoteServerStore implements RemoteServerDirectory {
           delete computerSharing[serverId];
           if (access) computerSharing[serverId] = access;
           const computerGrants = { ...this.#state.computerGrants, [serverId]: [...grants] };
+          const computerChannelServerIds = this.#state.computerChannelServerIds.filter((id) => id !== serverId);
+          if (channels) computerChannelServerIds.push(serverId);
           const computerId = this.computerId();
-          yield* this.#writeSnapshot({ ...structuredClone(this.#state), computerSharing, computerGrants, computerId });
+          yield* this.#writeSnapshot({
+            ...structuredClone(this.#state),
+            computerSharing,
+            computerGrants,
+            computerChannelServerIds,
+            computerId,
+          });
           this.#state.computerSharing = computerSharing;
           this.#state.computerGrants = computerGrants;
+          this.#state.computerChannelServerIds = computerChannelServerIds;
         }),
       ),
     );
@@ -471,6 +487,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
             browserEgressServerIds: [...this.#state.browserEgressServerIds],
             computerSharing: { ...this.#state.computerSharing },
             computerGrants: { ...this.#state.computerGrants },
+            computerChannelServerIds: [...this.#state.computerChannelServerIds],
             computerId: this.#state.computerId,
             computerName: this.#state.computerName,
           }),

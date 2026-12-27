@@ -917,6 +917,9 @@ export const messages = {
     "BrewBot จะถามคุณก่อนทุกการกระทำ คุณอนุญาตเอเจนต์เสมอได้จนกว่าจะปิดการแชร์หรือออกจาก BrewBot",
   "server.settings.computerAccessFullDescription":
     "เอเจนต์จะทำการกระทำโดยไม่ถาม ใช้ตัวเลือกนี้เฉพาะบนเซิร์ฟเวอร์ที่คุณไว้ใจ เพราะผู้ที่ควบคุมเซิร์ฟเวอร์จะควบคุมคอมพิวเตอร์เครื่องนี้ได้ด้วย",
+  "server.settings.computerChannels": "ใช้ในกลุ่ม",
+  "server.settings.computerChannelsDescription":
+    "เอเจนต์ในกลุ่มใช้คอมพิวเตอร์นี้ได้เมื่อคุณหรือคนที่คุณเพิ่มด้านล่างขอในกลุ่ม สมาชิกทุกคนในกลุ่มอ่านสิ่งที่เอเจนต์โพสต์ได้",
   "server.settings.computerGrants": "คนอื่น",
   "server.settings.computerGrantsDescription":
     "ให้คนอื่นบนเซิร์ฟเวอร์นี้ทำงานในโฟลเดอร์บนคอมพิวเตอร์เครื่องนี้ผ่านเอเจนต์ โดยจะไม่มีสิทธิ์ใช้แอป หน้าจอ เมาส์ หรือคีย์บอร์ดของคุณ",
@@ -932,6 +935,7 @@ export const messages = {
   "server.computer.approve.title": "เอเจนต์ต้องการใช้คอมพิวเตอร์เครื่องนี้",
   "server.computer.approve.message": "{agent} บน {server} ต้องการทำสิ่งนี้บนคอมพิวเตอร์ของคุณ:",
   "server.computer.approve.messageFor": "{person} ขอให้ {agent} บน {server} ทำสิ่งนี้บนคอมพิวเตอร์ของคุณ:",
+  "server.computer.approve.channel": "คำขอนี้มาจากกลุ่ม สมาชิกทุกคนในกลุ่มอ่านสิ่งที่เอเจนต์โพสต์ได้",
   "server.computer.approve.run": "เรียกใช้คำสั่งใน {folder}:\n\n{command}",
   "server.computer.approve.readFile": "อ่านไฟล์ {path}",
   "server.computer.approve.writeFile": "เขียนไฟล์ {path}:\n\n{text}",

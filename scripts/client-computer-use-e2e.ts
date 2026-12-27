@@ -111,6 +111,7 @@ async function main() {
       access: (serverId) => (serverId === SERVER_ID && settings.sharing ? settings.access : null),
       computerUseHost: () => settings.hostHasComputerUse,
       grants: () => [],
+      channels: () => false,
       memberName: () => "",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>

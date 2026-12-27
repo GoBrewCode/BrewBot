@@ -126,6 +126,7 @@ import { CLAUDE_USER_SETUP_CAPABILITY } from "./claude-user-setup-v1";
 import { CLIENT_BROWSER_CAPABILITY } from "./client-browser-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
+  CLIENT_COMPUTER_CHANNELS_CAPABILITY,
   CLIENT_COMPUTER_GRANTS_CAPABILITY,
   CLIENT_COMPUTER_USE_CAPABILITY,
 } from "./client-computer-v1";
@@ -1208,6 +1209,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [SLPC_BOARD_CAPABILITY, V10],
   [CLIENT_COMPUTER_GRANTS_CAPABILITY, V10],
   [TEAM_MEMBER_NAME_CAPABILITY, V10],
+  [CLIENT_COMPUTER_CHANNELS_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

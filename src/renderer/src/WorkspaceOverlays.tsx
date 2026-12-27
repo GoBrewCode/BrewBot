@@ -9,6 +9,7 @@ import {
 import { BROWSER_PROFILES_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-profiles-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
+  CLIENT_COMPUTER_CHANNELS_CAPABILITY,
   CLIENT_COMPUTER_GRANTS_CAPABILITY,
   CLIENT_COMPUTER_USE_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
@@ -1185,6 +1186,7 @@ function ServerSettings() {
                   calls: window.brewbot.agent,
                   onServersChanged: window.brewbot.servers.onEvent,
                   computerUse: serverSupportsCapability(server(), CLIENT_COMPUTER_USE_CAPABILITY),
+                  channels: serverSupportsCapability(server(), CLIENT_COMPUTER_CHANNELS_CAPABILITY),
                   ...(serverSupportsCapability(server(), CLIENT_COMPUTER_GRANTS_CAPABILITY)
                     ? {
                         grants: {
