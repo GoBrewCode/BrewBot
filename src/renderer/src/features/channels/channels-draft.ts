@@ -13,7 +13,7 @@ export function channelDraftOf(channel: Channel): ChannelDraft {
     leadAgentId: channel.leadAgentId,
     isolated: channel.isolated,
     browser: channel.browser,
-    icon: channel.icon,
+    icon: channel.icon && { ...channel.icon },
   };
 }
 
