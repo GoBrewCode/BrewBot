@@ -12,6 +12,7 @@ import {
   type AgentProviderStatus,
   agentProviderName,
   type ClaudeCompactWindowSetting,
+  type CustomProviderHarness,
   type CustomProviderSummary,
   claudeCompactWindowSizes,
   DEFAULT_CUSTOM_PROVIDER_HARNESS,
@@ -196,7 +197,7 @@ export interface ProviderSettingsPageProps extends ProviderRowHost {
   customProviders?: readonly CustomProviderSummary[] | undefined;
   onAddCustomProvider?: (() => void) | undefined;
   onEditCustomProvider?: ((provider: CustomProviderSummary) => void) | undefined;
-  customProviderHarnesses?: boolean | undefined;
+  customProviderHarnesses?: readonly CustomProviderHarness[] | undefined;
   onRemoveCustomProvider?: ((provider: CustomProviderSummary) => void) | undefined;
   removingCustomProvider?: string | null | undefined;
   onDetailChange?: ((detail: ProviderSettingsDetail | null) => void) | undefined;
@@ -2788,9 +2789,8 @@ function DeleteSection(props: SectionProps) {
 
 function servesCustomEndpoints(props: ProviderSettingsPageProps): boolean {
   const option = (id: AgentProviderId) => props.options.find((candidate) => candidate.id === id);
-  return (
-    servesCustomProvider(option("opencode")) ||
-    Boolean(props.customProviderHarnesses && servesCustomProvider(option("pi")))
+  return (props.customProviderHarnesses ?? [DEFAULT_CUSTOM_PROVIDER_HARNESS]).some((harness) =>
+    servesCustomProvider(option(harness)),
   );
 }
 

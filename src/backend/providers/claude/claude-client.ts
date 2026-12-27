@@ -34,8 +34,10 @@ import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   type AgentContextCategoryUsage,
   agentProviderName,
+  type CustomProviderModel,
   defaultProviderModel,
   isTurnRetryWait,
+  savedCustomModelId,
   type TurnRetryWait,
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@brewbot/contracts/runtime-values";
@@ -171,6 +173,7 @@ import {
 } from "../cli";
 import { encodedAfterProvider, listedModelValue } from "../encoded-model-id";
 import { IdleThreadPool } from "../idle-thread-pool";
+import type { CustomProviderConfig, CustomProviderSource } from "../opencode/opencode-config";
 import { PendingServerRequests } from "../pending-server-requests";
 import {
   type ProviderClientOperationError,
@@ -857,7 +860,7 @@ interface ClaudeQuery extends AsyncIterable<ClaudeStreamMessage> {
   stopTask?(taskId: string): Promise<void>;
   reconnectMcpServer?(serverName: string): Promise<void>;
   setModel(model?: string): Promise<void>;
-  setPermissionMode(mode: PermissionMode): Promise<void>;
+  setPermissionMode(mode: PermissionMode): Promise<unknown>;
   applyFlagSettings(settings: {
     effortLevel?: ClaudeEffort | null;
     fastMode?: boolean;
@@ -944,6 +947,53 @@ function withoutReplacedGateway(
   return Object.keys(env).length > 0 ? { ...rest, env } : rest;
 }
 
+interface ClaudeEndpointModel {
+  readonly endpoint: CustomProviderConfig;
+  readonly model: CustomProviderModel;
+}
+
+function claudeEndpointEfforts(efforts: CustomProviderModel["reasoningEfforts"]): ClaudeEffortCapability | null {
+  const supported = CLAUDE_EFFORTS.filter((effort) => efforts?.includes(effort));
+  const [first] = supported;
+  if (first === undefined) return null;
+  return { supported, defaultEffort: supported.includes("medium") ? "medium" : first };
+}
+
+function claudeEndpointModels(endpoints: readonly CustomProviderConfig[]) {
+  return endpoints.flatMap((endpoint) =>
+    endpoint.models.map((model) => {
+      const efforts = claudeEndpointEfforts(model.reasoningEfforts);
+      return {
+        model: savedCustomModelId(endpoint.id, "claude", model.id),
+        displayName: model.name,
+        defaultReasoningEffort: efforts?.defaultEffort ?? "medium",
+        supportedReasoningEfforts: (efforts?.supported ?? ["medium"]).map((reasoningEffort) => ({ reasoningEffort })),
+        ...(efforts ? {} : { reasoningEffortConfigurable: false }),
+      };
+    }),
+  );
+}
+
+// Every sign-in variable has a value here, so that Claude never sends the person's own sign-in to the endpoint.
+export function claudeEndpointEnvironment({ endpoint, model }: ClaudeEndpointModel): Record<string, string> {
+  return {
+    ...Object.fromEntries(CLAUDE_OTHER_API_VARIABLES.map((name) => [name, ""])),
+    ANTHROPIC_BASE_URL: endpoint.baseUrl.replace(/(?:\/v1)?\/*$/u, ""),
+    ANTHROPIC_AUTH_TOKEN: endpoint.apiKey || "none",
+    ANTHROPIC_API_KEY: "",
+    ANTHROPIC_CUSTOM_HEADERS: endpoint.headers.map(({ name, value }) => `${name}: ${value}`).join("\n"),
+    ANTHROPIC_DEFAULT_OPUS_MODEL: model.id,
+    ANTHROPIC_DEFAULT_SONNET_MODEL: model.id,
+    ANTHROPIC_DEFAULT_HAIKU_MODEL: model.id,
+    CLAUDE_CODE_SUBAGENT_MODEL: model.id,
+    CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1",
+    ...(claudeEndpointEfforts(model.reasoningEfforts)
+      ? {}
+      : { CLAUDE_CODE_EFFORT_LEVEL: "unset", CLAUDE_CODE_DISABLE_THINKING: "1" }),
+    ...(model.maxOutput === undefined ? {} : { CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(model.maxOutput) }),
+  };
+}
+
 function claudeSignInSettings(parsed: DynamicRecord): Settings {
   const stringSetting = (key: string): string | null => {
     const value = parsed[key];
@@ -1026,6 +1076,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
   readonly #modelSdkValues = new Map<string, string>();
   readonly #restrictedModels = new WeakMap<ThreadRuntime, Set<string>>();
   readonly #turnContext: TurnContext;
+  readonly #customEndpoints: CustomProviderSource;
   readonly #threadResumes = new Map<string, Deferred.Deferred<void, ProviderClientOperationError>>();
   readonly #lostWork = new Map<string, { runtime: ThreadRuntime; work: LostBackgroundWork }>();
   readonly #missingSessions = new Set<string>();
@@ -1056,8 +1107,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     promptSuggestions: () => boolean = () => false,
     turnContext = new TurnContext(),
     compactWindow: () => number | null = () => null,
+    customEndpoints: CustomProviderSource = () => [],
   ) {
     super();
+    this.#customEndpoints = customEndpoints;
     this.#turnContext = turnContext;
     this.#compactWindow = compactWindow;
     this.#cli = cli;
@@ -1805,7 +1858,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       for (const [id, capability] of effortCapabilities) this.#modelEffortCapabilities.set(id, capability);
       for (const [id, value] of sdkValues) this.#modelSdkValues.set(id, value);
       for (const id of sdkValues.keys()) CLAUDE_LISTED_MODELS.add(id);
-      return yield* providerSync(() => result);
+      return yield* providerSync(() => [...result, ...claudeEndpointModels(this.#customEndpoints())]);
     }).pipe(
       Effect.ensuring(
         Effect.sync(() => {
@@ -1867,7 +1920,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     this.#onApiKey = onApiKey && status.loggedIn === true;
     this.#accountRead = true;
     this.#cliApiKey = status.loggedIn === true && !this.#onApiKey && (yield* this.#billsOwnApiKey(status));
-    if (status.loggedIn !== true) return { account: null, requiresOpenaiAuth: false };
+    if (status.loggedIn !== true) {
+      const account = this.#customEndpoints().length > 0 ? { type: "claude", email: null, planType: null } : null;
+      return { account, requiresOpenaiAuth: false };
+    }
     return {
       account: {
         type: this.#onApiKey
@@ -2216,9 +2272,15 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ) ?? [],
     );
     const userSettingsFile = yield* readClaudeSettingsFile(join(configDirectory, "settings.json"));
-    const signInSettings: Settings = userSetup
+    const endpoint = this.#endpointModel(config.model);
+    const endpointEnvironment = endpoint ? claudeEndpointEnvironment(endpoint) : null;
+    const ownSignIn = userSetup
       ? {}
-      : withoutReplacedGateway(claudeSignInSettings(userSettingsFile), this.#agentEnvironment?.());
+      : withoutReplacedGateway(
+          claudeSignInSettings(userSettingsFile),
+          endpointEnvironment ?? this.#agentEnvironment?.(),
+        );
+    const signInSettings: Settings = endpoint ? (ownSignIn.env ? { env: ownSignIn.env } : {}) : ownSignIn;
     const homeSkillPlugin =
       stateDirectory && userSetup
         ? yield* claudeHomeSkillPlugin(stateDirectory, configDirectory, config.cwd).pipe(
@@ -2246,6 +2308,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ...claudeEnvironment(this.#cli),
       ...(launchPath ? { PATH: launchPath } : {}),
       ...this.#environment(this.#onApiKey),
+      ...endpointEnvironment,
+      ...(endpoint?.model.contextWindow === undefined || compactWindow !== null
+        ? {}
+        : { CLAUDE_CODE_AUTO_COMPACT_WINDOW: String(endpoint.model.contextWindow) }),
     };
     const {
       settings: brewBotSettings,
@@ -2279,7 +2345,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       : null;
     const homeHooks = homeSetup?.hooks ?? null;
     const settingsFile =
-      Object.keys(signInSettings).length > 0 || homeHooks
+      Object.keys(signInSettings).length > 0 || homeHooks || endpoint
         ? stateDirectory
           ? yield* writeClaudeFlagSettings(
               stateDirectory,
@@ -2287,7 +2353,12 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
               {
                 ...signInSettings,
                 ...brewBotSettings,
-                env: { ...signInSettings.env, ...brewBotSettings.env, ...pinnedSettings.env },
+                env: {
+                  ...signInSettings.env,
+                  ...brewBotSettings.env,
+                  ...pinnedSettings.env,
+                  ...endpointEnvironment,
+                },
                 ...(sandbox ? { sandbox } : {}),
               },
               homeHooks,
@@ -2397,7 +2468,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     const runtime: ThreadRuntime = {
       id: threadId,
       firstPartyApi,
-      customApiHost,
+      customApiHost: endpointEnvironment ? customClaudeApiHost(endpointEnvironment.ANTHROPIC_BASE_URL) : customApiHost,
       usageCounterId: `claude-session:${threadId}`,
       usageCost: 0,
       resumedUsage: resume,
@@ -2647,6 +2718,31 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     );
   });
 
+  // A Claude process keeps the API address, the sign-in and the limits of an endpoint model that it started with.
+  readonly #restartWithModel = Effect.fn("ClaudeAgentClient.restartWithModel")(function* (
+    this: ClaudeAgentClient,
+    runtime: ThreadRuntime,
+    model: string,
+  ): Effect.fn.Return<void, ProviderClientOperationError> {
+    const unused = !runtime.resumedUsage && runtime.promptIds.size === 0;
+    const previousModel = runtime.config.model;
+    runtime.config.model = model;
+    yield* this.#threads.releaseNow(runtime);
+    if (runtime.consume) yield* Fiber.await(runtime.consume);
+    const { config, id } = runtime;
+    yield* this.#threads
+      .opening(id, () => (unused ? this.#startThread(id, config, false) : this.#reopenThread(id, config)))
+      .pipe(
+        toProviderClientOperationError,
+        Effect.onError(() =>
+          Effect.sync(() => {
+            if (previousModel === undefined) delete config.model;
+            else config.model = previousModel;
+          }),
+        ),
+      );
+  });
+
   readonly #openTurn = Effect.fn("ClaudeAgentClient.openTurn")(function* (
     this: ClaudeAgentClient,
     threadId: string,
@@ -2665,6 +2761,14 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (requestedModel && knownRestricted && runtime.config.model)
       this.#emitModelFollowed(runtime, requestedModel, runtime.config.model);
     const modelChanged = Boolean(requestedModel && requestedModel !== runtime.config.model && !knownRestricted);
+    if (
+      requestedModel &&
+      modelChanged &&
+      (this.#endpointModel(requestedModel) || this.#endpointModel(runtime.config.model))
+    ) {
+      yield* this.#restartWithModel(runtime, requestedModel);
+      return yield* this.#openTurn(threadId, params);
+    }
     if (requestedModel && modelChanged) {
       const restricted = yield* providerCall(() => runtime.query.setModel(this.#sdkModel(requestedModel))).pipe(
         Effect.as(false),
@@ -4716,7 +4820,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (!effort) return undefined;
     const normalized = normalizeClaudeEffort(effort);
     if (!model) return normalized;
-    const capability = this.#modelEffortCapabilities.get(model);
+    const endpoint = this.#endpointModel(model);
+    const capability = endpoint
+      ? claudeEndpointEfforts(endpoint.model.reasoningEfforts)
+      : this.#modelEffortCapabilities.get(model);
     if (capability === null) return undefined;
     if (!capability || capability.supported.includes(normalized)) return normalized;
     return capability.defaultEffort;
@@ -4756,7 +4863,17 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     });
   }
 
+  #endpointModel(model: string | undefined): ClaudeEndpointModel | null {
+    if (!model) return null;
+    for (const endpoint of this.#customEndpoints())
+      for (const saved of endpoint.models)
+        if (savedCustomModelId(endpoint.id, "claude", saved.id) === model) return { endpoint, model: saved };
+    return null;
+  }
+
   #sdkModel(model: string): string {
+    const endpoint = this.#endpointModel(model);
+    if (endpoint) return endpoint.model.id;
     const providerModel = listedModelValue(model);
     return (
       this.#modelSdkValues.get(model) ??

@@ -3,6 +3,11 @@
   "catalogVersion": "v1",
   "updatedAt": "2026-11-10T00:00:00.000Z",
   "order": [
+    "github",
+    "tfs",
+    "outline",
+    "facebook",
+    "threads",
     "aave",
     "canva",
     "linear",

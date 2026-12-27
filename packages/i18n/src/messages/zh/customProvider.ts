@@ -125,7 +125,7 @@ export const messages = {
   "customProvider.preset.description": "选择本地模型服务器、端点或 ACP 智能体。",
   "customProvider.preset.heading": "自定义添加",
 
-  "customProvider.preset.subtitle": "供 OpenCode 或 Pi 使用的模型，或独立的助手。",
+  "customProvider.preset.subtitle": "供 Claude、OpenCode 或 Pi 使用的模型，或独立的助手。",
   "customProvider.preset.models": "模型服务",
   "customProvider.preset.agents": "智能体",
   "customProvider.preset.ollama": "Ollama",

@@ -1,0 +1,63 @@
+{
+  "slug": "tfs",
+  "name": "TFS",
+  "tagline": "Work items, code and pull requests",
+  "description": "TFS, now called Azure DevOps Server, lets agents read and update work items, browse Git repositories, and work with pull requests on your own server. You connect it with the address of your collection and a personal access token, and agents reach only what that token allows. It runs a community MCP server on this computer, not one from Microsoft, and works with Azure DevOps Server 2020 or later.",
+  "category": "coding",
+  "creatorName": "Tiberriver256",
+  "iconUrl": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+  "version": "1.0.0",
+  "prompts": [
+    { "id": "prompt-my-work", "text": "Which work items are assigned to me in this sprint?" },
+    { "id": "prompt-review", "text": "Summarize the active pull requests of this repository." },
+    { "id": "prompt-new-bug", "text": "Create a bug for this crash with the steps to reproduce it." }
+  ],
+  "apps": [
+    {
+      "id": "app-tfs-mcp",
+      "name": "TFS",
+      "description": "Projects, work items, Git repositories and pull requests, over a local MCP server with a personal access token.",
+      "iconUrl": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+      "server": {
+        "name": "tfs",
+        "transport": "stdio",
+        "command": "npx",
+        "args": ["-y", "@tiberriver256/mcp-server-azure-devops@0.2.10"],
+        "env": {
+          "AZURE_DEVOPS_AUTH_METHOD": "pat",
+          "AZURE_DEVOPS_API_VERSION": "6.0",
+          "AZURE_DEVOPS_TOOLSETS": "projects,repositories,work-items,pull-requests"
+        },
+        "auth": [
+          {
+            "id": "tfs-token",
+            "kind": "key",
+            "label": "Personal access token",
+            "fields": [
+              {
+                "id": "address",
+                "label": "Collection address",
+                "url": true,
+                "env": "AZURE_DEVOPS_ORG_URL",
+                "placeholder": "https://tfs.example.com/DefaultCollection",
+                "hint": "The address in your browser, up to and including the collection name."
+              },
+              {
+                "id": "token",
+                "label": "Personal access token",
+                "env": "AZURE_DEVOPS_PAT",
+                "hint": "In TFS, open your profile menu > Security > Personal access tokens."
+              }
+            ],
+            "docsUrl": "https://learn.microsoft.com/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate",
+            "docsLabel": "Create a token"
+          }
+        ]
+      }
+    }
+  ],
+  "websiteUrl": "https://azure.microsoft.com/products/devops/server/",
+  "privacyPolicyUrl": "https://privacy.microsoft.com/privacystatement",
+  "termsUrl": null,
+  "skills": []
+}

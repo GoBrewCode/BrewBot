@@ -82,6 +82,36 @@ second row with the same name, and a phone cannot replace the first row.
 "Paper account setup is incomplete": open <https://app.paper.design>, complete the
 setup, then sign in to Paper again in BrewBot.
 
+## GitHub
+
+The listing connects to GitHub's MCP server with a personal access token. It works while the
+build has no GitHub App (`src/main/github/github-connector-config.ts`).
+
+## TFS
+
+The listing runs the community server `@tiberriver256/mcp-server-azure-devops`
+(<https://github.com/Tiberriver256/mcp-server-azure-devops>, MIT), because the server from Microsoft
+is made for the cloud service. It gets write access to the company server, so the version is pinned.
+Move it only in a reviewed commit. `AZURE_DEVOPS_API_VERSION` is `6.0`, which Server 2020 and later
+answer. `AZURE_DEVOPS_TOOLSETS` leaves out tools that most agents do not use: all 105 tools take
+about 240 KB of each agent's context.
+
+## Outline
+
+The listing runs the community server `outline-mcp-server`
+(<https://github.com/mmmeff/outline-mcp-server>, MIT), because an Outline that a team hosts can be too
+old to have its own MCP server. It can change documents, so the version is pinned. Move it only in a
+reviewed commit.
+
+## Facebook and Threads
+
+The listings run the community servers `@ivanbaev/facebook-mcp`
+(<https://github.com/IvanBBaev/facebook-mcp>, MIT) and `@endwaterlab/threads-mcp`
+(<https://github.com/endwaterlab/threads-mcp>, MIT). Both call Meta's official API and no other
+host. They can publish, so the versions are pinned. Move them only in a reviewed commit.
+`FB_TOOL_PACKAGES` leaves out ads and insights to keep the tool list small. The API covers Facebook
+Pages and Threads posts, not personal profiles, private chats or Threads messages.
+
 ## Obsidian
 
 The listing runs `npx -y obsidian-mcp-server@3.7.2`

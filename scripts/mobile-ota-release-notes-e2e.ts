@@ -38,7 +38,7 @@ function commit(message: string): void {
   git("add", "-A");
   git("-c", "user.name=E2E", "-c", "user.email=e2e@example.invalid", "commit", "--quiet", "--no-verify", "-m", message);
 }
-function cli(script: string, args: readonly string[]): { status: number; output: string } {
+function cli(script: string, args: readonly string[]): { status: number | null; output: string } {
   const child = Bun.spawnSync(["bun", join(root, "scripts", script), ...args], {
     cwd: work,
     stdout: "pipe",

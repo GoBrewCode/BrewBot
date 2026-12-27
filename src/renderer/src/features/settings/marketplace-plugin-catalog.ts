@@ -28,6 +28,333 @@ export function createPluginAppConfig(app: MarketplacePluginApp): McpServerConfi
   };
 }
 
+const GITHUB: MarketplacePluginDetail = {
+  id: "plugin-github",
+  slug: "github",
+  name: "GitHub",
+  tagline: "Repositories, issues and pull requests",
+  description:
+    "GitHub lets agents read your repositories, search code, work with issues, review pull requests and check workflow runs, over GitHub's own MCP server. You connect it with a personal access token of your own account, and agents reach only what that token allows.",
+  category: "coding",
+  creatorName: "GitHub",
+  iconUrl: "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+  version: "1.0.0",
+  prompts: [
+    { id: "prompt-review", text: "Which open pull requests wait for my review?" },
+    { id: "prompt-issues", text: "List the open issues of this repository and group them by topic." },
+    { id: "prompt-failed-run", text: "Why did the last workflow run on main fail?" },
+  ],
+  apps: [
+    {
+      id: "app-github-mcp",
+      name: "GitHub",
+      description:
+        "Repositories, code, issues, pull requests and workflow runs, over GitHub's MCP server with a personal access token.",
+      iconUrl: "https://avatars.githubusercontent.com/u/9919?s=256&v=4",
+      server: {
+        name: "github",
+        transport: "http",
+        url: "https://api.githubcopilot.com/mcp/",
+        auth: [
+          {
+            id: "github-token",
+            kind: "key",
+            label: "Personal access token",
+            fields: [
+              {
+                id: "token",
+                label: "Personal access token",
+                header: "Authorization",
+                prefix: "Bearer ",
+                placeholder: "github_pat_…",
+                hint: "Create a fine-grained token. Select only the repositories and permissions that your agents need.",
+              },
+            ],
+            docsUrl: "https://github.com/settings/personal-access-tokens/new",
+            docsLabel: "Create a token",
+          },
+        ],
+      },
+    },
+  ],
+  websiteUrl: "https://github.com",
+  privacyPolicyUrl: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+  termsUrl: "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+  skills: [],
+  installs: 0,
+  featured: false,
+  updatedAt: "2026-11-10T00:00:00.000Z",
+  shareUrl: "https://openbot.run/plugins/github",
+};
+
+const TFS: MarketplacePluginDetail = {
+  id: "plugin-tfs",
+  slug: "tfs",
+  name: "TFS",
+  tagline: "Work items, code and pull requests",
+  description:
+    "TFS, now called Azure DevOps Server, lets agents read and update work items, browse Git repositories, and work with pull requests on your own server. You connect it with the address of your collection and a personal access token, and agents reach only what that token allows. It runs a community MCP server on this computer, not one from Microsoft, and works with Azure DevOps Server 2020 or later.",
+  category: "coding",
+  creatorName: "Tiberriver256",
+  iconUrl:
+    "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+  version: "1.0.0",
+  prompts: [
+    { id: "prompt-my-work", text: "Which work items are assigned to me in this sprint?" },
+    { id: "prompt-review", text: "Summarize the active pull requests of this repository." },
+    { id: "prompt-new-bug", text: "Create a bug for this crash with the steps to reproduce it." },
+  ],
+  apps: [
+    {
+      id: "app-tfs-mcp",
+      name: "TFS",
+      description:
+        "Projects, work items, Git repositories and pull requests, over a local MCP server with a personal access token.",
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/azure-devops.png",
+      server: {
+        name: "tfs",
+        transport: "stdio",
+        command: "npx",
+        args: ["-y", "@tiberriver256/mcp-server-azure-devops@0.2.10"],
+        env: {
+          AZURE_DEVOPS_AUTH_METHOD: "pat",
+          AZURE_DEVOPS_API_VERSION: "6.0",
+          AZURE_DEVOPS_TOOLSETS: "projects,repositories,work-items,pull-requests",
+        },
+        auth: [
+          {
+            id: "tfs-token",
+            kind: "key",
+            label: "Personal access token",
+            fields: [
+              {
+                id: "address",
+                label: "Collection address",
+                url: true,
+                env: "AZURE_DEVOPS_ORG_URL",
+                placeholder: "https://tfs.example.com/DefaultCollection",
+                hint: "The address in your browser, up to and including the collection name.",
+              },
+              {
+                id: "token",
+                label: "Personal access token",
+                env: "AZURE_DEVOPS_PAT",
+                hint: "In TFS, open your profile menu > Security > Personal access tokens.",
+              },
+            ],
+            docsUrl:
+              "https://learn.microsoft.com/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate",
+            docsLabel: "Create a token",
+          },
+        ],
+      },
+    },
+  ],
+  websiteUrl: "https://azure.microsoft.com/products/devops/server/",
+  privacyPolicyUrl: "https://privacy.microsoft.com/privacystatement",
+  termsUrl: null,
+  skills: [],
+  installs: 0,
+  featured: false,
+  updatedAt: "2026-11-10T00:00:00.000Z",
+  shareUrl: "https://openbot.run/plugins/tfs",
+};
+
+const OUTLINE: MarketplacePluginDetail = {
+  id: "plugin-outline",
+  slug: "outline",
+  name: "Outline",
+  tagline: "Team wiki and documents",
+  description:
+    "Outline lets agents search your team wiki, read documents, and create or update pages in your collections. You connect it with the address of your Outline and an API key, so it also works with an Outline that your team hosts. Agents reach only what your account can open. It runs a community MCP server on this computer, not one from Outline.",
+  category: "documents",
+  creatorName: "mmmeff",
+  iconUrl:
+    "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/outline.png",
+  version: "1.0.0",
+  prompts: [
+    { id: "prompt-find", text: "Find the page that explains how we release this product." },
+    { id: "prompt-recent", text: "Summarize what changed in this collection recently." },
+    { id: "prompt-write", text: "Write the decisions from this chat to a new page." },
+  ],
+  apps: [
+    {
+      id: "app-outline-mcp",
+      name: "Outline",
+      description: "Documents, collections and comments, over a local MCP server with an Outline API key.",
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/outline.png",
+      server: {
+        name: "outline",
+        transport: "stdio",
+        command: "npx",
+        args: ["-y", "--package=outline-mcp-server@5.8.5", "outline-mcp-server-stdio"],
+        auth: [
+          {
+            id: "outline-key",
+            kind: "key",
+            label: "API key",
+            fields: [
+              {
+                id: "address",
+                label: "API address",
+                url: true,
+                env: "OUTLINE_API_URL",
+                placeholder: "https://outline.example.com/api",
+                hint: "The address of your Outline with /api at the end.",
+              },
+              {
+                id: "api-key",
+                label: "API key",
+                env: "OUTLINE_API_KEY",
+                placeholder: "ol_api_…",
+                hint: "In Outline, open Settings > API and create a key.",
+              },
+            ],
+            docsUrl: "https://www.getoutline.com/developers",
+            docsLabel: "Read the API guide",
+          },
+        ],
+      },
+    },
+  ],
+  websiteUrl: "https://www.getoutline.com",
+  privacyPolicyUrl: "https://www.getoutline.com/privacy",
+  termsUrl: "https://www.getoutline.com/terms",
+  skills: [],
+  installs: 0,
+  featured: false,
+  updatedAt: "2026-11-10T00:00:00.000Z",
+  shareUrl: "https://openbot.run/plugins/outline",
+};
+
+const FACEBOOK: MarketplacePluginDetail = {
+  id: "plugin-facebook",
+  slug: "facebook",
+  name: "Facebook",
+  tagline: "Page posts, comments and messages",
+  description:
+    "Facebook lets agents read the posts, Reels and comments of a Page that you manage, answer comments and Messenger messages, and publish posts after you approve them. You connect it with an access token from your own Meta app. Meta gives no access to personal profiles or private chats. It runs a community MCP server on this computer, not one from Meta.",
+  category: "productivity",
+  creatorName: "IvanBBaev",
+  iconUrl:
+    "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/facebook.png",
+  version: "1.0.0",
+  prompts: [
+    { id: "prompt-comments", text: "Which comments on my Page still need an answer?" },
+    { id: "prompt-reels", text: "List the latest Reels on my Page." },
+    { id: "prompt-draft", text: "Draft a Page post about our new release and show it to me first." },
+  ],
+  apps: [
+    {
+      id: "app-facebook-mcp",
+      name: "Facebook",
+      description: "Page posts, Reels, comments and Messenger messages, over a local MCP server with an access token.",
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/facebook.png",
+      server: {
+        name: "facebook",
+        transport: "stdio",
+        command: "npx",
+        args: ["-y", "@ivanbaev/facebook-mcp@0.8.0"],
+        env: { FB_TOOL_PACKAGES: "reader,posts,moderation,messages" },
+        auth: [
+          {
+            id: "facebook-token",
+            kind: "key",
+            label: "Access token",
+            fields: [
+              {
+                id: "token",
+                label: "Access token",
+                env: "FB_ACCESS_TOKEN",
+                hint: "In Graph API Explorer, choose your Meta app and create a user token for your Page.",
+              },
+              {
+                id: "page-id",
+                label: "Page ID",
+                env: "FB_PAGE_ID",
+                hint: "The Page that agents use when you do not name one.",
+                optional: true,
+              },
+            ],
+            docsUrl: "https://developers.facebook.com/docs/pages-api/getting-started",
+            docsLabel: "Read the Pages API guide",
+          },
+        ],
+      },
+    },
+  ],
+  websiteUrl: "https://www.facebook.com",
+  privacyPolicyUrl: "https://www.facebook.com/privacy/policy/",
+  termsUrl: "https://www.facebook.com/legal/terms",
+  skills: [],
+  installs: 0,
+  featured: false,
+  updatedAt: "2026-11-10T00:00:00.000Z",
+  shareUrl: "https://openbot.run/plugins/facebook",
+};
+
+const THREADS: MarketplacePluginDetail = {
+  id: "plugin-threads",
+  slug: "threads",
+  name: "Threads",
+  tagline: "Posts, replies and mentions",
+  description:
+    "Threads lets agents publish posts on your account, read and answer replies, find mentions, and check how posts perform. You connect it with an access token from your own Meta app. Meta gives no access to Threads messages. It runs a community MCP server on this computer, not one from Meta.",
+  category: "productivity",
+  creatorName: "endwaterlab",
+  iconUrl:
+    "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/threads.png",
+  version: "1.0.0",
+  prompts: [
+    { id: "prompt-replies", text: "Summarize the new replies to my latest post." },
+    { id: "prompt-mentions", text: "Who mentioned me on Threads this week?" },
+    { id: "prompt-draft", text: "Draft a short Threads post about this change, but do not publish it." },
+  ],
+  apps: [
+    {
+      id: "app-threads-mcp",
+      name: "Threads",
+      description: "Posts, replies, mentions and insights, over a local MCP server with an access token.",
+      iconUrl:
+        "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/threads.png",
+      server: {
+        name: "threads",
+        transport: "stdio",
+        command: "npx",
+        args: ["-y", "@endwaterlab/threads-mcp@0.1.1"],
+        auth: [
+          {
+            id: "threads-token",
+            kind: "key",
+            label: "Access token",
+            fields: [
+              {
+                id: "token",
+                label: "Access token",
+                env: "THREADS_ACCESS_TOKEN",
+                hint: "Use a long-lived token from your Meta app. It expires after 60 days.",
+              },
+            ],
+            docsUrl: "https://developers.facebook.com/docs/threads/get-started",
+            docsLabel: "Read the Threads API guide",
+          },
+        ],
+      },
+    },
+  ],
+  websiteUrl: "https://www.threads.com",
+  privacyPolicyUrl: "https://www.facebook.com/privacy/policy/",
+  termsUrl: "https://help.instagram.com/769983657850450",
+  skills: [],
+  installs: 0,
+  featured: false,
+  updatedAt: "2026-11-10T00:00:00.000Z",
+  shareUrl: "https://openbot.run/plugins/threads",
+};
+
 const AAVE: MarketplacePluginDetail = {
   id: "plugin-aave",
   slug: "aave",
@@ -11190,6 +11517,11 @@ const ZOOMINFO: MarketplacePluginDetail = {
 };
 
 export const MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
+  GITHUB,
+  TFS,
+  OUTLINE,
+  FACEBOOK,
+  THREADS,
   AAVE,
   CANVA,
   LINEAR,

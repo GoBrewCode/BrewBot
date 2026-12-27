@@ -6,6 +6,25 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.102.0] - 2026-12-27
+
+### Added
+
+- Run a custom endpoint on Claude Code when the endpoint accepts Anthropic's Messages API.
+- A new installation starts with a Chief of staff agent.
+- On macOS, BrewBot downloads and installs updates itself and removes the old version.
+
+### Fixed
+
+- Adding a custom endpoint no longer shows a provider ID error after the endpoint is saved.
+- Icons in the More menu no longer flicker when the pointer moves over them.
+
+## [0.101.0] - 2026-12-26
+
+### Added
+
+- Connect GitHub, TFS (Azure DevOps Server) and Outline in Marketplace with your own access token.
+
 ## [0.100.0] - 2026-12-26
 
 ### Added

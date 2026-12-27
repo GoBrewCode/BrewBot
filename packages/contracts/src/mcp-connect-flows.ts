@@ -57,6 +57,10 @@ export function isListingUrl(value: string, listingUrl: string): boolean {
   return url.protocol === "https:" && (url.hostname === host || url.hostname.endsWith(`.${host}`));
 }
 
+export function isMcpFieldLink(value: string, config: McpServerConfig): boolean {
+  return isListingUrl(value, config.transport === "stdio" ? value : config.url);
+}
+
 export function mcpFlowFields(flow: McpConnectFlow | null | undefined): McpAuthField[] {
   return flow?.kind === "key" ? flow.fields : [];
 }
@@ -73,9 +77,10 @@ export function applyMcpFlow(
     .find(Boolean);
   const base = link && !stdio ? { ...config, url: link } : config;
   const written = mcpFlowFields(flow).flatMap((field) => {
-    if (field.url) return [];
+    if (field.url && !stdio) return [];
     const key = stdio ? field.env : field.header;
-    const value = values[field.id] ?? "";
+    const typed = values[field.id] ?? "";
+    const value = field.url ? typed.trim() : typed;
     return key && value ? [{ key, value: `${field.prefix ?? ""}${value}` }] : [];
   });
   const kept = (pairs: McpKeyValue[]) => pairs.filter((pair) => !written.some((wrote) => wrote.key === pair.key));

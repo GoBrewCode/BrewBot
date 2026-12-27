@@ -20,7 +20,7 @@ export const CUSTOM_PROVIDER_ID_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 
 export const CUSTOM_PROVIDER_HEADER_NAME_PATTERN = /^[A-Za-z0-9!#$%&'*+.^_`|~-]+$/;
 
-export const CUSTOM_PROVIDER_HARNESSES = ["opencode", "pi"] as const satisfies readonly AgentProviderId[];
+export const CUSTOM_PROVIDER_HARNESSES = ["opencode", "pi", "claude"] as const satisfies readonly AgentProviderId[];
 export type CustomProviderHarness = (typeof CUSTOM_PROVIDER_HARNESSES)[number];
 export const DEFAULT_CUSTOM_PROVIDER_HARNESS: CustomProviderHarness = "opencode";
 
@@ -42,11 +42,11 @@ export type CustomProviderInputKind = (typeof CUSTOM_PROVIDER_INPUT_KINDS)[numbe
 
 export const CUSTOM_PROVIDER_HARNESS_INPUT_KINDS: Readonly<
   Record<CustomProviderHarness, readonly CustomProviderInputKind[]>
-> = { opencode: CUSTOM_PROVIDER_INPUT_KINDS, pi: ["image"] };
+> = { opencode: CUSTOM_PROVIDER_INPUT_KINDS, claude: ["image"], pi: ["image"] };
 
 export const CUSTOM_PROVIDER_DEFAULT_INPUTS: Readonly<
   Record<CustomProviderHarness, readonly CustomProviderInputKind[]>
-> = { opencode: ["image"], pi: [] };
+> = { opencode: ["image"], claude: ["image"], pi: [] };
 
 export function isCustomProviderInputs(value: unknown): value is CustomProviderInputKind[] {
   return (Array.isArray(value) && value.length === 0) || isOrderedSubset(CUSTOM_PROVIDER_INPUT_KINDS, value);

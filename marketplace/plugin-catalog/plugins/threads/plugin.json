@@ -1,0 +1,59 @@
+{
+  "slug": "threads",
+  "name": "Threads",
+  "tagline": "Posts, replies and mentions",
+  "description": "Threads lets agents publish posts on your account, read and answer replies, find mentions, and check how posts perform. You connect it with an access token from your own Meta app. Meta gives no access to Threads messages. It runs a community MCP server on this computer, not one from Meta.",
+  "category": "productivity",
+  "creatorName": "endwaterlab",
+  "iconUrl": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/threads.png",
+  "version": "1.0.0",
+  "prompts": [
+    {
+      "id": "prompt-replies",
+      "text": "Summarize the new replies to my latest post."
+    },
+    {
+      "id": "prompt-mentions",
+      "text": "Who mentioned me on Threads this week?"
+    },
+    {
+      "id": "prompt-draft",
+      "text": "Draft a short Threads post about this change, but do not publish it."
+    }
+  ],
+  "apps": [
+    {
+      "id": "app-threads-mcp",
+      "name": "Threads",
+      "description": "Posts, replies, mentions and insights, over a local MCP server with an access token.",
+      "iconUrl": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@a3b1928ca23eb004d33577c7473474aeb0d58bef/png/threads.png",
+      "server": {
+        "name": "threads",
+        "transport": "stdio",
+        "command": "npx",
+        "args": ["-y", "@endwaterlab/threads-mcp@0.1.1"],
+        "auth": [
+          {
+            "id": "threads-token",
+            "kind": "key",
+            "label": "Access token",
+            "fields": [
+              {
+                "id": "token",
+                "label": "Access token",
+                "env": "THREADS_ACCESS_TOKEN",
+                "hint": "Use a long-lived token from your Meta app. It expires after 60 days."
+              }
+            ],
+            "docsUrl": "https://developers.facebook.com/docs/threads/get-started",
+            "docsLabel": "Read the Threads API guide"
+          }
+        ]
+      }
+    }
+  ],
+  "skills": [],
+  "websiteUrl": "https://www.threads.com",
+  "privacyPolicyUrl": "https://www.facebook.com/privacy/policy/",
+  "termsUrl": "https://help.instagram.com/769983657850450"
+}

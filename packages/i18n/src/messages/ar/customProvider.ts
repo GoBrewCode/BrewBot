@@ -145,7 +145,7 @@ export const messages = {
   "customProvider.preset.title": "إضافة مزوّد أو وكيل",
   "customProvider.preset.description": "اختر خادم نماذج محليًا، أو نقطة نهاية، أو وكيل ACP.",
   "customProvider.preset.heading": "إضافة مخصص",
-  "customProvider.preset.subtitle": "نماذج لـ OpenCode أو Pi، أو وكيل مستقل.",
+  "customProvider.preset.subtitle": "نماذج لـ Claude أو OpenCode أو Pi، أو وكيل مستقل.",
   "customProvider.preset.models": "النماذج",
   "customProvider.preset.agents": "الوكلاء",
   "customProvider.preset.ollama": "Ollama",

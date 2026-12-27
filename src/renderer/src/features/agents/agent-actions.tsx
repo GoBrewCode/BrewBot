@@ -9,6 +9,7 @@ import {
   startUndoCountdown,
   type UndoCountdown,
 } from "@brewbot/ui/features/agents/AgentDeleteUndoToast";
+import { type CreationModelChoice, resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation-model";
 import type { FirstAgentDraft } from "@brewbot/ui/features/agents/FirstAgentSetup";
 import { duplicateSection as duplicateSectionWith } from "@brewbot/ui/features/sidebar/duplicate-section";
 import { currentText } from "@brewbot/ui/text";
@@ -25,13 +26,17 @@ import { useTurns } from "../../turns";
 import { useAgentThreads } from "../agent-threads/agent-threads-context";
 import { useConversation } from "../conversation/conversation-context";
 import { agentConversationKey } from "../conversation/conversation-keys";
+import { useSetup } from "../onboarding/onboarding-context";
 import { useServers } from "../servers/servers-context";
 import { useSidebar } from "../sidebar/sidebar-context";
+import { companyBotInput, defaultChief } from "../slpc-board/slpc-company";
 import { type NewAgentDraft, newAgentInput } from "./agent-create-input";
 import { attentionAgentId, withoutAttention } from "./agent-runtime-snapshot";
 import { useAgents } from "./agents-context";
 import { agentsPort } from "./agents-port";
 import { forgetPendingAgentDelete, readPendingAgentDeletes, rememberPendingAgentDelete } from "./pending-agent-deletes";
+
+const DEFAULT_CHIEF_STORAGE_KEY = "openbot:default-chief:v1";
 
 const AgentActions = createSimpleContext({
   name: "Agent actions",
@@ -61,7 +66,11 @@ const AgentActions = createSimpleContext({
       applyUserHiddenAgents,
       ownAgentLevels,
       applyOwnAgentLevels,
+      agentStatus,
+      modelOptions,
+      developmentCreation,
     } = useAgents();
+    const { setupState } = useSetup();
     const { initializeConversation, removeConversation } = useConversation();
     const threads = useAgentThreads();
     const { setActiveTurns, setFailedTurns, setQueues, setPendingPrompts } = useTurns();
@@ -97,6 +106,42 @@ const AgentActions = createSimpleContext({
         analytics.track("agent_action", { action: "create", result: "succeeded", ...(properties ?? {}) });
       } catch (error) {
         analytics.track("agent_action", { action: "create", result: "failed", failure_code: "create_failed" });
+        const { t, errorMessage } = currentText();
+        setAgentSetupError(errorMessage(error, t("agent.error.createFailed")));
+      } finally {
+        setCreatingAgent(false);
+      }
+    }
+
+    const mayCreateChief =
+      !usePlatform().secondaryWindow && window.localStorage.getItem(DEFAULT_CHIEF_STORAGE_KEY) === null;
+    let chiefHandled = !mayCreateChief;
+    createEffect(
+      () => {
+        if (chiefHandled || activeServer()?.kind !== "local" || !agentListSettled() || creatingAgent()) return null;
+        const setup = setupState();
+        if (!setup?.completed || agentStatus().phase !== "ready") return null;
+        const model = resolveCreationModel(setup, modelOptions(), agentStatus(), developmentCreation());
+        return model && { model, exists: defaultChief(agentList()) !== undefined, first: agentList().length === 0 };
+      },
+      (ready) => {
+        if (!ready || chiefHandled) return;
+        chiefHandled = true;
+        if (ready.exists) window.localStorage.setItem(DEFAULT_CHIEF_STORAGE_KEY, "1");
+        else void createDefaultChief(ready.model, ready.first);
+      },
+    );
+
+    async function createDefaultChief(model: CreationModelChoice, open: boolean) {
+      setCreatingAgent(true);
+      try {
+        const stored = await agentsPort().agent.createAgent({ ...companyBotInput("chief"), ...model });
+        // Set once, so that a Chief of staff that the person deletes stays deleted.
+        window.localStorage.setItem(DEFAULT_CHIEF_STORAGE_KEY, "1");
+        if (!scopeIsCurrent()) return;
+        const chief = addNewAgent(stored);
+        if (open) openCreatedAgent(chief.id);
+      } catch (error) {
         const { t, errorMessage } = currentText();
         setAgentSetupError(errorMessage(error, t("agent.error.createFailed")));
       } finally {

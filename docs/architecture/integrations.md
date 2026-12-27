@@ -402,6 +402,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
      registration or a client metadata document, PKCE and refresh. The tokens stay in encrypted
      storage. No bridge program.
    - `key`: one or two fields that go into a `header` (http) or an `env` value (stdio).
+     A field with `url: true` is an https address: the server address (http) or an `env` value (stdio).
    - `local`: steps that the user does on the computer that runs the server.
 
    A `stdio` app that drives Apple apps through AppleScript lists them in `macAutomation`

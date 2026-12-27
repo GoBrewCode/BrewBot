@@ -2,7 +2,7 @@
   "name": "openbot",
   "productName": "BrewBot",
   "desktopName": "openbot.desktop",
-  "version": "0.100.0",
+  "version": "0.102.0",
   "description": "A local-first multi-agent desktop workspace for Codex, Claude, and Grok.",
   "author": {
     "name": "Norbert Bodziony",
@@ -39,7 +39,7 @@
       "@paper-design/shaders": "0.0.84",
       "@cloudflare/workers-types": "5.20261217.1",
       "@fontsource-variable/inter": "5.3.2",
-      "@kobalte/core": "2.1.2",
+      "@kobalte/core": "2.0.0-alpha.0",
       "@norbert_bodziony/bloub": "0.9.0",
       "@openpanel/web": "1.5.0",
       "@solidjs/signals": "2.0.6",
@@ -63,7 +63,7 @@
       "d3-shape": "3.2.1",
       "fflate": "0.8.4",
       "jose": "6.3.1",
-      "jsdom": "30.1.3",
+      "jsdom": "30.0.1",
       "katex": "0.19.1",
       "marked": "18.4.4",
       "marked-cjk-friendly": "0.1.4",
@@ -855,9 +855,9 @@
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@lydell/node-pty": "1.1.0",
     "@modelcontextprotocol/client": "2.6.0",
-    "@modelcontextprotocol/sdk": "1.32.3",
+    "@modelcontextprotocol/sdk": "1.32.1",
     "@muse-code/sdk": "1.5.4",
-    "@near-intents-agent-api/sdk": "0.9.8",
+    "@near-intents-agent-api/sdk": "0.9.5",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
     "@norbert_bodziony/bloub": "catalog:",
@@ -898,7 +898,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12",
+    "@biomejs/biome": "2.5.13",
     "@brewbot/brand": "workspace:*",
     "@brewbot/charts": "workspace:*",
     "@brewbot/contracts": "workspace:*",
@@ -918,7 +918,7 @@
     "@solidjs/testing-library": "catalog:",
     "@solidjs/vite-plugin": "catalog:",
     "@speed-highlight/core": "catalog:",
-    "@storybook/addon-a11y": "10.6.11",
+    "@storybook/addon-a11y": "10.6.3",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/solid-hotkeys": "catalog:",
     "@tanstack/virtual-core": "catalog:",
@@ -929,7 +929,7 @@
     "@types/ws": "8.18.2",
     "axe-core": "4.14.1",
     "class-variance-authority": "catalog:",
-    "cuelume": "0.2.10",
+    "cuelume": "0.2.8",
     "e2e": "0.26.1",
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
@@ -944,8 +944,8 @@
     "sharp": "0.35.6",
     "solid-recharts": "catalog:",
     "solid-sonner": "catalog:",
-    "storybook": "^10.6.11",
-    "storybook-solidjs-vite": "^10.7.4",
+    "storybook": "^10.6.3",
+    "storybook-solidjs-vite": "^10.7.1",
     "tailwindcss": "catalog:",
     "tsrs": "0.16.0-ts7.1.0-dev.20260929",
     "tsx": "^4.23.16",
@@ -1003,7 +1003,7 @@
     "domutils": "4.1.0",
     "es-toolkit": "1.53.1",
     "@cloudflare/vite-plugin": {
-      "ws": "8.23.0"
+      "ws": "8.23.4"
     },
     "@react-native/dev-middleware": {
       "ws": "7.5.14"
@@ -1015,7 +1015,7 @@
       "ws": "7.5.14"
     },
     "miniflare": {
-      "ws": "8.23.0"
+      "ws": "8.23.4"
     },
     "node-gyp": {
       "tar": "8.1.6"

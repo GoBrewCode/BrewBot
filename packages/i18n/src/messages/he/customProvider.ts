@@ -128,7 +128,7 @@ export const messages = {
   "customProvider.preset.title": "הוספת ספק או סוכן",
   "customProvider.preset.description": "יש לבחור שרת מודלים מקומי, נקודת קצה או סוכן ACP.",
   "customProvider.preset.heading": "הוספה מותאמת אישית",
-  "customProvider.preset.subtitle": "מודלים עבור OpenCode או Pi, או סוכן משלך.",
+  "customProvider.preset.subtitle": "מודלים עבור Claude, OpenCode או Pi, או סוכן משלך.",
   "customProvider.preset.models": "מודלים",
   "customProvider.preset.agents": "סוכנים",
   "customProvider.preset.ollama": "Ollama",

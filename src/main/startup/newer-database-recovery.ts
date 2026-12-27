@@ -8,6 +8,7 @@ import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, shell } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { DOWNLOAD_URL, RELEASES_URL } from "../updates/download-url";
+import { macUpdateInstall } from "../updates/mac-bundle-replace";
 import { UPDATE_HANDOVER_FILE } from "../updates/update-install-guard";
 import { readUpdatePreference, UPDATE_PREFERENCE_FILE } from "../updates/update-preference-store";
 import {
@@ -119,7 +120,9 @@ async function createRecoveryUpdater(
     platform: process.platform,
     logDirectory: join(app.getPath("userData"), "logs", "update"),
     appImagePath: process.env.APPIMAGE?.trim() || undefined,
-    ...(process.platform === "darwin" ? { handoverPath: join(app.getPath("userData"), UPDATE_HANDOVER_FILE) } : {}),
+    ...(process.platform === "darwin"
+      ? { ...macUpdateInstall(app), handoverPath: join(app.getPath("userData"), UPDATE_HANDOVER_FILE) }
+      : {}),
     updaterCacheDirectory: electronUpdaterCacheDirectory(),
   });
 }

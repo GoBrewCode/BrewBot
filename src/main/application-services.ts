@@ -78,7 +78,6 @@ import { makeBrewBotSignalRepository } from "@brewbot/whatsapp/signal-repository
 import { Effect, Fiber, ManagedRuntime, Schema, Semaphore } from "effect";
 import {
   app,
-  autoUpdater,
   BrowserWindow,
   clipboard,
   desktopCapturer,
@@ -630,7 +629,7 @@ import {
   HostedUpdateAdapter,
 } from "./updates/hosted-update-adapter";
 import { IdleRestart } from "./updates/idle-restart";
-import { stageSquirrelUpdate } from "./updates/mac-squirrel-stage";
+import { macUpdateInstall } from "./updates/mac-bundle-replace";
 import {
   HOSTED_UPDATE_MAXIMUM_IDLE_WAIT_MS,
   RequestedUpdate,
@@ -1334,11 +1333,6 @@ function openRemoteSessions(
   auth.on("changed", applyAccount);
   applyAccount(auth.getState());
   return { remoteSessionCache: cache, remoteSessionReuse: preferences };
-}
-
-function stageMacInstall() {
-  const check = stageSquirrelUpdate(autoUpdater);
-  return Effect.mapError(check, (cause) => new UpdateOperationFailure({ cause }));
 }
 
 export async function createApplicationServices({
@@ -5823,10 +5817,8 @@ export async function createApplicationServices({
     ...(process.platform === "darwin"
       ? {
           shipItDirectory: macShipItDirectory(),
-          stageInstall: stageMacInstall,
-          installedByHand: true,
+          ...macUpdateInstall(app),
           handoverPath: join(app.getPath("userData"), UPDATE_HANDOVER_FILE),
-          appBundlePath: join(app.getPath("exe"), "..", "..", ".."),
           restartFromInstalledCopy: (bundlePath: string) => restartFromInstalledCopy(app, bundlePath, currentVersion),
         }
       : {}),
