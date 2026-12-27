@@ -4,6 +4,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "選擇靜態網站目錄",
+  "dialog.chooseComputerFolder": "選擇要共享的資料夾",
   "dialog.chooseAgentFolder": "為 {agent} 選擇資料夾",
   "dialog.chooseChannelFolder": "為 {channel} 選擇資料夾",
   "dialog.chooseAgentExclusion": "選擇 {agent} 不得更改的資料夾",

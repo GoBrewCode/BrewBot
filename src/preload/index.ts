@@ -888,6 +888,7 @@ const agentGroup = bridgeGroup(IPC_ENDPOINTS.agent, {
 
 const agentFoldersGroup = bridgeGroup(IPC_ENDPOINTS.agentFolders, {
   listAgentFolders: decodeAgentFolderListFromMain,
+  chooseComputerFolder: decodeNullablePath,
   chooseAgentFolder: decodeAgentFolderChangeFromMain,
   addAgentFolder: decodeAgentFolderChangeFromMain,
   removeAgentFolder: decodeAgentFolderChangeFromMain,

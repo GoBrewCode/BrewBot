@@ -1319,7 +1319,7 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
 - **Tool** (`src/backend/agent/client-computer-tools.ts`). `user_computer` is an `openbot` tool
   (`openbot.tool_call`) with the actions `run`, `read_file`, `write_file`, `list_directory`, `open`,
   `screenshot`, `list_machines`, `rename_machine`, `computer_tools` and `computer_use`. Only a turn whose messages all come from one human
-  member who shares a computer can use it; that turn gets a note in its prompt with the name, platform,
+  member who shares a computer, or has a grant on one, can use it; that turn gets a note in its prompt with the name, platform,
   home folder, shell and approval mode of each shared computer. `machine` (a name or an id) chooses the
   computer; it is necessary when the member shares more than one, and an unknown or shared name gives a
   text with the names. `list_machines` answers on the host and sends nothing to a computer.
@@ -1340,6 +1340,20 @@ data channel is necessary. The model is the same as for the member's Chrome (abo
   commands of that server, and the host answers "not shared". When the host stops waiting for a command
   (the agent turn stops or its deadline ends), it sends the same event with `{ id, cancel: true }`, and
   the desktop closes the question or stops the command and sends no result.
+- **Other people** (`client-computer-grants-v1`). The person who shares a computer can add grants
+  `{ memberId, path, level }` (at most 20 per server, `computerGrants` in the stored servers file). A level is
+  `read` (`read_file`, `list_directory`), `edit` (also `write_file`) or `run` (also `run`, with a `cwd` in the
+  folder). The desktop sends the grants in its presence, and the hub shows the computer to those members with
+  only their own grants. The hub adds `requesterId` to a command for a turn of another member. The desktop checks
+  the grant itself (`client-computer-grants.ts`), before the question and again before it runs the command. It
+  resolves symbolic links, and refuses a path outside the folder. `edit` does not write in a `.git` folder,
+  because Git runs programs from its hooks and configuration. `open`, `screenshot`, `rename`, `computer_tools`
+  and `computer_use` always fail for another member. The approval mode is the same as for the owner; the question
+  names the person, and "Always allow this agent" then covers that person and agent. Removing or changing a grant
+  stops the commands of that person. A `run` command is a normal shell command of the owner's account: the grant
+  limits where it starts, not what it can reach, and the setting says so. The desktop trusts the server for the
+  identity of the requester, so the people who control the server can use every grant and, in "Full access" mode,
+  the computer.
 - **Execution.** `run` starts the user's login shell (`$SHELL -lc`, `/bin/sh` when `SHELL` is not an
   absolute path; PowerShell on Windows) in its own process group, with no input. At the deadline it
   ends the whole group (`SIGTERM`, then `SIGKILL` after 2 s; `taskkill /T` on Windows). The result has

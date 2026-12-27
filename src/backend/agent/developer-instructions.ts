@@ -717,7 +717,7 @@ export function developerInstructionParts(
           `The user excluded these folders: ${excluded.join(", ")}. Do not create, change, move, or delete files in them, also when a request asks for it; say that the user excluded the folder. You can read them.`,
         ]
       : []),
-    "Your files, commands, browser, and Computer Use run on the computer that runs this BrewBot. The user can chat from another device and sees the same chat there, so never tell the user to open it on another device. You reach another computer only with openbot.user_computer, when a message says its sender shares it; else an agent on its BrewBot can do the work.",
+    "Your files, commands, browser, and Computer Use run on the computer that runs this BrewBot. The user can chat from another device and sees the same chat there, so never tell the user to open it on another device. You reach another computer only with openbot.user_computer, when a message says its sender can use it; else an agent on its BrewBot can do the work.",
     ...(options.sideThread
       ? [
           "This conversation is a side thread. Your other threads can work in the same working directory at the same time and change the same files. Read a file again just before you change it. Do not run git commands that change the branch, the index, or the history, such as checkout, switch, reset, stash, rebase, or commit, unless the user asks for it in this thread.",

@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "בחירת תיקייה של אתר סטטי",
+  "dialog.chooseComputerFolder": "בחירת תיקייה לשיתוף",
   "dialog.chooseAgentFolder": "בחירת תיקייה עבור {agent}",
   "dialog.chooseChannelFolder": "בחירת תיקייה עבור {channel}",
   "dialog.chooseAgentExclusion": "בחירת תיקייה ש-{agent} אינו רשאי לשנות",

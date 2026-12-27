@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "Statik sitenin bulunduğu dizini seçin",
+  "dialog.chooseComputerFolder": "Paylaşılacak klasörü seçin",
   "dialog.chooseAgentFolder": "{agent} için bir klasör seçin",
   "dialog.chooseChannelFolder": "{channel} için bir klasör seçin",
   "dialog.chooseAgentExclusion": "{agent} adlı ajanın değiştirmemesi gereken klasörü seç",

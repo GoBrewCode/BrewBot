@@ -902,9 +902,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Dein Computer",
   "server.settings.computerAccess": "Diesen Computer mit Agenten teilen",
   "server.settings.computerAccessDescription":
-    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen und Screenshots erstellen, wenn du sie darum bittest. Nur deine eigenen Nachrichten können das nutzen, und nur solange BrewBot hier geöffnet ist.",
+    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen und Screenshots erstellen, wenn du sie darum bittest. Nur du und die Personen, die du hinzufügst, können das nutzen, und nur solange BrewBot hier geöffnet ist.",
   "server.settings.computerAccessComputerUseDescription":
-    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen, Screenshots erstellen und mit Computer Use deine Apps mit Maus und Tastatur bedienen, wenn du sie darum bittest. Nur deine eigenen Nachrichten können das nutzen, und nur solange BrewBot hier geöffnet ist.",
+    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen, Screenshots erstellen und mit Computer Use deine Apps mit Maus und Tastatur bedienen, wenn du sie darum bittest. Nur du und die Personen, die du hinzufügst, können das nutzen, und nur solange BrewBot hier geöffnet ist.",
   "server.settings.computerAccessMode": "Bestätigung",
   "server.settings.computerAccessAsk": "Jedes Mal fragen",
   "server.settings.computerAccessFull": "Voller Zugriff",
@@ -912,9 +912,22 @@ export const messages = {
     "BrewBot fragt dich vor jeder Aktion. Du kannst einem Agenten alles erlauben, bis du das Teilen ausschaltest oder BrewBot beendest.",
   "server.settings.computerAccessFullDescription":
     "Agenten führen Aktionen ohne Rückfrage aus. Nutze das nur auf einem Server, dem du vertraust: Wer ihn steuert, kann dann auch diesen Computer steuern.",
+  "server.settings.computerGrants": "Andere Personen",
+  "server.settings.computerGrantsDescription":
+    "Lass eine andere Person auf diesem Server über Agenten in einem Ordner dieses Computers arbeiten. Sie bekommt nie Zugriff auf deine Apps, deinen Bildschirm, deine Maus oder Tastatur.",
+  "server.settings.computerGrantAdd": "Person hinzufügen…",
+  "server.settings.computerGrantRead": "Lesen",
+  "server.settings.computerGrantEdit": "Lesen und bearbeiten",
+  "server.settings.computerGrantRun": "Befehle ausführen",
+  "server.settings.computerGrantRunDescription":
+    "Befehle wie git commit und git push laufen unter deinem Namen. Sie können Dateien außerhalb dieses Ordners erreichen und die Anmeldungen dieses Computers verwenden.",
+  "server.settings.computerGrantLevel": "Was {person} in {folder} tun kann",
+  "server.settings.computerGrantRemove": "{person} aus {folder} entfernen",
   "server.settings.computerAccessLoadFailed": "Die Einstellung zum Teilen des Computers konnte nicht geladen werden.",
   "server.computer.approve.title": "Agent möchte diesen Computer verwenden",
   "server.computer.approve.message": "{agent} auf {server} möchte auf deinem Computer Folgendes tun:",
+  "server.computer.approve.messageFor":
+    "{person} hat {agent} auf {server} gebeten, auf deinem Computer Folgendes zu tun:",
   "server.computer.approve.run": "Befehl in {folder} ausführen:\n\n{command}",
   "server.computer.approve.readFile": "Datei {path} lesen",
   "server.computer.approve.writeFile": "Datei {path} schreiben:\n\n{text}",

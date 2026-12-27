@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "静的サイトのフォルダーを選択",
+  "dialog.chooseComputerFolder": "共有するフォルダーを選択",
   "dialog.chooseAgentFolder": "{agent} のフォルダーを選択",
   "dialog.chooseChannelFolder": "{channel} のフォルダーを選択",
   "dialog.chooseAgentExclusion": "{agent} に変更させないフォルダを選択",

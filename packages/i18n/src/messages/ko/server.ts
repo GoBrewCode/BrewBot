@@ -894,9 +894,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "내 컴퓨터",
   "server.settings.computerAccess": "이 컴퓨터를 에이전트와 공유",
   "server.settings.computerAccessDescription":
-    "요청하면 이 서버의 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 읽고 쓰고, 페이지를 열고, 스크린샷을 찍을 수 있어요. 내 메시지만 이 기능을 쓸 수 있고, 이 컴퓨터에서 BrewBot이 열려 있을 때만 쓸 수 있어요.",
+    "요청하면 이 서버의 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 읽고 쓰고, 페이지를 열고, 스크린샷을 찍을 수 있어요. 나와 내가 추가한 사람만 쓸 수 있고, 이 컴퓨터에서 BrewBot이 열려 있을 때만 쓸 수 있어요.",
   "server.settings.computerAccessComputerUseDescription":
-    "이 서버의 에이전트는 요청할 때 이 컴퓨터에서 명령 실행, 파일 읽기와 쓰기, 페이지 열기, 스크린샷 촬영, 그리고 Computer Use로 마우스와 키보드를 사용해 앱을 조작할 수 있습니다. 내 메시지만 이 기능을 사용할 수 있으며, BrewBot이 여기에서 열려 있는 동안에만 가능합니다.",
+    "이 서버의 에이전트는 요청할 때 이 컴퓨터에서 명령 실행, 파일 읽기와 쓰기, 페이지 열기, 스크린샷 촬영, 그리고 Computer Use로 마우스와 키보드를 사용해 앱을 조작할 수 있습니다. 나와 내가 추가한 사람만 쓸 수 있고, 이 컴퓨터에서 BrewBot이 열려 있을 때만 쓸 수 있어요.",
   "server.settings.computerAccessMode": "승인",
   "server.settings.computerAccessAsk": "매번 묻기",
   "server.settings.computerAccessFull": "전체 접근",
@@ -904,9 +904,21 @@ export const messages = {
     "BrewBot이 작업마다 먼저 물어봐요. 공유를 끄거나 BrewBot을 종료할 때까지 에이전트를 항상 허용할 수도 있어요.",
   "server.settings.computerAccessFullDescription":
     "에이전트가 묻지 않고 작업해요. 신뢰하는 서버에서만 사용하세요. 그 서버를 제어하는 사람이 이 컴퓨터도 제어할 수 있게 돼요.",
+  "server.settings.computerGrants": "다른 사람",
+  "server.settings.computerGrantsDescription":
+    "이 서버의 다른 사람이 에이전트를 통해 이 컴퓨터의 폴더에서 작업할 수 있게 해요. 내 앱, 화면, 마우스, 키보드는 절대 쓸 수 없어요.",
+  "server.settings.computerGrantAdd": "사람 추가…",
+  "server.settings.computerGrantRead": "읽기",
+  "server.settings.computerGrantEdit": "읽기 및 편집",
+  "server.settings.computerGrantRun": "명령 실행",
+  "server.settings.computerGrantRunDescription":
+    "git commit, git push 같은 명령은 내 이름으로 실행돼요. 이 폴더 밖의 파일에 접근하고 이 컴퓨터의 로그인을 사용할 수 있어요.",
+  "server.settings.computerGrantLevel": "{folder}에서 {person}이(가) 할 수 있는 작업",
+  "server.settings.computerGrantRemove": "{folder}에서 {person} 제거",
   "server.settings.computerAccessLoadFailed": "컴퓨터 공유 설정을 불러오지 못했어요.",
   "server.computer.approve.title": "에이전트가 이 컴퓨터를 사용하려고 해요",
   "server.computer.approve.message": "{server}의 {agent}이(가) 내 컴퓨터에서 다음 작업을 하려고 해요:",
+  "server.computer.approve.messageFor": "{person}이(가) {server}의 {agent}에게 내 컴퓨터에서 다음 작업을 요청했어요:",
   "server.computer.approve.run": "{folder}에서 명령 실행:\n\n{command}",
   "server.computer.approve.readFile": "{path} 파일 읽기",
   "server.computer.approve.writeFile": "{path} 파일 쓰기:\n\n{text}",

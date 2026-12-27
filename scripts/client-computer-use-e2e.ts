@@ -110,6 +110,8 @@ async function main() {
       sharedServerIds: () => (settings.sharing ? [SERVER_ID] : []),
       access: (serverId) => (serverId === SERVER_ID && settings.sharing ? settings.access : null),
       computerUseHost: () => settings.hostHasComputerUse,
+      grants: () => [],
+      memberName: () => "",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>
         Effect.try({

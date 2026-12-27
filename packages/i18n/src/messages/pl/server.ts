@@ -932,9 +932,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Twój komputer",
   "server.settings.computerAccess": "Udostępniaj ten komputer agentom",
   "server.settings.computerAccessDescription":
-    "Agenci na tym serwerze mogą wtedy uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony i robić zrzuty ekranu na tym komputerze, gdy ich o to poprosisz. Mogą z tego korzystać tylko twoje własne wiadomości i tylko wtedy, gdy BrewBot jest tu otwarty.",
+    "Agenci na tym serwerze mogą wtedy uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony i robić zrzuty ekranu na tym komputerze, gdy ich o to poprosisz. Możesz z tego korzystać tylko ty i osoby, które dodasz, i tylko wtedy, gdy BrewBot jest tu otwarty.",
   "server.settings.computerAccessComputerUseDescription":
-    "Agenci na tym serwerze mogą wtedy na tym komputerze uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony, robić zrzuty ekranu i obsługiwać Twoje aplikacje myszą i klawiaturą przez Computer Use, gdy ich o to poprosisz. Mogą z tego korzystać tylko Twoje własne wiadomości i tylko wtedy, gdy BrewBot jest tu otwarty.",
+    "Agenci na tym serwerze mogą wtedy na tym komputerze uruchamiać polecenia, czytać i zapisywać pliki, otwierać strony, robić zrzuty ekranu i obsługiwać Twoje aplikacje myszą i klawiaturą przez Computer Use, gdy ich o to poprosisz. Możesz z tego korzystać tylko ty i osoby, które dodasz, i tylko wtedy, gdy BrewBot jest tu otwarty.",
   "server.settings.computerAccessMode": "Zatwierdzanie",
   "server.settings.computerAccessAsk": "Pytaj za każdym razem",
   "server.settings.computerAccessFull": "Pełny dostęp",
@@ -942,9 +942,21 @@ export const messages = {
     "BrewBot pyta cię przed każdą akcją. Możesz zawsze zezwalać agentowi, dopóki nie wyłączysz udostępniania lub nie zamkniesz BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Agenci wykonują akcje bez pytania. Używaj tego tylko na serwerze, któremu ufasz: osoby, które nim sterują, mogą wtedy sterować też tym komputerem.",
+  "server.settings.computerGrants": "Inne osoby",
+  "server.settings.computerGrantsDescription":
+    "Pozwól innej osobie na tym serwerze pracować przez agentów w folderze na tym komputerze. Nigdy nie dostanie dostępu do twoich aplikacji, ekranu, myszy ani klawiatury.",
+  "server.settings.computerGrantAdd": "Dodaj osobę…",
+  "server.settings.computerGrantRead": "Odczyt",
+  "server.settings.computerGrantEdit": "Odczyt i edycja",
+  "server.settings.computerGrantRun": "Uruchamianie poleceń",
+  "server.settings.computerGrantRunDescription":
+    "Polecenia takie jak git commit i git push działają w twoim imieniu. Mogą sięgać do plików poza tym folderem i używać kont zalogowanych na tym komputerze.",
+  "server.settings.computerGrantLevel": "Co {person} może robić w {folder}",
+  "server.settings.computerGrantRemove": "Usuń {person} z {folder}",
   "server.settings.computerAccessLoadFailed": "Nie udało się wczytać ustawienia udostępniania komputera.",
   "server.computer.approve.title": "Agent chce użyć tego komputera",
   "server.computer.approve.message": "{agent} na {server} chce zrobić to na twoim komputerze:",
+  "server.computer.approve.messageFor": "{person} prosi, aby {agent} na {server} zrobił to na twoim komputerze:",
   "server.computer.approve.run": "Uruchom polecenie w {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Odczytaj plik {path}",
   "server.computer.approve.writeFile": "Zapisz plik {path}:\n\n{text}",

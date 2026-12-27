@@ -229,7 +229,6 @@ import { AGENT_THREAD_READS_LIMIT } from "@brewbot/contracts/team-protocol/agent
 import type { AttentionQueueItem } from "@brewbot/contracts/team-protocol/attention-queue-v1";
 import { browserPermissionRequests } from "@brewbot/contracts/team-protocol/browser-permissions-v1";
 import { CLAUDE_API_KEY_ACCOUNT_ID } from "@brewbot/contracts/team-protocol/claude-api-key-v1";
-import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { ContextCompactRefusedError } from "@brewbot/contracts/team-protocol/context-compact-v1";
 import { ContextResetBusyError } from "@brewbot/contracts/team-protocol/context-reset-v1";
 import {
@@ -282,7 +281,7 @@ import type { AgentBrowserProfiles } from "./agent/browser-profile-tool";
 import { BrowserUploads } from "./agent/browser-uploads";
 import type { ChatVisualPreviewHost } from "./agent/chat-visual-preview";
 import type { ClientBrowser } from "./agent/client-browser-tools";
-import type { ClientComputer } from "./agent/client-computer-tools";
+import type { ClientComputer, SharedComputer } from "./agent/client-computer-tools";
 import { CodexIdleSessions } from "./agent/codex-idle-sessions";
 import type { SetCommitCoAuthor } from "./agent/commit-co-author-tool";
 import { ContextCompaction, type ContextCompactionReport, compactsOnRequest } from "./agent/context-compaction";
@@ -10186,7 +10185,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     );
   }
 
-  #sharedComputers(memberId: string | undefined): readonly ClientComputerInfo[] {
+  #sharedComputers(memberId: string | undefined): readonly SharedComputer[] {
     return memberId === undefined ? [] : (this.#clientComputer?.computers(memberId) ?? []);
   }
 

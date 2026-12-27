@@ -876,9 +876,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "你的电脑",
   "server.settings.computerAccess": "与助手共享这台电脑",
   "server.settings.computerAccessDescription":
-    "这样，该服务器上的助手就能在你要求时，在这台电脑上运行命令、读写文件、打开页面和截图。只有你自己的消息可以使用它，并且仅在 BrewBot 在这里打开时可用。",
+    "这样，该服务器上的助手就能在你要求时，在这台电脑上运行命令、读写文件、打开页面和截图。只有你和你添加的人可以使用它，并且仅在 BrewBot 在这里打开时可用。",
   "server.settings.computerAccessComputerUseDescription":
-    "当你提出请求时，此服务器上的代理可以在这台电脑上运行命令、读写文件、打开页面、截图，并通过 Computer Use 用鼠标和键盘操作你的应用。只有你自己的消息可以使用它，并且仅在 BrewBot 在此处打开时。",
+    "当你提出请求时，此服务器上的代理可以在这台电脑上运行命令、读写文件、打开页面、截图，并通过 Computer Use 用鼠标和键盘操作你的应用。只有你和你添加的人可以使用它，并且仅在 BrewBot 在这里打开时可用。",
   "server.settings.computerAccessMode": "审批",
   "server.settings.computerAccessAsk": "每次询问",
   "server.settings.computerAccessFull": "完全访问",
@@ -886,9 +886,21 @@ export const messages = {
     "BrewBot 会在每次操作前询问你。你可以始终允许某个助手，直到你关闭共享或退出 BrewBot。",
   "server.settings.computerAccessFullDescription":
     "助手无需询问即可执行操作。仅在你信任的服务器上使用：控制该服务器的人随后也能控制这台电脑。",
+  "server.settings.computerGrants": "其他人",
+  "server.settings.computerGrantsDescription":
+    "让此服务器上的其他人通过助手在这台电脑的某个文件夹中工作。他们永远无法使用你的应用、屏幕、鼠标或键盘。",
+  "server.settings.computerGrantAdd": "添加人员…",
+  "server.settings.computerGrantRead": "读取",
+  "server.settings.computerGrantEdit": "读取和编辑",
+  "server.settings.computerGrantRun": "运行命令",
+  "server.settings.computerGrantRunDescription":
+    "git commit 和 git push 等命令会以你的身份运行。它们可以访问此文件夹之外的文件，并使用这台电脑上已登录的账户。",
+  "server.settings.computerGrantLevel": "{person} 可以在 {folder} 中执行的操作",
+  "server.settings.computerGrantRemove": "将 {person} 从 {folder} 中移除",
   "server.settings.computerAccessLoadFailed": "无法加载电脑共享设置。",
   "server.computer.approve.title": "助手想要使用这台电脑",
   "server.computer.approve.message": "{server} 上的 {agent} 想在你的电脑上执行以下操作：",
+  "server.computer.approve.messageFor": "{person} 请 {server} 上的 {agent} 在你的电脑上执行以下操作：",
   "server.computer.approve.run": "在 {folder} 中运行命令：\n\n{command}",
   "server.computer.approve.readFile": "读取文件 {path}",
   "server.computer.approve.writeFile": "写入文件 {path}：\n\n{text}",

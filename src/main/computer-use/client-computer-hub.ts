@@ -15,7 +15,12 @@ import {
   clientComputerWaitMs,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect } from "effect";
-import { type ClientComputer, ClientComputerFailed } from "../../backend/agent/client-computer-tools";
+import {
+  type ClientComputer,
+  ClientComputerFailed,
+  guestMayUse,
+  type SharedComputer,
+} from "../../backend/agent/client-computer-tools";
 
 type Deliver = (memberId: string, sessionId: string, event: ClientComputerEvent) => boolean;
 
@@ -122,8 +127,12 @@ export class ClientComputerHub implements ClientComputer {
     return this.#presence.has(sessionId);
   }
 
-  computers(memberId: string): ClientComputerInfo[] {
-    return this.#sessions(memberId).map(({ presence }) => presence.computer);
+  computers(memberId: string): SharedComputer[] {
+    return this.#sessions(memberId).map(({ presence }) => {
+      if (presence.memberId === memberId) return presence.computer;
+      const { computerUse: _computerUse, grants = [], ...computer } = presence.computer;
+      return { ...computer, guest: true, grants: grants.filter((grant) => grant.memberId === memberId) };
+    });
   }
 
   call(
@@ -135,6 +144,9 @@ export class ClientComputerHub implements ClientComputer {
     return Effect.suspend(() => {
       const current = this.#sessions(memberId).find(({ presence }) => presence.computer.id === computerId);
       if (!current) return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
+      const ownerId = current.presence.memberId;
+      if (ownerId !== memberId && !guestMayUse(command))
+        return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
       if (clientComputerNeedsComputerUse(command) && current.presence.computer.computerUse !== true)
         return Effect.fail(new ClientComputerFailed({ code: "not-shared", message: "" }));
       const event: ClientComputerCommandEvent = {
@@ -143,18 +155,19 @@ export class ClientComputerHub implements ClientComputer {
         agentId: agent.id,
         agentName: agent.name.slice(0, CLIENT_COMPUTER_LIMITS.agentName),
         agentColor: clientComputerAgentColor(this.#agentColor(agent.id)),
+        ...(ownerId === memberId ? {} : { requesterId: memberId }),
         command,
       };
       const { sessionId } = current;
       return Effect.callback<ClientComputerAnswer>((resume) => {
         const pending: Pending = {
-          memberId,
+          memberId: ownerId,
           sessionId,
           undelivered: null,
           answer: (answer) => resume(Effect.succeed(answer)),
         };
         this.#pending.set(event.id, pending);
-        if (this.#send(memberId, sessionId, event)) return;
+        if (this.#send(ownerId, sessionId, event)) return;
         if (this.#presence.get(sessionId)?.reconnecting) {
           pending.undelivered = event;
           return;
@@ -219,10 +232,15 @@ export class ClientComputerHub implements ClientComputer {
   #sessions(memberId: string): { sessionId: string; presence: Presence }[] {
     const newest = new Map<string, { sessionId: string; presence: Presence }>();
     for (const [sessionId, presence] of this.#presence) {
-      if (presence.memberId !== memberId) continue;
-      const kept = newest.get(presence.computer.id);
-      if (!kept || presence.order > kept.presence.order) newest.set(presence.computer.id, { sessionId, presence });
+      const guest = presence.computer.grants?.some((grant) => grant.memberId === memberId) === true;
+      if (presence.memberId !== memberId && !guest) continue;
+      const key = `${presence.memberId}\n${presence.computer.id}`;
+      const kept = newest.get(key);
+      if (!kept || presence.order > kept.presence.order) newest.set(key, { sessionId, presence });
     }
-    return [...newest.values()].sort((left, right) => right.presence.order - left.presence.order);
+    const own = ({ presence }: { presence: Presence }) => Number(presence.memberId === memberId);
+    return [...newest.values()].sort(
+      (left, right) => own(right) - own(left) || right.presence.order - left.presence.order,
+    );
   }
 }

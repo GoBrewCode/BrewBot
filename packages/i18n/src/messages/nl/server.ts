@@ -927,9 +927,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Je computer",
   "server.settings.computerAccess": "Deze computer delen met agents",
   "server.settings.computerAccessDescription":
-    "Agents op deze server kunnen dan opdrachten uitvoeren, bestanden lezen en schrijven, pagina's openen en screenshots maken op deze computer als je dat vraagt. Alleen je eigen berichten kunnen dit gebruiken, en alleen zolang BrewBot hier open is.",
+    "Agents op deze server kunnen dan opdrachten uitvoeren, bestanden lezen en schrijven, pagina's openen en screenshots maken op deze computer als je dat vraagt. Alleen jij en de mensen die je toevoegt kunnen dit gebruiken, en alleen zolang BrewBot hier open is.",
   "server.settings.computerAccessComputerUseDescription":
-    "Agents op deze server kunnen dan op deze computer opdrachten uitvoeren, bestanden lezen en schrijven, pagina's openen, schermafbeeldingen maken en je apps met muis en toetsenbord bedienen via Computer Use, als je dat vraagt. Alleen je eigen berichten kunnen dit gebruiken, en alleen zolang BrewBot hier open is.",
+    "Agents op deze server kunnen dan op deze computer opdrachten uitvoeren, bestanden lezen en schrijven, pagina's openen, schermafbeeldingen maken en je apps met muis en toetsenbord bedienen via Computer Use, als je dat vraagt. Alleen jij en de mensen die je toevoegt kunnen dit gebruiken, en alleen zolang BrewBot hier open is.",
   "server.settings.computerAccessMode": "Goedkeuring",
   "server.settings.computerAccessAsk": "Elke keer vragen",
   "server.settings.computerAccessFull": "Volledige toegang",
@@ -937,9 +937,21 @@ export const messages = {
     "BrewBot vraagt het je voor elke actie. Je kunt een agent altijd toestaan tot je het delen uitzet of BrewBot afsluit.",
   "server.settings.computerAccessFullDescription":
     "Agents voeren acties uit zonder te vragen. Gebruik dit alleen op een server die je vertrouwt: wie die server beheert, kan dan ook deze computer besturen.",
+  "server.settings.computerGrants": "Andere mensen",
+  "server.settings.computerGrantsDescription":
+    "Laat iemand anders op deze server via agents in een map op deze computer werken. Diegene krijgt nooit toegang tot je apps, scherm, muis of toetsenbord.",
+  "server.settings.computerGrantAdd": "Persoon toevoegen…",
+  "server.settings.computerGrantRead": "Lezen",
+  "server.settings.computerGrantEdit": "Lezen en bewerken",
+  "server.settings.computerGrantRun": "Opdrachten uitvoeren",
+  "server.settings.computerGrantRunDescription":
+    "Opdrachten zoals git commit en git push worden namens jou uitgevoerd. Ze kunnen bij bestanden buiten deze map en gebruiken de aanmeldingen van deze computer.",
+  "server.settings.computerGrantLevel": "Wat {person} kan doen in {folder}",
+  "server.settings.computerGrantRemove": "{person} verwijderen uit {folder}",
   "server.settings.computerAccessLoadFailed": "Kan de instelling voor het delen van de computer niet laden.",
   "server.computer.approve.title": "Agent wil deze computer gebruiken",
   "server.computer.approve.message": "{agent} op {server} wil dit doen op je computer:",
+  "server.computer.approve.messageFor": "{person} heeft {agent} op {server} gevraagd dit te doen op je computer:",
   "server.computer.approve.run": "Voer een opdracht uit in {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Lees het bestand {path}",
   "server.computer.approve.writeFile": "Schrijf het bestand {path}:\n\n{text}",

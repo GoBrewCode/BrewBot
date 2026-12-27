@@ -892,9 +892,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Votre ordinateur",
   "server.settings.computerAccess": "Partager cet ordinateur avec les agents",
   "server.settings.computerAccessDescription":
-    "Les agents de ce serveur peuvent alors exécuter des commandes, lire et écrire des fichiers, ouvrir des pages et faire des captures d’écran sur cet ordinateur quand vous le leur demandez. Seuls vos propres messages peuvent l’utiliser, et seulement tant que BrewBot est ouvert ici.",
+    "Les agents de ce serveur peuvent alors exécuter des commandes, lire et écrire des fichiers, ouvrir des pages et faire des captures d’écran sur cet ordinateur quand vous le leur demandez. Seuls vous et les personnes que vous ajoutez peuvent l’utiliser, et seulement tant que BrewBot est ouvert ici.",
   "server.settings.computerAccessComputerUseDescription":
-    "Les agents de ce serveur peuvent alors exécuter des commandes, lire et écrire des fichiers, ouvrir des pages, prendre des captures d'écran et utiliser vos apps à la souris et au clavier avec Computer Use sur cet ordinateur quand vous le leur demandez. Seuls vos propres messages peuvent l'utiliser, et seulement tant que BrewBot est ouvert ici.",
+    "Les agents de ce serveur peuvent alors exécuter des commandes, lire et écrire des fichiers, ouvrir des pages, prendre des captures d'écran et utiliser vos apps à la souris et au clavier avec Computer Use sur cet ordinateur quand vous le leur demandez. Seuls vous et les personnes que vous ajoutez peuvent l’utiliser, et seulement tant que BrewBot est ouvert ici.",
   "server.settings.computerAccessMode": "Approbation",
   "server.settings.computerAccessAsk": "Demander à chaque fois",
   "server.settings.computerAccessFull": "Accès complet",
@@ -902,9 +902,22 @@ export const messages = {
     "BrewBot vous demande avant chaque action. Vous pouvez toujours autoriser un agent jusqu’à ce que vous désactiviez le partage ou quittiez BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Les agents effectuent les actions sans poser de question. Utilisez ce mode uniquement sur un serveur de confiance : les personnes qui le contrôlent peuvent alors contrôler cet ordinateur.",
+  "server.settings.computerGrants": "Autres personnes",
+  "server.settings.computerGrantsDescription":
+    "Laissez une autre personne de ce serveur travailler dans un dossier de cet ordinateur avec des agents. Elle n’a jamais accès à vos apps, à votre écran, à votre souris ni à votre clavier.",
+  "server.settings.computerGrantAdd": "Ajouter une personne…",
+  "server.settings.computerGrantRead": "Lire",
+  "server.settings.computerGrantEdit": "Lire et modifier",
+  "server.settings.computerGrantRun": "Lancer des commandes",
+  "server.settings.computerGrantRunDescription":
+    "Les commandes comme git commit et git push s’exécutent en votre nom. Elles peuvent atteindre des fichiers hors de ce dossier et utiliser les connexions de cet ordinateur.",
+  "server.settings.computerGrantLevel": "Ce que {person} peut faire dans {folder}",
+  "server.settings.computerGrantRemove": "Retirer {person} de {folder}",
   "server.settings.computerAccessLoadFailed": "Impossible de charger le réglage de partage de l’ordinateur.",
   "server.computer.approve.title": "Un agent veut utiliser cet ordinateur",
   "server.computer.approve.message": "{agent} sur {server} veut faire ceci sur votre ordinateur :",
+  "server.computer.approve.messageFor":
+    "{person} a demandé à {agent} sur {server} de faire ceci sur votre ordinateur :",
   "server.computer.approve.run": "Exécuter une commande dans {folder} :\n\n{command}",
   "server.computer.approve.readFile": "Lire le fichier {path}",
   "server.computer.approve.writeFile": "Écrire le fichier {path} :\n\n{text}",

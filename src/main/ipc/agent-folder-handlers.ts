@@ -25,7 +25,7 @@ import type { ResponseDecoder } from "../remote-servers/remote-host-decoding";
 import type { RemoteRequestInit } from "../remote-servers/remote-server-client";
 import type { RemoteWorkflowError } from "../remote-servers/remote-service-effects";
 import { parseAgentId } from "./agent-inputs";
-import { type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
+import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";
 
 interface AgentFolderRemoteServers {
@@ -64,6 +64,13 @@ export function agentFolderIpcHandlers({
         remote: (agentId, serverId) =>
           remote(serverId, AGENT_FOLDERS_ROUTES.read, decodeRemoteAgentFolderList, { agentId }),
       }),
+      chooseComputerFolder: handler(
+        async () =>
+          (await pickFolder(getMainWindow(), {
+            title: translate("dialog.chooseComputerFolder"),
+            properties: ["openDirectory"],
+          })) ?? null,
+      ),
       chooseAgentFolder: payloadHandler(parseChooseAgentFolderInput, async ({ agentId, replace }) => {
         const agent = folders.requireAgent(agentId);
         const picked = await pickFolder(getMainWindow(), {

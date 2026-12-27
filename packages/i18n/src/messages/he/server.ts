@@ -952,9 +952,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "המחשב שלך",
   "server.settings.computerAccess": "שיתוף המחשב הזה עם סוכנים",
   "server.settings.computerAccessDescription":
-    "כך סוכנים בשרת הזה יוכלו להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים ולצלם את המסך במחשב הזה כשמבקשים מהם. רק ההודעות שלך יכולות להשתמש בזה, ורק כל עוד BrewBot פתוח כאן.",
+    "כך סוכנים בשרת הזה יוכלו להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים ולצלם את המסך במחשב הזה כשמבקשים מהם. רק לך ולאנשים שהוספת יש אפשרות להשתמש בזה, ורק כל עוד BrewBot פתוח כאן.",
   "server.settings.computerAccessComputerUseDescription":
-    "סוכנים בשרת הזה יוכלו אז להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים, לצלם מסך ולהשתמש באפליקציות שלך עם העכבר והמקלדת דרך Computer Use במחשב הזה כשתבקש מהם. רק ההודעות שלך יכולות להשתמש בזה, ורק כל עוד BrewBot פתוח כאן.",
+    "סוכנים בשרת הזה יוכלו אז להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים, לצלם מסך ולהשתמש באפליקציות שלך עם העכבר והמקלדת דרך Computer Use במחשב הזה כשתבקש מהם. רק לך ולאנשים שהוספת יש אפשרות להשתמש בזה, ורק כל עוד BrewBot פתוח כאן.",
   "server.settings.computerAccessMode": "אישור פעולות",
   "server.settings.computerAccessAsk": "לשאול בכל פעם",
   "server.settings.computerAccessFull": "גישה מלאה",
@@ -962,9 +962,21 @@ export const messages = {
     "BrewBot שואל לפני כל פעולה. אפשר לאשר סוכן תמיד עד לכיבוי השיתוף או ליציאה מ-BrewBot.",
   "server.settings.computerAccessFullDescription":
     "סוכנים מבצעים פעולות בלי לשאול. יש להשתמש בזה רק בשרת מהימן: מי ששולט בו יוכל לשלוט גם במחשב הזה.",
+  "server.settings.computerGrants": "אנשים אחרים",
+  "server.settings.computerGrantsDescription":
+    "אפשר לאדם אחר בשרת הזה לעבוד בתיקייה במחשב הזה דרך סוכנים. אין לו אף פעם גישה לאפליקציות, למסך, לעכבר או למקלדת שלך.",
+  "server.settings.computerGrantAdd": "הוספת אדם…",
+  "server.settings.computerGrantRead": "קריאה",
+  "server.settings.computerGrantEdit": "קריאה ועריכה",
+  "server.settings.computerGrantRun": "הרצת פקודות",
+  "server.settings.computerGrantRunDescription":
+    "פקודות כמו git commit ו-git push רצות בשמך. הן יכולות להגיע לקבצים מחוץ לתיקייה הזו ולהשתמש בחשבונות המחוברים במחשב הזה.",
+  "server.settings.computerGrantLevel": "מה {person} יכול לעשות ב-{folder}",
+  "server.settings.computerGrantRemove": "הסרת {person} מ-{folder}",
   "server.settings.computerAccessLoadFailed": "לא ניתן לטעון את הגדרת שיתוף המחשב.",
   "server.computer.approve.title": "סוכן רוצה להשתמש במחשב הזה",
   "server.computer.approve.message": "{agent} בשרת {server} רוצה לבצע את הפעולה הזו במחשב שלך:",
+  "server.computer.approve.messageFor": "{person} ביקש מ-{agent} בשרת {server} לבצע את הפעולה הזו במחשב שלך:",
   "server.computer.approve.run": "הרצת פקודה בתיקייה {folder}:\n\n{command}",
   "server.computer.approve.readFile": "קריאת הקובץ {path}",
   "server.computer.approve.writeFile": "כתיבת הקובץ {path}:\n\n{text}",

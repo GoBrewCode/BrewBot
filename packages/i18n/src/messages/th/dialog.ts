@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "เลือกไดเรกทอรีของเว็บไซต์แบบสแตติก",
+  "dialog.chooseComputerFolder": "เลือกโฟลเดอร์ที่จะแชร์",
   "dialog.chooseAgentFolder": "เลือกโฟลเดอร์สำหรับ {agent}",
   "dialog.chooseChannelFolder": "เลือกโฟลเดอร์สำหรับ {channel}",
   "dialog.chooseAgentExclusion": "เลือกโฟลเดอร์ที่ {agent} ต้องไม่เปลี่ยนแปลง",

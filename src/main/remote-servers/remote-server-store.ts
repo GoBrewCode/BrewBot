@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import type { ServerNotificationLevel, TeamRole } from "@brewbot/contracts/ipc";
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { isString } from "@brewbot/contracts/runtime-values";
-import type { ClientComputerAccess } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import type { ClientComputerAccess, ClientComputerGrant } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import type { ServerAppearance } from "@brewbot/contracts/team-protocol/host-appearance-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result, Semaphore } from "effect";
@@ -231,6 +231,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
     this.#state.servers = this.#state.servers.filter((server) => server.id !== serverId);
     this.#state.browserEgressServerIds = this.#state.browserEgressServerIds.filter((id) => id !== serverId);
     delete this.#state.computerSharing[serverId];
+    delete this.#state.computerGrants[serverId];
     if (this.#state.activeServerId === serverId) this.setActiveServerId(LOCAL_SERVER_ID);
     this.#selectFallback();
     yield* this.persist();
@@ -281,6 +282,9 @@ export class RemoteServerStore implements RemoteServerDirectory {
     this.#state.servers = [...servers];
     this.#state.computerSharing = Object.fromEntries(
       Object.entries(this.#state.computerSharing).filter(([serverId]) => this.has(serverId)),
+    );
+    this.#state.computerGrants = Object.fromEntries(
+      Object.entries(this.#state.computerGrants).filter(([serverId]) => this.has(serverId)),
     );
     if (this.#state.activeServerId !== LOCAL_SERVER_ID && !this.has(this.#state.activeServerId)) {
       this.setActiveServerId(LOCAL_SERVER_ID);
@@ -378,6 +382,10 @@ export class RemoteServerStore implements RemoteServerDirectory {
     return this.#state.computerSharing[serverId] ?? null;
   }
 
+  computerGrants(serverId: string): readonly ClientComputerGrant[] {
+    return this.#state.computerGrants[serverId] ?? [];
+  }
+
   sharedComputerServerIds(): string[] {
     return Object.keys(this.#state.computerSharing).filter((serverId) => this.has(serverId));
   }
@@ -410,6 +418,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
     this: RemoteServerStore,
     serverId: string,
     access: ClientComputerAccess | null,
+    grants: readonly ClientComputerGrant[],
   ): Effect.fn.Return<void, RemoteWorkflowError> {
     yield* this.#writes.withPermit(
       Effect.uninterruptible(
@@ -419,9 +428,11 @@ export class RemoteServerStore implements RemoteServerDirectory {
           const computerSharing = { ...this.#state.computerSharing };
           delete computerSharing[serverId];
           if (access) computerSharing[serverId] = access;
+          const computerGrants = { ...this.#state.computerGrants, [serverId]: [...grants] };
           const computerId = this.computerId();
-          yield* this.#writeSnapshot({ ...structuredClone(this.#state), computerSharing, computerId });
+          yield* this.#writeSnapshot({ ...structuredClone(this.#state), computerSharing, computerGrants, computerId });
           this.#state.computerSharing = computerSharing;
+          this.#state.computerGrants = computerGrants;
         }),
       ),
     );
@@ -459,6 +470,7 @@ export class RemoteServerStore implements RemoteServerDirectory {
             serverNotifications: structuredClone(this.#state.serverNotifications),
             browserEgressServerIds: [...this.#state.browserEgressServerIds],
             computerSharing: { ...this.#state.computerSharing },
+            computerGrants: { ...this.#state.computerGrants },
             computerId: this.#state.computerId,
             computerName: this.#state.computerName,
           }),
