@@ -6,6 +6,20 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.105.0] - 2026-12-27
+
+### Added
+
+- Let another person on a joined server work in a folder of your computer through agents. In Server Settings >
+  General > Your computer, choose the person, the folder, and what they can do there: read, read and edit, or also
+  run commands such as `git commit` and `git push`. Your apps, screen, mouse and keyboard are never shared.
+  All computers on the server need this version.
+
+### Changed
+
+- Invite links between two computers start with `brewbot://` in place of `openbot://`. Earlier links still work.
+  Both computers need this version for a new link.
+
 ## [0.104.0] - 2026-12-27
 
 ### Added
