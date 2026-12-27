@@ -19,7 +19,7 @@ const WM_CLASS = "openbot";
 const LAUNCHER_READ_CONCURRENCY = 16;
 const GSETTINGS_TIMEOUT_MS = 2_000;
 const DESKTOP_TOOL_TIMEOUT_MS = 5_000;
-const SCHEME_MIME_TYPE = "x-scheme-handler/openbot";
+const SCHEME_MIME_TYPES = ["x-scheme-handler/brewbot", "x-scheme-handler/openbot"];
 const EXEC_CHARACTERS_THAT_NEED_QUOTES = /[\s"'\\><~|&;$*?#()`]/u;
 const execFileAsync = promisify(execFile);
 
@@ -34,7 +34,7 @@ function linuxDesktopEntry(executablePath: string, icon: string, ownsWindow: boo
     "Terminal=false",
     "StartupNotify=true",
     ...(ownsWindow ? ["Categories=Development;", `StartupWMClass=${WM_CLASS}`] : ["NoDisplay=true"]),
-    `MimeType=${SCHEME_MIME_TYPE};`,
+    `MimeType=${SCHEME_MIME_TYPES.join(";")};`,
   ].join("\n")}\n`;
 }
 
@@ -145,10 +145,10 @@ function runDesktopTool(program: string, args: readonly string[]) {
 
 const registerSchemeHandler = Effect.fn("LinuxDesktopEntry.registerSchemeHandler")(function* (directory: string) {
   yield* runDesktopTool("update-desktop-database", [directory]).pipe(Effect.catch(() => Effect.void));
-  const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, SCHEME_MIME_TYPE]));
+  const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, ...SCHEME_MIME_TYPES]));
   if (result._tag === "Success") return;
   logger.warn(
-    "Unable to register the openbot:// scheme. Invitation links will not open BrewBot.",
+    "Unable to register the brewbot:// and openbot:// schemes. Links with them will not open BrewBot.",
     toLogValue(result.failure.cause),
   );
 });
@@ -189,7 +189,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
     return result.success;
   }
   logger.warn(
-    "Unable to install the desktop entry, so openbot:// links stay unregistered.",
+    "Unable to install the desktop entry, so brewbot:// and openbot:// links stay unregistered.",
     toLogValue(result.failure.cause),
   );
   return null;

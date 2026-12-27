@@ -96,9 +96,9 @@ path in the profile if you keep the AppImage outside the usual locations. Do not
 
 At each start of a release build (the AppImage, or an extracted AppImage), BrewBot writes
 `~/.local/share/applications/openbot.desktop` and
-`~/.local/share/icons/hicolor/256x256/apps/openbot.png`, and makes the entry the `openbot://` handler with `xdg-mime` (the `x-scheme-handler/openbot` line in
+`~/.local/share/icons/hicolor/256x256/apps/openbot.png`, and makes the entry the `brewbot://` and `openbot://` handler with `xdg-mime` (the `x-scheme-handler` lines in
 `~/.config/mimeapps.list`). An extracted AppImage keeps an entry that starts another installed copy.
-This lets an `openbot://` link - an invitation, or a plugin listing - open the app and gives the
+This lets a `brewbot://` or `openbot://` link - an invitation, or a plugin listing - open the app and gives the
 launcher an icon that stays after the app exits. The entry names the icon `openbot`, so an icon theme
 can replace it. Delete the two files, `~/.local/share/icons/openbot.png` from earlier versions,
 and the `mimeapps.list` line to undo it.

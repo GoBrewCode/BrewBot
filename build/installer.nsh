@@ -1,6 +1,6 @@
 ; electron-builder includes this file in the NSIS installer. Its `protocols` setting registers the
-; openbot:// scheme only on macOS and Linux, so the installer writes the Windows key itself.
-; The application writes the same key at each start (`src/main/index.ts`).
+; brewbot:// and openbot:// schemes only on macOS and Linux, so the installer writes the Windows keys itself.
+; The application writes the same keys at each start (`src/main/index.ts`).
 
 ; A chosen folder such as D:\BrewBot inherits Modify rights for "Authenticated Users" from the drive
 ; root, so another account could replace BrewBot.exe. Give access only to this user, SYSTEM and
@@ -50,11 +50,16 @@
   !insertmacro brewBotRestrictInstallDirectory
 !macroend
 
+!macro brewBotRegisterScheme SCHEME
+  WriteRegStr SHCTX "Software\Classes\${SCHEME}" "" "URL:BrewBot invitations"
+  WriteRegStr SHCTX "Software\Classes\${SCHEME}" "URL Protocol" ""
+  WriteRegStr SHCTX "Software\Classes\${SCHEME}\DefaultIcon" "" "$appExe,0"
+  WriteRegStr SHCTX "Software\Classes\${SCHEME}\shell\open\command" "" '"$appExe" "%1"'
+!macroend
+
 !macro customInstall
-  WriteRegStr SHCTX "Software\Classes\openbot" "" "URL:BrewBot invitations"
-  WriteRegStr SHCTX "Software\Classes\openbot" "URL Protocol" ""
-  WriteRegStr SHCTX "Software\Classes\openbot\DefaultIcon" "" "$appExe,0"
-  WriteRegStr SHCTX "Software\Classes\openbot\shell\open\command" "" '"$appExe" "%1"'
+  !insertmacro brewBotRegisterScheme brewbot
+  !insertmacro brewBotRegisterScheme openbot
   !insertmacro brewBotRemoveAppFromDataFolder
   !insertmacro brewBotRemoveAppAboveInstallDirectory
 !macroend
@@ -218,18 +223,23 @@
 
 ; An update runs the old uninstaller first. Keep the key then, so that links work during the update.
 ; Delete the key only when it still opens this copy. Another copy can own it now.
+!macro brewBotUnregisterScheme SCHEME
+  Push $0
+  ReadRegStr $0 SHCTX "Software\Classes\${SCHEME}\shell\open\command" ""
+  ${if} $0 == '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
+    DeleteRegKey SHCTX "Software\Classes\${SCHEME}"
+  ${endIf}
+  Pop $0
+!macroend
+
 !macro customUnInstall
   ${ifNot} ${isUpdated}
-    Push $0
-    ReadRegStr $0 SHCTX "Software\Classes\openbot\shell\open\command" ""
-    ${if} $0 == '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
-      DeleteRegKey SHCTX "Software\Classes\openbot"
-    ${endIf}
-    Pop $0
+    !insertmacro brewBotUnregisterScheme brewbot
+    !insertmacro brewBotUnregisterScheme openbot
   ${endIf}
 !macroend
 
-; BrewBot installs for the current user only. The application writes the openbot:// key in HKCU at
+; BrewBot installs for the current user only. The application writes the link keys in HKCU at
 ; each start, and an update finds only one installation. This skips the "All users" page.
 !macro customInstallMode
   StrCpy $isForceCurrentInstall "1"
