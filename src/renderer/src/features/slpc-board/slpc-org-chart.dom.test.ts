@@ -12,7 +12,7 @@ import { createComponent, createRoot } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { createSlpcOrgChart } from "./slpc-org-chart";
 
-const AGENTS = ["Boss", "Lead", "Peer", "Spare"].map((name) => ({
+const AGENTS = ["Boss", "Captain", "Lead", "Peer", "Spare"].map((name) => ({
   id: name.toLowerCase(),
   name,
   avatarSeed: name,
@@ -78,16 +78,16 @@ function host(initial: Record<string, SlpcChannelRole[]>, working: SlpcListItem[
 const createBot = async () => "new-bot";
 
 describe("team chart", () => {
-  it("shows who leads, who works and what is missing, and changes a role, the Chief and the members", async () => {
+  it("shows who leads, who works and what is missing, and changes a role, the company bots and the members", async () => {
     const onSetRole = vi.fn();
     const onSetMember = vi.fn();
-    const onSetChief = vi.fn();
+    const onSetCompany = vi.fn();
     const departments = [
       {
         id: "a",
         name: "Product",
-        memberIds: ["boss", "lead", "peer", "spare"],
-        roles: [role("boss", "chief"), role("lead", "lead"), role("peer", "peer")],
+        memberIds: ["boss", "captain", "lead", "peer", "spare"],
+        roles: [role("boss", "chief"), role("captain", "supervisor"), role("lead", "lead"), role("peer", "peer")],
         openItems: { peer: 2 },
       },
     ];
@@ -98,14 +98,14 @@ describe("team chart", () => {
         onSetRole,
         onSetMember,
         chiefId: slpcCompanyHolder(departments, "chief"),
-        onSetChief,
+        onSetCompany,
       }),
     );
     const chart = within(screen.getByRole("region", { name: "Team chart" }));
     expect(chart.getByTitle("2 open items")).toHaveTextContent("2");
     expect(chart.getAllByText(/This team still needs: .*QC/)[0]).toBeInTheDocument();
     const area = within(chart.getByRole("group", { name: "Product" }));
-    expect(area.queryByRole("button", { name: /Boss/ })).toBeNull();
+    expect(area.queryByRole("button", { name: /Boss|Captain/ })).toBeNull();
     fireEvent.click(area.getByRole("button", { name: /Lead.*Lead/ }));
     expect(await chart.findByRole("combobox", { name: "SLPC role of Lead" })).toHaveValue("lead");
     fireEvent.click(area.getByRole("button", { name: /Spare/ }));
@@ -118,7 +118,13 @@ describe("team chart", () => {
     const chief = await chart.findByRole("combobox", { name: "Chief of staff of all departments" });
     expect(chief).toHaveValue("boss");
     fireEvent.change(chief, { target: { value: "spare" } });
-    expect(onSetChief).toHaveBeenCalledWith("spare");
+    expect(onSetCompany).toHaveBeenLastCalledWith("chief", "spare");
+    fireEvent.click(chart.getByRole("button", { name: "Back" }));
+    fireEvent.click(await chart.findByRole("button", { name: /Captain.*Supervisor/ }));
+    const supervisor = await chart.findByRole("combobox", { name: "Supervisor" });
+    expect(supervisor).toHaveValue("captain");
+    fireEvent.change(supervisor, { target: { value: "spare" } });
+    expect(onSetCompany).toHaveBeenLastCalledWith("supervisor", "spare");
   });
 
   it("a bot dropped on a department joins it and takes the first missing role", async () => {

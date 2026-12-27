@@ -1295,6 +1295,10 @@ when the board is empty.
 - The "SLPC team" switch installs the built-in SLPC plugin and gives each member a role. The bots are
   the ones the user has. A bot named Supervisor, Lead, Peer or QC gets that role. Without those names,
   the first bot is the Supervisor, the next one the Lead, and the others are Peers.
+- The order is: person, Chief of staff, Supervisor, departments. The Chief of staff agrees a goal with
+  the person and gives it to the Supervisor with `send_message`. The Supervisor sends it to a
+  department with `slpc_goal`. Without a Supervisor, the Chief of staff calls `slpc_goal`. Office
+  shows the two company bots above the departments, not in each one.
 - A department is one channel. It has one Lead, any number of Peers and QC bots, and the Supervisor.
   One bot supervises every channel that is not archived. "New channel" adds the company Supervisor as a
   member, and every role select offers every role. Choosing another bot as Supervisor makes it the new

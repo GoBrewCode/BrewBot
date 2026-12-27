@@ -1,5 +1,5 @@
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
-import type { SlpcRole, WorkflowRunStatus, WorkflowStepStatus } from "@brewbot/contracts/ipc";
+import type { SlpcCompanyRole, SlpcRole, WorkflowRunStatus, WorkflowStepStatus } from "@brewbot/contracts/ipc";
 import {
   ArrowLeft,
   Badge,
@@ -23,10 +23,10 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Match, Show, Switch } from "solid-js";
 import type { SlpcDepartment, SlpcOrgChartProps } from "./SlpcOrgChart";
 import { SlpcRoleSelect } from "./SlpcRoleSelect";
-import type { SlpcBoardAgent } from "./slpc-board-model";
+import { ROLE_KEY, type SlpcBoardAgent } from "./slpc-board-model";
 import type { SlpcOrgWorkflow, SlpcSeat } from "./slpc-org-seat";
 
-export type SlpcOrgSelection = "chief" | { channelId: string; agentId: string | null } | { workflowId: string };
+export type SlpcOrgSelection = SlpcCompanyRole | { channelId: string; agentId: string | null } | { workflowId: string };
 
 const RUN_STATUS_KEY = {
   running: "workflow.node.running",
@@ -56,6 +56,7 @@ export function SlpcOrgPanel(
   props: SlpcOrgChartProps & {
     selection: SlpcOrgSelection | null;
     connectable: boolean;
+    supervisorId: string | null;
     onSelect: (selection: SlpcOrgSelection | null) => void;
     onDragBot: (event: PointerEvent, agent: SlpcBoardAgent) => void;
   },
@@ -64,10 +65,12 @@ export function SlpcOrgPanel(
   const [removing, setRemoving] = createSignal<(SlpcSeat & { name: string }) | null>(null);
   const [removingFlow, setRemovingFlow] = createSignal<SlpcOrgWorkflow | null>(null);
   const picked = () =>
-    props.selection !== null && props.selection !== "chief" && "channelId" in props.selection ? props.selection : null;
+    props.selection !== null && typeof props.selection === "object" && "channelId" in props.selection
+      ? props.selection
+      : null;
   const flow = () => {
     const { selection } = props;
-    return selection !== null && selection !== "chief" && "workflowId" in selection
+    return selection !== null && typeof selection === "object" && "workflowId" in selection
       ? props.workflows?.find((workflow) => workflow.id === selection.workflowId)
       : undefined;
   };
@@ -264,18 +267,19 @@ export function SlpcOrgPanel(
       </Show>
     </>
   );
-  const chief = () => (
+  const holderOf = (role: SlpcCompanyRole) => (role === "chief" ? props.chiefId : props.supervisorId) ?? "";
+  const company = (role: () => SlpcCompanyRole) => (
     <>
-      {back(t("slpcBoard.role.chief"))}
+      {back(t(ROLE_KEY[role()]))}
       <NativeSelect
         class="slpc-role-select"
-        aria-label={t("slpcBoard.org.chief")}
-        value={props.chiefId ?? ""}
+        aria-label={t(role() === "chief" ? "slpcBoard.org.chief" : ROLE_KEY[role()])}
+        value={holderOf(role())}
         disabled={props.busy === true}
         onChange={(event) => {
           const next = event.currentTarget.value;
-          event.currentTarget.value = props.chiefId ?? "";
-          if (next !== "") props.onSetChief(next);
+          event.currentTarget.value = holderOf(role());
+          if (next !== "") props.onSetCompany(role(), next);
         }}
       >
         <option value="" disabled>
@@ -346,7 +350,7 @@ export function SlpcOrgPanel(
   return (
     <aside class="slpc-org-panel" aria-label={t("slpcBoard.org.panel")}>
       <Switch fallback={overview()}>
-        <Match when={props.selection === "chief"}>{chief()}</Match>
+        <Match when={typeof props.selection === "string" && props.selection}>{(role) => company(role)}</Match>
         <Match when={flow()}>{(workflow) => workflowDetail(workflow)}</Match>
         <Match when={department() && agent()}>
           {(bot) => <Show when={department()}>{(home) => seat(home, bot)}</Show>}

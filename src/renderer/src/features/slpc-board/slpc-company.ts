@@ -12,13 +12,13 @@ import { channelDraftOf, toggleChannelMember } from "../channels/channels-draft"
 const COMPANY_BOTS = {
   supervisor: {
     name: "CEO",
-    purpose: "Leads the company: agrees each goal with the person and follows it to the end.",
+    purpose: "Takes each goal from the Chief of staff, gives it to the right departments and follows it to the end.",
     instructions:
       "You are the CEO of this company of bots. You hold the SLPC role Supervisor in every department. Use the skill slpc-supervisor.",
   },
   chief: {
     name: "Chief of staff",
-    purpose: "Sends each goal to the right department, follows all departments and reminds them of stalled work.",
+    purpose: "Talks with the person, gives each goal to the Supervisor and reports the progress of all departments.",
     instructions:
       "You are the Chief of staff of this company of bots. You lead the company, work directly for the person, and are a member of every department. Use the skill slpc-chief.",
   },
@@ -68,7 +68,7 @@ export function slpcCompanyGoalMessage(
   return [
     `New company goal: ${goal.title}`,
     ...(goal.description === "" ? [] : [goal.description]),
-    `Choose the department that fits, and send the goal there with slpc_goal. Use more than one department only when the goal needs it. Then tell me which department got it.\n${departments.map(({ id, name }) => `- ${name} (channelId ${id})`).join("\n")}`,
+    `Give this goal to the Supervisor of these departments with send_message. The Supervisor chooses the department that fits and sends the goal there with slpc_goal. Use more than one department only when the goal needs it. When there is no Supervisor, send it with slpc_goal yourself. Then tell me which department got it.\n${departments.map(({ id, name }) => `- ${name} (channelId ${id})`).join("\n")}`,
   ].join("\n\n");
 }
 

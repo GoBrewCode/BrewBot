@@ -227,6 +227,23 @@ const ORG_LINK = [
   { channelId: "demo-group-b", agentId: SLPC_STORY_AGENTS[0]?.id ?? "" },
 ];
 
+const ORG_AGENTS = [
+  ...SLPC_STORY_AGENTS,
+  ...[
+    ["org-supervisor", "Supervisor"],
+    ["org-peer-1", "Peer 1"],
+    ["org-peer-2", "Peer 2"],
+    ["org-qc", "QC"],
+  ].map(([id = "", name = ""]) => ({
+    id,
+    name,
+    avatarSeed: id,
+    avatarHue: null,
+    avatarColor: null,
+    avatarUrl: null,
+  })),
+];
+
 export const TeamOrgChart: Story = {
   render: () => (
     <BoardStory
@@ -237,10 +254,14 @@ export const TeamOrgChart: Story = {
             {
               id: "demo-group-a",
               name: "Demo group",
-              memberIds: SLPC_STORY_AGENTS.map((agent) => agent.id),
+              memberIds: ORG_AGENTS.map((agent) => agent.id),
               roles: [
                 { agentId: SLPC_STORY_AGENTS[0]?.id ?? "", role: "chief" },
                 { agentId: SLPC_STORY_AGENTS[1]?.id ?? "", role: "lead" },
+                { agentId: "org-supervisor", role: "supervisor" },
+                { agentId: "org-peer-1", role: "peer" },
+                { agentId: "org-peer-2", role: "peer" },
+                { agentId: "org-qc", role: "qc" },
               ],
             },
             {
@@ -270,10 +291,10 @@ export const TeamOrgChart: Story = {
           onRunWorkflow={fn()}
           onStopWorkflow={fn()}
           onOpenWorkflow={fn()}
-          agents={SLPC_STORY_AGENTS}
+          agents={ORG_AGENTS}
           onSetRole={() => undefined}
           chiefId={SLPC_STORY_AGENTS[0]?.id ?? null}
-          onSetChief={() => undefined}
+          onSetCompany={() => undefined}
           onNewDepartment={() => undefined}
         />
       }
