@@ -1029,9 +1029,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Komputer Anda",
   "server.settings.computerAccess": "Bagikan komputer ini dengan agen",
   "server.settings.computerAccessDescription":
-    "Jika Anda memintanya, agen di server ini dapat menjalankan perintah, membaca dan menulis file, membuka halaman, serta mengambil tangkapan layar di komputer ini. Fitur ini hanya dapat digunakan melalui pesan Anda sendiri dan hanya saat BrewBot terbuka di sini.",
+    "Jika Anda memintanya, agen di server ini dapat menjalankan perintah, membaca dan menulis file, membuka halaman, serta mengambil tangkapan layar di komputer ini. Hanya Anda dan orang yang Anda tambahkan yang dapat menggunakannya, dan hanya saat BrewBot terbuka di sini.",
   "server.settings.computerAccessComputerUseDescription":
-    "Jika Anda memintanya, agen di server ini dapat menjalankan perintah, membaca dan menulis file, membuka halaman, mengambil tangkapan layar, serta menggunakan aplikasi Anda dengan mouse dan papan ketik melalui Kendali Komputer di komputer ini. Fitur ini hanya dapat digunakan melalui pesan Anda sendiri dan hanya saat BrewBot terbuka di sini.",
+    "Jika Anda memintanya, agen di server ini dapat menjalankan perintah, membaca dan menulis file, membuka halaman, mengambil tangkapan layar, serta menggunakan aplikasi Anda dengan mouse dan papan ketik melalui Kendali Komputer di komputer ini. Hanya Anda dan orang yang Anda tambahkan yang dapat menggunakannya, dan hanya saat BrewBot terbuka di sini.",
   "server.settings.computerAccessMode": "Persetujuan",
   "server.settings.computerAccessAsk": "Tanya setiap kali",
   "server.settings.computerAccessFull": "Akses penuh",
@@ -1039,9 +1039,21 @@ export const messages = {
     "BrewBot meminta izin sebelum setiap tindakan. Anda dapat selalu mengizinkan agen hingga Anda menonaktifkan berbagi atau keluar dari BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Agen bertindak tanpa bertanya. Gunakan hanya di server yang Anda percayai. Orang yang mengendalikan server itu juga dapat mengendalikan komputer ini.",
+  "server.settings.computerGrants": "Orang lain",
+  "server.settings.computerGrantsDescription":
+    "Izinkan orang lain di server ini bekerja di sebuah folder di komputer ini melalui agen. Mereka tidak pernah mendapat akses ke aplikasi, layar, mouse, atau papan ketik Anda.",
+  "server.settings.computerGrantAdd": "Tambahkan orang…",
+  "server.settings.computerGrantRead": "Baca",
+  "server.settings.computerGrantEdit": "Baca dan edit",
+  "server.settings.computerGrantRun": "Jalankan perintah",
+  "server.settings.computerGrantRunDescription":
+    "Perintah seperti git commit dan git push berjalan atas nama Anda. Perintah dapat menjangkau file di luar folder ini dan memakai akun yang masuk di komputer ini.",
+  "server.settings.computerGrantLevel": "Yang dapat dilakukan {person} di {folder}",
+  "server.settings.computerGrantRemove": "Hapus {person} dari {folder}",
   "server.settings.computerAccessLoadFailed": "Gagal memuat pengaturan berbagi komputer.",
   "server.computer.approve.title": "Agen ingin menggunakan komputer ini",
   "server.computer.approve.message": "{agent} di {server} ingin melakukan tindakan ini di komputer Anda:",
+  "server.computer.approve.messageFor": "{person} meminta {agent} di {server} melakukan tindakan ini di komputer Anda:",
   "server.computer.approve.run": "Jalankan perintah di {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Baca file {path}",
   "server.computer.approve.writeFile": "Tulis ke file {path}:\n\n{text}",

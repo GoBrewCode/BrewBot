@@ -1038,9 +1038,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "حاسوبك",
   "server.settings.computerAccess": "مشاركة هذا الحاسوب مع الوكلاء",
   "server.settings.computerAccessDescription":
-    "عندها يمكن للوكلاء في هذا الخادم تشغيل الأوامر وقراءة الملفات وكتابتها وفتح الصفحات والتقاط لقطات الشاشة على هذا الحاسوب عندما تطلب منهم ذلك. لا تستخدم هذه الميزة إلا رسائلك أنت، وفقط ما دام BrewBot مفتوحًا هنا.",
+    "عندها يمكن للوكلاء في هذا الخادم تشغيل الأوامر وقراءة الملفات وكتابتها وفتح الصفحات والتقاط لقطات الشاشة على هذا الحاسوب عندما تطلب منهم ذلك. لا يمكن استخدام ذلك إلا لك وللأشخاص الذين تضيفهم، وفقط ما دام BrewBot مفتوحًا هنا.",
   "server.settings.computerAccessComputerUseDescription":
-    "يمكن لوكلاء هذا الخادم عندها تشغيل الأوامر وقراءة الملفات وكتابتها وفتح الصفحات والتقاط لقطات الشاشة واستخدام تطبيقاتك بالفأرة ولوحة المفاتيح عبر Computer Use على هذا الكمبيوتر عندما تطلب منهم ذلك. رسائلك أنت فقط يمكنها استخدام ذلك، وفقط أثناء فتح BrewBot هنا.",
+    "يمكن لوكلاء هذا الخادم عندها تشغيل الأوامر وقراءة الملفات وكتابتها وفتح الصفحات والتقاط لقطات الشاشة واستخدام تطبيقاتك بالفأرة ولوحة المفاتيح عبر Computer Use على هذا الكمبيوتر عندما تطلب منهم ذلك. لا يمكن استخدام ذلك إلا لك وللأشخاص الذين تضيفهم، وفقط ما دام BrewBot مفتوحًا هنا.",
   "server.settings.computerAccessMode": "الموافقة",
   "server.settings.computerAccessAsk": "السؤال في كل مرة",
   "server.settings.computerAccessFull": "وصول كامل",
@@ -1048,9 +1048,21 @@ export const messages = {
     "يسألك BrewBot قبل كل إجراء. يمكنك السماح دائمًا لوكيل حتى توقف المشاركة أو تُغلق BrewBot.",
   "server.settings.computerAccessFullDescription":
     "ينفّذ الوكلاء الإجراءات دون سؤال. لا تستخدم هذا الخيار إلا على خادم تثق به: فمن يتحكم فيه يمكنه عندها التحكم في هذا الحاسوب.",
+  "server.settings.computerGrants": "أشخاص آخرون",
+  "server.settings.computerGrantsDescription":
+    "اسمح لشخص آخر في هذا الخادم بالعمل في مجلد على هذا الحاسوب عبر الوكلاء. لا يحصل أبدًا على تطبيقاتك أو شاشتك أو الفأرة أو لوحة المفاتيح.",
+  "server.settings.computerGrantAdd": "إضافة شخص…",
+  "server.settings.computerGrantRead": "قراءة",
+  "server.settings.computerGrantEdit": "قراءة وتعديل",
+  "server.settings.computerGrantRun": "تشغيل الأوامر",
+  "server.settings.computerGrantRunDescription":
+    "تعمل الأوامر مثل git commit وgit push باسمك. ويمكنها الوصول إلى ملفات خارج هذا المجلد واستخدام حسابات هذا الحاسوب المسجّل دخولها.",
+  "server.settings.computerGrantLevel": "ما يمكن أن يفعله {person} في {folder}",
+  "server.settings.computerGrantRemove": "إزالة {person} من {folder}",
   "server.settings.computerAccessLoadFailed": "تعذّر تحميل إعداد مشاركة الحاسوب.",
   "server.computer.approve.title": "وكيل يريد استخدام هذا الحاسوب",
   "server.computer.approve.message": "يريد {agent} على {server} تنفيذ ما يلي على حاسوبك:",
+  "server.computer.approve.messageFor": "طلب {person} من {agent} على {server} تنفيذ ما يلي على حاسوبك:",
   "server.computer.approve.run": "تشغيل أمر في {folder}:\n\n{command}",
   "server.computer.approve.readFile": "قراءة الملف {path}",
   "server.computer.approve.writeFile": "كتابة الملف {path}:\n\n{text}",

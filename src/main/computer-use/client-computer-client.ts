@@ -1,7 +1,7 @@
 import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { appendFile, mkdir, open, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { stripVTControlCharacters } from "node:util";
+import { isDeepStrictEqual, stripVTControlCharacters } from "node:util";
 import { isOneOf } from "@brewbot/contracts/runtime-values";
 import {
   CLIENT_COMPUTER_APPROVAL_MS,
@@ -13,6 +13,7 @@ import {
   type ClientComputerCommand,
   type ClientComputerCommandEvent,
   type ClientComputerEvent,
+  type ClientComputerGrant,
   type ClientComputerInfo,
   type ClientComputerPlatform,
   type ClientComputerPresence,
@@ -20,6 +21,7 @@ import {
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { Effect, Fiber, Semaphore } from "effect";
 import { ClientComputerFailed } from "../../backend/agent/client-computer-tools";
+import { type GrantedCommand, grantedCommand } from "./client-computer-grants";
 import type { RemoteComputerUse, RemoteComputerUseAgent } from "./client-computer-use";
 
 const PRESENCE_REFRESH_MS = 30_000;
@@ -44,6 +46,7 @@ export interface ClientComputerImage {
 export interface ClientComputerApprovalRequest {
   serverName: string;
   agentName: string;
+  personName: string | null;
   command: ClientComputerCommand;
 }
 
@@ -60,6 +63,8 @@ export interface ClientComputerServers {
   renameComputer(name: string): Effect.Effect<void, Error>;
   sharedServerIds(): readonly string[];
   access(serverId: string): ClientComputerAccess | null;
+  grants(serverId: string): readonly ClientComputerGrant[];
+  memberName(serverId: string, memberId: string): string;
   computerUseHost(serverId: string): boolean;
   serverName(serverId: string): string;
   post(serverId: string, route: string, body: unknown): Effect.Effect<void, Error>;
@@ -375,6 +380,10 @@ type ClientComputerDeviceCommand = Exclude<
   { kind: "rename" } | { kind: "computer_use" } | { kind: "computer_tools" }
 >;
 
+function allowedKey(event: ClientComputerCommandEvent): string {
+  return event.requesterId === undefined ? event.agentId : `${event.requesterId}\n${event.agentId}`;
+}
+
 function runKey(serverId: string, id: string): string {
   return `${serverId}\n${id}`;
 }
@@ -443,7 +452,11 @@ export class ClientComputerClient {
   readonly #computerUse: RemoteComputerUse | null;
   readonly #sent = new Map<string, string>();
   readonly #allowed = new Map<string, Set<string>>();
-  readonly #running = new Map<string, { serverId: string; fiber: Fiber.Fiber<void> }>();
+  readonly #grants = new Map<string, readonly ClientComputerGrant[]>();
+  readonly #running = new Map<
+    string,
+    { serverId: string; event: ClientComputerCommandEvent; fiber: Fiber.Fiber<void> }
+  >();
   readonly #approvalTurn = Semaphore.makeUnsafe(1);
   readonly #refresh: ReturnType<typeof setInterval>;
   #disposed = false;
@@ -475,7 +488,7 @@ export class ClientComputerClient {
     }
     if (this.#running.has(key)) return;
     const fiber = Effect.runFork(this.#handle(serverId, event));
-    this.#running.set(key, { serverId, fiber });
+    this.#running.set(key, { serverId, event, fiber });
     fiber.addObserver(() => {
       if (this.#running.get(key)?.fiber === fiber) this.#running.delete(key);
     });
@@ -509,6 +522,7 @@ export class ClientComputerClient {
       shell: shellCommand(this.#machine).name.slice(0, CLIENT_COMPUTER_LIMITS.shell),
       access,
       ...(this.#computerUseOn(serverId) ? { computerUse: true as const } : {}),
+      grants: [...this.#servers.grants(serverId)],
     };
   }
 
@@ -523,6 +537,7 @@ export class ClientComputerClient {
       const access = this.#servers.access(serverId);
       const computer = access === null ? null : this.#info(serverId, access);
       if (computer === null) continue;
+      this.#stopRevoked(serverId, this.#servers.grants(serverId));
       const presence: ClientComputerPresence = { sharing: true, computer };
       const body = JSON.stringify(presence);
       if (!refresh && this.#sent.get(serverId) === body) continue;
@@ -551,8 +566,27 @@ export class ClientComputerClient {
     }
   }
 
+  #stopRevoked(serverId: string, grants: readonly ClientComputerGrant[]): void {
+    const previous = this.#grants.get(serverId) ?? [];
+    this.#grants.set(serverId, grants);
+    const revoked = new Set(
+      previous.filter((grant) => !grants.some((kept) => isDeepStrictEqual(kept, grant))).map((grant) => grant.memberId),
+    );
+    if (revoked.size === 0) return;
+    for (const key of this.#allowed.get(serverId) ?? [])
+      if (revoked.has(key.split("\n")[0] ?? "") && key.includes("\n")) this.#allowed.get(serverId)?.delete(key);
+    for (const [key, { serverId: runServer, event }] of [...this.#running]) {
+      if (runServer !== serverId || event.requesterId === undefined || !revoked.has(event.requesterId)) continue;
+      this.#interrupt(key);
+      Effect.runFork(
+        this.#post(serverId, CLIENT_COMPUTER_ROUTES.result, answerFor(event.id, failed("not-shared", ""))),
+      );
+    }
+  }
+
   #stopSharing(serverId: string): void {
     this.#allowed.delete(serverId);
+    this.#grants.delete(serverId);
     this.#computerUse?.endServer(serverId);
     for (const [key, running] of [...this.#running]) if (running.serverId === serverId) this.#interrupt(key);
   }
@@ -583,6 +617,14 @@ export class ClientComputerClient {
     return Effect.gen(function* () {
       if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
       const command = event.command;
+      if (event.requesterId !== undefined) {
+        const granted = yield* self.#granted(serverId, event.requesterId, command);
+        yield* self.#approve(serverId, { ...event, command: granted }, deadline);
+        if (self.#servers.access(serverId) === null) return yield* failed("not-shared", "");
+        const current = yield* self.#granted(serverId, event.requesterId, command);
+        if (!isDeepStrictEqual(current, granted)) return yield* failed("failed", "The path changed. Try again.");
+        return yield* runClientComputerCommand(self.#machine, self.#device, current);
+      }
       if (command.kind === "computer_tools") {
         const computerUse = yield* self.#computerUseFor(serverId);
         return yield* computerUse.tools(command.tool);
@@ -601,6 +643,26 @@ export class ClientComputerClient {
       if (command.kind === "rename") return yield* self.#rename(command.name);
       return yield* runClientComputerCommand(self.#machine, self.#device, command);
     });
+  }
+
+  #granted(
+    serverId: string,
+    memberId: string,
+    command: ClientComputerCommand,
+  ): Effect.Effect<GrantedCommand, ClientComputerFailed> {
+    const { home, platform } = this.#machine;
+    const grants = this.#servers.grants(serverId).filter((grant) => grant.memberId === memberId);
+    return Effect.promise(() =>
+      grantedCommand(grants, command, (input) => resolveComputerPath(input, home, platform)),
+    ).pipe(
+      Effect.flatMap((granted) =>
+        granted === null
+          ? Effect.fail(
+              failed("failed", "The owner of this computer did not give this person permission for this action there."),
+            )
+          : Effect.succeed(granted),
+      ),
+    );
   }
 
   #computerUseFor(serverId: string): Effect.Effect<RemoteComputerUse, ClientComputerFailed> {
@@ -622,10 +684,10 @@ export class ClientComputerClient {
 
   #preapproved(serverId: string, event: ClientComputerCommandEvent): boolean {
     if (event.command.kind !== "computer_use")
-      return this.#servers.access(serverId) === "full" || this.#allowed.get(serverId)?.has(event.agentId) === true;
+      return this.#servers.access(serverId) === "full" || this.#allowed.get(serverId)?.has(allowedKey(event)) === true;
     const computerUse = this.#computerUse;
     if (computerUse === null || computerUse.stopped(serverId, event.agentId)) return false;
-    return this.#servers.access(serverId) === "full" || this.#allowed.get(serverId)?.has(event.agentId) === true;
+    return this.#servers.access(serverId) === "full" || this.#allowed.get(serverId)?.has(allowedKey(event)) === true;
   }
 
   #rename(name: string): Effect.Effect<ClientComputerResult, ClientComputerFailed> {
@@ -664,7 +726,7 @@ export class ClientComputerClient {
           if (answer === "deny") return Effect.fail(failed("denied", ""));
           if (answer === "always") {
             const allowed = this.#allowed.get(serverId) ?? new Set<string>();
-            allowed.add(event.agentId);
+            allowed.add(allowedKey(event));
             this.#allowed.set(serverId, allowed);
           }
           return Effect.void;
@@ -683,6 +745,7 @@ export class ClientComputerClient {
       const request = {
         serverName: this.#servers.serverName(serverId),
         agentName: event.agentName,
+        personName: event.requesterId === undefined ? null : this.#servers.memberName(serverId, event.requesterId),
         command: event.command,
       };
       this.#device.approve(request, controller.signal).then(

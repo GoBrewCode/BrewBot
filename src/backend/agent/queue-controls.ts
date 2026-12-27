@@ -9,7 +9,6 @@ import type {
   TeamRole,
   UpdateQueuedMessageInput,
 } from "@brewbot/contracts/ipc";
-import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { QueueEditRejectedError, type QueueEditRequest } from "@brewbot/contracts/team-protocol/queue-edit-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Schema } from "effect";
@@ -20,6 +19,7 @@ import { causeHelpers } from "../effect-boundary";
 import { type MailboxStore, QUEUE_EDIT_HOLD_MS } from "../mailbox/mailbox-store";
 import { decodeRecordResponse } from "../protocol";
 import type { AgentProvider } from "../providers/agent-client";
+import type { SharedComputer } from "./client-computer-tools";
 import type { ConversationRuntime } from "./conversation-runtime";
 import type { CustomEndpoints } from "./custom-endpoints";
 import {
@@ -45,7 +45,7 @@ export interface QueueControlsHooks {
   liveVoiceRelayed(deliveryId: string): LiveVoiceRelayed | null;
   fromChrome(deliveryId: string): boolean;
   sendsVoiceAudio(provider: string): boolean;
-  sharedComputers(memberId: string | undefined): readonly ClientComputerInfo[];
+  sharedComputers(memberId: string | undefined): readonly SharedComputer[];
   senderRole(memberId: string | undefined): TeamRole | null;
   closedQuestions(deliveryId: string): readonly string[];
   chatGuidance: ChatGuidance;

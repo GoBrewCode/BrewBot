@@ -929,9 +929,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Ваш компьютер",
   "server.settings.computerAccess": "Открыть агентам доступ к этому компьютеру",
   "server.settings.computerAccessDescription":
-    "Тогда агенты на этом сервере смогут выполнять команды, читать и записывать файлы, открывать страницы и делать снимки экрана на этом компьютере, когда вы их попросите. Это доступно только вашим собственным сообщениям и только пока BrewBot открыт здесь.",
+    "Тогда агенты на этом сервере смогут выполнять команды, читать и записывать файлы, открывать страницы и делать снимки экрана на этом компьютере, когда вы их попросите. Использовать это можете только вы и люди, которых вы добавите, и только пока BrewBot открыт здесь.",
   "server.settings.computerAccessComputerUseDescription":
-    "Агенты на этом сервере смогут выполнять команды, читать и записывать файлы, открывать страницы, делать снимки экрана и управлять вашими приложениями мышью и клавиатурой через Computer Use на этом компьютере, когда вы их попросите. Использовать это могут только ваши собственные сообщения и только пока BrewBot открыт здесь.",
+    "Агенты на этом сервере смогут выполнять команды, читать и записывать файлы, открывать страницы, делать снимки экрана и управлять вашими приложениями мышью и клавиатурой через Computer Use на этом компьютере, когда вы их попросите. Использовать это можете только вы и люди, которых вы добавите, и только пока BrewBot открыт здесь.",
   "server.settings.computerAccessMode": "Подтверждение",
   "server.settings.computerAccessAsk": "Спрашивать каждый раз",
   "server.settings.computerAccessFull": "Полный доступ",
@@ -939,9 +939,21 @@ export const messages = {
     "BrewBot спрашивает вас перед каждым действием. Вы можете всегда разрешать агенту, пока не отключите доступ или не закроете BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Агенты выполняют действия без вопросов. Используйте это только на сервере, которому вы доверяете: те, кто им управляет, смогут управлять и этим компьютером.",
+  "server.settings.computerGrants": "Другие люди",
+  "server.settings.computerGrantsDescription":
+    "Разрешите другому человеку на этом сервере работать через агентов в папке на этом компьютере. Он никогда не получит доступ к вашим приложениям, экрану, мыши и клавиатуре.",
+  "server.settings.computerGrantAdd": "Добавить человека…",
+  "server.settings.computerGrantRead": "Чтение",
+  "server.settings.computerGrantEdit": "Чтение и изменение",
+  "server.settings.computerGrantRun": "Запуск команд",
+  "server.settings.computerGrantRunDescription":
+    "Команды, например git commit и git push, выполняются от вашего имени. Они могут обращаться к файлам вне этой папки и использовать учётные записи этого компьютера.",
+  "server.settings.computerGrantLevel": "Что {person} может делать в {folder}",
+  "server.settings.computerGrantRemove": "Удалить {person} из {folder}",
   "server.settings.computerAccessLoadFailed": "Не удалось загрузить настройку доступа к компьютеру.",
   "server.computer.approve.title": "Агент хочет использовать этот компьютер",
   "server.computer.approve.message": "{agent} на {server} хочет сделать это на вашем компьютере:",
+  "server.computer.approve.messageFor": "{person} просит агента {agent} на {server} сделать это на вашем компьютере:",
   "server.computer.approve.run": "Выполнить команду в {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Прочитать файл {path}",
   "server.computer.approve.writeFile": "Записать файл {path}:\n\n{text}",

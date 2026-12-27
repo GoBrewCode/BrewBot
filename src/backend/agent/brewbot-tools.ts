@@ -481,7 +481,7 @@ export const BREWBOT_TOOL_DEFINITIONS: readonly BrewBotToolDefinition[] = [
   {
     name: USER_COMPUTER_TOOL,
     description:
-      "Act on the shared computer of the person who sent this message (not the one that runs you): run commands, read, write or list files, open URLs, take screenshots, list or rename their computers. They may approve each action.",
+      "Act on the shared computer of the person who sent this message, or one that another member lets them use (not the one that runs you): run commands, read, write or list files, open URLs, take screenshots, list or rename their computers. They may approve each action.",
     shape: userComputerToolShape,
   },
   {

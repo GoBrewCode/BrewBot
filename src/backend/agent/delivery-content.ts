@@ -18,7 +18,6 @@ import type {
   WorkflowRunSource,
 } from "@brewbot/contracts/ipc";
 import { isEmailAddress, ROUTINE_MISSED_COUNT_LIMIT, type TeamRole } from "@brewbot/contracts/ipc";
-import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { redactSecrets, redactText } from "@brewbot/logging";
 import { Effect, Result } from "effect";
@@ -36,7 +35,7 @@ import {
   TEAMMATE_RESULT_FORMAT_LINE,
   USER_LANGUAGE_LINE,
 } from "./brewbot-personality";
-import { userComputerTurnNote } from "./client-computer-tools";
+import { type SharedComputer, userComputerTurnNote } from "./client-computer-tools";
 import { deliveryObservations } from "./feedback-observations";
 import { homeSkillRoot, homeSkillTagSlug } from "./home-skills";
 import type { LiveVoiceRelayed } from "./live-voice";
@@ -146,7 +145,7 @@ export interface DeliveryPromptSources {
   liveVoice?: LiveVoiceRelayed | null;
   fromChrome?: boolean;
   sendsVoiceAudio?: boolean;
-  sharedComputers?: readonly ClientComputerInfo[];
+  sharedComputers?: readonly SharedComputer[];
   sender?: ConversationMessageSender | undefined;
   senderRole?: TeamRole | null;
   closedQuestions?: readonly string[];

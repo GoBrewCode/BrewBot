@@ -9,7 +9,6 @@ import {
   type ConversationMessage,
   type TeamRole,
 } from "@brewbot/contracts/ipc";
-import type { ClientComputerInfo } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { isFixedSourceText, matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { classifyFailure } from "@brewbot/telemetry";
@@ -45,6 +44,7 @@ import { isCompactCommand } from "../slash-command";
 import { TimeoutError } from "../with-timeout";
 import { type automaticApiReference, referenceBlock } from "./api-reference";
 import { isLanguageSample, userLanguageSample } from "./brewbot-personality";
+import type { SharedComputer } from "./client-computer-tools";
 import type { ContextCompaction } from "./context-compaction";
 import type { ConversationRuntime } from "./conversation-runtime";
 import {
@@ -143,7 +143,7 @@ export interface DrainHooks {
   liveVoiceRelayed(deliveryId: string): LiveVoiceRelayed | null;
   fromChrome(deliveryId: string): boolean;
   sendsVoiceAudio(provider: string): boolean;
-  sharedComputers(memberId: string | undefined): readonly ClientComputerInfo[];
+  sharedComputers(memberId: string | undefined): readonly SharedComputer[];
   senderRole(memberId: string | undefined): TeamRole | null;
   closedQuestions(deliveryId: string): readonly string[];
   chatGuidance: ChatGuidance;

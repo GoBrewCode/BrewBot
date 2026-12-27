@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ClientComputerAccess } from "@brewbot/contracts/team-protocol/client-computer-v1";
+import type { ClientComputerAccess, ClientComputerGrant } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   CLIENT_COMPUTER_ROUTES,
+  clientComputerEvent,
   decodeClientComputerAnswer,
   decodeClientComputerPresence,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
@@ -21,6 +22,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".brewbot-build", "client-computer-e2e");
 const SERVER_ID = "server-vps";
 const MEMBER_ID = "member-bob";
+const GUEST_ID = "member-eve";
 const SESSION_ID = "session-bob-desktop";
 const SECOND_SESSION_ID = "session-bob-linux";
 const AGENT = { id: "agent-ada", name: "Ada" };
@@ -71,7 +73,11 @@ async function until(ready: () => boolean | Promise<boolean>, ms = 5_000): Promi
 
 async function main() {
   const home = await mkdtemp(join(tmpdir(), "openbot-client-computer-"));
-  const settings: { sharing: boolean; access: ClientComputerAccess } = { sharing: true, access: "ask" };
+  const settings: { sharing: boolean; access: ClientComputerAccess; grants: ClientComputerGrant[] } = {
+    sharing: true,
+    access: "ask",
+    grants: [],
+  };
   const hub = new ClientComputerHub({ presenceMs: 60_000, reconnectMs: 3_000, waitMs: () => 15_000 });
   const posts: { route: string; body: unknown; accepted: boolean }[] = [];
   const asked: ClientComputerApprovalRequest[] = [];
@@ -94,6 +100,8 @@ async function main() {
       sharedServerIds: () => (settings.sharing ? [SERVER_ID] : []),
       computerUseHost: () => false,
       access: (serverId) => (serverId === SERVER_ID && settings.sharing ? settings.access : null),
+      grants: () => settings.grants,
+      memberName: () => "Eve",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>
         Effect.try({
@@ -149,6 +157,8 @@ async function main() {
       sharedServerIds: () => [SERVER_ID],
       computerUseHost: () => false,
       access: () => "full",
+      grants: () => [],
+      memberName: () => "Eve",
       serverName: () => "Team VPS",
       post: (_serverId, route, body) =>
         Effect.try({
@@ -172,8 +182,10 @@ async function main() {
   );
   hub.subscribe((memberId, sessionId, event) => {
     if (memberId !== MEMBER_ID) return false;
-    if (sessionId === SESSION_ID) client.receive(SERVER_ID, event);
-    else if (sessionId === SECOND_SESSION_ID) second.receive(SERVER_ID, event);
+    const received = clientComputerEvent(JSON.parse(JSON.stringify(event)));
+    if (!received) return false;
+    if (sessionId === SESSION_ID) client.receive(SERVER_ID, received);
+    else if (sessionId === SECOND_SESSION_ID) second.receive(SERVER_ID, received);
     else return false;
     return true;
   });
@@ -457,6 +469,125 @@ async function main() {
 
     second.dispose();
     await until(() => hub.computers(MEMBER_ID).length === 1);
+
+    const project = join(home, "project");
+    const other = join(home, "other");
+    const remote = join(home, "remote.git");
+    await mkdir(join(project, "src"), { recursive: true });
+    await mkdir(other);
+    await writeFile(join(other, "secret.txt"), "secret");
+    await symlink(other, join(project, "way-out"));
+    await symlink(join(other, "new.txt"), join(project, "dangling"));
+    execFileSync("git", ["init", "-q", "--bare", remote]);
+    execFileSync("git", ["init", "-q", project]);
+    execFileSync("git", ["-C", project, "remote", "add", "origin", remote]);
+    execFileSync("git", ["-C", project, "config", "user.name", "Bob"]);
+    execFileSync("git", ["-C", project, "config", "user.email", "bob@example.com"]);
+    const guestTool = (args: unknown) => Effect.runPromise(runUserComputerTool(hub, [GUEST_ID], AGENT, args));
+    const guestView = () => hub.computers(GUEST_ID)[0] ?? null;
+    const grant = async (...grants: ClientComputerGrant[]) => {
+      settings.grants = grants;
+      client.reconcile();
+      await until(() => JSON.stringify(guestView()?.grants ?? []) === JSON.stringify(grants));
+    };
+    const strangerView = guestView();
+    const stranger = await guestTool({ action: "read_file", path: join(project, "a.txt") });
+    check(
+      "without a grant another member does not see the computer and cannot use it",
+      strangerView === null && !stranger.success,
+      { strangerView, stranger },
+    );
+
+    const questionsBeforeGuest = asked.length;
+    await grant({ memberId: GUEST_ID, path: project, level: "read" });
+    answers.push("allow");
+    const guestList = await guestTool({ action: "list_directory", path: project });
+    const guestQuestion = asked.at(-1);
+    const refusedRead = await Promise.all([
+      guestTool({ action: "read_file", path: join(other, "secret.txt") }),
+      guestTool({ action: "read_file", path: join(project, "way-out", "secret.txt") }),
+      guestTool({ action: "read_file", path: `${project}/../other/secret.txt` }),
+      guestTool({ action: "list_directory", path: "~" }),
+      guestTool({ action: "write_file", path: join(project, "a.txt"), text: "x" }),
+      guestTool({ action: "run", command: "pwd", cwd: project }),
+      guestTool({ action: "screenshot" }),
+      guestTool({ action: "open", target: "https://example.com/guest" }),
+      guestTool({ action: "rename_machine", name: "Mine" }),
+    ]);
+    check(
+      "a read grant lets the person read that folder after a question that names them; other folders, links out of it, edits, commands and apps fail with no question",
+      guestList.success &&
+        guestQuestion?.personName === "Eve" &&
+        refusedRead.every((result) => !result.success) &&
+        !opened.includes("https://example.com/guest") &&
+        asked.length === questionsBeforeGuest + 1 &&
+        !JSON.stringify(guestView()).includes('"computerUse"') &&
+        userComputerTurnNote(hub.computers(GUEST_ID)).includes(`${JSON.stringify(project)}: read)`),
+      { guestList, guestQuestion, refusedRead },
+    );
+
+    await grant({ memberId: GUEST_ID, path: project, level: "edit" });
+    answers.push("always");
+    const guestWrite = await guestTool({
+      action: "write_file",
+      path: join(project, "src", "new", "a.txt"),
+      text: "hi",
+    });
+    const refusedWrite = await Promise.all([
+      guestTool({ action: "write_file", path: join(project, ".git", "hooks", "pre-commit"), text: "x" }),
+      guestTool({ action: "write_file", path: join(project, ".GIT", "config"), text: "x", append: true }),
+      guestTool({ action: "write_file", path: join(project, "way-out", "b.txt"), text: "x" }),
+      guestTool({ action: "write_file", path: join(project, "dangling"), text: "x" }),
+      guestTool({ action: "run", command: "pwd", cwd: project }),
+    ]);
+    check(
+      "an edit grant writes in the folder, but not in its git folder, through a link out of it, or with a command",
+      guestWrite.success &&
+        (await readFile(join(project, "src", "new", "a.txt"), "utf8")) === "hi" &&
+        refusedWrite.every((result) => !result.success) &&
+        (await readFile(join(other, "new.txt")).then(
+          () => false,
+          () => true,
+        )),
+      { guestWrite, refusedWrite },
+    );
+
+    await grant({ memberId: GUEST_ID, path: project, level: "run" });
+    answers.push("always");
+    const pushed = await guestTool({
+      action: "run",
+      command: "git add src && git commit -qm guest && git push -q origin HEAD:main",
+      cwd: project,
+    });
+    const pushedLog = execFileSync("git", ["-C", remote, "log", "--format=%an %s", "main"], { encoding: "utf8" });
+    const noFolder = await guestTool({ action: "run", command: "pwd" });
+    const outsideRun = await guestTool({ action: "run", command: "pwd", cwd: other });
+    check(
+      "a run grant commits and pushes from the folder with the git identity of that computer, and needs a folder that it covers",
+      pushed.success && pushedLog === "Bob guest\n" && !noFolder.success && !outsideRun.success,
+      { pushed, pushedLog, noFolder, outsideRun },
+    );
+
+    const guestRun = guestTool({
+      action: "run",
+      command: `sleep 30 & echo $! > "${join(home, "guest.pid")}"; wait`,
+      cwd: project,
+    });
+    const guestPid = await pidFile("guest.pid");
+    await grant();
+    const revoked = await guestRun;
+    const guestEnded = guestPid !== null && (await until(() => !alive(guestPid)));
+    const afterRevoke = await guestTool({ action: "list_directory", path: project });
+    await grant({ memberId: GUEST_ID, path: project, level: "read" });
+    answers.push("deny");
+    const askedAgain = asked.length;
+    const deniedAgain = await guestTool({ action: "list_directory", path: project });
+    check(
+      "removing the person stops their running command, hides the computer from them and ends their always-allow",
+      !revoked.success && guestEnded && !afterRevoke.success && !deniedAgain.success && asked.length === askedAgain + 1,
+      { revoked, guestPid, afterRevoke, deniedAgain },
+    );
+    await grant();
 
     settings.access = "full";
     client.reconcile();

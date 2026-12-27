@@ -907,9 +907,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "คอมพิวเตอร์ของคุณ",
   "server.settings.computerAccess": "แชร์คอมพิวเตอร์เครื่องนี้กับเอเจนต์",
   "server.settings.computerAccessDescription":
-    "จากนั้นเอเจนต์บนเซิร์ฟเวอร์นี้จะเรียกใช้คำสั่ง อ่านและเขียนไฟล์ เปิดหน้าเว็บ และจับภาพหน้าจอบนคอมพิวเตอร์เครื่องนี้ได้เมื่อคุณขอ ใช้ได้เฉพาะข้อความของคุณเอง และเฉพาะขณะที่ BrewBot เปิดอยู่ที่นี่",
+    "จากนั้นเอเจนต์บนเซิร์ฟเวอร์นี้จะเรียกใช้คำสั่ง อ่านและเขียนไฟล์ เปิดหน้าเว็บ และจับภาพหน้าจอบนคอมพิวเตอร์เครื่องนี้ได้เมื่อคุณขอ ใช้ได้เฉพาะคุณและคนที่คุณเพิ่ม และเฉพาะขณะที่ BrewBot เปิดอยู่ที่นี่",
   "server.settings.computerAccessComputerUseDescription":
-    "เอเจนต์บนเซิร์ฟเวอร์นี้จะสามารถรันคำสั่ง อ่านและเขียนไฟล์ เปิดหน้าเว็บ ถ่ายภาพหน้าจอ และใช้แอปของคุณด้วยเมาส์และคีย์บอร์ดผ่าน Computer Use บนคอมพิวเตอร์เครื่องนี้เมื่อคุณขอ เฉพาะข้อความของคุณเองเท่านั้นที่ใช้ได้ และเฉพาะตอนที่ BrewBot เปิดอยู่ที่นี่",
+    "เอเจนต์บนเซิร์ฟเวอร์นี้จะสามารถรันคำสั่ง อ่านและเขียนไฟล์ เปิดหน้าเว็บ ถ่ายภาพหน้าจอ และใช้แอปของคุณด้วยเมาส์และคีย์บอร์ดผ่าน Computer Use บนคอมพิวเตอร์เครื่องนี้เมื่อคุณขอ ใช้ได้เฉพาะคุณและคนที่คุณเพิ่ม และเฉพาะขณะที่ BrewBot เปิดอยู่ที่นี่",
   "server.settings.computerAccessMode": "การอนุมัติ",
   "server.settings.computerAccessAsk": "ถามทุกครั้ง",
   "server.settings.computerAccessFull": "เข้าถึงเต็มรูปแบบ",
@@ -917,9 +917,21 @@ export const messages = {
     "BrewBot จะถามคุณก่อนทุกการกระทำ คุณอนุญาตเอเจนต์เสมอได้จนกว่าจะปิดการแชร์หรือออกจาก BrewBot",
   "server.settings.computerAccessFullDescription":
     "เอเจนต์จะทำการกระทำโดยไม่ถาม ใช้ตัวเลือกนี้เฉพาะบนเซิร์ฟเวอร์ที่คุณไว้ใจ เพราะผู้ที่ควบคุมเซิร์ฟเวอร์จะควบคุมคอมพิวเตอร์เครื่องนี้ได้ด้วย",
+  "server.settings.computerGrants": "คนอื่น",
+  "server.settings.computerGrantsDescription":
+    "ให้คนอื่นบนเซิร์ฟเวอร์นี้ทำงานในโฟลเดอร์บนคอมพิวเตอร์เครื่องนี้ผ่านเอเจนต์ โดยจะไม่มีสิทธิ์ใช้แอป หน้าจอ เมาส์ หรือคีย์บอร์ดของคุณ",
+  "server.settings.computerGrantAdd": "เพิ่มคน…",
+  "server.settings.computerGrantRead": "อ่าน",
+  "server.settings.computerGrantEdit": "อ่านและแก้ไข",
+  "server.settings.computerGrantRun": "เรียกใช้คำสั่ง",
+  "server.settings.computerGrantRunDescription":
+    "คำสั่งอย่าง git commit และ git push จะทำงานในนามของคุณ คำสั่งเข้าถึงไฟล์นอกโฟลเดอร์นี้และใช้บัญชีที่ลงชื่อเข้าใช้ในคอมพิวเตอร์เครื่องนี้ได้",
+  "server.settings.computerGrantLevel": "สิ่งที่ {person} ทำได้ใน {folder}",
+  "server.settings.computerGrantRemove": "นำ {person} ออกจาก {folder}",
   "server.settings.computerAccessLoadFailed": "โหลดการตั้งค่าการแชร์คอมพิวเตอร์ไม่ได้",
   "server.computer.approve.title": "เอเจนต์ต้องการใช้คอมพิวเตอร์เครื่องนี้",
   "server.computer.approve.message": "{agent} บน {server} ต้องการทำสิ่งนี้บนคอมพิวเตอร์ของคุณ:",
+  "server.computer.approve.messageFor": "{person} ขอให้ {agent} บน {server} ทำสิ่งนี้บนคอมพิวเตอร์ของคุณ:",
   "server.computer.approve.run": "เรียกใช้คำสั่งใน {folder}:\n\n{command}",
   "server.computer.approve.readFile": "อ่านไฟล์ {path}",
   "server.computer.approve.writeFile": "เขียนไฟล์ {path}:\n\n{text}",

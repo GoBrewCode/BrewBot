@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "选择静态网站目录",
+  "dialog.chooseComputerFolder": "选择要共享的文件夹",
   "dialog.chooseAgentFolder": "为 {agent} 选择文件夹",
   "dialog.chooseChannelFolder": "为 {channel} 选择文件夹",
   "dialog.chooseAgentExclusion": "选择 {agent} 不得更改的文件夹",

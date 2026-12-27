@@ -35,8 +35,19 @@ export class ClientComputerFailed extends Schema.TaggedError<ClientComputerFaile
   message: Schema.String,
 }) {}
 
+export type SharedComputer = ClientComputerInfo & { guest?: true };
+
+export function guestMayUse(command: ClientComputerCommand): boolean {
+  return (
+    command.kind === "run" ||
+    command.kind === "read_file" ||
+    command.kind === "write_file" ||
+    command.kind === "list_directory"
+  );
+}
+
 export interface ClientComputer {
-  computers(memberId: string): readonly ClientComputerInfo[];
+  computers(memberId: string): readonly SharedComputer[];
   call(
     memberId: string,
     computerId: string,
@@ -46,10 +57,10 @@ export interface ClientComputer {
 }
 
 const NOT_REACHABLE =
-  "This server cannot reach a computer of the person who sent this message now. Sharing can be off for this server, or the computer can be offline or have BrewBot closed. Tell the person to open BrewBot on their computer and make sure that Server Settings > General > Share this computer with agents is on. If it is already on, they can try again in a minute. Do not try another way to reach their computer.";
+  "This server cannot reach a computer of the person who sent this message now. Sharing can be off for this server, or the computer can be offline or have BrewBot closed. Tell the person to open BrewBot on their computer and make sure that Server Settings > General > Share this computer with agents is on. If it is already on, they can try again in a minute. For another member's computer, that member must also add this person and a folder under Other people in the same place. Do not try another way to reach their computer.";
 
 const NOT_PERSON_TURN =
-  "This turn cannot use the person's computer, and sharing is not the cause. A shared computer works only in a turn whose messages all come from the one person who shares it, and this turn did not come only from that person (for example, it also holds a message from another agent, a routine or another person). Tell the person to send the request again in their own message. Do not try another way to reach their computer.";
+  "This turn cannot use the person's computer, and sharing is not the cause. A shared computer works only in a turn whose messages all come from one person who can use it, and this turn did not come only from that person (for example, it also holds a message from another agent, a routine or another person). Tell the person to send the request again in their own message. Do not try another way to reach their computer.";
 
 const FAILURES: Record<ClientComputerFailureCode, string> = {
   denied: "The person denied this action on their computer. Do not try it again in another way; tell the person.",
@@ -129,7 +140,16 @@ const VISIBLE_TEXT = "Text must not hold NUL or invisible format characters, suc
 
 const PLATFORM_NAMES = { darwin: "macOS", win32: "Windows", linux: "Linux" } as const;
 
-function describedComputer(computer: ClientComputerInfo): string {
+const GRANT_NAMES = { read: "read", edit: "read and edit", run: "read, edit and run commands" } as const;
+
+function describedComputer(computer: SharedComputer): string {
+  if (computer.guest) {
+    const access = computer.access === "full" ? "" : ", asks its owner before each action";
+    const folders = (computer.grants ?? []).map(
+      (grant) => `${JSON.stringify(grant.path)}: ${GRANT_NAMES[grant.level]}`,
+    );
+    return `"${computer.name}" (another member's computer, ${PLATFORM_NAMES[computer.platform]}, shell ${computer.shell}${access}, folders ${folders.join(", ")})`;
+  }
   const access = computer.access === "full" ? "full access" : "asks the person before each action";
   const computerUse = computer.computerUse ? ", Computer Use" : "";
   return `"${computer.name}" (${PLATFORM_NAMES[computer.platform]}, home folder ${computer.home}, shell ${computer.shell}, ${access}${computerUse})`;
@@ -140,11 +160,11 @@ function sameName(left: string, right: string): boolean {
   return normal(left) === normal(right);
 }
 
-function computerNames(computers: readonly ClientComputerInfo[]): string {
+function computerNames(computers: readonly SharedComputer[]): string {
   return computers.map((computer) => `"${computer.name}"`).join(", ");
 }
 
-function chosenComputer(computers: readonly ClientComputerInfo[], machine: unknown): ClientComputerInfo | string {
+function chosenComputer(computers: readonly SharedComputer[], machine: unknown): SharedComputer | string {
   const wanted = optionalText(machine)?.trim();
   if (!wanted) {
     const [only] = computers;
@@ -160,7 +180,7 @@ function chosenComputer(computers: readonly ClientComputerInfo[], machine: unkno
   return `No shared computer has the name "${wanted}". The shared computers are ${computerNames(computers)}.`;
 }
 
-function machinesText(computers: readonly ClientComputerInfo[]): string {
+function machinesText(computers: readonly SharedComputer[]): string {
   return computers.map((computer) => `${describedComputer(computer)}, id ${computer.id}`).join("\n");
 }
 
@@ -190,7 +210,7 @@ function resultItems(result: ClientComputerResult): DynamicToolResult["contentIt
 }
 
 function renameCheck(
-  computers: readonly ClientComputerInfo[],
+  computers: readonly SharedComputer[],
   target: ClientComputerInfo,
   name: string,
 ): DynamicToolResult | null {
@@ -210,14 +230,22 @@ function computerUseMissing(computer: ClientComputerInfo): string {
   return `Computer Use is not available on "${computer.name}". The person must update BrewBot on that computer and set up Computer Use there. You can still use the other actions.`;
 }
 
-export function userComputerTurnNote(computers: readonly ClientComputerInfo[]): string {
-  const list = computers.map(describedComputer).join("; ");
-  const shared =
-    computers.length === 1
-      ? `The person who sent this message shares their own computer with you: ${list}.`
-      : `The person who sent this message shares ${computers.length} of their own computers with you: ${list}. Give machine (the computer's name) in each call.`;
+const GUEST_LIMITS =
+  "On another member's computer you can only use run, read_file, write_file and list_directory, inside the listed folders, with full paths; run also needs cwd in a folder with that permission.";
+
+export function userComputerTurnNote(computers: readonly SharedComputer[]): string {
+  const own = computers.filter((computer) => !computer.guest);
+  const guest = computers.filter((computer) => computer.guest);
+  const list = (shown: readonly SharedComputer[]) => shown.map(describedComputer).join("; ");
   return [
-    shared,
+    ...(own.length === 1 ? [`The person who sent this message shares their own computer with you: ${list(own)}.`] : []),
+    ...(own.length > 1
+      ? [`The person who sent this message shares ${own.length} of their own computers with you: ${list(own)}.`]
+      : []),
+    ...(guest.length
+      ? [`Other members let this person use folders on their computers: ${list(guest)}. ${GUEST_LIMITS}`]
+      : []),
+    ...(computers.length > 1 ? ["Give machine (the computer's name) in each call."] : []),
     `To use it, call openbot.tool_call with tool "openbot.${USER_COMPUTER_TOOL}" and an action: run (a shell command), read_file, write_file, list_directory, open (a URL or a file in the person's apps), screenshot, list_machines, or rename_machine (with name) when the person asks to rename a computer.`,
     "Your own shell, files and browser are on the server, not on these computers. Use user_computer when the person asks about their computer, its files, apps or browser. A denied action is final.",
     ...(computers.some((computer) => computer.computerUse) ? [COMPUTER_USE_NOTE] : []),
@@ -241,6 +269,7 @@ export const runUserComputerTool = Effect.fn("runUserComputerTool")(function* (
   if (isString(command)) return failure(command);
   const target = chosenComputer(computers, isRecord(args) ? args.machine : undefined);
   if (isString(target)) return failure(target);
+  if (target.guest && !guestMayUse(command)) return failure(GUEST_LIMITS);
   if (clientComputerNeedsComputerUse(command) && !target.computerUse) return failure(computerUseMissing(target));
   if (command.kind === "rename") {
     const renamed = renameCheck(computers, target, command.name);

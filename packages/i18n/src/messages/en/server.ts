@@ -1030,9 +1030,9 @@ export const messages = defineMessages("server", {
   "server.settings.computerAccessTitle": "Your computer",
   "server.settings.computerAccess": "Share this computer with agents",
   "server.settings.computerAccessDescription":
-    "Agents on this server can then run commands, read and write files, open pages and take screenshots on this computer when you ask them. Only your own messages can use it, and only while BrewBot is open here.",
+    "Agents on this server can then run commands, read and write files, open pages and take screenshots on this computer when you ask them. Only you and the people you add can use it, and only while BrewBot is open here.",
   "server.settings.computerAccessComputerUseDescription":
-    "Agents on this server can then run commands, read and write files, open pages, take screenshots and use your apps with the mouse and keyboard through Computer Use on this computer when you ask them. Only your own messages can use it, and only while BrewBot is open here.",
+    "Agents on this server can then run commands, read and write files, open pages, take screenshots and use your apps with the mouse and keyboard through Computer Use on this computer when you ask them. Only you and the people you add can use it, and only while BrewBot is open here.",
   "server.settings.computerAccessMode": "Approval",
   "server.settings.computerAccessAsk": "Ask each time",
   "server.settings.computerAccessFull": "Full access",
@@ -1040,9 +1040,21 @@ export const messages = defineMessages("server", {
     "BrewBot asks you before each action. You can always allow an agent until you turn sharing off or quit BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Agents do actions without a question. Use this only on a server that you trust: the people who control it can then control this computer.",
+  "server.settings.computerGrants": "Other people",
+  "server.settings.computerGrantsDescription":
+    "Let another person on this server work in a folder of this computer through agents. They never get your apps, screen, mouse or keyboard.",
+  "server.settings.computerGrantAdd": "Add a person…",
+  "server.settings.computerGrantRead": "Read",
+  "server.settings.computerGrantEdit": "Read and edit",
+  "server.settings.computerGrantRun": "Run commands",
+  "server.settings.computerGrantRunDescription":
+    "Commands such as git commit and git push run as you. They can reach files outside this folder and use the sign-ins of this computer.",
+  "server.settings.computerGrantLevel": "What {person} can do in {folder}",
+  "server.settings.computerGrantRemove": "Remove {person} from {folder}",
   "server.settings.computerAccessLoadFailed": "Could not load the computer sharing setting.",
   "server.computer.approve.title": "Agent wants to use this computer",
   "server.computer.approve.message": "{agent} on {server} wants to do this on your computer:",
+  "server.computer.approve.messageFor": "{person} asked {agent} on {server} to do this on your computer:",
   "server.computer.approve.run": "Run a command in {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Read the file {path}",
   "server.computer.approve.writeFile": "Write the file {path}:\n\n{text}",

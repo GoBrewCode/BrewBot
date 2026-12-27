@@ -885,9 +885,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Bilgisayarınız",
   "server.settings.computerAccess": "Bu bilgisayarı ajanlarla paylaş",
   "server.settings.computerAccessDescription":
-    "Böylece bu sunucudaki ajanlar, siz istediğinizde bu bilgisayarda komut çalıştırabilir, dosya okuyup yazabilir, sayfa açabilir ve ekran görüntüsü alabilir. Bunu yalnızca kendi mesajlarınız kullanabilir ve yalnızca BrewBot burada açıkken.",
+    "Böylece bu sunucudaki ajanlar, siz istediğinizde bu bilgisayarda komut çalıştırabilir, dosya okuyup yazabilir, sayfa açabilir ve ekran görüntüsü alabilir. Bunu yalnızca siz ve eklediğiniz kişiler kullanabilir ve yalnızca BrewBot burada açıkken.",
   "server.settings.computerAccessComputerUseDescription":
-    "Bu sunucudaki ajanlar, siz istediğinizde bu bilgisayarda komut çalıştırabilir, dosya okuyup yazabilir, sayfa açabilir, ekran görüntüsü alabilir ve Computer Use ile uygulamalarınızı fare ve klavyeyle kullanabilir. Bunu yalnızca kendi mesajlarınız kullanabilir ve yalnızca BrewBot burada açıkken.",
+    "Bu sunucudaki ajanlar, siz istediğinizde bu bilgisayarda komut çalıştırabilir, dosya okuyup yazabilir, sayfa açabilir, ekran görüntüsü alabilir ve Computer Use ile uygulamalarınızı fare ve klavyeyle kullanabilir. Bunu yalnızca siz ve eklediğiniz kişiler kullanabilir ve yalnızca BrewBot burada açıkken.",
   "server.settings.computerAccessMode": "Onay",
   "server.settings.computerAccessAsk": "Her seferinde sor",
   "server.settings.computerAccessFull": "Tam erişim",
@@ -895,9 +895,22 @@ export const messages = {
     "BrewBot her işlemden önce size sorar. Paylaşımı kapatana veya BrewBot'tan çıkana kadar bir ajana her zaman izin verebilirsiniz.",
   "server.settings.computerAccessFullDescription":
     "Ajanlar işlemleri soru sormadan yapar. Bunu yalnızca güvendiğiniz bir sunucuda kullanın: sunucuyu kontrol eden kişiler bu bilgisayarı da kontrol edebilir.",
+  "server.settings.computerGrants": "Diğer kişiler",
+  "server.settings.computerGrantsDescription":
+    "Bu sunucudaki başka bir kişinin, ajanlar aracılığıyla bu bilgisayardaki bir klasörde çalışmasına izin verin. Uygulamalarınıza, ekranınıza, farenize veya klavyenize hiçbir zaman erişemez.",
+  "server.settings.computerGrantAdd": "Kişi ekle…",
+  "server.settings.computerGrantRead": "Okuma",
+  "server.settings.computerGrantEdit": "Okuma ve düzenleme",
+  "server.settings.computerGrantRun": "Komut çalıştırma",
+  "server.settings.computerGrantRunDescription":
+    "git commit ve git push gibi komutlar sizin adınıza çalışır. Bu klasörün dışındaki dosyalara ulaşabilir ve bu bilgisayardaki oturumları kullanabilir.",
+  "server.settings.computerGrantLevel": "{person} kişisinin {folder} içinde yapabilecekleri",
+  "server.settings.computerGrantRemove": "{person} kişisini {folder} klasöründen kaldır",
   "server.settings.computerAccessLoadFailed": "Bilgisayar paylaşım ayarı yüklenemedi.",
   "server.computer.approve.title": "Ajan bu bilgisayarı kullanmak istiyor",
   "server.computer.approve.message": "{server} üzerindeki {agent}, bilgisayarınızda şunu yapmak istiyor:",
+  "server.computer.approve.messageFor":
+    "{person}, {server} üzerindeki {agent} ajanından bilgisayarınızda şunu yapmasını istedi:",
   "server.computer.approve.run": "{folder} içinde bir komut çalıştır:\n\n{command}",
   "server.computer.approve.readFile": "{path} dosyasını oku",
   "server.computer.approve.writeFile": "{path} dosyasını yaz:\n\n{text}",

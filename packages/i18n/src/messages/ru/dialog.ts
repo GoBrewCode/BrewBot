@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "Укажите папку статического сайта",
+  "dialog.chooseComputerFolder": "Выберите папку для общего доступа",
   "dialog.chooseAgentFolder": "Выберите папку для агента {agent}",
   "dialog.chooseChannelFolder": "Выберите папку для канала {channel}",
   "dialog.chooseAgentExclusion": "Выберите папку, которую {agent} не должен изменять",

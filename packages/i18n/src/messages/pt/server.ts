@@ -892,9 +892,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "Seu computador",
   "server.settings.computerAccess": "Compartilhar este computador com os agentes",
   "server.settings.computerAccessDescription":
-    "Assim, os agentes deste servidor podem executar comandos, ler e gravar arquivos, abrir páginas e tirar capturas de tela neste computador quando você pedir. Só as suas próprias mensagens podem usar isso, e só enquanto o BrewBot estiver aberto aqui.",
+    "Assim, os agentes deste servidor podem executar comandos, ler e gravar arquivos, abrir páginas e tirar capturas de tela neste computador quando você pedir. Só você e as pessoas que você adicionar podem usar isso, e só enquanto o BrewBot estiver aberto aqui.",
   "server.settings.computerAccessComputerUseDescription":
-    "Os agentes deste servidor poderão executar comandos, ler e gravar arquivos, abrir páginas, fazer capturas de tela e usar seus apps com o mouse e o teclado pelo Computer Use neste computador quando você pedir. Só as suas próprias mensagens podem usar isso, e só enquanto o BrewBot estiver aberto aqui.",
+    "Os agentes deste servidor poderão executar comandos, ler e gravar arquivos, abrir páginas, fazer capturas de tela e usar seus apps com o mouse e o teclado pelo Computer Use neste computador quando você pedir. Só você e as pessoas que você adicionar podem usar isso, e só enquanto o BrewBot estiver aberto aqui.",
   "server.settings.computerAccessMode": "Aprovação",
   "server.settings.computerAccessAsk": "Perguntar sempre",
   "server.settings.computerAccessFull": "Acesso total",
@@ -902,10 +902,22 @@ export const messages = {
     "O BrewBot pergunta antes de cada ação. Você pode permitir um agente sempre até desativar o compartilhamento ou sair do BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Os agentes executam ações sem perguntar. Use isso apenas em um servidor em que você confia: as pessoas que o controlam poderão controlar também este computador.",
+  "server.settings.computerGrants": "Outras pessoas",
+  "server.settings.computerGrantsDescription":
+    "Permita que outra pessoa deste servidor trabalhe em uma pasta deste computador por meio dos agentes. Ela nunca terá acesso aos seus apps, à tela, ao mouse ou ao teclado.",
+  "server.settings.computerGrantAdd": "Adicionar uma pessoa…",
+  "server.settings.computerGrantRead": "Ler",
+  "server.settings.computerGrantEdit": "Ler e editar",
+  "server.settings.computerGrantRun": "Executar comandos",
+  "server.settings.computerGrantRunDescription":
+    "Comandos como git commit e git push são executados em seu nome. Eles podem acessar arquivos fora desta pasta e usar as contas conectadas neste computador.",
+  "server.settings.computerGrantLevel": "O que {person} pode fazer em {folder}",
+  "server.settings.computerGrantRemove": "Remover {person} de {folder}",
   "server.settings.computerAccessLoadFailed":
     "Não foi possível carregar a configuração de compartilhamento do computador.",
   "server.computer.approve.title": "Um agente quer usar este computador",
   "server.computer.approve.message": "{agent} em {server} quer fazer isto no seu computador:",
+  "server.computer.approve.messageFor": "{person} pediu que {agent} em {server} faça isto no seu computador:",
   "server.computer.approve.run": "Executar um comando em {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Ler o arquivo {path}",
   "server.computer.approve.writeFile": "Gravar o arquivo {path}:\n\n{text}",

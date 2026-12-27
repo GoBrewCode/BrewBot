@@ -872,9 +872,9 @@ export const messages = {
   "server.settings.computerAccessTitle": "このコンピューター",
   "server.settings.computerAccess": "このコンピューターをエージェントと共有",
   "server.settings.computerAccessDescription":
-    "このサーバーのエージェントが、依頼に応じてこのコンピューターでコマンドの実行、ファイルの読み書き、ページを開く操作、スクリーンショットの撮影を行えるようになります。使えるのはあなた自身のメッセージだけで、このコンピューターで BrewBot が開いている間だけです。",
+    "このサーバーのエージェントが、依頼に応じてこのコンピューターでコマンドの実行、ファイルの読み書き、ページを開く操作、スクリーンショットの撮影を行えるようになります。使えるのはあなたと、あなたが追加した人だけで、このコンピューターで BrewBot が開いている間だけです。",
   "server.settings.computerAccessComputerUseDescription":
-    "このサーバーのエージェントは、あなたが頼んだときに、このコンピューターでコマンドの実行、ファイルの読み書き、ページを開く、スクリーンショットの撮影、そして Computer Use でマウスとキーボードによるアプリ操作ができます。使えるのはあなた自身のメッセージだけで、BrewBot がここで開いている間だけです。",
+    "このサーバーのエージェントは、あなたが頼んだときに、このコンピューターでコマンドの実行、ファイルの読み書き、ページを開く、スクリーンショットの撮影、そして Computer Use でマウスとキーボードによるアプリ操作ができます。使えるのはあなたと、あなたが追加した人だけで、このコンピューターで BrewBot が開いている間だけです。",
   "server.settings.computerAccessMode": "承認",
   "server.settings.computerAccessAsk": "毎回確認",
   "server.settings.computerAccessFull": "フルアクセス",
@@ -882,9 +882,22 @@ export const messages = {
     "BrewBot は操作のたびに確認します。共有をオフにするか BrewBot を終了するまで、エージェントを常に許可することもできます。",
   "server.settings.computerAccessFullDescription":
     "エージェントは確認なしで操作を行います。信頼できるサーバーでのみ使ってください。そのサーバーを管理する人が、このコンピューターも操作できるようになります。",
+  "server.settings.computerGrants": "ほかの人",
+  "server.settings.computerGrantsDescription":
+    "このサーバーのほかの人が、エージェントを通じてこのコンピューターのフォルダーで作業できるようにします。あなたのアプリ、画面、マウス、キーボードは使えません。",
+  "server.settings.computerGrantAdd": "人を追加…",
+  "server.settings.computerGrantRead": "読み取り",
+  "server.settings.computerGrantEdit": "読み取りと編集",
+  "server.settings.computerGrantRun": "コマンドの実行",
+  "server.settings.computerGrantRunDescription":
+    "git commit や git push などのコマンドは、あなたとして実行されます。このフォルダーの外のファイルにアクセスしたり、このコンピューターのサインインを使ったりできます。",
+  "server.settings.computerGrantLevel": "{person} が {folder} でできること",
+  "server.settings.computerGrantRemove": "{folder} から {person} を削除",
   "server.settings.computerAccessLoadFailed": "コンピューター共有の設定を読み込めませんでした。",
   "server.computer.approve.title": "エージェントがこのコンピューターを使おうとしています",
   "server.computer.approve.message": "{server} の {agent} が、このコンピューターで次の操作を求めています:",
+  "server.computer.approve.messageFor":
+    "{person} が {server} の {agent} に、このコンピューターで次の操作を依頼しました:",
   "server.computer.approve.run": "{folder} でコマンドを実行する:\n\n{command}",
   "server.computer.approve.readFile": "ファイル {path} を読み取る",
   "server.computer.approve.writeFile": "ファイル {path} に書き込む:\n\n{text}",

@@ -2808,6 +2808,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
         return api.agent.getAgentBackupModels(input.agentId);
       },
       listAgentFolders: async (agentId) => mockAgentFolders(agentId),
+      chooseComputerFolder: async () => null,
       chooseAgentFolder: async ({ agentId, replace }) =>
         addMockAgentFolder(agentId, replace ? `${replace} (found)` : "/mock/Projects/Leads", replace),
       addAgentFolder: async ({ agentId, path, replace }) => addMockAgentFolder(agentId, path, replace),

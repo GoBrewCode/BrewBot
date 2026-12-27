@@ -3,6 +3,7 @@ import { adminRoute, empty, type OptionalRouteCodec } from "./admin-wire";
 
 export const CLIENT_COMPUTER_CAPABILITY = "client-computer-v1";
 export const CLIENT_COMPUTER_USE_CAPABILITY = "client-computer-use-v1";
+export const CLIENT_COMPUTER_GRANTS_CAPABILITY = "client-computer-grants-v1";
 
 export const CLIENT_COMPUTER_ROUTES = {
   presence: "/v1/client-computer/presence",
@@ -33,6 +34,8 @@ export const CLIENT_COMPUTER_LIMITS = {
   error: 2_000,
   toolName: 64,
   toolArguments: 200_000,
+  grants: 20,
+  grantPath: 500,
 } as const;
 
 export const CLIENT_COMPUTER_PLATFORMS = ["darwin", "win32", "linux"] as const;
@@ -40,6 +43,11 @@ export type ClientComputerPlatform = (typeof CLIENT_COMPUTER_PLATFORMS)[number];
 
 export const CLIENT_COMPUTER_ACCESS = ["ask", "full"] as const;
 export type ClientComputerAccess = (typeof CLIENT_COMPUTER_ACCESS)[number];
+
+export const CLIENT_COMPUTER_GRANT_LEVELS = ["read", "edit", "run"] as const;
+export type ClientComputerGrantLevel = (typeof CLIENT_COMPUTER_GRANT_LEVELS)[number];
+
+export type ClientComputerGrant = { memberId: string; path: string; level: ClientComputerGrantLevel };
 
 export type ClientComputerInfo = {
   id: string;
@@ -49,6 +57,7 @@ export type ClientComputerInfo = {
   shell: string;
   access: ClientComputerAccess;
   computerUse?: true;
+  grants?: ClientComputerGrant[];
 };
 
 export type ClientComputerPresence = { sharing: false } | { sharing: true; computer: ClientComputerInfo };
@@ -72,6 +81,7 @@ export type ClientComputerCommandEvent = {
   agentId: string;
   agentName: string;
   agentColor: string | null;
+  requesterId?: string;
   command: ClientComputerCommand;
 };
 
@@ -143,6 +153,20 @@ function openTarget(value: unknown): string {
   return /^[A-Za-z]:[\\/]/u.test(target) ? target : invalid();
 }
 
+export function decodeClientComputerGrants(value: unknown): ClientComputerGrant[] {
+  if (!Array.isArray(value) || value.length > CLIENT_COMPUTER_LIMITS.grants) return invalid();
+  return value.map((grant: unknown) => {
+    if (!isDynamicRecord(grant) || !isOneOf(CLIENT_COMPUTER_GRANT_LEVELS, grant.level)) return invalid();
+    const path = visibleText(grant.path, CLIENT_COMPUTER_LIMITS.grantPath);
+    if (/\p{Cc}/u.test(path)) return invalid();
+    return {
+      memberId: text(grant.memberId, 128, 1),
+      path,
+      level: grant.level,
+    };
+  });
+}
+
 export function decodeClientComputerInfo(value: unknown): ClientComputerInfo {
   if (!isDynamicRecord(value) || !isOneOf(CLIENT_COMPUTER_PLATFORMS, value.platform)) return invalid();
   if (!isOneOf(CLIENT_COMPUTER_ACCESS, value.access)) return invalid();
@@ -154,6 +178,7 @@ export function decodeClientComputerInfo(value: unknown): ClientComputerInfo {
     shell: text(value.shell, CLIENT_COMPUTER_LIMITS.shell),
     access: value.access,
     ...(value.computerUse === true ? { computerUse: true as const } : {}),
+    ...(value.grants === undefined ? {} : { grants: decodeClientComputerGrants(value.grants) }),
   };
 }
 
@@ -238,6 +263,7 @@ export function clientComputerEvent(value: unknown): ClientComputerEvent | null 
     agentId: text(value.agentId, 128, 1),
     agentName: text(value.agentName, CLIENT_COMPUTER_LIMITS.agentName),
     agentColor: clientComputerAgentColor(value.agentColor),
+    ...(value.requesterId === undefined ? {} : { requesterId: text(value.requesterId, 128, 1) }),
     command: decodeClientComputerCommand(value.command),
   };
 }

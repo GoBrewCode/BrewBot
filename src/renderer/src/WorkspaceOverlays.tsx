@@ -9,6 +9,7 @@ import {
 import { BROWSER_PROFILES_CAPABILITY } from "@brewbot/contracts/team-protocol/browser-profiles-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
+  CLIENT_COMPUTER_GRANTS_CAPABILITY,
   CLIENT_COMPUTER_USE_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import { NEAR_WALLET_CAPABILITY } from "@brewbot/contracts/team-protocol/near-wallet-v1";
@@ -1183,6 +1184,16 @@ function ServerSettings() {
                   calls: window.brewbot.agent,
                   onServersChanged: window.brewbot.servers.onEvent,
                   computerUse: serverSupportsCapability(server(), CLIENT_COMPUTER_USE_CAPABILITY),
+                  ...(serverSupportsCapability(server(), CLIENT_COMPUTER_GRANTS_CAPABILITY)
+                    ? {
+                        grants: {
+                          listMembers: async (serverId: string) =>
+                            (await window.brewbot.servers.getPresenceFor(serverId)).members,
+                          chooseFolder: window.brewbot.agent.chooseComputerFolder,
+                          username: server().username,
+                        },
+                      }
+                    : {}),
                 }
               : undefined
           }

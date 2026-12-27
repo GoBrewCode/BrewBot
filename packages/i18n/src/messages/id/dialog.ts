@@ -3,6 +3,7 @@ import type { messages as source } from "../en/dialog";
 
 export const messages = {
   "dialog.chooseSiteDirectory": "Pilih direktori situs statis",
+  "dialog.chooseComputerFolder": "Pilih folder untuk dibagikan",
   "dialog.chooseAgentFolder": "Pilih folder untuk {agent}",
   "dialog.chooseChannelFolder": "Pilih folder untuk {channel}",
   "dialog.chooseAgentExclusion": "Pilih folder yang tidak boleh diubah {agent}",

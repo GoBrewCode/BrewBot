@@ -14,7 +14,9 @@ import {
   CLIENT_COMPUTER_ACCESS,
   CLIENT_COMPUTER_LIMITS,
   type ClientComputerAccess,
+  type ClientComputerGrant,
   clientComputerName,
+  decodeClientComputerGrants,
 } from "@brewbot/contracts/team-protocol/client-computer-v1";
 import {
   optionalServerAppearanceField,
@@ -67,6 +69,7 @@ export interface StoredRemoteServers {
   serverNotifications: Record<string, StoredServerNotifications>;
   browserEgressServerIds: string[];
   computerSharing: Record<string, ClientComputerAccess>;
+  computerGrants: Record<string, ClientComputerGrant[]>;
   computerId: string | null;
   computerName: string | null;
   unreadableServers: PreservedRemoteServer[];
@@ -79,6 +82,17 @@ function readComputerSharing(value: unknown): Record<string, ClientComputerAcces
   for (const [serverId, access] of Object.entries(value))
     if (isOneOf(CLIENT_COMPUTER_ACCESS, access)) sharing[serverId] = access;
   return sharing;
+}
+
+function readComputerGrants(value: unknown): Record<string, ClientComputerGrant[]> {
+  const grants: Record<string, ClientComputerGrant[]> = {};
+  if (!isDynamicRecord(value)) return grants;
+  for (const [serverId, list] of Object.entries(value)) {
+    try {
+      grants[serverId] = decodeClientComputerGrants(list);
+    } catch {}
+  }
+  return grants;
 }
 
 function readComputerId(value: unknown): string | null {
@@ -105,6 +119,7 @@ export function emptyStoredRemoteServers(): StoredRemoteServers {
     serverNotifications: {},
     browserEgressServerIds: [],
     computerSharing: {},
+    computerGrants: {},
     computerId: null,
     computerName: null,
     unreadableServers: [],
@@ -144,6 +159,7 @@ export function readStoredRemoteServers(value: unknown): StoredRemoteServers | n
       ? value.browserEgressServerIds.filter(isString)
       : [],
     computerSharing: readComputerSharing(value.computerSharing),
+    computerGrants: readComputerGrants(value.computerGrants),
     computerId: readComputerId(value.computerId),
     computerName: readComputerName(value.computerName),
     unreadableServers,
@@ -160,6 +176,7 @@ export function serializeStoredRemoteServers(state: StoredRemoteServers): {
   serverNotifications: Record<string, StoredServerNotifications>;
   browserEgressServerIds: string[];
   computerSharing: Record<string, ClientComputerAccess>;
+  computerGrants: Record<string, ClientComputerGrant[]>;
   computerId?: string;
   computerName?: string;
 } {
@@ -192,6 +209,7 @@ export function serializeStoredRemoteServers(state: StoredRemoteServers): {
     serverNotifications: state.serverNotifications,
     browserEgressServerIds: state.browserEgressServerIds,
     computerSharing: state.computerSharing,
+    computerGrants: state.computerGrants,
     ...(state.computerId === null ? {} : { computerId: state.computerId }),
     ...(state.computerName === null ? {} : { computerName: state.computerName }),
   };
