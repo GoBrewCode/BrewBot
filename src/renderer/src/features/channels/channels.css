@@ -464,3 +464,7 @@
   display: flex;
   justify-content: flex-end;
 }
+.channel-error-notice {
+  flex: none;
+  margin: var(--brewbot-space-2) var(--brewbot-space-3);
+}

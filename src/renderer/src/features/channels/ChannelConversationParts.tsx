@@ -1,6 +1,15 @@
 import type { ChannelPage, ChannelTaskWait } from "@brewbot/contracts/ipc";
 import type { ChannelLimitWait } from "@brewbot/team-client/channel-limit-waits";
-import { Button, ErrorReference, IconButton, UserPlus } from "@brewbot/ui";
+import {
+  Alert,
+  AlertActions,
+  AlertContent,
+  AlertDescription,
+  Button,
+  ErrorReference,
+  IconButton,
+  UserPlus,
+} from "@brewbot/ui";
 import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@brewbot/ui/components/SettingsPanel";
 import { ChannelAvatar } from "@brewbot/ui/features/channels/ChannelAvatar";
 import {
@@ -175,13 +184,19 @@ export function ChannelErrorNotice() {
   return (
     <Show when={channels.state.error}>
       {(error) => (
-        <p role="alert">
-          {sourceText(error())}
-          <ErrorReference reference={channels.state.errorReference} />
-          <Button variant="ghost" onClick={() => void channels.retry()}>
-            {t("common.retry")}
-          </Button>
-        </p>
+        <Alert class="channel-error-notice" tone="danger" role="alert">
+          <AlertContent>
+            <AlertDescription>
+              {sourceText(error())}
+              <ErrorReference reference={channels.state.errorReference} />
+            </AlertDescription>
+          </AlertContent>
+          <AlertActions>
+            <Button variant="ghost" size="sm" onClick={() => void channels.retry()}>
+              {t("common.retry")}
+            </Button>
+          </AlertActions>
+        </Alert>
       )}
     </Show>
   );
