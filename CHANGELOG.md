@@ -6,6 +6,12 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.106.1] - 2026-12-27
+
+### Changed
+
+- Make the bot and group pictures in the chat list smaller, so that the names have more room.
+
 ## [0.106.0] - 2026-12-27
 
 ### Changed
