@@ -6,6 +6,13 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.107.0] - 2026-12-27
+
+### Added
+
+- Let agents in a group use the computer of the person who asks. Turn on Server settings > General >
+  Use in groups on the computer that you share. It is off by default.
+
 ## [0.106.3] - 2026-12-27
 
 ### Added
