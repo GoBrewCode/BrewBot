@@ -18,8 +18,8 @@
 .message-author-gutter,
 .chat-visual-with-author,
 .question-prompt-with-author {
-  --message-author-face-size: calc(var(--brewbot-space-8) + var(--brewbot-space-1));
-  --message-author-column: calc(var(--brewbot-space-8) + var(--brewbot-space-1));
+  --message-author-face-size: 48px;
+  --message-author-column: 48px;
 }
 
 .message-entry-with-author {
@@ -55,7 +55,7 @@
 }
 
 .message-author-avatar .agent-avatar {
-  --agent-avatar-optical-offset: -4px;
+  --agent-avatar-optical-offset: -5px;
 
   width: var(--message-author-face-size);
   height: var(--message-author-face-size);
