@@ -22,6 +22,7 @@ import {
   routineToolSchedule,
   routineToolString,
 } from "../agent/routine-tools";
+import { isReplyTask } from "./channel-replies";
 
 const ROUTINE_TOOLS: ReadonlySet<string> = new Set([
   "channel_list_routines",
@@ -55,6 +56,8 @@ export interface ChannelRoutineToolPort {
   timezone(): string;
 }
 
+const MAX_COMPLETE_SOURCES = 30;
+
 export type ChannelChangeNote = (agent: string, person: string) => string;
 
 export function channelRequester(
@@ -74,6 +77,32 @@ export function requestPerson(request: ChannelMessage | null): { id: string; nam
   )
     return null;
   return { id: request.author.id, name: request.author.name };
+}
+
+export function soleRequesterId(
+  task: ChannelTask,
+  tasks: readonly ChannelTask[],
+  message: (messageId: string) => ChannelMessage | null,
+): string | null {
+  const root = tasks.find((item) => item.id === task.rootTaskId);
+  if (!root || isReplyTask(task) || !requestPerson(message(root.requestMessageId))) return null;
+  const people = new Set<string>();
+  const seen = new Set<string>();
+  for (let item: ChannelTask | undefined = task; item && !seen.has(item.id); ) {
+    seen.add(item.id);
+    if (item.sourceMessageIds.length > MAX_COMPLETE_SOURCES) return null;
+    for (const messageId of [item.requestMessageId, ...item.sourceMessageIds]) {
+      const source = message(messageId);
+      if (source?.author.kind === "agent") continue;
+      const person = requestPerson(source);
+      if (!person) return null;
+      people.add(person.id);
+    }
+    const parentId: string | null = item.parentTaskId;
+    item = parentId === null ? undefined : tasks.find((candidate) => candidate.id === parentId);
+  }
+  const [requesterId] = people;
+  return seen.has(root.id) && people.size === 1 && requesterId !== undefined ? requesterId : null;
 }
 
 export function channelWorkOwners(task: ChannelTask, tasks: readonly ChannelTask[]): Set<string> {

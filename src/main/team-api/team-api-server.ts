@@ -123,6 +123,7 @@ import {
 } from "@brewbot/contracts/team-protocol/client-browser-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
+  CLIENT_COMPUTER_CHANNELS_CAPABILITY,
   CLIENT_COMPUTER_GRANTS_CAPABILITY,
   CLIENT_COMPUTER_USE_CAPABILITY,
   type ClientComputerEvent,
@@ -4049,7 +4050,8 @@ export class TeamApiServer {
         if (
           capability === CLIENT_COMPUTER_CAPABILITY ||
           capability === CLIENT_COMPUTER_USE_CAPABILITY ||
-          capability === CLIENT_COMPUTER_GRANTS_CAPABILITY
+          capability === CLIENT_COMPUTER_GRANTS_CAPABILITY ||
+          capability === CLIENT_COMPUTER_CHANNELS_CAPABILITY
         )
           return this.#options.clientComputer !== undefined;
         if (capability === MCP_ACCOUNTS_CAPABILITY)

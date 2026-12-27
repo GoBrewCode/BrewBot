@@ -1251,6 +1251,7 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
       access: access ?? "ask",
       name: this.computerName(),
       grants: [...this.#store.computerGrants(serverId)],
+      channels: this.#store.computerChannels(serverId),
     };
   }
 
@@ -1293,7 +1294,12 @@ export class RemoteServerManager extends EventEmitter<RemoteServerEvents> {
     ): Effect.fn.Return<void, RemoteWorkflowError, RemoteRequest> {
       if (this.computerAccess(serverId) === null)
         return yield* new RemoteWorkflowError({ cause: new Error(sourceText("error.team.clientComputerUnsupported")) });
-      yield* this.#store.setComputerSharing(serverId, setting.sharing ? setting.access : null, setting.grants);
+      yield* this.#store.setComputerSharing(
+        serverId,
+        setting.sharing ? setting.access : null,
+        setting.grants,
+        setting.channels,
+      );
       if (setting.name !== this.computerName()) yield* this.renameComputer(setting.name);
       this.#emitChanged();
     },

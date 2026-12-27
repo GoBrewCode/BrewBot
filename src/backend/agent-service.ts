@@ -281,7 +281,7 @@ import type { AgentBrowserProfiles } from "./agent/browser-profile-tool";
 import { BrowserUploads } from "./agent/browser-uploads";
 import type { ChatVisualPreviewHost } from "./agent/chat-visual-preview";
 import type { ClientBrowser } from "./agent/client-browser-tools";
-import type { ClientComputer, SharedComputer } from "./agent/client-computer-tools";
+import { type ClientComputer, channelComputers, type SharedComputer } from "./agent/client-computer-tools";
 import { CodexIdleSessions } from "./agent/codex-idle-sessions";
 import type { SetCommitCoAuthor } from "./agent/commit-co-author-tool";
 import { ContextCompaction, type ContextCompactionReport, compactsOnRequest } from "./agent/context-compaction";
@@ -2471,6 +2471,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         fromChrome: (deliveryId) => this.#fromChrome.has(deliveryId),
         sendsVoiceAudio: (provider) => this.#sendsVoiceAudio?.(provider) === true,
         sharedComputers: (memberId) => this.#sharedComputers(memberId),
+        channelComputers: (deliveryId) => this.#channelComputers(deliveryId),
         senderRole: (memberId) => this.#senderRole(memberId),
         closedQuestions: (deliveryId) => this.#closedQuestionNotes.get(deliveryId)?.titles ?? [],
         chatGuidance: (...args) => this.followUps.chatGuidance(...args),
@@ -10187,6 +10188,10 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   #sharedComputers(memberId: string | undefined): readonly SharedComputer[] {
     return memberId === undefined ? [] : (this.#clientComputer?.computers(memberId) ?? []);
+  }
+
+  #channelComputers(deliveryId: string): readonly SharedComputer[] {
+    return channelComputers(this.#sharedComputers(this.channels.deliveryRequesterId(deliveryId) ?? undefined));
   }
 
   #senderRole(memberId: string | undefined): TeamRole | null {

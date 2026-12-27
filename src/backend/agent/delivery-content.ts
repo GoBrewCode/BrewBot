@@ -146,6 +146,7 @@ export interface DeliveryPromptSources {
   fromChrome?: boolean;
   sendsVoiceAudio?: boolean;
   sharedComputers?: readonly SharedComputer[];
+  channelComputers?: readonly SharedComputer[];
   sender?: ConversationMessageSender | undefined;
   senderRole?: TeamRole | null;
   closedQuestions?: readonly string[];
@@ -942,6 +943,8 @@ export function deliveryPromptInput(context: DeliveryContext, sources: DeliveryP
     text = `${MEET_LINK_NOTE}${CURRENT_MESSAGE_SEPARATOR}${text}`;
   if (delivery.sender.kind === "user" && sources.sharedComputers?.length)
     text = `${userComputerTurnNote(sources.sharedComputers)}\n\n${text}`;
+  if (sources.channelComputers?.length)
+    text = `${userComputerTurnNote(sources.channelComputers, "channel")}\n\n${text}`;
   if (sources.closedQuestions?.length) text = `${closedQuestionsNote(sources.closedQuestions)}\n\n${text}`;
   if (delivery.sender.kind === "user" && sources.openThreads?.length)
     text = `${openThreadsNote(sources.openThreads)}\n\n${text}`;

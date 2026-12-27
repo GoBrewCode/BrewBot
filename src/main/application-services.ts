@@ -5375,6 +5375,7 @@ export async function createApplicationServices({
       computerUseHost: (serverId) => remoteServers.supportsCapability(serverId, CLIENT_COMPUTER_USE_CAPABILITY),
       access: (serverId) => remoteServers.computerSharingAccess(serverId),
       grants: (serverId) => remoteServers.computerAccess(serverId)?.grants ?? [],
+      channels: (serverId) => remoteServers.computerAccess(serverId)?.channels === true,
       memberName: (serverId, memberId) => {
         const member = remoteServers.getPresence(serverId).members.find((person) => person.id === memberId);
         return member?.name || member?.username || memberId;

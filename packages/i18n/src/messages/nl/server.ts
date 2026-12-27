@@ -937,6 +937,9 @@ export const messages = {
     "BrewBot vraagt het je voor elke actie. Je kunt een agent altijd toestaan tot je het delen uitzet of BrewBot afsluit.",
   "server.settings.computerAccessFullDescription":
     "Agents voeren acties uit zonder te vragen. Gebruik dit alleen op een server die je vertrouwt: wie die server beheert, kan dan ook deze computer besturen.",
+  "server.settings.computerChannels": "Gebruiken in groepen",
+  "server.settings.computerChannelsDescription":
+    "Agents in een groep kunnen deze computer gebruiken wanneer jij, of iemand die je hieronder toevoegt, daar om vraagt. Alle leden van de groep kunnen lezen wat de agents plaatsen.",
   "server.settings.computerGrants": "Andere mensen",
   "server.settings.computerGrantsDescription":
     "Laat iemand anders op deze server via agents in een map op deze computer werken. Diegene krijgt nooit toegang tot je apps, scherm, muis of toetsenbord.",
@@ -952,6 +955,7 @@ export const messages = {
   "server.computer.approve.title": "Agent wil deze computer gebruiken",
   "server.computer.approve.message": "{agent} op {server} wil dit doen op je computer:",
   "server.computer.approve.messageFor": "{person} heeft {agent} op {server} gevraagd dit te doen op je computer:",
+  "server.computer.approve.channel": "Dit verzoek komt uit een groep. Alle leden kunnen lezen wat de agent plaatst.",
   "server.computer.approve.run": "Voer een opdracht uit in {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Lees het bestand {path}",
   "server.computer.approve.writeFile": "Schrijf het bestand {path}:\n\n{text}",

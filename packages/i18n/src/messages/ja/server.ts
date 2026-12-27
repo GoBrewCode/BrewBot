@@ -882,6 +882,9 @@ export const messages = {
     "BrewBot は操作のたびに確認します。共有をオフにするか BrewBot を終了するまで、エージェントを常に許可することもできます。",
   "server.settings.computerAccessFullDescription":
     "エージェントは確認なしで操作を行います。信頼できるサーバーでのみ使ってください。そのサーバーを管理する人が、このコンピューターも操作できるようになります。",
+  "server.settings.computerChannels": "グループで使用",
+  "server.settings.computerChannelsDescription":
+    "あなた、または下で追加した人がグループ内で依頼すると、そのグループのエージェントがこのコンピューターを使えます。エージェントの投稿は、グループの全メンバーが読めます。",
   "server.settings.computerGrants": "ほかの人",
   "server.settings.computerGrantsDescription":
     "このサーバーのほかの人が、エージェントを通じてこのコンピューターのフォルダーで作業できるようにします。あなたのアプリ、画面、マウス、キーボードは使えません。",
@@ -898,6 +901,8 @@ export const messages = {
   "server.computer.approve.message": "{server} の {agent} が、このコンピューターで次の操作を求めています:",
   "server.computer.approve.messageFor":
     "{person} が {server} の {agent} に、このコンピューターで次の操作を依頼しました:",
+  "server.computer.approve.channel":
+    "この依頼はグループからのものです。エージェントの投稿は、グループの全メンバーが読めます。",
   "server.computer.approve.run": "{folder} でコマンドを実行する:\n\n{command}",
   "server.computer.approve.readFile": "ファイル {path} を読み取る",
   "server.computer.approve.writeFile": "ファイル {path} に書き込む:\n\n{text}",

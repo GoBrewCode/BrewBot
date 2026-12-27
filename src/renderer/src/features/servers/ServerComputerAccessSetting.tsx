@@ -35,6 +35,7 @@ export interface ServerComputerAccessOptions {
   calls: ServerComputerAccessCalls;
   onServersChanged: BrewBotDesktopApi["servers"]["onEvent"];
   computerUse: boolean;
+  channels: boolean;
   grants?: {
     listMembers: (serverId: string) => Promise<TeamPresenceMember[]>;
     chooseFolder: () => Promise<string | null>;
@@ -260,6 +261,29 @@ export function ServerComputerAccessSetting(
                       event.preventDefault();
                       rename(current(), event.currentTarget);
                     }}
+                  />
+                </ItemActions>
+              </Item>
+            )}
+          </Show>
+          <Show when={props.channels && setting()?.sharing ? setting() : null}>
+            {(current) => (
+              <Item>
+                <ItemContent>
+                  <ItemTitle id="server-settings-computer-channels-label">
+                    {t("server.settings.computerChannels")}
+                  </ItemTitle>
+                  <ItemDescription id="server-settings-computer-channels-description">
+                    {t("server.settings.computerChannelsDescription")}
+                  </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <Switch
+                    checked={current().channels}
+                    disabled={props.disabled}
+                    onChange={(channels) => save({ ...current(), channels })}
+                    aria-labelledby="server-settings-computer-channels-label"
+                    aria-describedby="server-settings-computer-channels-description"
                   />
                 </ItemActions>
               </Item>

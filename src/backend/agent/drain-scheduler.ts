@@ -144,6 +144,7 @@ export interface DrainHooks {
   fromChrome(deliveryId: string): boolean;
   sendsVoiceAudio(provider: string): boolean;
   sharedComputers(memberId: string | undefined): readonly SharedComputer[];
+  channelComputers(deliveryId: string): readonly SharedComputer[];
   senderRole(memberId: string | undefined): TeamRole | null;
   closedQuestions(deliveryId: string): readonly string[];
   chatGuidance: ChatGuidance;
@@ -1185,6 +1186,7 @@ export class DrainScheduler {
               fromChrome: this.#hooks.fromChrome(item.delivery.id),
               sendsVoiceAudio: this.#hooks.sendsVoiceAudio(providerForAgent(agent)),
               sharedComputers: this.#hooks.sharedComputers(this.#mailbox.senderMember(item.delivery.messageId)?.id),
+              channelComputers: channelDelivery ? this.#hooks.channelComputers(item.delivery.id) : [],
               sender: this.#mailbox.senderMember(item.delivery.messageId),
               senderRole: this.#hooks.senderRole(this.#mailbox.senderMember(item.delivery.messageId)?.id),
               closedQuestions: this.#hooks.closedQuestions(item.delivery.id),

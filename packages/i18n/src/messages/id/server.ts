@@ -1039,6 +1039,9 @@ export const messages = {
     "BrewBot meminta izin sebelum setiap tindakan. Anda dapat selalu mengizinkan agen hingga Anda menonaktifkan berbagi atau keluar dari BrewBot.",
   "server.settings.computerAccessFullDescription":
     "Agen bertindak tanpa bertanya. Gunakan hanya di server yang Anda percayai. Orang yang mengendalikan server itu juga dapat mengendalikan komputer ini.",
+  "server.settings.computerChannels": "Gunakan di grup",
+  "server.settings.computerChannelsDescription":
+    "Agen di grup dapat menggunakan komputer ini saat Anda, atau orang yang Anda tambahkan di bawah, memintanya di sana. Semua anggota grup dapat membaca yang diposting agen.",
   "server.settings.computerGrants": "Orang lain",
   "server.settings.computerGrantsDescription":
     "Izinkan orang lain di server ini bekerja di sebuah folder di komputer ini melalui agen. Mereka tidak pernah mendapat akses ke aplikasi, layar, mouse, atau papan ketik Anda.",
@@ -1054,6 +1057,8 @@ export const messages = {
   "server.computer.approve.title": "Agen ingin menggunakan komputer ini",
   "server.computer.approve.message": "{agent} di {server} ingin melakukan tindakan ini di komputer Anda:",
   "server.computer.approve.messageFor": "{person} meminta {agent} di {server} melakukan tindakan ini di komputer Anda:",
+  "server.computer.approve.channel":
+    "Permintaan ini berasal dari grup. Semua anggotanya dapat membaca yang diposting agen.",
   "server.computer.approve.run": "Jalankan perintah di {folder}:\n\n{command}",
   "server.computer.approve.readFile": "Baca file {path}",
   "server.computer.approve.writeFile": "Tulis ke file {path}:\n\n{text}",

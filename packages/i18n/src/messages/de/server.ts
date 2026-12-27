@@ -912,6 +912,9 @@ export const messages = {
     "BrewBot fragt dich vor jeder Aktion. Du kannst einem Agenten alles erlauben, bis du das Teilen ausschaltest oder BrewBot beendest.",
   "server.settings.computerAccessFullDescription":
     "Agenten führen Aktionen ohne Rückfrage aus. Nutze das nur auf einem Server, dem du vertraust: Wer ihn steuert, kann dann auch diesen Computer steuern.",
+  "server.settings.computerChannels": "In Gruppen verwenden",
+  "server.settings.computerChannelsDescription":
+    "Agenten in einer Gruppe können diesen Computer verwenden, wenn du oder eine unten hinzugefügte Person sie dort darum bittet. Alle Mitglieder der Gruppe können lesen, was die Agenten posten.",
   "server.settings.computerGrants": "Andere Personen",
   "server.settings.computerGrantsDescription":
     "Lass eine andere Person auf diesem Server über Agenten in einem Ordner dieses Computers arbeiten. Sie bekommt nie Zugriff auf deine Apps, deinen Bildschirm, deine Maus oder Tastatur.",
@@ -928,6 +931,8 @@ export const messages = {
   "server.computer.approve.message": "{agent} auf {server} möchte auf deinem Computer Folgendes tun:",
   "server.computer.approve.messageFor":
     "{person} hat {agent} auf {server} gebeten, auf deinem Computer Folgendes zu tun:",
+  "server.computer.approve.channel":
+    "Diese Anfrage kommt aus einer Gruppe. Alle Mitglieder können lesen, was der Agent postet.",
   "server.computer.approve.run": "Befehl in {folder} ausführen:\n\n{command}",
   "server.computer.approve.readFile": "Datei {path} lesen",
   "server.computer.approve.writeFile": "Datei {path} schreiben:\n\n{text}",

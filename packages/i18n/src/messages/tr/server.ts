@@ -895,6 +895,9 @@ export const messages = {
     "BrewBot her işlemden önce size sorar. Paylaşımı kapatana veya BrewBot'tan çıkana kadar bir ajana her zaman izin verebilirsiniz.",
   "server.settings.computerAccessFullDescription":
     "Ajanlar işlemleri soru sormadan yapar. Bunu yalnızca güvendiğiniz bir sunucuda kullanın: sunucuyu kontrol eden kişiler bu bilgisayarı da kontrol edebilir.",
+  "server.settings.computerChannels": "Gruplarda kullan",
+  "server.settings.computerChannelsDescription":
+    "Siz veya aşağıda eklediğiniz bir kişi grupta istediğinde, gruptaki ajanlar bu bilgisayarı kullanabilir. Ajanların paylaştıklarını grubun tüm üyeleri okuyabilir.",
   "server.settings.computerGrants": "Diğer kişiler",
   "server.settings.computerGrantsDescription":
     "Bu sunucudaki başka bir kişinin, ajanlar aracılığıyla bu bilgisayardaki bir klasörde çalışmasına izin verin. Uygulamalarınıza, ekranınıza, farenize veya klavyenize hiçbir zaman erişemez.",
@@ -911,6 +914,8 @@ export const messages = {
   "server.computer.approve.message": "{server} üzerindeki {agent}, bilgisayarınızda şunu yapmak istiyor:",
   "server.computer.approve.messageFor":
     "{person}, {server} üzerindeki {agent} ajanından bilgisayarınızda şunu yapmasını istedi:",
+  "server.computer.approve.channel":
+    "Bu istek bir gruptan geliyor. Ajanın paylaştıklarını grubun tüm üyeleri okuyabilir.",
   "server.computer.approve.run": "{folder} içinde bir komut çalıştır:\n\n{command}",
   "server.computer.approve.readFile": "{path} dosyasını oku",
   "server.computer.approve.writeFile": "{path} dosyasını yaz:\n\n{text}",

@@ -4,6 +4,7 @@ import { adminRoute, empty, type OptionalRouteCodec } from "./admin-wire";
 export const CLIENT_COMPUTER_CAPABILITY = "client-computer-v1";
 export const CLIENT_COMPUTER_USE_CAPABILITY = "client-computer-use-v1";
 export const CLIENT_COMPUTER_GRANTS_CAPABILITY = "client-computer-grants-v1";
+export const CLIENT_COMPUTER_CHANNELS_CAPABILITY = "client-computer-channels-v1";
 
 export const CLIENT_COMPUTER_ROUTES = {
   presence: "/v1/client-computer/presence",
@@ -57,6 +58,7 @@ export type ClientComputerInfo = {
   shell: string;
   access: ClientComputerAccess;
   computerUse?: true;
+  channels?: true;
   grants?: ClientComputerGrant[];
 };
 
@@ -82,6 +84,7 @@ export type ClientComputerCommandEvent = {
   agentName: string;
   agentColor: string | null;
   requesterId?: string;
+  channel?: true;
   command: ClientComputerCommand;
 };
 
@@ -178,6 +181,7 @@ export function decodeClientComputerInfo(value: unknown): ClientComputerInfo {
     shell: text(value.shell, CLIENT_COMPUTER_LIMITS.shell),
     access: value.access,
     ...(value.computerUse === true ? { computerUse: true as const } : {}),
+    ...(value.channels === true ? { channels: true as const } : {}),
     ...(value.grants === undefined ? {} : { grants: decodeClientComputerGrants(value.grants) }),
   };
 }
@@ -264,6 +268,7 @@ export function clientComputerEvent(value: unknown): ClientComputerEvent | null 
     agentName: text(value.agentName, CLIENT_COMPUTER_LIMITS.agentName),
     agentColor: clientComputerAgentColor(value.agentColor),
     ...(value.requesterId === undefined ? {} : { requesterId: text(value.requesterId, 128, 1) }),
+    ...(value.channel === true ? { channel: true as const } : {}),
     command: decodeClientComputerCommand(value.command),
   };
 }
