@@ -4,6 +4,7 @@ copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzia
 protocols:
   - name: BrewBot invitations
     schemes:
+      - brewbot
       - openbot
 asar: true
 artifactName: ${productName}-${version}-${arch}.${ext}

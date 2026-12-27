@@ -106,7 +106,10 @@ const INVITE = {
 };
 
 it("reads back its own invitation link and ignores other links", () => {
-  expect(parseDirectInviteUrl(createDirectInviteUrl(INVITE))).toEqual(INVITE);
+  const link = createDirectInviteUrl(INVITE);
+  expect(link).toMatch(/^brewbot:/u);
+  expect(parseDirectInviteUrl(link)).toEqual(INVITE);
+  expect(parseDirectInviteUrl(link.replace("brewbot:", "openbot:"))).toEqual(INVITE);
   expect(parseDirectInviteUrl("openbot://join?api=a&server=b&fingerprint=c&invite=d")).toBeNull();
   expect(parseDirectInviteUrl("not a link")).toBeNull();
 });

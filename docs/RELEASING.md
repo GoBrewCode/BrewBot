@@ -1130,7 +1130,7 @@ Before creating the first tag or any later release:
     `Restart and install` does start it, shows no installer page, and opens BrewBot again. With
     BrewBot closed and with it open, confirm that Open BrewBot on a `/join` page opens BrewBot and
     shows the invitation once, and that uninstall
-    removes `HKCU\Software\Classes\openbot`. Update from the previous release, then install to a
+    removes `HKCU\Software\Classes\brewbot` and `HKCU\Software\Classes\openbot`. Update from the previous release, then install to a
     folder on a second disk. Confirm that the installer has no "All users" page, that an update
     installs to the same folder, that `icacls` on that folder lists only the user, `SYSTEM` and
     `Administrators`, and that the uninstaller removes only that folder. Choose

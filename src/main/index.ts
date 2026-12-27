@@ -1452,8 +1452,10 @@ async function presentApplication(): Promise<void> {
     }),
   );
   if ((process.platform === "darwin" || process.platform === "win32") && app.isPackaged) {
-    if (!app.setAsDefaultProtocolClient("openbot")) {
-      logger.warn("Unable to register the openbot:// scheme. Invitation links will not open BrewBot.");
+    for (const scheme of ["brewbot", "openbot"]) {
+      if (!app.setAsDefaultProtocolClient(scheme)) {
+        logger.warn(`Unable to register the ${scheme}:// scheme. Links with it will not open BrewBot.`);
+      }
     }
   }
 }

@@ -49,6 +49,7 @@ export interface DirectInvitePayload extends DirectHost {
 }
 
 const DIRECT_INVITE_FIELDS = ["certificate", "fingerprint", "hosts", "invite", "port", "server"] as const;
+const DIRECT_INVITE_PROTOCOLS = ["brewbot:", "openbot:"];
 const MAX_DIRECT_HOSTS = 16;
 const LOCAL_NAME_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.local$/iu;
 const PRIVATE_IPV4_PATTERN =
@@ -75,7 +76,7 @@ export function isDirectHost({ hosts, port, certificate }: DirectHost): boolean 
 
 export function createDirectInviteUrl(payload: DirectInvitePayload): string {
   validateDirectPayload(payload);
-  const url = new URL("openbot://join");
+  const url = new URL("brewbot://join");
   url.searchParams.set("hosts", payload.hosts.join(","));
   url.searchParams.set("port", String(payload.port));
   url.searchParams.set("certificate", payload.certificate);
@@ -87,7 +88,8 @@ export function createDirectInviteUrl(payload: DirectInvitePayload): string {
 
 export function parseDirectInviteUrl(value: string): DirectInvitePayload | null {
   const url = URL.parse(value.trim());
-  if (url?.protocol !== "openbot:" || url.hostname !== "join" || !url.searchParams.has("hosts")) return null;
+  if (!url || !DIRECT_INVITE_PROTOCOLS.includes(url.protocol)) return null;
+  if (url.hostname !== "join" || !url.searchParams.has("hosts")) return null;
   const payload: DirectInvitePayload = {
     hosts: (url.searchParams.get("hosts") ?? "").split(","),
     port: Number(url.searchParams.get("port")),
