@@ -142,6 +142,7 @@ describe("agent thread workflow migration", () => {
       "slpc_channel_roles",
       "channel_plugins",
       "agent_plugins",
+      "openfactory_runs",
     ];
     expect(Object.keys(after).filter((table) => !addedTables.includes(table))).toEqual(Object.keys(before));
     for (const table of addedTables) expect(after[table], table).toEqual([]);

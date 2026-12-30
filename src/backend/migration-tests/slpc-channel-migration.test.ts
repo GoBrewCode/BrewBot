@@ -51,7 +51,7 @@ describe("R-SW-11 slpc_work_items channel columns", () => {
     const id = insertItem(db, "Old task");
     migrateBrewBotDatabase(db);
 
-    expect(LATEST_SCHEMA_VERSION).toBe(93);
+    expect(LATEST_SCHEMA_VERSION).toBe(94);
     expect(
       db
         .prepare(
