@@ -60,6 +60,7 @@ function withActiveMemories(before: Contents): Contents {
     proactive_assistance: [],
     proactive_assistance_accounts: [],
     channel_plugins: [],
+    openfactory_runs: [],
     agent_plugins: [],
     slpc_channel_roles: [],
     slpc_intakes: [],
