@@ -99,6 +99,7 @@ export * from "./ipc-near-wallet";
 export * from "./ipc-notification-rules";
 export * from "./ipc-notifications";
 export * from "./ipc-onepassword-connector";
+export * from "./ipc-openfactory";
 export * from "./ipc-password-managers";
 export * from "./ipc-plugins";
 export * from "./ipc-prompt-cache";

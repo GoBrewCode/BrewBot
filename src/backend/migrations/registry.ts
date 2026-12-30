@@ -84,6 +84,7 @@ import { migration as migration0090 } from "./0090-slpc-work-item-channel";
 import { migration as migration0091 } from "./0091-channel-plugins";
 import { migration as migration0092 } from "./0092-agent-plugins";
 import { migration as migration0093 } from "./0093-slpc-chief-role";
+import { migration as migration0094 } from "./0094-openfactory-runs";
 import type { BrewBotMigration } from "./migration";
 
 /** Every migration, in order. A new migration is a new file with the next version, added at the end. */
@@ -174,4 +175,5 @@ export const MIGRATIONS: readonly BrewBotMigration[] = [
   migration0091,
   migration0092,
   migration0093,
+  migration0094,
 ];

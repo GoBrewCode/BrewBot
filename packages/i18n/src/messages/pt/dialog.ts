@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Escolher o diretório de um site estático",
   "dialog.chooseComputerFolder": "Escolha uma pasta para compartilhar",
   "dialog.chooseAgentFolder": "Escolha uma pasta para {agent}",
+  "dialog.chooseOpenFactoryFolder": "Escolha uma pasta de projeto para a verificação do OpenFactory",
   "dialog.chooseChannelFolder": "Escolha uma pasta para {channel}",
   "dialog.chooseAgentExclusion": "Escolha uma pasta que {agent} não deve alterar",
   "dialog.chooseSkill": "Escolher uma pasta de habilidade ou ZIP",

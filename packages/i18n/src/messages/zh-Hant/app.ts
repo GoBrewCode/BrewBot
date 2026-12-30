@@ -57,6 +57,7 @@ export const messages = {
   "app.rail.library": "檔案庫",
   "app.rail.crm": "CRM",
   "app.rail.dashboard": "儀表板",
+  "app.rail.openFactory": "智慧體工廠",
   "app.rail.marketplace": "市場",
   "app.rail.settings": "設定",
   "app.rail.hideItem": "隱藏{name}",

@@ -57,6 +57,7 @@ export const messages = {
   "app.rail.library": "Pustaka",
   "app.rail.crm": "CRM",
   "app.rail.dashboard": "Dasbor",
+  "app.rail.openFactory": "Pabrik agen",
   "app.rail.marketplace": "Marketplace",
   "app.rail.settings": "Pengaturan",
   "app.rail.hideItem": "Sembunyikan {name}",

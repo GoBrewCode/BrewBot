@@ -549,7 +549,16 @@ async function reportedFailure(send: () => Promise<unknown>, options: PromptAnsw
   }
 }
 
-type HostPageView = "usage" | "schedule" | "tasks" | "workflows" | "library" | "crm" | "email" | "dashboard";
+type HostPageView =
+  | "usage"
+  | "schedule"
+  | "tasks"
+  | "workflows"
+  | "library"
+  | "crm"
+  | "email"
+  | "dashboard"
+  | "openFactory";
 
 type WebWorkspaceProps = {
   accountId: string;
@@ -1729,6 +1738,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     if (page === "workflows") return workflowsSupported();
     if (page === "library") return librarySupported();
     if (page === "dashboard") return dashboardAllowed();
+    if (page === "openFactory") return false;
     return page !== "slpcBoard";
   }
   const onePasswordPort = webOnePasswordConnectorPort(() => hostRequest());

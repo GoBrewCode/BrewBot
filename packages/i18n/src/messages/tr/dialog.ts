@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Statik sitenin bulunduğu dizini seçin",
   "dialog.chooseComputerFolder": "Paylaşılacak klasörü seçin",
   "dialog.chooseAgentFolder": "{agent} için bir klasör seçin",
+  "dialog.chooseOpenFactoryFolder": "OpenFactory denetimi için bir proje klasörü seç",
   "dialog.chooseChannelFolder": "{channel} için bir klasör seçin",
   "dialog.chooseAgentExclusion": "{agent} adlı ajanın değiştirmemesi gereken klasörü seç",
   "dialog.chooseSkill": "Beceri klasörü ya da ZIP seçin",

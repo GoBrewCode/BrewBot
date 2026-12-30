@@ -6,6 +6,7 @@ import {
   DashboardPage,
   EmailPage,
   LibraryPanel,
+  OpenFactoryPage,
   SlpcBoardPage,
   WorkflowsPage,
 } from "../../lazy-views";
@@ -83,6 +84,11 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
               <Match when={usage.state.view === "slpcBoard"}>
                 <Loading>
                   <SlpcBoardPage serverId={serverId()} />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "openFactory"}>
+                <Loading>
+                  <OpenFactoryPage />
                 </Loading>
               </Match>
               <Match when={usage.state.view === "dashboard"}>

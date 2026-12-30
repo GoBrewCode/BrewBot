@@ -29,7 +29,8 @@ type HostPaneView =
   | "crm"
   | "slpcBoard"
   | "email"
-  | "dashboard";
+  | "dashboard"
+  | "openFactory";
 
 const context = createSimpleContext({
   name: "UsageProvider",
@@ -150,6 +151,10 @@ const context = createSimpleContext({
       open("dashboard", serverId, source);
     }
 
+    function openOpenFactory(serverId: string, source: HTMLElement | null) {
+      open("openFactory", serverId, source);
+    }
+
     let previousServer = untrack(activeServerId);
     createEffect(activeServerId, (serverId) => {
       if (serverId !== previousServer && untrack(() => state.serverId))
@@ -186,6 +191,7 @@ const context = createSimpleContext({
       takeSlpcBoardFilter: slpcBoardFilter.take,
       openEmail,
       openDashboard,
+      openOpenFactory,
       crmEnabled: crm.enabled,
       slpcBoardEnabled: slpcBoard.enabled,
       emailEnabled: email.enabled,

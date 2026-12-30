@@ -14,6 +14,7 @@ import {
   DashboardPage,
   LibraryPanel,
   MarketplaceModal,
+  OpenFactoryPage,
   ServerSettingsModal,
   SettingsModal,
   SlpcBoardPage,
@@ -29,6 +30,7 @@ import {
   prefetchStorageUsage,
   serverHasStorage,
 } from "../files/storage-usage";
+import { openFactoryAvailable } from "../openfactory/openfactory-access";
 import { useServerActions } from "../servers/server-actions";
 import { serverCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { useServerSettings } from "../servers/server-settings";
@@ -134,6 +136,10 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   function crmRailAction(): ((button: HTMLElement) => void) | undefined {
     return crmShown() ? windowPage.openCrm : undefined;
   }
+
+  function openFactoryRailAction(): ((button: HTMLElement) => void) | undefined {
+    return openFactoryAvailable(activeServer()) ? windowPage.openOpenFactory : undefined;
+  }
   function groupRailAction(entry: PageGroupEntry): ((button: HTMLElement) => void) | undefined {
     const page = PAGE_GROUPS[entry].find((member) => windowPage.pageAvailable(member));
     return page ? (button) => openWindowPage(windowPage, page, button) : undefined;
@@ -189,6 +195,8 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onDashboardWindow={dashboardWindowAction()}
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
       onSchedule={groupRailAction("schedule")}
+      onOpenFactory={openFactoryRailAction()}
+      onPreloadOpenFactory={() => void OpenFactoryPage.preload()}
       onWorkflows={groupRailAction("workflows")}
       onUsage={(button) => openAppSettings(button, "usage")}
       onPreloadUsage={() => preloadUsage(readyUsageServerId())}

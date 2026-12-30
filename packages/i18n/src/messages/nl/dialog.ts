@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Kies een map met een statische site",
   "dialog.chooseComputerFolder": "Kies een map om te delen",
   "dialog.chooseAgentFolder": "Kies een map voor {agent}",
+  "dialog.chooseOpenFactoryFolder": "Kies een projectmap voor de OpenFactory-controle",
   "dialog.chooseChannelFolder": "Kies een map voor {channel}",
   "dialog.chooseAgentExclusion": "Kies een map die {agent} niet mag wijzigen",
   "dialog.chooseSkill": "Kies een vaardigheidsmap of ZIP",

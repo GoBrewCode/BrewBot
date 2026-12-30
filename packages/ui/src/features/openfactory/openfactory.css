@@ -1,0 +1,223 @@
+.openfactory-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-4);
+  padding: var(--brewbot-space-6);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.openfactory-head {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-3);
+}
+
+.openfactory-grow {
+  flex: 1;
+}
+
+.openfactory-error {
+  color: var(--brewbot-danger-text);
+  margin: 0;
+}
+
+.openfactory-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  align-items: flex-start;
+  padding: var(--brewbot-space-6);
+}
+
+.openfactory-empty-hint {
+  color: var(--brewbot-text-secondary);
+}
+
+.openfactory-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--brewbot-space-3);
+  min-width: 0;
+}
+
+.openfactory-score {
+  font-weight: 600;
+}
+
+.openfactory-meta {
+  color: var(--brewbot-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.openfactory-table-card {
+  padding: 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.openfactory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 280px;
+}
+
+.openfactory-table th,
+.openfactory-table td {
+  text-align: left;
+  padding: var(--brewbot-space-3) var(--brewbot-space-2);
+  border-top: 1px solid var(--brewbot-border);
+  vertical-align: top;
+}
+
+.openfactory-table tbody th,
+.openfactory-table tbody td {
+  word-break: break-word;
+}
+
+.openfactory-table thead th {
+  border-top: none;
+  color: var(--brewbot-text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.openfactory-table tbody th {
+  font-weight: 400;
+}
+
+.openfactory-row-title {
+  font-weight: 500;
+}
+
+.openfactory-row-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  margin-top: var(--brewbot-space-2);
+  font-weight: 400;
+}
+
+.openfactory-said {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+}
+
+.openfactory-said-on {
+  white-space: nowrap;
+}
+
+.openfactory-evidence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-1-5);
+}
+
+.openfactory-evidence li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--brewbot-space-1-5);
+  flex-wrap: wrap;
+}
+
+.openfactory-evidence-where {
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+}
+
+.openfactory-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brewbot-space-1-5);
+  white-space: nowrap;
+}
+
+.openfactory-state-icon {
+  display: inline-flex;
+}
+
+.openfactory-state-icon[data-state="pass"],
+.openfactory-state-icon[data-state="skip"] {
+  color: var(--brewbot-success-text);
+}
+
+.openfactory-state-icon[data-state="ask"] {
+  color: var(--brewbot-text-secondary);
+}
+
+.openfactory-state-icon[data-state="fail"] {
+  color: var(--brewbot-danger-text);
+}
+
+.openfactory-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-1-5);
+}
+
+.openfactory-finding {
+  display: flex;
+  align-items: baseline;
+  gap: var(--brewbot-space-1-5);
+  flex-wrap: wrap;
+}
+
+.openfactory-ask-note {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+}
+
+.openfactory-ask-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-4);
+}
+
+.openfactory-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+}
+
+.openfactory-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.openfactory-history-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-1-5) 0;
+  min-width: 0;
+}
+
+.openfactory-history-when {
+  white-space: nowrap;
+}
+
+.openfactory-history-folder {
+  color: var(--brewbot-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}

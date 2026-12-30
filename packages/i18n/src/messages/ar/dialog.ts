@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "اختر مجلد موقع ثابت",
   "dialog.chooseComputerFolder": "اختر مجلدًا لمشاركته",
   "dialog.chooseAgentFolder": "اختر مجلدًا لـ {agent}",
+  "dialog.chooseOpenFactoryFolder": "اختر مجلد مشروع لفحص OpenFactory",
   "dialog.chooseChannelFolder": "اختر مجلدًا لـ {channel}",
   "dialog.chooseAgentExclusion": "اختر مجلدًا يجب ألا يغيّره {agent}",
   "dialog.chooseSkill": "اختر مجلد مهارة أو ملف ZIP",

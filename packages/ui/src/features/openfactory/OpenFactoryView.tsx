@@ -1,0 +1,264 @@
+import type { AppTextKey } from "@brewbot/i18n";
+import {
+  Badge,
+  Button,
+  Card,
+  CircleCheck,
+  CircleQuestionMark,
+  CircleX,
+  Gauge,
+  Heading,
+  Spinner,
+  Text,
+} from "@brewbot/ui";
+import { useText } from "@brewbot/ui/text";
+import { For, Show } from "solid-js";
+import {
+  type OpenFactoryFinding,
+  type OpenFactoryReport,
+  type OpenFactoryRow,
+  openFactoryEvidenceLabel,
+  openFactoryFindingsOf,
+} from "./openfactory-model";
+
+const STATE_LABEL: Record<OpenFactoryRow["state"], AppTextKey> = {
+  pass: "openfactory.state.pass",
+  fail: "openfactory.state.fail",
+  ask: "openfactory.state.ask",
+  skip: "openfactory.state.skip",
+};
+
+const LEVEL_LABEL: Record<OpenFactoryFinding["level"], AppTextKey> = {
+  problem: "openfactory.level.problem",
+  missing: "openfactory.level.missing",
+  ask: "openfactory.level.ask",
+  warn: "openfactory.level.warn",
+};
+
+function StateIcon(props: { state: OpenFactoryRow["state"] }) {
+  const icon = () => {
+    if (props.state === "pass" || props.state === "skip") return <CircleCheck />;
+    if (props.state === "ask") return <CircleQuestionMark />;
+    return <CircleX />;
+  };
+  return (
+    <span class="openfactory-state-icon" data-state={props.state} aria-hidden="true">
+      {icon()}
+    </span>
+  );
+}
+
+function EvidenceList(props: { evidence: OpenFactoryRow["evidence"] }) {
+  return (
+    <Show when={props.evidence.length > 0}>
+      <ul class="openfactory-evidence">
+        <For each={props.evidence}>
+          {(item) => (
+            <li>
+              <span>{item.what}</span>
+              <Show when={openFactoryEvidenceLabel(item)}>
+                {(label) => <code class="openfactory-evidence-where">{label()}</code>}
+              </Show>
+            </li>
+          )}
+        </For>
+      </ul>
+    </Show>
+  );
+}
+
+function FindingRow(props: { finding: OpenFactoryFinding }) {
+  const { t } = useText();
+  return (
+    <li class="openfactory-finding" data-level={props.finding.level}>
+      <Badge variant={props.finding.level === "problem" ? "destructive-light" : "info-light"}>
+        {t(LEVEL_LABEL[props.finding.level])}
+      </Badge>
+      <span>{props.finding.message}</span>
+    </li>
+  );
+}
+
+function RowDetails(props: { row: OpenFactoryRow; report: OpenFactoryReport }) {
+  const { t } = useText();
+  return (
+    <div class="openfactory-row-details">
+      <Show when={props.row.said}>
+        {(said) => (
+          <p class="openfactory-said">
+            {t("openfactory.answered.prefix")} {said()}
+            <Show when={props.row.on}>
+              {(on) => <span class="openfactory-said-on"> {t("openfactory.answered.on", { on: on() })}</span>}
+            </Show>
+          </p>
+        )}
+      </Show>
+      <EvidenceList evidence={props.row.evidence} />
+      <Show when={props.row.state === "ask"}>
+        <p class="openfactory-ask-note">{t("openfactory.ask.note")}</p>
+      </Show>
+      <Show when={openFactoryFindingsOf(props.report, props.row.id).length > 0}>
+        <ul class="openfactory-findings">
+          <For each={openFactoryFindingsOf(props.report, props.row.id)}>
+            {(finding) => <FindingRow finding={finding} />}
+          </For>
+        </ul>
+      </Show>
+    </div>
+  );
+}
+
+export interface OpenFactoryRunView {
+  runId: number;
+  folder: string;
+  ranAt: string;
+  report: OpenFactoryReport;
+}
+
+export function OpenFactoryView(props: {
+  runs: readonly OpenFactoryRunView[];
+  selected: OpenFactoryRunView | null;
+  busy?: boolean | undefined;
+  error?: string | undefined;
+  canRun: boolean;
+  onRun: () => void;
+  onSelectRun: (runId: number) => void;
+  runLabel: (ranAt: string) => string;
+}) {
+  const { t, format } = useText();
+  const report = () => props.selected?.report;
+  const score = () => {
+    const current = report();
+    if (!current) return "";
+    return `${format.number(current.met)}/${format.number(current.rows.length)}`;
+  };
+  return (
+    <div class="openfactory-page">
+      <div class="openfactory-head">
+        <Heading as="h2" size="lg">
+          {t("openfactory.page.title")}
+        </Heading>
+        <span class="openfactory-grow" />
+        <Show when={props.busy}>
+          <Spinner size="sm" />
+        </Show>
+        <Show when={props.canRun}>
+          <Button onClick={props.onRun} disabled={props.busy}>
+            <Gauge aria-hidden="true" />
+            {t(props.busy === true ? "openfactory.run.running" : "openfactory.run.button")}
+          </Button>
+        </Show>
+      </div>
+      <Show when={props.error}>
+        {(error) => (
+          <p class="openfactory-error" role="alert">
+            {error()}
+          </p>
+        )}
+      </Show>
+      <Show
+        when={props.selected}
+        fallback={
+          <Card class="openfactory-empty">
+            <Text>{t("openfactory.empty.title")}</Text>
+            <Text class="openfactory-empty-hint">{t("openfactory.empty.hint")}</Text>
+          </Card>
+        }
+      >
+        {(run) => (
+          <>
+            <div class="openfactory-summary">
+              <Badge variant={run().report.meets ? "success-light" : "warning-light"}>
+                {t(run().report.meets ? "openfactory.summary.meets" : "openfactory.summary.gaps")}
+              </Badge>
+              <Text class="openfactory-score">{t("openfactory.summary.score", { score: score() })}</Text>
+              <Show when={run().report.tool}>
+                {(tool) => (
+                  <Text class="openfactory-meta">
+                    {t("openfactory.summary.tool", { tool: tool() })}{" "}
+                    <span class="openfactory-history-folder">{run().folder}</span>
+                  </Text>
+                )}
+              </Show>
+            </div>
+            <Card class="openfactory-table-card">
+              <table class="openfactory-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{t("openfactory.table.criterion")}</th>
+                    <th scope="col">{t("openfactory.table.state")}</th>
+                    <th scope="col">{t("openfactory.table.evidence")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <For each={run().report.rows}>
+                    {(row) => (
+                      <tr data-state={row.state}>
+                        <th scope="row">
+                          <span class="openfactory-row-title">{row.title}</span>
+                          <RowDetails row={row} report={run().report} />
+                        </th>
+                        <td>
+                          <span class="openfactory-state">
+                            <StateIcon state={row.state} />
+                            {t(STATE_LABEL[row.state])}
+                          </span>
+                        </td>
+                        <td>
+                          <EvidenceList evidence={row.evidence} />
+                        </td>
+                      </tr>
+                    )}
+                  </For>
+                </tbody>
+              </table>
+            </Card>
+            <Show when={run().report.rows.some((row) => row.state === "ask")}>
+              <Card class="openfactory-ask-card">
+                <Text>{t("openfactory.ask.explain")}</Text>
+                <Text class="openfactory-empty-hint">{t("openfactory.ask.answerHow")}</Text>
+              </Card>
+            </Show>
+          </>
+        )}
+      </Show>
+      <Show when={props.runs.length > 0}>
+        <section class="openfactory-history" aria-label={t("openfactory.history.title")}>
+          <Heading as="h3" size="sm">
+            {t("openfactory.history.title")}
+          </Heading>
+          <ul class="openfactory-history-list">
+            <For each={props.runs}>
+              {(run) => (
+                <li data-selected={props.selected?.runId === run.runId ? "" : undefined}>
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    class="openfactory-history-open"
+                    onClick={() => props.onSelectRun(run.runId)}
+                  >
+                    <span class="openfactory-history-when">{props.runLabel(run.ranAt)}</span>
+                    <span class="openfactory-history-folder">{run.folder}</span>
+                  </Button>
+                  <Show when={props.canRun}>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => {
+                        props.onSelectRun(run.runId);
+                        props.onRun();
+                      }}
+                      disabled={props.busy}
+                    >
+                      {t("openfactory.history.rerun")}
+                    </Button>
+                  </Show>
+                </li>
+              )}
+            </For>
+          </ul>
+        </section>
+      </Show>
+    </div>
+  );
+}
