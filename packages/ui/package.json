@@ -672,7 +672,7 @@
     "./features/plugins/plugins.css": "./src/features/plugins/plugins.css"
   },
   "dependencies": {
-    "@betteroffice/xlsx": "0.7.1",
+    "@betteroffice/xlsx": "0.8.0",
     "@brewbot/contracts": "workspace:*",
     "@kobalte/core": "catalog:",
     "class-variance-authority": "catalog:",
