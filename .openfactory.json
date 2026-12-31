@@ -4,6 +4,10 @@
     "tools": {
       "yes": "Team tools (Outline, TFS, GitHub, browser) connect in the BrewBot app account of each member, not in this repository; members share findings through the SLPC board.",
       "on": "2027-01-01"
+    },
+    "upkeep": {
+      "yes": "Scheduled BrewBot routines in the owner's app wake the team agents on a repeating schedule and feed them this repository's work items through the SLPC board; the schedule lives in the app, not in this repo.",
+      "on": "2027-01-01"
     }
   }
 }
