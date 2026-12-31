@@ -1,4 +1,4 @@
-export type PageGroupPage = "slpcBoard" | "tasks" | "dashboard" | "library" | "schedule" | "workflows";
+export type PageGroupPage = "slpcBoard" | "tasks" | "dashboard" | "library" | "schedule" | "workflows" | "openFactory";
 export type PageGroupEntry = "slpcBoard" | "dashboard" | "schedule" | "workflows";
 
 export const PAGE_GROUPS: Record<PageGroupEntry, readonly PageGroupPage[]> = {

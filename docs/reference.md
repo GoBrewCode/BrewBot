@@ -448,7 +448,8 @@ The browser client is served at `/app` by the public web app. For local developm
 Use `bun run storybook` and **Web → Workspace → Connected** for shared UI test data.
 See [web client delivery](web-client.md) for the release gate and focused checks.
 
-To chat from a phone browser with no account, see [phone chat](phone-chat.md).
+To chat from a phone browser with no account, see [phone chat](phone-chat.md). To check a project
+folder against the agent factory standard, see [the agent factory check](openfactory.md).
 When a dev command or the dev app does not behave as expected, read
 [Development environment](development-environment.md).
 

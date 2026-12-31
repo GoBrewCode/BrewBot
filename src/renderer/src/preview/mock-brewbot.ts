@@ -318,6 +318,7 @@ import { createMockMessaging } from "./mock-messaging";
 import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
+import { mockOpenFactory } from "./mock-openfactory";
 import { createMockPasswordManagers } from "./mock-password-managers";
 import { createMockPhoneChat } from "./mock-phone-chat";
 import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
@@ -2049,6 +2050,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     })(),
     crm: mockCrm(options.crm ?? {}, () => emitAgentEvent({ type: "crm-changed" })),
     slpcBoard: mockSlpcBoard(() => emitAgentEvent({ type: "slpc-board-changed" })),
+    openFactory: mockOpenFactory(() => emitAgentEvent({ type: "crm-changed" })),
     email: mockEmail(options.email ?? mockEmailDemo(), (type) => emitAgentEvent({ type })),
     routineResults: mockRoutineResults(routines, options, (agentId) =>
       emitAgentEvent({ type: "routines-changed", agentId }),

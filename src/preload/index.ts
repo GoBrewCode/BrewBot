@@ -422,6 +422,7 @@ import {
   decodeWhatsAppLinkStateReply,
   decodeWhatsAppOverviewReply,
 } from "./messaging-decoding";
+import { decodeOpenFactoryRun, decodeOpenFactoryRunList } from "./openfactory-decoding";
 import {
   decodePasswordManagerChange,
   decodePasswordManagerResponse,
@@ -1173,6 +1174,10 @@ const brewbotApi: BrewBotDesktopApi = {
     builderOpen: decodeWorkflowBuilderSession,
     builderSend: decodeAgentTask,
     builderRuntime: decodeWorkflowBuilderSession,
+  }),
+  openFactory: bridgeGroup(IPC_ENDPOINTS.openFactory, {
+    chooseFolderAndRun: decodeOpenFactoryRun,
+    list: decodeOpenFactoryRunList,
   }),
   crm: bridgeGroup(IPC_ENDPOINTS.crm, {
     overview: decodeCrmOverview,

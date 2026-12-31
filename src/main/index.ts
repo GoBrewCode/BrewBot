@@ -158,6 +158,7 @@ import { messagingIpcHandlers } from "./ipc/messaging-handlers";
 import { nearWalletIpcHandlers } from "./ipc/near-wallet-handlers";
 import { notificationIpcHandlers } from "./ipc/notification-handlers";
 import { onePasswordConnectorIpcHandlers } from "./ipc/onepassword-connector-handlers";
+import { openFactoryIpcHandlers } from "./ipc/openfactory-handlers";
 import { passwordManagersIpcHandlers } from "./ipc/password-managers-handlers";
 import { phoneChatIpcHandlers } from "./ipc/phone-chat-handlers";
 import { pluginIpcHandlers } from "./ipc/plugin-handlers";
@@ -973,6 +974,7 @@ function registerIpcHandlers({
   workflowGitHub,
   crm,
   slpcBoard,
+  openFactory,
   pluginLibrary,
   channelPlugins,
   channelPluginStore,
@@ -1221,6 +1223,7 @@ function registerIpcHandlers({
     }),
     ...crmIpcHandlers({ crm, remoteServers }),
     ...slpcBoardIpcHandlers({ slpcBoard, remoteServers }),
+    ...openFactoryIpcHandlers({ ...openFactory, getMainWindow: getDialogParent }),
     ...emailIpcHandlers({ email, remoteServers, getMainWindow: getDialogParent, translate: language.translate }),
     ...routineResultIpcHandlers({ routineResults, remoteServers }),
     ...channelMemoryIpcHandlers({ service, remoteServers }),

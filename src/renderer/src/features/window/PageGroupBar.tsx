@@ -11,6 +11,7 @@ const LABEL = {
   library: "app.rail.library",
   schedule: "app.rail.schedule",
   workflows: "app.rail.workflows",
+  openFactory: "app.rail.openFactory",
 } as const satisfies Record<PageGroupPage, string>;
 
 export function PageGroupBar(props: {

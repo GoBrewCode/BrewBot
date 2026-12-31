@@ -264,6 +264,7 @@ export type PageRailPage =
   | "slpcBoard"
   | "office"
   | "email"
+  | "openFactory"
   | "marketplace"
   | "settings";
 
@@ -272,6 +273,7 @@ export const PAGE_RAIL_PINNABLE_PAGES = [
   "office",
   "dashboard",
   "schedule",
+  "openFactory",
   "workflows",
   "crm",
 ] as const satisfies readonly PageRailPage[];
@@ -297,6 +299,8 @@ export interface PageRailProps {
   onDashboardWindow?: (() => void) | undefined;
   onPreloadWorkflows?: (() => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
+  onOpenFactory?: ((button: HTMLElement) => void) | undefined;
+  onPreloadOpenFactory?: (() => void) | undefined;
   onWorkflows?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
   onPreloadUsage?: (() => void) | undefined;
@@ -536,6 +540,15 @@ export function PageRail(props: PageRailProps) {
     }
     const onSchedule = props.onSchedule;
     if (onSchedule) list.push({ id: "schedule", label: t("app.rail.schedule"), open: onSchedule });
+    const onOpenFactory = props.onOpenFactory;
+    if (onOpenFactory) {
+      list.push({
+        id: "openFactory",
+        label: t("app.rail.openFactory"),
+        open: onOpenFactory,
+        preload: props.onPreloadOpenFactory,
+      });
+    }
     const onWorkflows = props.onWorkflows;
     if (onWorkflows) {
       list.push({

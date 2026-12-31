@@ -25,6 +25,7 @@ export type WindowPage =
   | "slpcBoard"
   | "email"
   | "dashboard"
+  | "openFactory"
   | "marketplace"
   | "settings"
   | "server-settings"
@@ -215,6 +216,11 @@ const context = createSimpleContext({
         const serverId = activeServerId();
         if (serverId) usage.openSlpcBoard(serverId, source, filter, channelView);
       },
+      openOpenFactory(source: HTMLElement | null) {
+        leavePricing();
+        const serverId = activeServerId();
+        if (serverId) usage.openOpenFactory(serverId, source);
+      },
       openEmail(source: HTMLElement | null) {
         leavePricing();
         const serverId = activeServerId();
@@ -252,5 +258,6 @@ export function openWindowPage(windowPage: WindowPageApi, page: PageGroupPage, s
   else if (page === "dashboard") windowPage.openDashboard(source);
   else if (page === "library") windowPage.openLibrary(source);
   else if (page === "workflows") windowPage.openWorkflows(source);
+  else if (page === "openFactory") windowPage.openOpenFactory(source);
   else windowPage.openSchedule(source);
 }

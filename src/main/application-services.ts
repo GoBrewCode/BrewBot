@@ -143,6 +143,8 @@ import { telegramDriver } from "../backend/messaging/telegram/telegram-driver";
 import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
+import { openFactoryRunner } from "../backend/openfactory/openfactory-runner";
+import { OpenFactoryStore } from "../backend/openfactory/openfactory-store";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { setWindowsProcessTreeLauncher } from "../backend/processes/windows-process-tree";
 import { agentLaunchPath } from "../backend/providers/cli";
@@ -398,6 +400,7 @@ import { hostWebhookDomain, WEBHOOK_DOMAIN_PREFERENCE_FILE } from "./host-events
 import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./host-events/webhook-event-files";
 import { WebhookRelay } from "./host-events/webhook-relay";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
+import type { OpenFactoryIpcDependencies } from "./ipc/openfactory-handlers";
 import { DefaultServer } from "./local-servers/default-server";
 import {
   formatLocalServerMembersRequest,
@@ -537,7 +540,7 @@ import {
 } from "./preferences/server-timezone-preference-store";
 import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
-import { ProcessLauncher } from "./process-launcher";
+import { directProcessLaunch, ProcessLauncher } from "./process-launcher";
 import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
 import { CustomProviderStore } from "./providers/custom-provider-store";
 import { HermesInstaller } from "./providers/hermes-installer";
@@ -908,6 +911,7 @@ export interface ApplicationServices extends RemoteSessionServices {
   workflowGitHub: WorkflowGitHubDirectory;
   crm: CrmHandle;
   slpcBoard: SlpcBoardHandle;
+  openFactory: OpenFactoryIpcDependencies;
   pluginLibrary: PluginLibrary;
   channelPlugins: ChannelPlugins;
   channelPluginStore: ChannelPluginStore;
@@ -3602,6 +3606,8 @@ export async function createApplicationServices({
     slpcBoardHandle = null;
     return Effect.runPromise(slpcBoard.close());
   });
+  const openFactoryStore = new OpenFactoryStore(store.database.connection);
+  const openFactoryRunnerService = openFactoryRunner(processLauncher ? processLauncher.launch : directProcessLaunch);
   const email = createEmailService({
     directory: app.getPath("userData"),
     cipher: secretCipher,
@@ -6105,6 +6111,12 @@ export async function createApplicationServices({
     workflowGitHub,
     crm,
     slpcBoard,
+    openFactory: {
+      runner: openFactoryRunnerService,
+      store: openFactoryStore,
+      getMainWindow: windows.getMainWindow,
+      translate: language.translate,
+    },
     pluginLibrary,
     channelPlugins,
     channelPluginStore,

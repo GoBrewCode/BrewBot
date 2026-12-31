@@ -4,6 +4,7 @@ export const messages = defineMessages("dialog", {
   "dialog.chooseSiteDirectory": "Choose a static site directory",
   "dialog.chooseComputerFolder": "Choose a folder to share",
   "dialog.chooseAgentFolder": "Choose a folder for {agent}",
+  "dialog.chooseOpenFactoryFolder": "Choose a project folder for the OpenFactory check",
   "dialog.chooseChannelFolder": "Choose a folder for {channel}",
   "dialog.chooseAgentExclusion": "Choose a folder that {agent} must not change",
   "dialog.chooseSkill": "Choose a skill folder or ZIP",

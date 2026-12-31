@@ -5,6 +5,7 @@ export const messages = {
   "dialog.chooseSiteDirectory": "Укажите папку статического сайта",
   "dialog.chooseComputerFolder": "Выберите папку для общего доступа",
   "dialog.chooseAgentFolder": "Выберите папку для агента {agent}",
+  "dialog.chooseOpenFactoryFolder": "Выберите папку проекта для проверки OpenFactory",
   "dialog.chooseChannelFolder": "Выберите папку для канала {channel}",
   "dialog.chooseAgentExclusion": "Выберите папку, которую {agent} не должен изменять",
   "dialog.chooseSkill": "Укажите папку навыка или файл ZIP",

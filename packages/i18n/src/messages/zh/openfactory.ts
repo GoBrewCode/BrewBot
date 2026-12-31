@@ -1,0 +1,33 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/openfactory";
+
+export const messages = {
+  "openfactory.page.title": "智能体工厂",
+  "openfactory.run.button": "检查文件夹",
+  "openfactory.run.running": "正在检查…",
+  "openfactory.run.failed": "OpenFactory 检查失败。",
+  "openfactory.empty.title": "还没有运行过检查。",
+  "openfactory.empty.hint": "选择一个项目文件夹，查看它对智能体工厂标准九项准则的达成情况。",
+  "openfactory.summary.meets": "已达标",
+  "openfactory.summary.gaps": "尚有缺口",
+  "openfactory.summary.score": "已达成 {score} 项准则",
+  "openfactory.summary.tool": "使用 OpenFactory {tool} 检查",
+  "openfactory.table.criterion": "准则",
+  "openfactory.table.state": "状态",
+  "openfactory.table.evidence": "证据",
+  "openfactory.state.pass": "通过",
+  "openfactory.state.fail": "未通过",
+  "openfactory.state.ask": "需确认",
+  "openfactory.state.skip": "已跳过",
+  "openfactory.level.problem": "问题",
+  "openfactory.level.missing": "缺失",
+  "openfactory.level.ask": "需确认",
+  "openfactory.level.warn": "警告",
+  "openfactory.answered.prefix": "在仓库之外回答：",
+  "openfactory.answered.on": "于 {on}",
+  "openfactory.ask.explain": "„需确认”指该事物位于仓库之外，例如某人账户里的日程或所连服务中的工具，检查看不到它。",
+  "openfactory.ask.answerHow": "在文件夹里的 .openfactory.json 文件中回答，写明查看的内容和日期。",
+  "openfactory.ask.note": "已在 .openfactory.json 中回答；回答 180 天后过期。",
+  "openfactory.history.title": "历史检查",
+  "openfactory.history.rerun": "再次检查",
+} as const satisfies PartialTranslation<typeof source>;

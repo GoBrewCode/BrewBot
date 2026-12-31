@@ -30,6 +30,7 @@ import { messages as menu } from "./menu";
 import { messages as messaging } from "./messaging";
 import { messages as notification } from "./notification";
 import { messages as onboarding } from "./onboarding";
+import { messages as openFactory } from "./openfactory";
 import { messages as phoneChat } from "./phoneChat";
 import { messages as plugin } from "./plugin";
 import { messages as preview } from "./preview";
@@ -119,6 +120,7 @@ export const en = {
   ...dashboard,
   ...email,
   ...wrapped,
+  ...openFactory,
 } as const satisfies MessageCatalog;
 
 export type AppMessages = typeof en;

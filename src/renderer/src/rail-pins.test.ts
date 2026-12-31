@@ -11,7 +11,7 @@ const PAGES = PAGE_RAIL_PINNABLE_PAGES;
 describe("R-SW-16 rail pins by page groups", () => {
   it("R-SW-16 pins Harness, Office, Dashboard and Schedule by default, and Workflows and CRM stay in More", () => {
     expect(railPinnedPages(PAGES, {})).toEqual(["slpcBoard", "office", "dashboard", "schedule"]);
-    expect(PAGES).toEqual(["slpcBoard", "office", "dashboard", "schedule", "workflows", "crm"]);
+    expect(PAGES).toEqual(["slpcBoard", "office", "dashboard", "schedule", "openFactory", "workflows", "crm"]);
   });
 
   it("R-SW-16 a person who already pinned pages with the earlier default keeps those pins", () => {

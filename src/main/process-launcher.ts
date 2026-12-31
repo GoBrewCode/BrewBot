@@ -186,6 +186,12 @@ interface PendingLaunch {
   readonly options: ProcessLaunchOptions;
 }
 
+export function directProcessLaunch(options: ProcessLaunchOptions): LaunchedProcess {
+  const child = new LauncherChild();
+  spawnDirectly(child, options);
+  return child;
+}
+
 export class ProcessLauncher {
   readonly #startHost: () => ProcessLauncherHost;
   #host: ProcessLauncherHost | null = null;

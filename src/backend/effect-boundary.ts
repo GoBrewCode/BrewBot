@@ -19,6 +19,14 @@ export async function runCauseEffect<A>(operation: Effect.Effect<A, { readonly c
   return result.success;
 }
 
+export async function runRedactedEffect<A>(
+  operation: Effect.Effect<A, { readonly message: string; readonly cause: unknown }>,
+): Promise<A> {
+  const result = await Effect.runPromise(Effect.result(operation));
+  if (Result.isFailure(result)) throw new Error(result.failure.message);
+  return result.success;
+}
+
 export function reportOriginalFailure(
   cause: Cause.Cause<{ readonly cause: unknown }>,
   report: (failure: unknown) => void,

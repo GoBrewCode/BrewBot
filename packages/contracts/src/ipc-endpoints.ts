@@ -627,6 +627,7 @@ import type {
   OnePasswordConnectorStatus,
   OnePasswordHostConnectInput,
 } from "./ipc-onepassword-connector";
+import type { OpenFactoryRun } from "./ipc-openfactory";
 import type { PasswordManagerConnectInput, PasswordManagerId, PasswordManagerStatus } from "./ipc-password-managers";
 import type {
   AddPluginInput,
@@ -2196,6 +2197,10 @@ export const IPC_ENDPOINTS = {
     settings: scopedQuery<CrmSettings>()("crm:settings"),
     setSettings: scopedRequest<CrmSettings, CrmSettings>()("crm:set-settings"),
   },
+  openFactory: {
+    chooseFolderAndRun: request<undefined, OpenFactoryRun | null>()("open-factory:choose-folder-and-run"),
+    list: request<undefined, OpenFactoryRun[]>()("open-factory:list"),
+  },
   slpcBoard: {
     overview: scopedQuery<SlpcOverview>()("slpc-board:overview"),
     items: scopedRequest<SlpcItemsInput, SlpcItemPage>()("slpc-board:items"),
@@ -2689,6 +2694,7 @@ export const IPC_GROUP_PATHS = {
   workflows: "workflows",
   crm: "crm",
   slpcBoard: "slpcBoard",
+  openFactory: "openFactory",
   email: "email",
   routineResults: "routineResults",
   billing: "billing",
