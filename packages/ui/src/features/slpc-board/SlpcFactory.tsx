@@ -53,7 +53,7 @@ export function SlpcFactory(props: SlpcFactoryProps) {
     const owner = agentOf(item.assigneeAgentId);
     return (
       <li class="slpc-factory-card">
-        <button type="button" class="slpc-factory-card-main" onClick={() => props.onSelectItem(item.id)}>
+        <Button variant="ghost" class="slpc-factory-card-main" onClick={() => props.onSelectItem(item.id)}>
           <span class="slpc-factory-card-top">
             <span class="slpc-item-id">#{format.number(item.id)}</span>
             <span class="slpc-item-type">{t(TYPE_KEY[item.type])}</span>
@@ -81,7 +81,7 @@ export function SlpcFactory(props: SlpcFactoryProps) {
           <Show when={item.interruptedTaskId != null || needsThePerson(item)}>
             <Badge variant="warning-light">{t("slpcBoard.factory.card.waiting")}</Badge>
           </Show>
-        </button>
+        </Button>
       </li>
     );
   };
@@ -172,14 +172,14 @@ export function SlpcFactory(props: SlpcFactoryProps) {
           {(entry) => (
             <Show when={entry.line} keyed fallback={null}>
               {(line) => (
-                <button type="button" class="slpc-factory-preview" onClick={() => props.onOpenBot(entry.bot.agentId)}>
+                <Button variant="ghost" class="slpc-factory-preview" onClick={() => props.onOpenBot(entry.bot.agentId)}>
                   <span class="slpc-factory-preview-state" data-state={line.state}>
                     {line.state === "running"
                       ? t("slpcBoard.factory.preview.running")
                       : t("slpcBoard.factory.preview.stopped")}
                   </span>
                   <span class="slpc-factory-preview-title">{line.title}</span>
-                </button>
+                </Button>
               )}
             </Show>
           )}
