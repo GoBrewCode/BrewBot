@@ -11,7 +11,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function row(id: string, station: string, title: string, state: OpenFactoryRow["state"]): OpenFactoryRow {
+function row(id: string, station: string, title: string, state: OpenFactoryRow["state"], own = false): OpenFactoryRow {
   return {
     id,
     station,
@@ -21,6 +21,7 @@ function row(id: string, station: string, title: string, state: OpenFactoryRow["
       state === "pass"
         ? [{ what: "A second agent reviews each change.", file: "AGENTS.md", line: 62 }]
         : [{ what: "Weekly flaky-test task in the owner's account." }],
+    ...(own ? { own: true } : {}),
   };
 }
 
@@ -35,6 +36,7 @@ const DEMO_REPORT: OpenFactoryReport = {
     row("self-check", "check", "The agent can test its own work from end to end", "pass"),
     row("second-review", "check", "A second agent reviews every change", "pass"),
     row("merge", "ship", "An agent follows a change to the end, and people's rules decide the merge", "pass"),
+    { ...row("seo-copy", "ship", "SEO copy follows the style guide", "pass", true), own: true },
   ],
   findings: [
     {
@@ -61,11 +63,34 @@ const DEMO_REPORT: OpenFactoryReport = {
       id: "no-tools",
       message: "No tool is connected in the repo. Ones connected in a person's account don't show here.",
     },
+    {
+      row: "self-check",
+      level: "info",
+      id: "check-not-run",
+      message: "The audit ran no check, so it can't tell whether this one uses the program.",
+      file: "AGENTS.md",
+      line: 81,
+    },
   ],
   met: 6,
   onWord: 1,
   meets: false,
   tool: "1.30.0",
+  departments: [
+    {
+      id: "seo",
+      title: "SEO team",
+      rows: [
+        row("upkeep", "find", "Upkeep runs on a schedule and finds its own work", "pass"),
+        row("tools", "find", "The agent sees what the team sees", "fail"),
+      ],
+      findings: [{ row: "tools", level: "missing", id: "no-tools", message: "No tool is connected in the repo." }],
+      met: 1,
+      onWord: 0,
+      meets: false,
+    },
+  ],
+  standardWithout: [],
 };
 
 function run(runId: number, report: OpenFactoryReport): OpenFactoryRunView {

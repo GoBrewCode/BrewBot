@@ -18,7 +18,9 @@ import {
   type OpenFactoryReport,
   type OpenFactoryRow,
   openFactoryEvidenceLabel,
+  openFactoryFindingLabel,
   openFactoryFindingsOf,
+  openFactoryNext,
 } from "./openfactory-model";
 
 const STATE_LABEL: Record<OpenFactoryRow["state"], AppTextKey> = {
@@ -33,6 +35,7 @@ const LEVEL_LABEL: Record<OpenFactoryFinding["level"], AppTextKey> = {
   missing: "openfactory.level.missing",
   ask: "openfactory.level.ask",
   warn: "openfactory.level.warn",
+  info: "openfactory.level.info",
 };
 
 function StateIcon(props: { state: OpenFactoryRow["state"] }) {
@@ -74,7 +77,12 @@ function FindingRow(props: { finding: OpenFactoryFinding }) {
       <Badge variant={props.finding.level === "problem" ? "destructive-light" : "info-light"}>
         {t(LEVEL_LABEL[props.finding.level])}
       </Badge>
-      <span>{props.finding.message}</span>
+      <span>
+        <Show when={openFactoryFindingLabel(props.finding)}>
+          {(label) => <code class="openfactory-evidence-where">{label()} </code>}
+        </Show>
+        {props.finding.message}
+      </span>
     </li>
   );
 }
@@ -97,9 +105,9 @@ function RowDetails(props: { row: OpenFactoryRow; report: OpenFactoryReport }) {
       <Show when={props.row.state === "ask"}>
         <p class="openfactory-ask-note">{t("openfactory.ask.note")}</p>
       </Show>
-      <Show when={openFactoryFindingsOf(props.report, props.row.id).length > 0}>
+      <Show when={openFactoryFindingsOf(props.report, props.row.id, props.row.said).length > 0}>
         <ul class="openfactory-findings">
-          <For each={openFactoryFindingsOf(props.report, props.row.id)}>
+          <For each={openFactoryFindingsOf(props.report, props.row.id, props.row.said)}>
             {(finding) => <FindingRow finding={finding} />}
           </For>
         </ul>
@@ -131,6 +139,15 @@ export function OpenFactoryView(props: {
     const current = report();
     if (!current) return "";
     return `${format.number(current.met)}/${format.number(current.rows.length)}`;
+  };
+  const scoreNote = () => {
+    const current = report();
+    if (!current) return "";
+    const parts: string[] = [];
+    if (current.onWord > 0) parts.push(t("openfactory.summary.onWord", { count: format.number(current.onWord) }));
+    if (current.standardWithout.length > 0)
+      parts.push(t("openfactory.summary.leftOut", { count: format.number(current.standardWithout.length) }));
+    return parts.length > 0 ? ` (${parts.join(", ")})` : "";
   };
   return (
     <div class="openfactory-page">
@@ -171,7 +188,10 @@ export function OpenFactoryView(props: {
               <Badge variant={run().report.meets ? "success-light" : "warning-light"}>
                 {t(run().report.meets ? "openfactory.summary.meets" : "openfactory.summary.gaps")}
               </Badge>
-              <Text class="openfactory-score">{t("openfactory.summary.score", { score: score() })}</Text>
+              <Text class="openfactory-score">
+                {t("openfactory.summary.score", { score: score() })}
+                <Show when={scoreNote() !== undefined}>{scoreNote()}</Show>
+              </Text>
               <Show when={run().report.tool}>
                 {(tool) => (
                   <Text class="openfactory-meta">
@@ -195,7 +215,13 @@ export function OpenFactoryView(props: {
                     {(row) => (
                       <tr data-state={row.state}>
                         <th scope="row">
-                          <span class="openfactory-row-title">{row.title}</span>
+                          <span class="openfactory-row-title">
+                            {row.title}
+                            <Show when={row.own === true}>
+                              {" "}
+                              <Badge variant="info-light">{t("openfactory.row.own")}</Badge>
+                            </Show>
+                          </span>
                           <RowDetails row={row} report={run().report} />
                         </th>
                         <td>
@@ -213,6 +239,14 @@ export function OpenFactoryView(props: {
                 </tbody>
               </table>
             </Card>
+            <Show when={openFactoryNext(run().report).length > 0}>
+              <Card class="openfactory-next-card">
+                <Text class="openfactory-next-title">{t("openfactory.next.title")}</Text>
+                <ol class="openfactory-findings">
+                  <For each={openFactoryNext(run().report)}>{(finding) => <FindingRow finding={finding} />}</For>
+                </ol>
+              </Card>
+            </Show>
             <Show when={run().report.rows.some((row) => row.state === "ask")}>
               <Card class="openfactory-ask-card">
                 <Text>{t("openfactory.ask.explain")}</Text>
@@ -252,6 +286,35 @@ export function OpenFactoryView(props: {
                     >
                       {t("openfactory.history.rerun")}
                     </Button>
+                  </Show>
+                </li>
+              )}
+            </For>
+          </ul>
+        </section>
+      </Show>
+      <Show when={(report()?.departments.length ?? 0) > 0}>
+        <section class="openfactory-departments" aria-label={t("openfactory.departments.title")}>
+          <Heading as="h3" size="sm">
+            {t("openfactory.departments.title")}
+          </Heading>
+          <ul class="openfactory-department-list">
+            <For each={report()?.departments ?? []}>
+              {(department) => (
+                <li class="openfactory-department" data-meets={department.meets ? "" : undefined}>
+                  <span class="openfactory-department-head">
+                    <StateIcon state={department.meets ? "pass" : "fail"} />
+                    <span class="openfactory-row-title">{department.title}</span>
+                    <span class="openfactory-department-score">
+                      {t("openfactory.summary.score", {
+                        score: `${format.number(department.met)}/${format.number(department.rows.length)}`,
+                      })}
+                    </span>
+                  </span>
+                  <Show when={openFactoryNext(department).length > 0}>
+                    <ul class="openfactory-findings">
+                      <For each={openFactoryNext(department)}>{(finding) => <FindingRow finding={finding} />}</For>
+                    </ul>
                   </Show>
                 </li>
               )}
