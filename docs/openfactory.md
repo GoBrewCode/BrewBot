@@ -18,14 +18,20 @@ the local server, never on a joined server.
 
 - **Pass** — the criterion holds, with the evidence listed.
 - **Fail** — a problem or a missing thing. The findings list what, sorted problems first, then
-  missing, ask and warnings.
+  missing, ask, warnings and notes. Each finding carries the file and line where the audit found
+  it.
 - **Ask** — the thing lives outside the repo, like a schedule in a person's account, a tool in a
   connected service, or a calendar that the audit cannot see. You answer it in the `.openfactory.json`
   file in the folder, with what you looked at and the day. An answer expires after 180 days, so
-  someone looks again.
+  someone looks again. Findings that a team answer covers stay hidden.
 - **Skip** — a row that the team answered as not applying, which also counts as met.
 
-`met` counts the pass and skip rows; the badge shows whether the folder meets the standard.
+`met` counts the pass and skip rows; the badge shows whether the folder meets the standard. The
+score line also names the rows that rest on the team's word and the criteria that the team left out
+of the standard. The **Fix first** card orders the gaps like the official tool does: problems,
+then missing, then asks of the failed and asked rows. The **Departments** section lists the
+departments of the project's factory, each with its score and what to fix there first. A criterion
+that the factory adds on top of the standard carries a badge.
 
 ## Where things live
 

@@ -221,3 +221,42 @@
   min-width: 0;
   flex: 1;
 }
+
+.openfactory-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-4);
+}
+
+.openfactory-next-title {
+  font-weight: 600;
+}
+
+.openfactory-department-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.openfactory-department {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-1-5);
+  padding: var(--brewbot-space-2) 0;
+  min-width: 0;
+}
+
+.openfactory-department-head {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  min-width: 0;
+}
+
+.openfactory-department-score {
+  color: var(--brewbot-text-secondary);
+  white-space: nowrap;
+}
