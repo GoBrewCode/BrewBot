@@ -56,6 +56,7 @@ export interface SlpcBoardViewProps {
   orgChart?: JSX.Element;
   stage?: SlpcStateStage;
   factory?: JSX.Element;
+  metrics?: JSX.Element;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
@@ -87,6 +88,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
           <nav class="slpc-view-switch" aria-label={t("slpcBoard.view.label")}>
             {viewButton("list", t("slpcBoard.view.list"))}
             {viewButton("board", t("slpcBoard.view.board"))}
+            <Show when={props.metrics !== undefined}>{viewButton("metrics", t("slpcBoard.metrics.tab"))}</Show>
           </nav>
         </Show>
         <Show when={props.actions}>{(actions) => <div class="slpc-top-tools">{actions()}</div>}</Show>
@@ -156,7 +158,7 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                 </p>
               </Show>
               <Show
-                when={props.factory}
+                when={props.factory ?? props.metrics}
                 keyed
                 fallback={
                   <SlpcBoardColumns
