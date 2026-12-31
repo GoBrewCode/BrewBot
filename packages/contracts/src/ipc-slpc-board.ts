@@ -162,6 +162,14 @@ export interface SlpcDepartmentCounts {
   done: number;
   blocked: number;
   pendingApproval: number;
+  /** Active items of the department; absent from older hosts. */
+  active?: number;
+  /** Items a bot waits on the user for (pending approval, blocked, waiting for an answer); absent from older hosts. */
+  needsYou?: number;
+  /** Closed since the start of the current day; absent from older hosts. */
+  doneToday?: number;
+  /** Titles of the items bots work on right now; absent from older hosts. */
+  working?: readonly string[];
 }
 
 export interface SlpcLeader {
