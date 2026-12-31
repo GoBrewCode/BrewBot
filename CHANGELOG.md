@@ -6,6 +6,32 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.108.0] - 2026-12-31
+
+### Added
+
+- New "Agent factory" page in the pages rail on your own computer. Pick a project folder and run the
+  OpenFactory check: it scores nine criteria (scheduled upkeep, tools, principles, instructions,
+  safety, a fresh copy, self-check, second review, merge rules), shows pass, fail, ask or skip for
+  each with the file and line behind it, and keeps the history of earlier checks so you can look
+  back and run one again. "Ask" means the thing lives outside the repo, like a schedule in a
+  person's account; you answer those in the project's `.openfactory.json` file, and an answer
+  expires after 180 days.
+
+### Changed
+
+- The Agent factory page now shows the notes that the OpenFactory audit marks as "worth a look" and
+  notes, with the file and line behind each finding, the team's own criteria that a factory adds,
+  the criteria that the team left out of the standard, how many rows rest on the team's answer, and
+  each department of the project with its own score and what to fix there first. A new "Fix first"
+  list orders the gaps like the official tool does, and the gaps that a team answer covers no
+  longer show twice.
+
+### Fixed
+
+- Keep the podium and its number visible when the pointer is on a state in the Harness stage. Before,
+  a dark box covered them.
+
 ## [0.107.0] - 2026-12-27
 
 ### Added
