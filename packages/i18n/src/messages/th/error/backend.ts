@@ -108,6 +108,8 @@ export const messages = {
   "error.backend.channelRoutingTooLong": "คำขอนี้เกินขีดจำกัดบริบทของการกำหนดเส้นทาง เลือกสมาชิกหรือส่งคำขอที่สั้นลง",
   "error.backend.channelTaskMemberRequired": "เลือกสมาชิกสำหรับงานนี้",
   "error.backend.channelTaskStopped": "หยุดแล้ว ทำต่อหรือมอบหมายงานนี้ใหม่",
+  "error.backend.channelTaskOwnerless":
+    "{detail} ยังไม่มีสมาชิกใดเป็นเจ้าของงานนี้ จึงไม่มีใครถูกขอให้ทำ ขอให้หัวหน้าช่อง ({lead}) ดำเนินการต่อ หรือมอบหมายงานให้สมาชิกอื่น",
   "error.backend.channelSteerUnconfirmed":
     "เอเจนต์ไม่ได้ยืนยันว่าได้รับข้อความใหม่ของคุณ ตรวจสอบคำตอบล่าสุดของเอเจนต์ แล้วดำเนินการต่อหรือมอบหมายงานนี้ใหม่",
   "error.backend.channelRoutingUnreadable": "หัวหน้าช่องกำหนดเส้นทางข้อความนี้ไม่ได้ มอบหมายให้สมาชิกใหม่",

@@ -129,6 +129,8 @@ export const messages = {
     "Dit verzoek overschrijdt de contextlimiet voor routering. Kies een lid of stuur een korter verzoek.",
   "error.backend.channelTaskMemberRequired": "Kies een lid voor deze taak.",
   "error.backend.channelTaskStopped": "Gestopt. Ga verder of wijs deze taak opnieuw toe.",
+  "error.backend.channelTaskOwnerless":
+    "{detail} Niemand is eigenaar van deze taak, dus is niemand gevraagd. Vraag het kanaalhoofd ({lead}) om verder te gaan, of wijs de taak opnieuw toe aan een lid.",
   "error.backend.channelSteerUnconfirmed":
     "De agent heeft niet bevestigd dat hij je nieuwe bericht heeft ontvangen. Bekijk zijn laatste antwoord en ga dan verder of wijs deze taak opnieuw toe.",
   "error.backend.channelRoutingUnreadable": "De leider kon dit bericht niet toewijzen. Wijs het toe aan een lid.",

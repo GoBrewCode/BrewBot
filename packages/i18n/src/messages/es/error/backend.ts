@@ -130,6 +130,8 @@ export const messages = {
     "Esta solicitud supera el límite de contexto de asignación. Selecciona un miembro o envía una solicitud más corta.",
   "error.backend.channelTaskMemberRequired": "Elige un miembro para esta tarea.",
   "error.backend.channelTaskStopped": "Detenida. Continúa o reasigna esta tarea.",
+  "error.backend.channelTaskOwnerless":
+    "{detail} Ningún miembro es dueño de esta tarea, así que no se le pidió a nadie. Pide al líder del canal ({lead}) que la continúe, o reasígnala a un miembro.",
   "error.backend.channelSteerUnconfirmed":
     "El agente no confirmó que recibió tu nuevo mensaje. Revisa su última respuesta y luego continúa o reasigna esta tarea.",
   "error.backend.channelRoutingUnreadable": "El líder no pudo dirigir este mensaje. Reasígnalo a un miembro.",

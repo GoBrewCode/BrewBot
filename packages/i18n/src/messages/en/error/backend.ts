@@ -121,6 +121,8 @@ export const messages = defineMessages("error.backend", {
     "This request exceeds the routing context limit. Select a member or send a shorter request.",
   "error.backend.channelTaskMemberRequired": "Choose a member for this task.",
   "error.backend.channelTaskStopped": "Stopped. Continue or reassign this task.",
+  "error.backend.channelTaskOwnerless":
+    "{detail} No member owns this task, so nobody was asked. Ask the channel lead ({lead}) to continue it, or reassign it to a member.",
   "error.backend.channelSteerUnconfirmed":
     "The agent did not confirm that it got your new message. Check its last reply, then continue or reassign this task.",
   "error.backend.channelRoutingUnreadable": "The lead could not route this message. Reassign it to a member.",
