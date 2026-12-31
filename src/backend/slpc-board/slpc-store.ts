@@ -606,22 +606,45 @@ export class SlpcStore {
   }
 
   departmentCounts(): SlpcDepartmentCounts[] {
-    return databaseRows(
+    const dayStart = new Date(Date.parse(this.#now()));
+    dayStart.setHours(0, 0, 0, 0);
+    const rows = databaseRows(
       this.#db
         .prepare(
           `SELECT channel_id, COUNT(*) AS total, SUM(state = 'Closed') AS done, SUM(state = 'Blocked') AS blocked,
-             SUM(${PENDING_APPROVAL_SQL}) AS pending
+             SUM(${PENDING_APPROVAL_SQL}) AS pending,
+             SUM(state = 'Active') AS active,
+             SUM(${PENDING_APPROVAL_SQL} OR state = 'Blocked') AS needs_you,
+             SUM(state = 'Closed' AND EXISTS (SELECT 1 FROM slpc_work_item_activity AS closed
+               WHERE closed.work_item_id = slpc_work_items.id AND closed.new_state = 'Closed' AND closed.created_at >= ?)) AS done_today
            FROM slpc_work_items WHERE channel_id IS NOT NULL AND state <> 'Removed'
            GROUP BY channel_id ORDER BY channel_id`,
         )
-        .all(),
+        .all(dayStart.toISOString()),
     ).map((row) => ({
       channelId: requiredStringColumn(row, "channel_id"),
       total: requiredNumberColumn(row, "total"),
       done: requiredNumberColumn(row, "done"),
       blocked: requiredNumberColumn(row, "blocked"),
       pendingApproval: requiredNumberColumn(row, "pending"),
+      active: requiredNumberColumn(row, "active"),
+      needsYou: requiredNumberColumn(row, "needs_you"),
+      doneToday: requiredNumberColumn(row, "done_today"),
+      working: this.workingTitles(requiredStringColumn(row, "channel_id")),
     }));
+    return rows;
+  }
+
+  /** Titles of the Active items of one channel, most recent first. */
+  private workingTitles(channelId: string): string[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT title FROM slpc_work_items
+           WHERE channel_id = ? AND state = 'Active' ORDER BY updated_at DESC LIMIT 3`,
+        )
+        .all(channelId),
+    ).map((row) => requiredStringColumn(row, "title"));
   }
 
   roles(channelId: string): SlpcChannelRole[] {
