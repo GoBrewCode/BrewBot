@@ -130,6 +130,8 @@ export const messages = {
     "Permintaan ini melebihi batas konteks perutean. Pilih anggota atau kirim permintaan yang lebih singkat.",
   "error.backend.channelTaskMemberRequired": "Pilih anggota untuk tugas ini.",
   "error.backend.channelTaskStopped": "Dihentikan. Lanjutkan tugas ini atau alihkan ke anggota lain.",
+  "error.backend.channelTaskOwnerless":
+    "{detail} Tidak ada anggota yang memiliki tugas ini, jadi tidak ada yang diminta. Minta pimpinan kanal ({lead}) untuk melanjutkannya, atau alihkan ke anggota lain.",
   "error.backend.channelSteerUnconfirmed":
     "Agen belum mengonfirmasi penerimaan pesan baru Anda. Periksa balasan terakhirnya, lalu lanjutkan tugas ini atau alihkan ke anggota lain.",
   "error.backend.channelRoutingUnreadable": "Pemimpin gagal meneruskan pesan ini. Alihkan ke salah satu anggota.",

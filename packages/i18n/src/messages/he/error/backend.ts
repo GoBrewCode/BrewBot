@@ -114,6 +114,8 @@ export const messages = {
   "error.backend.channelRoutingTooLong": "הבקשה הזו חורגת ממגבלת הקשר הניתוב. יש לבחור חבר או לשלוח בקשה קצרה יותר.",
   "error.backend.channelTaskMemberRequired": "יש לבחור חבר למשימה הזו.",
   "error.backend.channelTaskStopped": "נעצרה. אפשר להמשיך או להקצות מחדש את המשימה הזו.",
+  "error.backend.channelTaskOwnerless":
+    "{detail} אף חבר לא מחזיק במשימה הזו, ולכן אף אחד לא נשאל. בקשו ממנהל הערוץ ({lead}) להמשיך אותה, או הקצו אותה מחדש לחבר.",
   "error.backend.channelSteerUnconfirmed":
     "הסוכן לא אישר שקיבל את ההודעה החדשה שלך. בדקו את התשובה האחרונה שלו, ואז המשיכו או הקצו מחדש את המשימה הזו.",
   "error.backend.channelRoutingUnreadable": "המוביל לא הצליח לנתב את ההודעה הזו. יש להקצות אותה מחדש לחבר.",

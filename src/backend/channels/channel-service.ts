@@ -970,7 +970,8 @@ export class ChannelService {
             ownerAgentId: (index === 0 ? recipients[0] : undefined) ?? item.ownerAgentId,
           }),
         );
-        const task = resumed[0] ?? this.newTask(current.id, id, text, recipients[0] ?? repliedMember ?? null);
+        const task =
+          resumed[0] ?? this.newTask(current.id, id, text, recipients[0] ?? repliedMember ?? current.leadAgentId);
         const others = [
           ...resumed.slice(1),
           ...recipients.slice(1).map((agentId) => this.newTask(current.id, id, text, agentId)),
@@ -1127,7 +1128,23 @@ export class ChannelService {
           command.type === "reassign" && task.id === selected.id ? command.recipientAgentId : task.ownerAgentId,
       }),
     );
-    const result = yield* channelSync(() => this.store.update(channel, { tasks: updated }, operationId));
+    const result = yield* channelSync(() =>
+      this.store.update(
+        channel,
+        {
+          tasks: updated,
+          messages:
+            command.type === "stop"
+              ? updated
+                  .filter((task) => task.id === selected.id)
+                  .flatMap((task) =>
+                    this.#ownerlessStopNotes(channel.id, task, sourceText("error.backend.channelTaskStopped")),
+                  )
+              : [],
+        },
+        operationId,
+      ),
+    );
     this.publish(channel.id);
     yield* this.interruptTasks(channel.id, affected);
     if (command.type !== "stop") yield* this.#settleUnconfirmedStarts(channel.id, affected);
@@ -1208,7 +1225,7 @@ export class ChannelService {
       ];
       const [owner = null, ...rest] = recipients;
       const scoped = (item: ChannelTask): ChannelTask => (historyScope ? { ...item, historyScope } : item);
-      const task = scoped(this.newTask(current.id, id, text, owner));
+      const task = scoped(this.newTask(current.id, id, text, owner ?? current.leadAgentId));
       const others = rest.map((agentId) => scoped(this.newTask(current.id, id, text, agentId)));
       const message = this.message(current.id, task.id, { kind: "member", ...actor }, text, id);
       if (committed) message.message.attachments = committed.attachments;
@@ -1999,6 +2016,7 @@ export class ChannelService {
                   { kind: "coordinator", id: "coordinator", name: "Coordinator" },
                   detail,
                 ),
+                ...this.#ownerlessStopNotes(channelId, task, detail),
               ],
             }),
           );
@@ -2021,9 +2039,11 @@ export class ChannelService {
         !channel.members.some((member) => member.agentId === task.ownerAgentId) ||
         !this.hooks.agents().some((agent) => agent.id === task.ownerAgentId)
       ) {
+        const detail = sourceText("error.backend.channelAssigneeReassign");
         yield* channelSync(() =>
           this.store.update(channel, {
-            tasks: [{ ...task, state: "paused", error: sourceText("error.backend.channelAssigneeReassign") }],
+            tasks: [{ ...task, state: "paused", error: detail }],
+            messages: this.#ownerlessStopNotes(channelId, task, detail),
           }),
         );
         this.publish(channelId);
@@ -2569,6 +2589,16 @@ export class ChannelService {
     else this.#dropForLimit(channelId, task);
   }
 
+  #ownerlessStopNotes(channelId: string, task: ChannelTask, detail: string): ChannelMessage[] {
+    if (task.ownerAgentId) return [];
+    const lead = this.hooks.agents().find((agent) => agent.id === this.store.get(channelId).leadAgentId);
+    const text = sourceText("error.backend.channelTaskOwnerless", {
+      detail,
+      lead: lead ? this.memberName(lead.id) : "the channel lead",
+    });
+    return [this.message(channelId, task.id, { kind: "coordinator", id: "coordinator", name: "Coordinator" }, text)];
+  }
+
   #dropForLimit(channelId: string, task: ChannelTask): void {
     if (!this.hooks.skipAtLimit?.(task)) return;
     this.store.update(this.store.get(channelId), { tasks: this.#skippedTasks(task) });
@@ -2624,14 +2654,11 @@ export class ChannelService {
     if (!assignment || !activeAssignment(assignment)) return;
     const task = this.store.tasks(assignment.channelId).find((item) => item.id === assignment.taskId);
     if (task?.revision === assignment.taskRevision) {
+      const detail =
+        "The provider has not confirmed this turn. Work will not be repeated while its outcome is unknown.";
       this.store.update(this.store.get(assignment.channelId), {
-        tasks: [
-          {
-            ...task,
-            state: "paused",
-            error: "The provider has not confirmed this turn. Work will not be repeated while its outcome is unknown.",
-          },
-        ],
+        tasks: [{ ...task, state: "paused", error: detail }],
+        messages: this.#ownerlessStopNotes(assignment.channelId, task, detail),
       });
       this.publish(assignment.channelId);
     }
@@ -2681,7 +2708,13 @@ export class ChannelService {
         const stopped = tasks
           .filter((task) => task.state === "paused" && !task.error)
           .map((task): ChannelTask => ({ ...task, error: sourceText("error.backend.channelTaskStopped") }));
-        if (stopped.length) yield* channelSync(() => this.store.update(this.store.get(channelId), { tasks: stopped }));
+        if (stopped.length)
+          yield* channelSync(() =>
+            this.store.update(this.store.get(channelId), {
+              tasks: stopped,
+              messages: stopped.flatMap((task) => this.#ownerlessStopNotes(channelId, task, task.error ?? "")),
+            }),
+          );
       }
       this.publish(channelId);
     }
@@ -4072,16 +4105,20 @@ export class ChannelService {
         "The recipient already answers this request.",
       );
     if (root.assignmentCount >= CHANNEL_ASSIGNMENT_LIMIT) {
+      const affected = descendants(tasks, root.id);
       yield* channelSync(() =>
         this.store.update(
           channel,
           {
-            tasks: descendants(tasks, root.id).map((item) => ({
+            tasks: affected.map((item) => ({
               ...item,
               state: "paused",
               revision: item.revision + 1,
               error: CHANNEL_ASSIGNMENT_LIMIT_ERROR,
             })),
+            messages: affected
+              .filter((item) => item.parentTaskId === null)
+              .flatMap((item) => this.#ownerlessStopNotes(channelId, item, CHANNEL_ASSIGNMENT_LIMIT_ERROR)),
           },
           operationId,
         ),
@@ -4250,9 +4287,11 @@ export class ChannelService {
     }
     if (outcome === "uncertain") {
       this.#steeringAssignments.delete(current.id);
+      const detail = sourceText("error.backend.channelSteerUnconfirmed");
       yield* channelSync(() =>
         this.store.update(this.store.get(channelId), {
-          tasks: [{ ...task, state: "paused", error: sourceText("error.backend.channelSteerUnconfirmed") }],
+          tasks: [{ ...task, state: "paused", error: detail }],
+          messages: this.#ownerlessStopNotes(channelId, task, detail),
         }),
       );
       const ended = (yield* channelSync(() => this.store.assignments(channelId))).find(

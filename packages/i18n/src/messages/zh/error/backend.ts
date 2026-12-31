@@ -107,6 +107,8 @@ export const messages = {
   "error.backend.channelRoutingTooLong": "该请求超出了路由上下文上限。请选择一位成员，或发送更短的请求。",
   "error.backend.channelTaskMemberRequired": "为该任务选择一位成员。",
   "error.backend.channelTaskStopped": "已停止。请继续或重新分派该任务。",
+  "error.backend.channelTaskOwnerless":
+    "{detail} 没有成员负责此任务，因此没有人被请求处理。请让频道负责人({lead})继续处理，或将任务重新分配给成员。",
   "error.backend.channelSteerUnconfirmed":
     "智能体没有确认收到你的新消息。请查看它的最后一条回复，然后继续或重新分派该任务。",
   "error.backend.channelRoutingUnreadable": "负责人无法分派这条消息。请将其分派给一位成员。",
