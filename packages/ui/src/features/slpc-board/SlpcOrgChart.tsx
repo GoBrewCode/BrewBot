@@ -1,5 +1,5 @@
 import type { SlpcChannelRole, SlpcCompanyRole, SlpcDepartmentCounts, SlpcRole } from "@brewbot/contracts/ipc";
-import { Badge, Button, IconButton, Link2, Maximize2, Minus, Plus, Star } from "@brewbot/ui";
+import { Badge, Button, ExternalLink, IconButton, Link2, Maximize2, Minus, Plus, Star } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { AgentToon } from "@brewbot/ui/features/agents/AgentToon";
 import { useText } from "@brewbot/ui/text";
@@ -327,20 +327,46 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
       </div>
     );
   };
+  const stat = (label: string, value: number, variant?: "urgent") => (
+    <span class="slpc-org-stat" data-urgent={variant === "urgent" && value > 0 ? "" : undefined}>
+      <span class="slpc-org-stat-value">{format.number(value)}</span>
+      <span class="slpc-org-stat-label">{label}</span>
+    </span>
+  );
   const progress = (counts: SlpcDepartmentCounts) => {
     const label = () =>
       t("slpcBoard.org.done", { done: format.number(counts.done), total: format.number(counts.total) });
+    const working = () => counts.working ?? [];
     return (
       <div class="slpc-org-progress">
-        <progress max={counts.total} value={counts.done} aria-label={label()} />
-        <span aria-hidden="true">{label()}</span>
-        <Show when={counts.blocked > 0}>
-          <Badge variant="secondary">{t("slpcBoard.org.blocked", { count: format.number(counts.blocked) })}</Badge>
-        </Show>
-        <Show when={counts.pendingApproval > 0}>
-          <Badge variant="secondary">
-            {t("slpcBoard.org.waiting", { count: format.number(counts.pendingApproval) })}
-          </Badge>
+        <div class="slpc-org-progress-line">
+          <progress max={counts.total} value={counts.done} aria-label={label()} />
+          <span aria-hidden="true">{label()}</span>
+          <Show when={counts.needsYou === undefined && counts.blocked > 0}>
+            <Badge variant="secondary">{t("slpcBoard.org.blocked", { count: format.number(counts.blocked) })}</Badge>
+          </Show>
+          <Show when={counts.needsYou === undefined && counts.pendingApproval > 0}>
+            <Badge variant="secondary">
+              {t("slpcBoard.org.waiting", { count: format.number(counts.pendingApproval) })}
+            </Badge>
+          </Show>
+        </div>
+        {/* Factory card: bots, working, needs you, current work, done today (R-ORG-01). Older hosts show the old badges. */}
+        <Show when={counts.needsYou !== undefined}>
+          <div class="slpc-org-stats">
+            {stat(
+              t("slpcBoard.org.stat.bots"),
+              props.departments.find((department) => department.id === counts.channelId)?.memberIds.length ?? 0,
+            )}
+            {stat(t("slpcBoard.org.stat.active"), counts.active ?? 0)}
+            {stat(t("slpcBoard.org.stat.needsYou"), counts.needsYou ?? 0, "urgent")}
+            {stat(t("slpcBoard.org.stat.doneToday"), counts.doneToday ?? 0)}
+          </div>
+          <Show when={working().length > 0}>
+            <ul class="slpc-org-working">
+              <For each={working()}>{(title) => <li>{title}</li>}</For>
+            </ul>
+          </Show>
         </Show>
       </div>
     );
@@ -374,6 +400,18 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
           <Button variant="ghost" size="sm" onClick={() => setSelection({ channelId: department().id, agentId: null })}>
             {department().name}
           </Button>
+          {/* ponytail: no onOpen prop means no factory screen exists; card hides the button, add when #59 ships */}
+          <Show when={props.onOpen !== undefined}>
+            <IconButton
+              variant="ghost"
+              size="icon-sm"
+              data-org-open={department().id}
+              label={t("slpcBoard.org.open", { name: department().name })}
+              onClick={() => props.onOpen?.(department().id)}
+            >
+              <ExternalLink aria-hidden="true" />
+            </IconButton>
+          </Show>
         </h2>
         <Show when={department().counts}>{(counts) => progress(counts())}</Show>
         <For each={membersWith(department(), "lead")} keyed={(agent) => agent.id}>
