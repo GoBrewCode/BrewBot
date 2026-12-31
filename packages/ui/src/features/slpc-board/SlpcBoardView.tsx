@@ -55,6 +55,7 @@ export interface SlpcBoardViewProps {
   team?: JSX.Element;
   orgChart?: JSX.Element;
   stage?: SlpcStateStage;
+  factory?: JSX.Element;
 }
 
 export function SlpcBoardView(props: SlpcBoardViewProps) {
@@ -154,16 +155,24 @@ export function SlpcBoardView(props: SlpcBoardViewProps) {
                   {errorMessage(props.boardError, t("slpcBoard.error.title"))}
                 </p>
               </Show>
-              <SlpcBoardColumns
-                columns={props.columns ?? []}
-                agents={props.agents}
-                groups={props.groups}
-                onSelectItem={props.onSelectItem}
-                onMove={(item, state) => props.onMove?.(item, state)}
-                onLoadMore={(state) => props.onLoadMore?.(state)}
-                onDrop={props.onDrop}
-                onDelete={(item) => props.onDelete?.(item)}
-              />
+              <Show
+                when={props.factory}
+                keyed
+                fallback={
+                  <SlpcBoardColumns
+                    columns={props.columns ?? []}
+                    agents={props.agents}
+                    groups={props.groups}
+                    onSelectItem={props.onSelectItem}
+                    onMove={(item, state) => props.onMove?.(item, state)}
+                    onLoadMore={(state) => props.onLoadMore?.(state)}
+                    onDrop={props.onDrop}
+                    onDelete={(item) => props.onDelete?.(item)}
+                  />
+                }
+              >
+                {(panel) => panel}
+              </Show>
             </Match>
             <Match when={props.items.length === 0 && !props.plan}>
               <div class="slpc-empty">
