@@ -1003,17 +1003,20 @@
     "cross-spawn": "7.1.2",
     "domutils": "4.1.0",
     "es-toolkit": "1.53.1",
+    "js-yaml": "4.3.3",
+    "node-forge": "1.5.0",
+    "ws": "7.5.16",
     "@cloudflare/vite-plugin": {
       "ws": "8.23.4"
     },
     "@react-native/dev-middleware": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "app-builder-lib": {
       "tar": "8.1.6"
     },
     "metro": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "miniflare": {
       "ws": "8.23.4"
@@ -1022,10 +1025,10 @@
       "tar": "8.1.6"
     },
     "react-devtools-core": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "react-native": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     }
   }
 }
