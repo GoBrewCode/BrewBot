@@ -1295,7 +1295,7 @@ describe("R-RWK-01 a result that names no requirement ID comes back for form onl
     expect(countNotes(await notesOf(board, item.id), "rework 1: ")).toBe(3);
   });
 
-  it("R-RWK-01 a person reopening the item resets the formal-return count", async () => {
+  it("R-RWK-01 a person reopening after a form stop keeps round 1 and starts the count over", async () => {
     const board = await openBoard();
     await withRoles(board);
     const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
