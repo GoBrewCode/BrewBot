@@ -95,6 +95,8 @@ export const messages = {
   "error.backend.channelUnconfirmedStart": "للقناة بدء تعيين غير مؤكد. تحقق من نتيجته قبل حذفها.",
   "error.backend.channelNotFound": "لم يتم العثور على القناة.",
   "error.backend.channelMemberUnavailable": "أحد أعضاء القناة غير متاح.",
+  "error.backend.channelInstructionsProject":
+    "هذه القناة مشروع. يحدد أحد الأشخاص القواعد في قسم القواعد. اطلب منه تعديلها هناك.",
   "error.backend.channelInstructionsTooLong": "اختصر التعليمات إلى 2000 حرف. لا يتم حفظ التعليمات الأطول.",
   "error.backend.channelWaitBeforeNewConversation": "انتظر حتى يتوقف العمل في هذه القناة، ثم ابدأ محادثة جديدة.",
   "error.backend.channelWaitBeforeCompact": "انتظر حتى يتوقف العمل في هذه القناة، ثم اضغطها.",
@@ -585,6 +587,13 @@ export const messages = {
   "error.backend.taskToolInvalid": "امنح المهمة عنوانًا من 120 حرفًا كحد أقصى ووصفًا موجزًا يوضح ما يجب فعله.",
   "error.backend.taskControlInvalid": "أدخل taskId لمهمة بدأتها. تحتاج الرسالة أيضًا إلى نص.",
   "error.backend.taskOwnChatOnly": "ابدأ مهمة من دردشتك فقط. لا يمكن لقناة أو محادثة مراسلة أو مهمة أخرى بدء مهمة.",
+  "error.backend.projectThreadUnconfined":
+    "لا يستطيع هذا المزوّد إبقاء مهمة المشروع داخل نسخة العمل على هذا الحاسوب، لذلك لا يشغّل BrewBot المهمة. استخدم Claude أو Codex لمهام المشروع.",
+  "error.backend.projectThreadFolderBlocked":
+    "مجلد مهمة المشروع هذه يتداخل مع مجلد لا يستطيع BrewBot الكتابة فيه، لذلك لا يشغّل BrewBot المهمة.",
+  "error.backend.projectThreadToolRefused":
+    "لا تستطيع مهمة المشروع استخدام هذه الأداة. اعمل داخل مجلدها فقط، واطلب من الشخص استخدام دردشتك الخاصة لهذا الغرض.",
+  "error.backend.projectThreadModelUnserved": "النموذج المستخدم في مهمة المشروع هذه غير متاح لدى مزوّد هذا الوكيل.",
   "error.backend.taskUnfinishedLimit":
     "لدى هذا الوكيل بالفعل {count} مهام غير مكتملة. ابدأ مهمة أخرى عند انتهاء إحداها.",
   "error.backend.taskOpenLimitReached": "لدى هذا الوكيل {count} مهام مفتوحة. أغلق مهمة، ثم ابدأ مهمة أخرى أو افتحها.",

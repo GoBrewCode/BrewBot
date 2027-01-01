@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "에이전트 공장",
   "openfactory.run.button": "폴더 검사",
   "openfactory.run.running": "검사 중…",
+  "openfactory.run.again": "다시 확인",
+  "openfactory.next.createTask": "작업 만들기",
   "openfactory.run.failed": "OpenFactory 검사에 실패했습니다.",
   "openfactory.empty.title": "아직 실행한 검사가 없습니다.",
   "openfactory.empty.hint": "프로젝트 폴더를 골라 에이전트 공장 표준의 9가지 기준을 얼마나 충족하는지 확인하세요.",

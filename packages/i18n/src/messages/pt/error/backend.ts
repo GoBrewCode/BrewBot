@@ -105,6 +105,8 @@ export const messages = {
     "O canal tem um início de atribuição não confirmado. Verifique o resultado antes de excluí-lo.",
   "error.backend.channelNotFound": "Não encontramos o canal.",
   "error.backend.channelMemberUnavailable": "Um membro do canal não está acessível.",
+  "error.backend.channelInstructionsProject":
+    "Este canal é um projeto. Uma pessoa define as regras em Regras. Peça a ela para editá-las lá.",
   "error.backend.channelInstructionsTooLong":
     "Encurte as instruções para 2.000 caracteres. Instruções mais longas não são salvas.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -639,6 +641,14 @@ export const messages = {
     "Informe o taskId de uma tarefa que você iniciou. Uma mensagem também precisa de texto.",
   "error.backend.taskOwnChatOnly":
     "Inicie uma tarefa só a partir do seu próprio chat. Um canal, uma conversa de mensagens ou outra tarefa não pode iniciar uma.",
+  "error.backend.projectThreadUnconfined":
+    "Este provedor não consegue manter uma tarefa do projeto dentro da cópia de trabalho neste computador, então o BrewBot não a executa. Use Claude ou Codex para tarefas do projeto.",
+  "error.backend.projectThreadFolderBlocked":
+    "A pasta desta tarefa do projeto sobrepõe uma pasta em que o BrewBot não pode gravar, então o BrewBot não a executa.",
+  "error.backend.projectThreadToolRefused":
+    "Uma tarefa do projeto não pode usar esta ferramenta. Trabalhe somente na pasta dela e peça à pessoa para usar o seu próprio chat para isso.",
+  "error.backend.projectThreadModelUnserved":
+    "O modelo desta tarefa do projeto não está disponível no provedor deste agente.",
   "error.backend.taskUnfinishedLimit":
     "Este agente já tem {count} tarefas não concluídas. Inicie outra tarefa quando uma delas terminar.",
   "error.backend.taskOpenLimitReached":

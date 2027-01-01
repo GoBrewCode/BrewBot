@@ -1,7 +1,8 @@
-import type { PluginPreview } from "@brewbot/contracts/ipc";
+import type { PluginPreview, PluginUnsupportedPart } from "@brewbot/contracts/ipc";
 import { Alert, AlertDescription, Button, Checkbox, Dialog, IconButton, Input, X } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
+import { UNSUPPORTED_PART_KEYS } from "./plugin-model";
 
 export interface PluginLibraryChoice {
   pluginId: string;
@@ -25,6 +26,8 @@ export interface PluginAddDialogProps {
 
 export function PluginAddDialog(props: PluginAddDialogProps) {
   const { t, sourceText } = useText();
+  const partList = (parts: readonly PluginUnsupportedPart[]) =>
+    parts.map((part) => t(UNSUPPORTED_PART_KEYS[part])).join(", ");
   const [link, setLink] = createSignal("");
   const usable = () =>
     props.preview ? props.preview.skills.filter((skill) => skill.problem === null).map((skill) => skill.path) : [];
@@ -118,32 +121,62 @@ export function PluginAddDialog(props: PluginAddDialogProps) {
                   <Show when={preview().description}>
                     <p class="plugin-dialog-description">{preview().description}</p>
                   </Show>
-                  <fieldset class="plugin-skill-picker">
-                    <legend>{t("plugin.add.skills")}</legend>
-                    <For each={preview().skills}>
-                      {(skill, index) => (
-                        <label
-                          for={`plugin-skill-${index()}`}
-                          class={
-                            skill.problem !== null
-                              ? "plugin-skill-choice plugin-skill-choice-broken"
-                              : "plugin-skill-choice"
-                          }
-                        >
-                          <Checkbox
-                            id={`plugin-skill-${index()}`}
-                            disabled={skill.problem !== null || props.pending}
-                            checked={skill.problem === null && selected().includes(skill.path)}
-                            onChange={(event) => toggle(skill.path, event.currentTarget.checked)}
-                          />
-                          <span class="plugin-skill-choice-copy">
-                            <strong>{skill.name}</strong>
-                            <small>{skill.problem !== null ? sourceText(skill.problem) : skill.description}</small>
-                          </span>
-                        </label>
-                      )}
-                    </For>
-                  </fieldset>
+                  <Show
+                    when={preview().skills.length > 0}
+                    fallback={<p class="plugin-dialog-hint">{t("plugin.add.noSkill")}</p>}
+                  >
+                    <fieldset class="plugin-skill-picker">
+                      <legend>{t("plugin.add.skills")}</legend>
+                      <For each={preview().skills}>
+                        {(skill, index) => (
+                          <div class="plugin-skill-item">
+                            <label
+                              for={`plugin-skill-${index()}`}
+                              class={
+                                skill.problem !== null
+                                  ? "plugin-skill-choice plugin-skill-choice-broken"
+                                  : "plugin-skill-choice"
+                              }
+                            >
+                              <Checkbox
+                                id={`plugin-skill-${index()}`}
+                                disabled={skill.problem !== null || props.pending}
+                                checked={skill.problem === null && selected().includes(skill.path)}
+                                onChange={(event) => toggle(skill.path, event.currentTarget.checked)}
+                              />
+                              <span class="plugin-skill-choice-copy">
+                                <strong>{skill.name}</strong>
+                                <small>{skill.problem !== null ? sourceText(skill.problem) : skill.description}</small>
+                                <Show when={skill.scripts.length > 0}>
+                                  <small class="plugin-skill-scripts" role="note">
+                                    {t("plugin.add.scripts", { count: skill.scripts.length })}
+                                  </small>
+                                </Show>
+                              </span>
+                            </label>
+                            <details class="plugin-skill-files">
+                              <summary>{t("plugin.add.fileCount", { count: skill.files.length })}</summary>
+                              <p>{t("plugin.add.fileNames")}</p>
+                              <ul>
+                                <For each={skill.files}>
+                                  {(file) => (
+                                    <li>
+                                      <code>{file}</code>
+                                    </li>
+                                  )}
+                                </For>
+                              </ul>
+                            </details>
+                          </div>
+                        )}
+                      </For>
+                    </fieldset>
+                  </Show>
+                  <Show when={preview().unsupported.length > 0}>
+                    <p class="plugin-dialog-hint" role="note">
+                      {t("plugin.add.unsupported", { parts: partList(preview().unsupported) })}
+                    </p>
+                  </Show>
                 </>
               )}
             </Show>

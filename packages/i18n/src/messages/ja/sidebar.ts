@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "削除済みのチャンネルを非表示",
   "sidebar.new.agent": "新しいエージェント",
   "sidebar.new.channel": "新しいチャンネル",
+  "sidebar.projects.title": "プロジェクト",
+  "sidebar.projects.new": "新しいプロジェクト",
   "sidebar.new.section": "新しいフォルダー",
   "sidebar.new.menu": "新しいエージェントまたはフォルダー",
   "sidebar.new.menuWithChannel": "新しいエージェント、チャンネルまたはフォルダー",

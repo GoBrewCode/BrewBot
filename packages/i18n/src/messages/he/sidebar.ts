@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "הסתרת ערוצים שנמחקו",
   "sidebar.new.agent": "סוכן חדש",
   "sidebar.new.channel": "ערוץ חדש",
+  "sidebar.projects.title": "פרויקטים",
+  "sidebar.projects.new": "פרויקט חדש",
   "sidebar.new.section": "תיקייה חדשה",
   "sidebar.new.menu": "סוכן או תיקייה חדשים",
   "sidebar.new.menuWithChannel": "סוכן, ערוץ או תיקייה חדשים",

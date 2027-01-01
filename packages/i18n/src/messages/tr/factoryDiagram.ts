@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Diyagram yükleniyor…",
+  "factoryDiagram.error": "Diyagram yüklenemedi.",
+  "factoryDiagram.retry": "Yeniden dene",
+  "factoryDiagram.empty.title": "Henüz proje yok",
+  "factoryDiagram.empty.hint": "Botlarıyla bir proje başlatmak için bir klasör ekleyin.",
+  "factoryDiagram.room.open": "{name} aç",
+  "factoryDiagram.room.criteria": "{met}/{total} ölçüt",
+  "factoryDiagram.room.criteriaUnknown": "-- ölçüt",
+  "factoryDiagram.room.schedule": "{name} zamanlamasını aç",
+  "factoryDiagram.chief.choose": "Bir kurmay başkanı seçin",
+  "factoryDiagram.skills.link": "Beceriler",
+  "factoryDiagram.room.running": "{running} / {limit} çalışıyor",
+  "factoryDiagram.room.needsYou": "{count} sizi bekliyor",
+  "factoryDiagram.room.doneToday": "Bugün {count} tamamlandı",
+  "factoryDiagram.room.empty": "Henüz bot yok",
+  "factoryDiagram.tag.running": "×{count} çalışıyor",
+  "factoryDiagram.tag.needsYou": "Sizi bekliyor",
+  "factoryDiagram.tag.idle": "Boşta",
+  "factoryDiagram.side.hint":
+    "Eklemek için bir botu projeye sürükleyin. Becerilerini ve mesaj dizilerini görmek için bir bot seçin.",
+  "factoryDiagram.side.none": "Her bot bir projede.",
+  "factoryDiagram.bot.back": "Tüm botlar",
+  "factoryDiagram.bot.shared": "{count} proje tarafından paylaşılıyor: {names}",
+  "factoryDiagram.skills.title": "Beceriler ve eklentiler",
+  "factoryDiagram.skills.loading": "Beceriler yükleniyor…",
+  "factoryDiagram.skills.error": "Beceriler okunamadı: {reason}",
+  "factoryDiagram.skills.count": { one: "{count} beceri açık", other: "{count} beceri açık" },
+  "factoryDiagram.skills.plugins": { one: "{count} eklenti", other: "{count} eklenti" },
+  "factoryDiagram.skills.none": "Bu botta beceri yok.",
+  "factoryDiagram.skills.retry": "Yeniden dene",
+  "factoryDiagram.bot.list": "Botlar",
+  "factoryDiagram.bot.role.none": "Rol yok",
+  "factoryDiagram.skills.manage": "Beceri ve eklentileri yönet",
+} as const satisfies PartialTranslation<typeof source>;

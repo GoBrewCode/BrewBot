@@ -60,7 +60,7 @@ export const messages = {
     many: "Репозиториев: {count} · для всех агентов на этом компьютере",
     other: "Репозиториев: {count} · для всех агентов на этом компьютере",
   },
-  "connector.github.done": "Завершить",
+  "connector.github.done": "Готово",
   "connector.github.later": "Не сейчас",
   "connector.github.disconnectConfirmTitle": "Отсоединить GitHub?",
   "connector.github.disconnectConfirmDescription": "При отключении вход @{login} удаляется с этого компьютера.",
@@ -156,7 +156,7 @@ export const messages = {
   "connector.slack.orchestratorModel": "Модель",
   "connector.slack.doneTitle": "BrewBot в рабочей области {workspace}",
   "connector.slack.doneDescription": "Упомяните @OpenBot в любом публичном канале или напишите ему личное сообщение.",
-  "connector.slack.done": "Завершить",
+  "connector.slack.done": "Готово",
   "connector.slack.disconnectTitle": "Отсоединить {workspace}?",
   "connector.slack.disconnectDescription":
     "BrewBot перестанет отвечать в {workspace} и сотрёт свой токен Slack на этом компьютере.",
@@ -239,7 +239,7 @@ export const messages = {
   "connector.discord.orchestratorModel": "Модель",
   "connector.discord.doneTitle": "BrewBot на сервере {workspace}",
   "connector.discord.doneDescription": "Упомяните @OpenBot в канале. Чтобы продолжить, ответьте BrewBot.",
-  "connector.discord.done": "Завершить",
+  "connector.discord.done": "Готово",
   "connector.discord.disconnectTitle": "Отсоединить {workspace}?",
   "connector.discord.disconnectDescription":
     "BrewBot перестанет отвечать на сервере {workspace} и удалит подключение к Discord с этого компьютера.",

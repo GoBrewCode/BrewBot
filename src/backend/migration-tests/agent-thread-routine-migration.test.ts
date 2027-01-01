@@ -63,6 +63,11 @@ function expectRowsKept(before: Contents, after: Contents): void {
         ...row,
         routine_id: null,
         workflow_id: null,
+        workspace_path: null,
+        blocked_folders: null,
+        model: null,
+        effort: null,
+        project_channel_id: null,
       })),
     );
   }
@@ -112,7 +117,7 @@ describe("agent thread routine migration", () => {
       const before = contents(db);
       migrateBrewBotDatabase(db);
       expectRowsKept(before, contents(db));
-      expect(threadColumns(db).slice(-5)).toEqual([...BRANCH_COLUMNS, "routine_id", "workflow_id"]);
+      expect(threadColumns(db).slice(-10, -5)).toEqual([...BRANCH_COLUMNS, "routine_id", "workflow_id"]);
       expect(routineIndex(db)).toContain("WHERE routine_id IS NOT NULL");
       expectHealthy(db);
     });

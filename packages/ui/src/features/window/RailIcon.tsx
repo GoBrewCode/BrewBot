@@ -28,6 +28,7 @@ const pages = {
   usage: Activity,
   library: Folders,
   providers: Sparkles,
+  skills: Sparkles,
   crm: BriefcaseBusiness,
   slpcBoard: Harness,
   office: Building,

@@ -53,7 +53,11 @@ interface BoardLoad {
 
 const lastLoads = new WeakMap<SlpcBoardPort, Map<string, BoardLoad>>();
 
-export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: SlpcBoardFilter = EMPTY_SLPC_FILTER) {
+export function createSlpcBoardController(
+  port: SlpcBoardPort,
+  initialFilter: SlpcBoardFilter = EMPTY_SLPC_FILTER,
+  options: { allPages?: boolean } = {},
+) {
   const firstKey = JSON.stringify(toItemsInput(initialFilter, 1));
   const known = lastLoads.get(port)?.get(firstKey);
   const [stateCounts, setStateCounts] = createSignal<Record<SlpcState, number>>(
@@ -92,6 +96,13 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
     return { stateCounts: byState, pendingApproval: waiting ?? 0 };
   }
 
+  async function allItemPages(first: SlpcItemPage, request: SlpcItemsInput): Promise<SlpcItemPage> {
+    const rest = await Promise.all(
+      Array.from({ length: pageCount(first.total) - 1 }, (_, index) => port.items({ ...request, page: index + 2 })),
+    );
+    return { ...first, items: [first.items, ...rest.map((page) => page.items)].flat() };
+  }
+
   async function reload(): Promise<void> {
     const run = ++loadRun;
     // shortcut: one microtask keeps the first load out of the component body's owned scope (R-SB-13); upgrade to an explicit ownedWrite only if ordering matters.
@@ -100,7 +111,9 @@ export function createSlpcBoardController(port: SlpcBoardPort, initialFilter: Sl
     if (status() !== "ready") setStatus("loading");
     try {
       const request = toItemsInput(filter(), page());
-      const [overview, result] = await Promise.all([counts(filter().channelId), port.items(request)]);
+      const [overview, first] = await Promise.all([counts(filter().channelId), port.items(request)]);
+      if (disposed || run !== loadRun) return;
+      const result = options.allPages ? await allItemPages(first, request) : first;
       if (disposed || run !== loadRun) return;
       const lastPage = pageCount(result.total);
       if (result.page > lastPage) return setPage(lastPage);

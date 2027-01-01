@@ -16,6 +16,7 @@ import {
   parseChannelPluginUsage,
   parsePluginIdInput,
   parsePluginLinkInput,
+  parsePluginUpdateInput,
 } from "./plugin-inputs";
 import { scopedHandler } from "./scoped-handler";
 
@@ -87,9 +88,13 @@ export function pluginIpcHandlers({
         notifyChanged();
         return summary;
       }),
-      update: payloadHandler(parsePluginIdInput, async ({ pluginId }) => {
-        const summary = await runCauseEffect(pluginLibrary.update(pluginId));
-        await runCauseEffect(channelPlugins.pluginUpdated(pluginId, summary.revision));
+      updatePreview: payloadHandler(parsePluginIdInput, async ({ pluginId }) => {
+        const preview = await runCauseEffect(pluginLibrary.previewUpdate(pluginId));
+        return { ...preview, groups: channelPlugins.usage(pluginId), bots: channelPlugins.agentUsage(pluginId) };
+      }),
+      update: payloadHandler(parsePluginUpdateInput, async ({ draftId }) => {
+        const summary = await runCauseEffect(pluginLibrary.confirmUpdate(draftId));
+        await runCauseEffect(channelPlugins.pluginUpdated(summary.id, summary.revision));
         notifyChanged();
         return summary;
       }),

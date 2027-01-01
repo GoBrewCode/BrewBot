@@ -1,8 +1,11 @@
 import { randomUUID } from "node:crypto";
+import { isAbsolute } from "node:path";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
+  AGENT_REASONING_EFFORTS,
   AGENT_TASK_OUTCOMES,
   AGENT_WELCOME_ITEM_TYPE,
+  type AgentReasoningEffort,
   type AgentTaskOutcome,
   type AttachmentSummary,
   CHANNEL_RESUME_ITEM_TYPE,
@@ -22,6 +25,7 @@ import {
 import { withTransaction } from "../database/sqlite-transaction";
 import { cachedStatement } from "../database/statement-cache";
 import { refreshThreadOrder } from "../database/thread-message-order";
+import { overlapsPath } from "../storage/path-containment";
 
 const AGENT_THREAD_ORIGINS = ["user", "agent"] as const;
 export type AgentThreadOrigin = (typeof AGENT_THREAD_ORIGINS)[number];
@@ -49,6 +53,11 @@ export interface AgentThreadRecord {
   branch: AgentThreadBranch | null;
   routineId: string | null;
   workflowId: string | null;
+  workspacePath: string | null;
+  blockedFolders: string[];
+  model: string | null;
+  effort: AgentReasoningEffort | null;
+  projectChannelId: string | null;
 }
 
 interface AgentThreadBranch {
@@ -67,6 +76,13 @@ export interface AgentThreadBranchInput {
   messages: readonly ConversationMessage[];
 }
 
+export interface ThreadScope {
+  workspacePath: string;
+  blockedFolders: string[];
+  model: string | null;
+  effort: AgentReasoningEffort | null;
+}
+
 export interface AgentThreadInput {
   agentId: string;
   origin: AgentThreadOrigin;
@@ -75,6 +91,11 @@ export interface AgentThreadInput {
   routineId?: string;
   workflowId?: string;
   archived?: boolean;
+  workspacePath?: string;
+  blockedFolders?: readonly string[];
+  model?: string;
+  effort?: AgentReasoningEffort;
+  projectChannelId?: string;
 }
 
 const SELECT_THREAD = "SELECT *, COALESCE(legacy_task_id, thread_id) AS task_id FROM projection_agent_threads";
@@ -221,7 +242,12 @@ export class AgentThreadStore {
   }
 
   openTaskIds(agentId: string, scope: "all" | "ordinary" | "routine" = "all"): string[] {
-    const filter = scope === "all" ? "" : scope === "routine" ? "AND routine_id IS NOT NULL" : "AND routine_id IS NULL";
+    const filter =
+      scope === "all"
+        ? ""
+        : scope === "routine"
+          ? "AND routine_id IS NOT NULL"
+          : "AND routine_id IS NULL AND project_channel_id IS NULL";
     return databaseRows(
       cachedStatement(
         this.#database.connection,
@@ -423,6 +449,7 @@ export class AgentThreadStore {
 
   create(input: AgentThreadInput): AgentThreadRecord {
     const threadId = `openbot-thread-${randomUUID()}`;
+    const scope = threadScopeValues(input);
     this.#database.dispatch(
       agentThreadCreationKey(threadId),
       [
@@ -430,7 +457,7 @@ export class AgentThreadStore {
           aggregateType: "agent-thread",
           aggregateId: threadId,
           eventType: "agent-thread.created",
-          payload: { agentId: input.agentId, origin: input.origin },
+          payload: { agentId: input.agentId, origin: input.origin, ...scope },
         },
       ],
       (db, sequences) => {
@@ -447,8 +474,9 @@ export class AgentThreadStore {
         db.prepare(
           `INSERT INTO projection_agent_threads
              (thread_id, agent_id, legacy_task_id, origin, title, title_source, outcome, error, created_at,
-              updated_at, archived_at, last_event_sequence, routine_id, workflow_id)
-           VALUES (?, ?, NULL, ?, ?, ?, NULL, NULL, ?, ?, ?, ?, ?, ?)`,
+              updated_at, archived_at, last_event_sequence, routine_id, workflow_id, workspace_path,
+              blocked_folders, model, effort, project_channel_id)
+           VALUES (?, ?, NULL, ?, ?, ?, NULL, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         ).run(
           threadId,
           input.agentId,
@@ -461,6 +489,11 @@ export class AgentThreadStore {
           sequence,
           input.routineId ?? null,
           input.workflowId ?? null,
+          scope.workspacePath,
+          scope.blockedFolders.length === 0 ? null : JSON.stringify(scope.blockedFolders),
+          scope.model,
+          scope.effort,
+          scope.projectChannelId,
         );
         return input.routineId ? HIDDEN_ROUTINE_THREAD : null;
       },
@@ -703,5 +736,50 @@ function decodeThread(row: DynamicRecord): AgentThreadRecord {
         : null,
     routineId: optionalStringColumn(row, "routine_id"),
     workflowId: optionalStringColumn(row, "workflow_id"),
+    ...decodeThreadScope(row),
+  };
+}
+
+const MAX_SCOPE_PATH = 1000;
+
+function threadScopeValues(input: AgentThreadInput) {
+  const workspacePath = input.workspacePath ?? null;
+  if (workspacePath !== null && (!isAbsolute(workspacePath) || workspacePath.length > MAX_SCOPE_PATH)) {
+    throw new Error("A thread workspace must be an absolute path.");
+  }
+  const blockedFolders = [...(input.blockedFolders ?? [])];
+  if (blockedFolders.some((folder) => !isAbsolute(folder) || folder.length > MAX_SCOPE_PATH)) {
+    throw new Error("A blocked folder must be an absolute path.");
+  }
+  if (workspacePath !== null && blockedFolders.some((folder) => overlapsPath(folder, workspacePath))) {
+    throw new Error("A thread workspace cannot overlap a blocked folder.");
+  }
+  return {
+    workspacePath,
+    blockedFolders,
+    model: input.model ?? null,
+    effort: effortValue(input.effort ?? null),
+    projectChannelId: input.projectChannelId ?? null,
+  };
+}
+
+function effortValue(value: string | null): AgentReasoningEffort | null {
+  if (value === null) return null;
+  if (!isOneOf(AGENT_REASONING_EFFORTS, value)) throw new Error(`Unknown effort: ${value}`);
+  return value;
+}
+
+function decodeThreadScope(row: DynamicRecord) {
+  const blocked = optionalStringColumn(row, "blocked_folders");
+  const folders = blocked === null ? [] : JSON.parse(blocked);
+  if (!Array.isArray(folders) || !folders.every(isString)) {
+    throw new Error("Stored blocked folders are not a list of paths.");
+  }
+  return {
+    workspacePath: optionalStringColumn(row, "workspace_path"),
+    blockedFolders: folders,
+    model: optionalStringColumn(row, "model"),
+    effort: effortValue(optionalStringColumn(row, "effort")),
+    projectChannelId: optionalStringColumn(row, "project_channel_id"),
   };
 }

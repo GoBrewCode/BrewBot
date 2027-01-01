@@ -24,6 +24,7 @@ import {
   NARROW_SERVER_RAIL_WIDTH,
   RAIL_HIDDEN_STORAGE_KEY,
   RAIL_PINS_STORAGE_KEY,
+  RAIL_WIDE_STORAGE_KEY,
   SERVER_RAIL_WIDTH,
   SERVER_VIEW_STORAGE_KEY,
   SIDEBAR_CHAT_ORDER_STORAGE_KEY,
@@ -114,6 +115,16 @@ const Layout = createSimpleContext({
     const narrowWindow = createNarrowWindow();
     const [narrowPane, setNarrowPane] = createSignal<NarrowPane>("conversation");
     const leftPanelCompact = createMemo(() => !narrowWindow() && (sidebarClosed() || leftPanelNarrow()));
+    const [railWidePreference, setRailWidePreference] = createSignal(
+      window.localStorage.getItem(RAIL_WIDE_STORAGE_KEY) === "true",
+    );
+    const railWide = createMemo(() => railWidePreference() && !narrowWindow());
+    function setRailWide(wide: boolean): void {
+      setRailWidePreference(wide);
+      try {
+        window.localStorage.setItem(RAIL_WIDE_STORAGE_KEY, String(wide));
+      } catch {}
+    }
     const serverRailVisible = createMemo(
       () => platform.appInfo() !== null && !platform.secondaryWindow && serverView() === "rail",
     );
@@ -220,6 +231,8 @@ const Layout = createSimpleContext({
       setSidebarChatOrder,
       railPinned,
       setRailPinned,
+      railWide,
+      setRailWide,
       railHidden,
       setRailHidden,
       usagePaceShown,

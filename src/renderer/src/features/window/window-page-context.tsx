@@ -26,6 +26,7 @@ export type WindowPage =
   | "email"
   | "dashboard"
   | "openFactory"
+  | "skills"
   | "marketplace"
   | "settings"
   | "server-settings"
@@ -55,7 +56,7 @@ const context = createSimpleContext({
     const usage = useUsage();
     const { activeServer, activeServerId } = useServers();
     const [settingsMounts, setSettingsMounts] = createSignal<SettingsPagePlacement | undefined>();
-    const [serverSettingsQuery, setServerSettingsQuery] = createSignal("");
+    const [serverSettingsQuery, setServerSettingsQuery] = createSignal("", { ownedWrite: true });
     const [openFirstServerSectionRequest, setOpenFirstServerSectionRequest] = createSignal(0);
 
     const [pricingLeave, setPricingLeave] = createSignal<(() => void) | null>(null);
@@ -134,6 +135,8 @@ const context = createSimpleContext({
     const [personalBack, setPersonalBack] = createSignal<SettingsPageBack | null>(null);
     const [serverBack, setServerBack] = createSignal<SettingsPageBack | null>(null);
     const [marketplaceBack, setMarketplaceBack] = createSignal<SettingsPageBack | null>(null);
+    const [factoryBack, setFactoryBack] = createSignal<SettingsPageBack | null>(null);
+    const [factoryForward, setFactoryForward] = createSignal<{ name: string; forward: () => void } | null>(null);
     const placementFor = (kind: SettingsKind) =>
       createMemo<SettingsPagePlacement | undefined>(() => {
         const mounts = settingsMounts();
@@ -149,7 +152,12 @@ const context = createSimpleContext({
     function pageBack(): SettingsPageBack | null {
       if (page() === "settings") return personalBack();
       if (page() === "marketplace") return marketplaceBack();
+      if (page() === "openFactory") return factoryBack();
       return page() === "server-settings" ? serverBack() : null;
+    }
+
+    function pageForward(): { name: string; forward: () => void } | null {
+      return page() === "openFactory" ? factoryForward() : null;
     }
 
     function showAgents() {
@@ -171,7 +179,10 @@ const context = createSimpleContext({
       openFirstServerSectionRequest,
       openFirstServerSection: () => setOpenFirstServerSectionRequest((request) => request + 1),
       pageBack,
+      pageForward,
+      setFactoryForward: (forward: { name: string; forward: () => void } | null) => setFactoryForward(forward),
       setMarketplaceBack: (back: SettingsPageBack | null) => setMarketplaceBack(back),
+      setFactoryBack: (back: SettingsPageBack | null) => setFactoryBack(back),
       pricing,
       setPricingMount: (element: HTMLElement | undefined) => setPricingMount(element),
       leavePricing,
@@ -215,6 +226,11 @@ const context = createSimpleContext({
         leavePricing();
         const serverId = activeServerId();
         if (serverId) usage.openSlpcBoard(serverId, source, filter, channelView);
+      },
+      openSkills(source: HTMLElement | null, agentId?: string) {
+        leavePricing();
+        const serverId = activeServerId();
+        if (serverId) usage.openSkills(serverId, source, agentId);
       },
       openOpenFactory(source: HTMLElement | null) {
         leavePricing();

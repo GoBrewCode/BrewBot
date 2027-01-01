@@ -1219,6 +1219,9 @@ Each item goes to one SLPC role: Supervisor, Lead, Peer or QC. An Epic is one it
 others; an item can name a parent item (any type) and the list can filter by that parent. The board
 belongs to the host. An owner or admin of a joined server uses the board of that server.
 
+On this computer the pages rail opens Agent factory, where the project page replaces the Harness page; see
+[projects and the agent factory](../projects.md). The Harness page stays on a joined server.
+
 The Harness page lists the items of every group. Its filters are state, type, role, group, parent and
 owner, and its state counts include the items that wait for approval. A row names its group. An
 Active item whose task failed shows a warning. The item detail shows its group (Open group), its root
@@ -1298,7 +1301,8 @@ when the board is empty.
 - The order is: person, Chief of staff, Supervisor, departments. The Chief of staff agrees a goal with
   the person and gives it to the Supervisor with `send_message`. The Supervisor sends it to a
   department with `slpc_goal`. Without a Supervisor, the Chief of staff calls `slpc_goal`. Office
-  shows the two company bots above the departments, not in each one.
+  shows the two company bots above the departments, not in each one. On this computer the Diagram tab of
+  Agent factory shows the team instead; the Office stays on a joined server.
 - A department is one channel. It has one Lead, any number of Peers and QC bots, and the Supervisor.
   One bot supervises every channel that is not archived. "New channel" adds the company Supervisor as a
   member, and every role select offers every role. Choosing another bot as Supervisor makes it the new

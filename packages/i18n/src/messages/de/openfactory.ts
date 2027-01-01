@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "Agentenfabrik",
   "openfactory.run.button": "Ordner prüfen",
   "openfactory.run.running": "Prüfung läuft…",
+  "openfactory.run.again": "Erneut prüfen",
+  "openfactory.next.createTask": "Aufgabe erstellen",
   "openfactory.run.failed": "Die OpenFactory-Prüfung ist fehlgeschlagen.",
   "openfactory.empty.title": "Es wurde noch keine Prüfung ausgeführt.",
   "openfactory.empty.hint":

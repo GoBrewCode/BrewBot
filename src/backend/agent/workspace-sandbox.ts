@@ -70,15 +70,34 @@ export function existingAgentFolders(agent: FolderAgent): string[] {
   return effectiveAgentFolders(agent).filter((folder) => foundFolders.get(folder) === true);
 }
 
+export interface WriteScope {
+  readonly blocked: readonly string[];
+}
+
+export function scopedWriteAreas(workspacePath: string): string[] {
+  return [workspacePath, ...workspaceTemporaryPaths()];
+}
+
 export function workspaceWritableRoots(
   agent: Pick<AgentSummary, "id" | "additionalFolders" | "workspacePath">,
   sharedRoot: string,
+  scope?: WriteScope,
 ) {
+  if (scope) return [agent.workspacePath];
   return [agent.workspacePath, sharedRoot, ...existingAgentFolders(agent)];
 }
 
-export function workspaceExcludedFolders(agent: Pick<AgentSummary, "access" | "excludedFolders">): string[] {
-  return workspaceAccessEnforced(agent) ? (agent.excludedFolders ?? []) : [];
+export function workspaceExcludedFolders(
+  agent: Pick<AgentSummary, "access" | "excludedFolders">,
+  scope?: WriteScope,
+): string[] {
+  return [...(workspaceAccessEnforced(agent) ? (agent.excludedFolders ?? []) : []), ...(scope?.blocked ?? [])];
+}
+
+function withoutBlocked(folders: readonly string[], scope: WriteScope | undefined): string[] {
+  return folders.filter(
+    (folder) => !(scope?.blocked ?? []).some((blockedFolder) => isPathInside(blockedFolder, folder)),
+  );
 }
 
 export function confinedWritesAllowed(
@@ -184,9 +203,12 @@ export const providerWorkspace = Effect.fn("providerWorkspace")(function* (
   provider: AgentProviderId,
   sharedRoot: string,
   writeAreas: readonly string[],
+  scope?: WriteScope,
 ) {
   const given =
-    provider === "codex" ? codexWritableRoots(agent, sharedRoot) : workspaceWritableRoots(agent, sharedRoot);
+    provider === "codex"
+      ? codexWritableRoots(agent, sharedRoot, scope)
+      : workspaceWritableRoots(agent, sharedRoot, scope);
   const roots = codexNeedsLinkFreeRoots(agent, provider) ? yield* linkFreePaths(given, writeAreas) : given;
   return { cwd: roots[0] ?? agent.workspacePath, sharedRoot: roots[1] ?? sharedRoot, runtimeWorkspaceRoots: roots };
 });
@@ -252,24 +274,31 @@ const sandboxWritableRoots = (
   sharedRoot: string,
   writeAreas: readonly string[],
   workspaceRoots: readonly string[] | undefined,
+  scope: WriteScope | undefined,
 ) =>
   codexNeedsLinkFreeRoots(agent, provider)
     ? (workspaceRoots
         ? Effect.succeed([...workspaceRoots])
-        : providerWorkspace(agent, provider, sharedRoot, writeAreas).pipe(
+        : providerWorkspace(agent, provider, sharedRoot, writeAreas, scope).pipe(
             Effect.map(({ runtimeWorkspaceRoots }) => runtimeWorkspaceRoots),
           )
       ).pipe(Effect.map((roots) => [...new Set(roots)]))
     : sandboxWritePaths(
-        provider === "codex" ? codexWritableRoots(agent, sharedRoot) : workspaceWritableRoots(agent, sharedRoot),
+        provider === "codex"
+          ? codexWritableRoots(agent, sharedRoot, scope)
+          : workspaceWritableRoots(agent, sharedRoot, scope),
         writeAreas,
       );
 
-function codexWritableRoots(agent: WorkspaceAgent, sharedRoot: string): string[] {
+function codexWritableRoots(agent: WorkspaceAgent, sharedRoot: string, scope?: WriteScope): string[] {
+  if (scope) return [agent.workspacePath];
   return [
     agent.workspacePath,
     sharedRoot,
-    ...existingAgentFolders(agent).filter((folder) => !unwritableFolders.has(folder)),
+    ...withoutBlocked(
+      existingAgentFolders(agent).filter((folder) => !unwritableFolders.has(folder)),
+      scope,
+    ),
   ];
 }
 
@@ -279,11 +308,12 @@ export const codexSandboxPolicy = Effect.fn("codexSandboxPolicy")(function* (
   sharedRoot: string,
   writeAreas: readonly string[],
   workspaceRoots?: readonly string[],
+  scope?: WriteScope,
 ): Effect.fn.Return<CodexSandboxPolicy, WorkspaceLinkRefused> {
   if (!workspaceAccessEnforced(agent)) return { type: "dangerFullAccess" };
   return {
     type: "workspaceWrite",
-    writableRoots: yield* sandboxWritableRoots(agent, provider, sharedRoot, writeAreas, workspaceRoots),
+    writableRoots: yield* sandboxWritableRoots(agent, provider, sharedRoot, writeAreas, workspaceRoots, scope),
     networkAccess: true,
     excludeTmpdirEnvVar: false,
     excludeSlashTmp: false,
@@ -297,11 +327,12 @@ export const codexSandboxConfig = Effect.fn("codexSandboxConfig")(function* (
   sharedRoot: string,
   writeAreas: readonly string[],
   workspaceRoots?: readonly string[],
+  scope?: WriteScope,
 ): Effect.fn.Return<CodexSandboxConfig, WorkspaceLinkRefused> {
   if (!workspaceAccessEnforced(agent)) return {};
   return {
     sandbox_workspace_write: {
-      writable_roots: yield* sandboxWritableRoots(agent, "codex", sharedRoot, writeAreas, workspaceRoots),
+      writable_roots: yield* sandboxWritableRoots(agent, "codex", sharedRoot, writeAreas, workspaceRoots, scope),
       network_access: true,
     },
   };

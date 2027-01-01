@@ -9,6 +9,13 @@ import { desktopCrmHost } from "../crm/crm-port";
 import { serverHasEmail } from "../email/email-access";
 import { createEmailEnabled } from "../email/email-enabled";
 import { desktopEmailHost } from "../email/email-port";
+import {
+  openFactoryCards,
+  openFactoryDiagram,
+  openFactoryProject,
+  openFactorySchedule,
+} from "../factory/factory-entry";
+import { openFactoryAvailable } from "../openfactory/openfactory-access";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { createSlpcBoardEnabled } from "../slpc-board/slpc-board-enabled";
@@ -18,6 +25,12 @@ import { createSlpcFilterRequest } from "../slpc-board/slpc-filter-request";
 export interface SlpcChannelView {
   channelId: string | null;
   office?: boolean;
+}
+
+function openFactoryFor(channelView?: SlpcChannelView): void {
+  if (channelView?.office) openFactoryDiagram();
+  else if (channelView?.channelId) openFactoryProject(channelView.channelId);
+  else openFactoryCards();
 }
 
 type HostPaneView =
@@ -30,7 +43,8 @@ type HostPaneView =
   | "slpcBoard"
   | "email"
   | "dashboard"
-  | "openFactory";
+  | "openFactory"
+  | "skills";
 
 const context = createSimpleContext({
   name: "UsageProvider",
@@ -55,7 +69,7 @@ const context = createSimpleContext({
     const [workflowRequest, setWorkflowRequest] = createSignal<{ serverId: string; workflowId: string }>();
     const [crmConnectorsRequest, setCrmConnectorsRequest] = createSignal<string>();
     const slpcBoardFilter = createSlpcFilterRequest();
-    const { activeServer, activeServerId } = useServers();
+    const { activeServer, activeServerId, servers } = useServers();
     const crmServerId = createMemo(() => {
       const server = activeServer();
       return serverCanAdminister(server, CRM_CAPABILITY) ? server.id : undefined;
@@ -112,7 +126,12 @@ const context = createSimpleContext({
     }
 
     function openSchedule(serverId: string, source: HTMLElement | null) {
-      open("schedule", serverId, source);
+      if (!openFactoryAvailable(servers().find((server) => server.id === serverId))) {
+        open("schedule", serverId, source);
+        return;
+      }
+      openFactorySchedule();
+      open("openFactory", serverId, source);
     }
 
     function openTasks(serverId: string, source: HTMLElement | null, channelId?: string) {
@@ -139,8 +158,13 @@ const context = createSimpleContext({
       filter?: SlpcHarnessFilter,
       channelView?: SlpcChannelView,
     ) {
-      slpcBoardFilter.set(filter);
-      open("slpcBoard", serverId, source, undefined, channelView);
+      if (!openFactoryAvailable(servers().find((server) => server.id === serverId))) {
+        slpcBoardFilter.set(filter);
+        open("slpcBoard", serverId, source, undefined, channelView);
+        return;
+      }
+      openFactoryFor(channelView);
+      open("openFactory", serverId, source);
     }
 
     function openEmail(serverId: string, source: HTMLElement | null) {
@@ -149,6 +173,10 @@ const context = createSimpleContext({
 
     function openDashboard(serverId: string, source: HTMLElement | null) {
       open("dashboard", serverId, source);
+    }
+
+    function openSkills(serverId: string, source: HTMLElement | null, agentId?: string) {
+      open("skills", serverId, source, agentId);
     }
 
     function openOpenFactory(serverId: string, source: HTMLElement | null) {
@@ -192,6 +220,7 @@ const context = createSimpleContext({
       openEmail,
       openDashboard,
       openOpenFactory,
+      openSkills,
       crmEnabled: crm.enabled,
       slpcBoardEnabled: slpcBoard.enabled,
       emailEnabled: email.enabled,

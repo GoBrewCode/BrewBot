@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { BUILT_IN_SLPC_PLUGIN_ID, pluginSkillId } from "@brewbot/contracts/ipc";
 import { Effect, Result } from "effect";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PluginLibrary } from "./plugin-library";
 
 let base: string;
@@ -338,5 +338,159 @@ describe("R-SW-02 plugin library", () => {
     expect(bundle.detail.instructions).toContain("# Built In Skill");
     expect(bundle.bytes.byteLength).toBeGreaterThan(0);
     expect(failed(await outcome(library().bundle(BUILT_IN_SLPC_PLUGIN_ID, "../plugin.json")))).toBe(true);
+  });
+});
+
+describe("R-OFFICE-06..08 plugin preview and update", () => {
+  it("R-OFFICE-06 lists the files of each skill and flags the runnable ones", async () => {
+    const folder = await folderWithPlugin("scripted");
+    await writeSkill(join(folder, "runner"), "Runner skill");
+    await mkdir(join(folder, "runner", "scripts"), { recursive: true });
+    await writeFile(join(folder, "runner", "scripts", "run.sh"), "echo hi\n");
+    await chmod(join(folder, "runner", "scripts", "run.sh"), 0o755);
+    await writeSkill(join(folder, "docs"), "Docs skill");
+    const preview = await run(library().preview(folder));
+    const runner = preview.skills.find((skill) => skill.slug === "runner-skill");
+    expect(runner?.files).toEqual(["SKILL.md", "scripts/run.sh"]);
+    expect(runner?.scripts).toEqual(["scripts/run.sh"]);
+    expect(preview.skills.find((skill) => skill.slug === "docs-skill")?.scripts).toEqual([]);
+  });
+
+  it("R-OFFICE-06 flags a script by its extension even without the executable bit", async () => {
+    const folder = await folderWithPlugin("by-extension");
+    await writeSkill(join(folder, "tool"), "Tool skill");
+    await writeFile(join(folder, "tool", "helper.py"), "print('x')\n");
+    const preview = await run(library().preview(folder));
+    expect(preview.skills[0]?.scripts).toEqual(["helper.py"]);
+  });
+
+  it("R-OFFICE-07 lists hook, command, agent and MCP parts that BrewBot does not load", async () => {
+    const folder = await folderWithPlugin("with-parts");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    await mkdir(join(folder, "hooks"), { recursive: true });
+    await mkdir(join(folder, "agents"), { recursive: true });
+    await writeFile(join(folder, ".mcp.json"), "{}");
+    await writeFile(
+      join(folder, "plugin.json"),
+      JSON.stringify({ name: "Parts", version: "1.0.0", commands: "./commands" }),
+    );
+    const preview = await run(library().preview(folder));
+    expect(preview.unsupported).toEqual(["command", "hook", "agent", "mcp"]);
+    expect(preview.skills.map((skill) => skill.slug)).toEqual(["alpha-skill"]);
+  });
+
+  it("R-OFFICE-07 a package with only hooks and MCP previews with no skill and adds nothing", async () => {
+    const folder = await folderWithPlugin("hooks-only");
+    await mkdir(join(folder, "hooks"), { recursive: true });
+    await writeFile(join(folder, "hooks", "hooks.json"), "{}");
+    await writeFile(join(folder, ".mcp.json"), "{}");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    expect(preview.skills).toEqual([]);
+    expect(preview.unsupported).toEqual(["hook", "mcp"]);
+    expect(failed(await outcome(lib.add({ draftId: preview.draftId, skillPaths: [] })))).toBe(true);
+    expect((await run(lib.list())).map((item) => item.id)).toEqual([BUILT_IN_SLPC_PLUGIN_ID]);
+  });
+
+  it("R-OFFICE-08 previews what an update changes before it is installed", async () => {
+    const folder = await folderWithPlugin("diff");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    await writeSkill(join(folder, "beta"), "Beta skill");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha", "beta"] }));
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Changed.");
+    await rm(join(folder, "beta"), { recursive: true, force: true });
+    await writeSkill(join(folder, "gamma"), "Gamma skill");
+    await mkdir(join(folder, "gamma", "bin"), { recursive: true });
+    await writeFile(join(folder, "gamma", "bin", "go.sh"), "true\n");
+    const update = await run(lib.previewUpdate(added.id));
+    expect(update).toMatchObject({
+      pluginId: added.id,
+      version: "0.0.0",
+      added: ["gamma-skill"],
+      removed: ["beta-skill"],
+      changed: ["alpha-skill"],
+      scripts: ["gamma-skill/bin/go.sh"],
+    });
+    expect(update.draftId).toEqual(expect.any(String));
+    expect((await run(lib.get(added.id))).revision).toBe(1);
+  });
+
+  it("R-OFFICE-08 confirming an update installs the content that was previewed, not a newer download", async () => {
+    const folder = await folderWithPlugin("previewed");
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Previewed description.");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha"] }));
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Reviewed description.");
+    const update = await run(lib.previewUpdate(added.id));
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Newer description.");
+    const installed = await run(lib.confirmUpdate(update.draftId ?? ""));
+    expect(installed.revision).toBe(2);
+    expect(installed.skills[0]?.description).toBe("Reviewed description.");
+  });
+
+  it("R-OFFICE-08 an update that was not confirmed, or whose preview expired, keeps the old revision", async () => {
+    const folder = await folderWithPlugin("cancelled");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha"] }));
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Changed.");
+    const cancelled = await run(lib.previewUpdate(added.id));
+    expect(cancelled.draftId).not.toBeNull();
+    expect((await run(lib.get(added.id))).revision).toBe(1);
+    const expired = await run(lib.previewUpdate(added.id));
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now + 31 * 60 * 1000);
+    try {
+      expect(failed(await outcome(lib.confirmUpdate(expired.draftId ?? "")))).toBe(true);
+    } finally {
+      vi.restoreAllMocks();
+    }
+    expect((await run(lib.get(added.id))).revision).toBe(1);
+  });
+
+  it("R-OFFICE-08 says nothing changed when the source matches the installed revision", async () => {
+    const folder = await folderWithPlugin("latest");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha"] }));
+    const latest = await run(lib.previewUpdate(added.id));
+    expect(latest).toMatchObject({ draftId: null, added: [], removed: [], changed: [], scripts: [] });
+    expect((await run(lib.get(added.id))).revision).toBe(1);
+  });
+
+  it("R-OFFICE-08 an unreadable installed bundle does not block the update; its scripts count as new", async () => {
+    const folder = await folderWithPlugin("broken-bundle");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    await mkdir(join(folder, "alpha", "scripts"), { recursive: true });
+    await writeFile(join(folder, "alpha", "scripts", "run.sh"), "echo one\n");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha"] }));
+    await writeFile(join(libraryRoot, added.id, "1", "alpha-skill.zip"), "not a zip");
+    await writeSkill(join(folder, "alpha"), "Alpha skill", "Changed.");
+    const update = await run(lib.previewUpdate(added.id));
+    expect(update.draftId).toEqual(expect.any(String));
+    expect(update.changed).toEqual(["alpha-skill"]);
+    expect(update.scripts).toEqual(["alpha-skill/scripts/run.sh"]);
+  });
+
+  it("R-OFFICE-08 a runnable file that existed before but changed content is listed as new or changed", async () => {
+    const folder = await folderWithPlugin("changed-script");
+    await writeSkill(join(folder, "alpha"), "Alpha skill");
+    await mkdir(join(folder, "alpha", "scripts"), { recursive: true });
+    await writeFile(join(folder, "alpha", "scripts", "run.sh"), "echo one\n");
+    await writeFile(join(folder, "alpha", "scripts", "keep.sh"), "echo keep\n");
+    const lib = library();
+    const preview = await run(lib.preview(folder));
+    const added = await run(lib.add({ draftId: preview.draftId, skillPaths: ["alpha"] }));
+    await writeFile(join(folder, "alpha", "scripts", "run.sh"), "echo two\n");
+    const update = await run(lib.previewUpdate(added.id));
+    expect(update.changed).toEqual(["alpha-skill"]);
+    expect(update.scripts).toEqual(["alpha-skill/scripts/run.sh"]);
   });
 });

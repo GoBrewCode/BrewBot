@@ -764,3 +764,20 @@ export function isSlpcApproveResult(value: unknown): value is SlpcApproveResult 
     )
   );
 }
+
+/**
+ * Project events written into the activity log as `updated` rows by BrewBot itself. The detail starts with
+ * the tag, so only these rows match: flow notes start with fixed text, and agent text is never their first word.
+ */
+export const SLPC_PROJECT_EVENT_TAGS = ["approved", "sent back", "stopped", "resumed", "pushed", "conflict"] as const;
+export type SlpcProjectEventTag = (typeof SLPC_PROJECT_EVENT_TAGS)[number];
+
+export function slpcProjectEventDetail(tag: SlpcProjectEventTag, text: string): string {
+  return text.trim() === "" ? `project:${tag}` : `project:${tag}\n${text.trim()}`;
+}
+
+export function parseSlpcProjectEventDetail(detail: string): { tag: SlpcProjectEventTag; text: string } | null {
+  const match = /^project:(approved|sent back|stopped|resumed|pushed|conflict)(?:\n([\s\S]*))?$/.exec(detail);
+  const tag = SLPC_PROJECT_EVENT_TAGS.find((entry) => entry === match?.[1]);
+  return tag === undefined ? null : { tag, text: match?.[2] ?? "" };
+}

@@ -28,12 +28,17 @@ export interface PluginSummary {
   updatedAt: string;
 }
 
+export const PLUGIN_UNSUPPORTED_PARTS = ["hook", "command", "agent", "mcp"] as const;
+export type PluginUnsupportedPart = (typeof PLUGIN_UNSUPPORTED_PARTS)[number];
+
 export interface PluginPreviewSkill {
   path: string;
   slug: string;
   name: string;
   description: string;
   problem: string | null;
+  files: string[];
+  scripts: string[];
 }
 
 export interface PluginPreview {
@@ -43,11 +48,34 @@ export interface PluginPreview {
   description: string;
   sourcePath: string;
   skills: PluginPreviewSkill[];
+  unsupported: PluginUnsupportedPart[];
 }
 
 export interface AddPluginInput {
   draftId: string;
   skillPaths: string[];
+}
+
+export interface PluginUpdateInput {
+  draftId: string;
+}
+
+export interface PluginUpdatePreview {
+  draftId: string | null;
+  pluginId: string;
+  name: string;
+  version: string;
+  nextVersion: string;
+  commit: string | null;
+  nextCommit: string | null;
+  sourcePath: string;
+  added: string[];
+  removed: string[];
+  changed: string[];
+  scripts: string[];
+  unsupported: PluginUnsupportedPart[];
+  groups: string[];
+  bots: string[];
 }
 
 export interface PluginIdInput {
@@ -119,6 +147,10 @@ export function isPluginSummary(value: unknown): value is PluginSummary {
   );
 }
 
+export function isPluginUpdateInput(value: unknown): value is PluginUpdateInput {
+  return isDynamicRecord(value) && isIdentifier(value.draftId);
+}
+
 export function isPluginPreview(value: unknown): value is PluginPreview {
   return (
     isDynamicRecord(value) &&
@@ -128,7 +160,29 @@ export function isPluginPreview(value: unknown): value is PluginPreview {
     isString(value.description) &&
     isBoundedString(value.sourcePath, PLUGIN_PATH_LIMIT) &&
     Array.isArray(value.skills) &&
-    value.skills.every(isPluginPreviewSkill)
+    value.skills.every(isPluginPreviewSkill) &&
+    isUnsupportedList(value.unsupported)
+  );
+}
+
+export function isPluginUpdatePreview(value: unknown): value is PluginUpdatePreview {
+  return (
+    isDynamicRecord(value) &&
+    (value.draftId === null || isIdentifier(value.draftId)) &&
+    isIdentifier(value.pluginId) &&
+    isString(value.name) &&
+    isString(value.version) &&
+    isString(value.nextVersion) &&
+    isNullableBoundedString(value.commit, INPUT_LIMITS.identifier) &&
+    isNullableBoundedString(value.nextCommit, INPUT_LIMITS.identifier) &&
+    isBoundedString(value.sourcePath, PLUGIN_PATH_LIMIT) &&
+    isStringList(value.added) &&
+    isStringList(value.removed) &&
+    isStringList(value.changed) &&
+    isStringList(value.scripts) &&
+    isUnsupportedList(value.unsupported) &&
+    isStringList(value.groups) &&
+    isStringList(value.bots)
   );
 }
 
@@ -143,8 +197,18 @@ function isPluginPreviewSkill(value: unknown): value is PluginPreviewSkill {
     isString(value.slug) &&
     isString(value.name) &&
     isString(value.description) &&
-    isNullableBoundedString(value.problem, 1_000)
+    isNullableBoundedString(value.problem, 1_000) &&
+    isStringList(value.files) &&
+    isStringList(value.scripts)
   );
+}
+
+function isStringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isString);
+}
+
+function isUnsupportedList(value: unknown): value is PluginUnsupportedPart[] {
+  return Array.isArray(value) && value.every((part) => isOneOf(PLUGIN_UNSUPPORTED_PARTS, part));
 }
 
 export interface ChannelPluginAgentStatus {

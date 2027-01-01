@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "Sembunyikan saluran yang dihapus",
   "sidebar.new.agent": "Agen baru",
   "sidebar.new.channel": "Saluran baru",
+  "sidebar.projects.title": "Proyek",
+  "sidebar.projects.new": "Proyek baru",
   "sidebar.new.section": "Folder baru",
   "sidebar.new.menu": "Agen atau folder baru",
   "sidebar.new.menuWithChannel": "Agen, saluran, atau folder baru",

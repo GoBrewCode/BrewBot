@@ -1,0 +1,48 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Ładowanie diagramu…",
+  "factoryDiagram.error": "Nie udało się wczytać diagramu.",
+  "factoryDiagram.retry": "Ponów",
+  "factoryDiagram.empty.title": "Nie ma jeszcze projektów",
+  "factoryDiagram.empty.hint": "Dodaj folder, aby rozpocząć projekt z jego botami.",
+  "factoryDiagram.room.open": "Otwórz {name}",
+  "factoryDiagram.room.criteria": "{met}/{total} kryteriów",
+  "factoryDiagram.room.criteriaUnknown": "-- kryteriów",
+  "factoryDiagram.room.schedule": "Otwórz harmonogram: {name}",
+  "factoryDiagram.chief.choose": "Wybierz szefa sztabu",
+  "factoryDiagram.skills.link": "Umiejętności",
+  "factoryDiagram.room.running": "{running} / {limit} uruchomionych",
+  "factoryDiagram.room.needsYou": "Wymaga Twojej uwagi: {count}",
+  "factoryDiagram.room.doneToday": "Dziś zrobione: {count}",
+  "factoryDiagram.room.empty": "Nie ma jeszcze botów",
+  "factoryDiagram.tag.running": "×{count} uruchomionych",
+  "factoryDiagram.tag.needsYou": "Wymaga uwagi",
+  "factoryDiagram.tag.idle": "Bezczynny",
+  "factoryDiagram.side.hint":
+    "Przeciągnij bota do projektu, aby go dodać. Wybierz bota, aby zobaczyć jego umiejętności i wątki.",
+  "factoryDiagram.side.none": "Każdy bot jest w projekcie.",
+  "factoryDiagram.bot.back": "Wszystkie boty",
+  "factoryDiagram.bot.shared": "Udostępniony w projektach ({count}): {names}",
+  "factoryDiagram.skills.title": "Umiejętności i wtyczki",
+  "factoryDiagram.skills.loading": "Ładowanie umiejętności…",
+  "factoryDiagram.skills.error": "Nie udało się odczytać umiejętności: {reason}",
+  "factoryDiagram.skills.count": {
+    one: "{count} umiejętność włączona",
+    few: "{count} umiejętności włączone",
+    many: "{count} umiejętności włączonych",
+    other: "{count} umiejętności włączonych",
+  },
+  "factoryDiagram.skills.plugins": {
+    one: "{count} wtyczka",
+    few: "{count} wtyczki",
+    many: "{count} wtyczek",
+    other: "{count} wtyczek",
+  },
+  "factoryDiagram.skills.none": "Ten bot nie ma umiejętności.",
+  "factoryDiagram.skills.retry": "Ponów",
+  "factoryDiagram.bot.list": "Boty",
+  "factoryDiagram.bot.role.none": "Bez roli",
+  "factoryDiagram.skills.manage": "Zarządzaj umiejętnościami i wtyczkami",
+} as const satisfies PartialTranslation<typeof source>;

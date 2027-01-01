@@ -70,7 +70,10 @@ function EvidenceList(props: { evidence: OpenFactoryRow["evidence"] }) {
   );
 }
 
-function FindingRow(props: { finding: OpenFactoryFinding }) {
+function FindingRow(props: {
+  finding: OpenFactoryFinding;
+  onCreate?: ((finding: OpenFactoryFinding) => void) | undefined;
+}) {
   const { t } = useText();
   return (
     <li class="openfactory-finding" data-level={props.finding.level}>
@@ -83,6 +86,13 @@ function FindingRow(props: { finding: OpenFactoryFinding }) {
         </Show>
         {props.finding.message}
       </span>
+      <Show when={props.onCreate}>
+        {(create) => (
+          <Button variant="outline" size="xs" onClick={() => create()(props.finding)}>
+            {t("openfactory.next.createTask")}
+          </Button>
+        )}
+      </Show>
     </li>
   );
 }
@@ -129,7 +139,10 @@ export function OpenFactoryView(props: {
   busy?: boolean | undefined;
   error?: string | undefined;
   canRun: boolean;
+  runAgain?: boolean | undefined;
+  embedded?: boolean | undefined;
   onRun: () => void;
+  onCreateTask?: ((finding: OpenFactoryFinding) => void) | undefined;
   onSelectRun: (runId: number) => void;
   runLabel: (ranAt: string) => string;
 }) {
@@ -151,21 +164,29 @@ export function OpenFactoryView(props: {
   };
   return (
     <div class="openfactory-page">
-      <div class="openfactory-head">
-        <Heading as="h2" size="lg">
-          {t("openfactory.page.title")}
-        </Heading>
-        <span class="openfactory-grow" />
-        <Show when={props.busy}>
-          <Spinner size="sm" />
-        </Show>
-        <Show when={props.canRun}>
-          <Button onClick={props.onRun} disabled={props.busy}>
-            <Gauge aria-hidden="true" />
-            {t(props.busy === true ? "openfactory.run.running" : "openfactory.run.button")}
-          </Button>
-        </Show>
-      </div>
+      <Show when={props.embedded !== true}>
+        <div class="openfactory-head">
+          <Heading as="h2" size="lg">
+            {t("openfactory.page.title")}
+          </Heading>
+          <span class="openfactory-grow" />
+          <Show when={props.busy}>
+            <Spinner size="sm" />
+          </Show>
+          <Show when={props.canRun}>
+            <Button onClick={props.onRun} disabled={props.busy}>
+              <Gauge aria-hidden="true" />
+              {t(
+                props.busy === true
+                  ? "openfactory.run.running"
+                  : props.runAgain === true
+                    ? "openfactory.run.again"
+                    : "openfactory.run.button",
+              )}
+            </Button>
+          </Show>
+        </div>
+      </Show>
       <Show when={props.error}>
         {(error) => (
           <p class="openfactory-error" role="alert">
@@ -195,8 +216,8 @@ export function OpenFactoryView(props: {
               <Show when={run().report.tool}>
                 {(tool) => (
                   <Text class="openfactory-meta">
-                    {t("openfactory.summary.tool", { tool: tool() })}{" "}
-                    <span class="openfactory-history-folder">{run().folder}</span>
+                    {t("openfactory.summary.tool", { tool: tool() })}
+                    <span class="openfactory-meta-folder">{run().folder.replace(/^\/Users\/[^/]+/, "~")}</span>
                   </Text>
                 )}
               </Show>
@@ -243,7 +264,9 @@ export function OpenFactoryView(props: {
               <Card class="openfactory-next-card">
                 <Text class="openfactory-next-title">{t("openfactory.next.title")}</Text>
                 <ol class="openfactory-findings">
-                  <For each={openFactoryNext(run().report)}>{(finding) => <FindingRow finding={finding} />}</For>
+                  <For each={openFactoryNext(run().report)}>
+                    {(finding) => <FindingRow finding={finding} onCreate={props.onCreateTask} />}
+                  </For>
                 </ol>
               </Card>
             </Show>

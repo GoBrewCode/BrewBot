@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Zespół",
+  "factoryTeam.empty": "W tym projekcie nie ma jeszcze żadnego bota.",
+  "factoryTeam.mainBadge": "Główny",
+  "factoryTeam.setMain": "Ustaw jako bota głównego",
+  "factoryTeam.add": "Dodaj bota",
+  "factoryTeam.addTitle": "Dodaj bota do: {project}",
+  "factoryTeam.addNone": "Wszystkie boty są już w tym projekcie.",
+  "factoryTeam.removeAsk": "Usunąć {name} z projektu {project}?",
+  "factoryTeam.removeTasks": "Otwarte zadania bota {name}. Pozostaną na tablicy:",
+  "factoryTeam.removeNoTasks": "{name} nie ma otwartego zadania.",
+  "factoryTeam.removeConfirm": "Usuń bota",
+  "factoryTeam.tasks": "Zadania teraz",
+  "factoryTeam.threads": "Wątki",
+  "factoryTeam.threadsCount": "{running} z {limit}",
+  "factoryTeam.noThreads": "Żaden wątek nie działa",
+  "factoryTeam.stop": "Zatrzymaj",
+  "factoryTeam.skills": "Umiejętności i wtyczki",
+  "factoryTeam.loading": "Wczytywanie zespołu…",
+  "factoryTeam.error": "Nie udało się wczytać zespołu.",
+  "factoryTeam.addConfirm": "Dodaj",
+  "factoryTeam.remove": "Usuń",
+  "factoryTeam.cancel": "Anuluj",
+  "factoryTeam.done": "Gotowe",
+  "factoryTeam.working": "Pracuje",
+  "factoryTeam.stopped": "Zatrzymane",
+} as const satisfies PartialTranslation<typeof source>;

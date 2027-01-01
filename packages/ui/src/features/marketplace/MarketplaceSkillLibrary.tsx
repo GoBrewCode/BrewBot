@@ -117,7 +117,10 @@ export function LibraryDangerZone(props: { model: MarketplaceModel; skill: Libra
   );
 }
 
-export function UnusedLibrarySkills(props: { model: MarketplaceModel; query: string }) {
+export function UnusedLibrarySkills(props: {
+  model: Pick<MarketplaceModel, "librarySkills" | "deleteLibrarySkills">;
+  query: string;
+}) {
   const { t, format } = useText();
   const [state, setState] = createStore<{ picked: string[]; asking: boolean }>({ picked: [], asking: false });
   const unused = createMemo(() =>

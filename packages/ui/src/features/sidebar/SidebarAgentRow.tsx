@@ -68,7 +68,7 @@ export function SidebarAgentRow(rowProps: { agent: AgentProfile; waiting?: boole
   const labelDetail = () => (wait()?.detail ? "" : `. ${hiddenLabel()}${detail()}`);
   const [menuOpen, setMenuOpen] = createSignal(false);
   const [rowElement, setRowElement] = createSignal<HTMLElement>();
-  const [threadCardOpen, setThreadCardOpen] = createSignal(false);
+  const [threadCardOpen, setThreadCardOpen] = createSignal(false, { ownedWrite: true });
   const coverOpen = () => menuOpen() || threadCardOpen();
   let dragFromThreads = false;
   const threads = () => (props.compact || paused() ? undefined : props.agentThreads);

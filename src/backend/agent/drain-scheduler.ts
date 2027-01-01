@@ -27,6 +27,7 @@ import {
   type ReminderReference,
 } from "../mailbox/mailbox-store";
 import type { MessagingThreads } from "../messaging/messaging-threads";
+import { workspaceOnlyUnavailable } from "../processes/process-confinement";
 import { decodeTurnResponse } from "../protocol";
 import {
   type AgentProvider,
@@ -41,6 +42,7 @@ import {
 } from "../providers/agent-client";
 import { ProviderSignInError } from "../providers/provider-client-effects";
 import { isCompactCommand } from "../slash-command";
+import { overlapsPath } from "../storage/path-containment";
 import { TimeoutError } from "../with-timeout";
 import { type automaticApiReference, referenceBlock } from "./api-reference";
 import { isLanguageSample, userLanguageSample } from "./brewbot-personality";
@@ -184,6 +186,7 @@ export interface TaskLanes {
   limit(agentId: string): number;
   oneTurnAtATime(agentId: string): boolean;
   isRoutineThread(taskId: string): boolean;
+  isProjectThread(taskId: string): boolean;
   taskReport(taskId: string, messageId: string): TaskReportState | null;
   openThreads(agentId: string): OpenThreadNote[];
   shownReports(agentId: string, messages: readonly ConversationMessage[], batchIds: ReadonlySet<string>): ShownReport[];
@@ -357,7 +360,12 @@ export class DrainScheduler {
   #runningTasks(agentId: string, exceptTaskId: string | null): number {
     return this.#tasks
       .openTaskIds(agentId)
-      .filter((other) => other !== exceptTaskId && this.#laneRunning({ agentId, taskId: other })).length;
+      .filter(
+        (other) =>
+          other !== exceptTaskId &&
+          !this.#tasks.isProjectThread(other) &&
+          this.#laneRunning({ agentId, taskId: other }),
+      ).length;
   }
 
   #laneRunning(lane: Lane): boolean {
@@ -480,7 +488,11 @@ export class DrainScheduler {
     if (ownTaskId !== null) {
       if (this.#tasks.threadId(ownTaskId) === null) return "task-closed";
       const extraChannelTurns = Math.max(0, this.#runningChannelTurns(agentId, null) - 1);
-      if (this.#runningTasks(agentId, ownTaskId) + extraChannelTurns >= this.#tasks.limit(agentId)) return "task-limit";
+      if (
+        !this.#tasks.isProjectThread(ownTaskId) &&
+        this.#runningTasks(agentId, ownTaskId) + extraChannelTurns >= this.#tasks.limit(agentId)
+      )
+        return "task-limit";
     }
     const agent = this.#store.get(agentId);
     if (
@@ -510,9 +522,11 @@ export class DrainScheduler {
     if (!this.#duplication.mayDrain(agentId)) return "duplication";
     if (this.#compactionHolds(lane)) return "compaction";
     if (!this.#routines.mayDrain(agentId)) return "routine";
-    if (!this.#usageLimits.mayDrain(agentId) && !this.#usageLimits.mayTry(agentId)) return "usage-limit";
-    if (this.#usageLimits.passesOver(agentId) && this.#hooks.mayFailOver(agentId))
-      return this.#usageLimits.failedWithoutLimit(agentId) ? "provider-failover" : "usage-limit";
+    const limitModel = agent ? this.#laneAgent(agent, taskId).model : null;
+    if (!this.#usageLimits.mayDrain(agentId, limitModel) && !this.#usageLimits.mayTry(agentId, limitModel))
+      return "usage-limit";
+    if (this.#usageLimits.passesOver(agentId, limitModel) && this.#hooks.mayFailOver(agentId))
+      return this.#usageLimits.failedWithoutLimit(agentId, limitModel) ? "provider-failover" : "usage-limit";
     if (this.#hooks.pendingRuntimeWaits(agentId)) return "pending-runtime";
     if (taskId === null && this.#nextRunsOnMainThread(agentId) && this.#hooks.waitsForStoppedTurn(agentId))
       return "stopped-turn";
@@ -544,6 +558,10 @@ export class DrainScheduler {
       ...(provider ? { provider } : {}),
       ...(working ? { threadId: working.threadId, turnId: working.activeTurnId } : {}),
     });
+  }
+
+  #laneAgent(agent: AgentSummary, taskId: string | null): AgentSummary {
+    return this.#threads.effectiveAgent(agent, taskId === null ? null : this.#tasks.threadId(taskId)).agent;
   }
 
   #laneProvider(lane: Lane): AgentProvider | null {
@@ -602,10 +620,15 @@ export class DrainScheduler {
     const provider = providerForAgent(agent);
     if (!this.#providers.reloadPending(provider)) return false;
     const client = this.#providers.runningAgentClient(agent);
-    return (
-      client !== null &&
-      this.#hooks.servesModel(agent.model, provider, null) &&
-      !this.#hooks.servesModel(agent.model, provider, this.#providers.configRevision(client))
+    if (client === null) return false;
+    const models = new Set([
+      agent.model,
+      ...this.#lanesOf(agentId).map((lane) => this.#laneAgent(agent, laneTaskId(lane)).model),
+    ]);
+    return [...models].some(
+      (model) =>
+        this.#hooks.servesModel(model, provider, null) &&
+        !this.#hooks.servesModel(model, provider, this.#providers.configRevision(client)),
     );
   }
 
@@ -882,7 +905,11 @@ export class DrainScheduler {
           return;
         }
       }
-      this.#usageLimits.tryStarted(agentId);
+      const startedOwner = this.#store.get(agentId);
+      this.#usageLimits.tryStarted(
+        agentId,
+        startedOwner ? this.#laneAgent(startedOwner, laneTaskId(lane)).model : null,
+      );
       yield* this.startDelivery(context, planNote ?? undefined);
     }).pipe(
       Effect.ensuring(
@@ -992,8 +1019,9 @@ export class DrainScheduler {
         batch = batch.filter((item) => !failedCompanions.has(item.delivery.id));
         this.#mailboxSync.emitQueue(delivery.recipientAgentId);
       }
-      const agent = yield* this.#store.getOrCreate(delivery.recipientAgentId).pipe(toDeliveryStartFailed);
-      yield* checkAgentFolders(agent);
+      const owner = yield* this.#store.getOrCreate(delivery.recipientAgentId).pipe(toDeliveryStartFailed);
+      yield* checkAgentFolders(owner);
+      const agent = this.#laneAgent(owner, laneId);
       requestedModel = agent.model;
       requestedRun = runAccountOf(agent);
       const requireServedModel = (configRevision: number | null) => () => {
@@ -1334,19 +1362,48 @@ export class DrainScheduler {
       const startTurn = (providerThreadId: string) =>
         Effect.gen({ self: this }, function* () {
           yield* drainStep(requireServedModel(this.#providers.configRevision(client)));
-          const writeAreas = this.#threads.writeAreas();
-          const { cwd, runtimeWorkspaceRoots } = yield* providerWorkspace(
+          const { agent: turnAgent, scope } = this.#threads.effectiveAgent(
             agent,
+            this.#conversation.publicThreadId(agent.id, providerThreadId),
+          );
+          if (scope) {
+            if (workspaceOnlyUnavailable(client.provider))
+              return yield* new DeliveryStartFailed({
+                cause: new Error(sourceText("error.backend.projectThreadUnconfined")),
+              });
+            if (
+              turnAgent.workspacePath &&
+              scope.blocked.some((folder) => overlapsPath(folder, turnAgent.workspacePath))
+            )
+              return yield* new DeliveryStartFailed({
+                cause: new Error(sourceText("error.backend.projectThreadFolderBlocked")),
+              });
+            if (
+              !this.#hooks.servesModel(
+                turnAgent.model,
+                providerForAgent(turnAgent),
+                this.#providers.configRevision(client),
+              )
+            )
+              return yield* new DeliveryStartFailed({
+                cause: new Error(sourceText("error.backend.projectThreadModelUnserved")),
+              });
+          }
+          const writeAreas = this.#threads.writeAreasFor(turnAgent, scope);
+          const { cwd, runtimeWorkspaceRoots } = yield* providerWorkspace(
+            turnAgent,
             client.provider,
             this.#store.sharedRoot,
             writeAreas,
+            scope,
           ).pipe(toDeliveryStartFailed);
           const sandboxPolicy = yield* codexSandboxPolicy(
-            agent,
+            turnAgent,
             client.provider,
             this.#store.sharedRoot,
             writeAreas,
             runtimeWorkspaceRoots,
+            scope,
           ).pipe(toDeliveryStartFailed);
           const senderId = this.#mailbox.senderMember(delivery.messageId)?.id;
           if (senderId && isMcpTaskSender(senderId)) {
@@ -1357,8 +1414,8 @@ export class DrainScheduler {
           }
           const params = {
             threadId: providerThreadId,
-            model: agent.model,
-            effort: agent.reasoningEffort,
+            model: turnAgent.model,
+            effort: turnAgent.reasoningEffort,
             sessionSettings: sessionSettingsOverrides(this.#store.get(agent.id) ?? agent),
             clientUserMessageId: delivery.id,
             ...((context.resumeAfterUsageLimit || planNote !== undefined) && client.provider !== "codex"
@@ -1370,14 +1427,14 @@ export class DrainScheduler {
               (!delivery.replyToMessageId || this.#mailbox.followsUpOwnAnswer(delivery)),
             wakeAfterCommands: inOwnChat(providerThreadId),
             promptSuggestions: inOwnChat(providerThreadId),
-            ...this.#threads.writeAreasParam(agent, client),
+            ...this.#threads.writeAreasParam(turnAgent, client, scope),
             input: yield* drainStep(() => inputForThread(providerThreadId)),
             ...(reference ? { brewBotApiReference: referenceBlock(reference) } : {}),
             ...(userText ? { userLanguageSample: userLanguageSample(userText) } : {}),
             ...stopNoteFor(providerThreadId),
             cwd,
             runtimeWorkspaceRoots,
-            approvalPolicy: this.#threads.approvalPolicy(agent),
+            approvalPolicy: this.#threads.approvalPolicy(turnAgent),
             approvalsReviewer: "user",
             sandboxPolicy,
             ...(client.provider === "codex" || client.provider === "claude" || client.provider === "openrouter"
@@ -1428,7 +1485,7 @@ export class DrainScheduler {
       this.#busyRetries.delete(agent.id);
       this.#turnModels.set(laneKey({ agentId: agent.id, taskId: laneId }), {
         turnId: response.turn.id,
-        model: agent.model,
+        model: this.#threads.effectiveAgent(agent, this.#conversation.publicThreadId(agent.id, threadId)).agent.model,
         run: runAccountOf(agent),
       });
       const turnStartedAt = new Date().toISOString();

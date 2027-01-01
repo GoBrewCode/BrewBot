@@ -71,6 +71,11 @@ function withBranchLink(
     proactive_assistance_accounts: [],
     channel_plugins: [],
     openfactory_runs: [],
+    projects: [],
+    project_runs: [],
+    project_commits: [],
+    project_task_edges: [],
+    project_task_files: [],
     agent_plugins: [],
     slpc_channel_roles: [],
     slpc_intakes: [],
@@ -90,6 +95,11 @@ function withBranchLink(
       branch_through_message_id: null,
       routine_id: null,
       workflow_id: null,
+      workspace_path: null,
+      blocked_folders: null,
+      model: null,
+      effort: null,
+      project_channel_id: null,
     })),
   };
 }
@@ -117,7 +127,7 @@ describe("agent thread branch migration", () => {
     const before = contents(db);
     migrateBrewBotDatabase(db);
     expect(contents(db)).toEqual(withBranchLink(before));
-    expect(threadColumns(db).slice(-5, -2)).toEqual(BRANCH_COLUMNS);
+    expect(threadColumns(db).slice(-10, -7)).toEqual(BRANCH_COLUMNS);
     expectHealthy(db);
   });
 
@@ -145,7 +155,7 @@ describe("agent thread branch migration", () => {
     db.exec("ALTER TABLE projection_agent_threads ADD COLUMN branch_source_thread_id TEXT");
     db.exec("UPDATE projection_agent_threads SET branch_source_thread_id='openbot-thread-chief' WHERE origin='user'");
     migrateBrewBotDatabase(db);
-    expect(threadColumns(db).slice(-5, -2)).toEqual(BRANCH_COLUMNS);
+    expect(threadColumns(db).slice(-10, -7)).toEqual(BRANCH_COLUMNS);
     expect(
       db
         .prepare(

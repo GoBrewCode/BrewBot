@@ -12,6 +12,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "收起已刪除的頻道",
   "sidebar.new.agent": "新建智慧體",
   "sidebar.new.channel": "建立頻道",
+  "sidebar.projects.title": "專案",
+  "sidebar.projects.new": "新建專案",
   "sidebar.new.section": "新建資料夾",
   "sidebar.new.menu": "新建助手或資料夾",
   "sidebar.new.menuWithChannel": "新建助手、頻道或資料夾",

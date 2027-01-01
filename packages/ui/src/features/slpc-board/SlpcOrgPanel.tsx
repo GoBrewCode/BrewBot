@@ -225,6 +225,10 @@ export function SlpcOrgPanel(
       </Show>
     </>
   );
+  const freeBots = () =>
+    props.agents.filter(
+      (entry) => entry.id !== props.chiefId && !props.departments.some((item) => item.memberIds.includes(entry.id)),
+    );
   const overview = () => (
     <>
       <Show when={props.onNewDepartment}>
@@ -235,9 +239,14 @@ export function SlpcOrgPanel(
           </Button>
         )}
       </Show>
-      <h2>{t("slpcBoard.org.bots")}</h2>
+      <h2>{props.variant === "factory" ? t("factoryDiagram.bot.list") : t("slpcBoard.org.bots")}</h2>
       <Show when={props.onSetMember}>
-        <p class="slpc-muted">{t("slpcBoard.org.dragBot")}</p>
+        <p class="slpc-muted">
+          {props.variant === "factory" ? t("factoryDiagram.side.hint") : t("slpcBoard.org.dragBot")}
+        </p>
+      </Show>
+      <Show when={props.variant === "factory" && freeBots().length === 0}>
+        <p class="slpc-muted">{t("factoryDiagram.side.none")}</p>
       </Show>
       <ul class="slpc-org-bots">
         <For each={props.agents} keyed={(entry) => entry.id}>
@@ -289,9 +298,15 @@ export function SlpcOrgPanel(
       </NativeSelect>
     </>
   );
+  const backToBots = () => (
+    <Button variant="ghost" size="sm" class="slpc-org-back" onClick={() => props.onSelect(null)}>
+      <ArrowLeft aria-hidden="true" />
+      {t("factoryDiagram.bot.back")}
+    </Button>
+  );
   const seat = (home: () => SlpcDepartment, bot: () => SlpcBoardAgent): JSX.Element => (
     <>
-      {back(bot().name)}
+      {props.variant === "factory" ? backToBots() : back(bot().name)}
       <div class="slpc-org-portrait">
         <AgentToon agent={bot()} seed={bot().id} size="lg" />
         <span class="slpc-muted">{home().name}</span>
@@ -304,6 +319,13 @@ export function SlpcOrgPanel(
       />
       {connect(home().id, bot().id, bot().name)}
       {workflowList(() => ({ channelId: home().id, agentId: bot().id }))}
+      <Show when={props.botDetail}>
+        {(detail) => (
+          <Show when={bot().id} keyed>
+            {(id) => detail()(id)}
+          </Show>
+        )}
+      </Show>
       <Show when={props.onSetMember}>
         <Button
           variant="ghost"

@@ -1,4 +1,5 @@
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
+import { parseSlpcProjectEventDetail, type SlpcProjectEventTag, slpcProjectEventDetail } from "@brewbot/contracts/ipc";
 import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
 import {
   checkedColumn,
@@ -742,10 +743,19 @@ export class SlpcStore {
     });
   }
 
+  /** A project event (approved, pushed, conflict...) in the item's log. Written only by BrewBot's project code. */
+  projectEvent(id: number, tag: SlpcProjectEventTag, text: string): void {
+    this.#requireItem(id);
+    const detail = Array.from(slpcProjectEventDetail(tag, text)).slice(0, 2000).join("");
+    this.#activity(id, "BrewBot", "updated", this.#now(), detail);
+  }
+
   note(id: number, actor: string, event: SlpcActivityEvent, detail: string): void {
     const actorName = textLength(actor, "actor", 1, 255);
     this.#requireItem(id);
-    this.#activity(id, actorName, event, this.#now(), Array.from(detail).slice(0, 2000).join(""));
+    const text = Array.from(detail).slice(0, 2000).join("");
+    const safe = parseSlpcProjectEventDetail(text) === null ? text : ` ${text}`;
+    this.#activity(id, actorName, event, this.#now(), safe);
   }
 
   setDispatch(id: number, rootTaskId: string | null, taskOutcome: SlpcTaskOutcome | null): void {

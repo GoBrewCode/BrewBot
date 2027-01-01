@@ -203,10 +203,17 @@
 
 .openfactory-history-list li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-1-5) 0;
   min-width: 0;
+}
+
+.openfactory-meta-folder {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--brewbot-text-secondary);
 }
 
 .openfactory-history-when {

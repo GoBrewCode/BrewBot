@@ -46,7 +46,7 @@ export function createSlpcOrgChart(input: {
       const { departments: counts } = await input.host.overview();
       const previous = untrack(() => departments());
       const next = await Promise.all(
-        groups.map(async ({ id, name, memberIds }) => {
+        groups.map(async ({ id, name, memberIds, mode }) => {
           const before = previous.find((department) => department.id === id);
           const roles = await input.host.roles(id);
           const lead = roles.find((entry) => entry.role === "lead")?.agentId ?? null;
@@ -54,6 +54,7 @@ export function createSlpcOrgChart(input: {
           return {
             id,
             name,
+            mode,
             memberIds: memberIds ?? [],
             roles,
             openItems: await openItems(id),
@@ -133,9 +134,16 @@ export function createSlpcOrgChart(input: {
     setCompany: (role: SlpcCompanyRole, agentId: string) => change(() => appoint(role, agentId, withTeam())),
     setMember: (channelId: string, agentId: string, member: boolean) =>
       change(async () => {
-        const roles = departments().find((department) => department.id === channelId)?.roles ?? [];
+        const department = departments().find((entry) => entry.id === channelId);
+        const roles = department?.roles ?? [];
         if (!(await input.join(channelId, agentId, member))) throw new Error("error.slpc.invalid");
-        if (!member || roles.length === 0) return;
+        if (!member) return;
+        if (department?.mode === "simple") {
+          if (!roles.some((entry) => entry.role === "lead"))
+            await input.host.setRole({ channelId, agentId, role: "lead" });
+          return;
+        }
+        if (roles.length === 0) return;
         const role = missingSlpcRoles(roles).find((entry) => entry !== "supervisor") ?? "peer";
         await input.host.setRole({ channelId, agentId, role });
       }),

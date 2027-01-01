@@ -131,6 +131,7 @@ describe("R-SW-07 SLPC roles after the group is saved", () => {
       agentRetry: unused,
       agentUsage: async () => [],
       add: unused,
+      updatePreview: unused,
       update: unused,
       remove: unused,
       groupsUsing: async () => [],

@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "План",
+  "factoryPlan.loading": "Загрузка плана",
+  "factoryPlan.error": "Не удалось загрузить план.",
+  "factoryPlan.empty": "Ни одна задача не ждёт одобрения. Добавьте цель, чтобы составить план.",
+  "factoryPlan.newGoal": "Новая цель",
+  "factoryPlan.detail.difficulty": "Сложность",
+  "factoryPlan.detail.files": "Файлы",
+  "factoryPlan.detail.waitsFor": "Ждёт",
+  "factoryPlan.detail.light": "Лёгкая",
+  "factoryPlan.detail.medium": "Средняя",
+  "factoryPlan.detail.heavy": "Тяжёлая",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Планирование цели «{goal}» не удалось",
+  "factoryPlan.failed.reason": "Причина: {reason}",
+  "factoryPlan.replan.message": "Сообщение главному боту (необязательно)",
+  "factoryPlan.replan.messagePlaceholder": "Например: разбейте работу над входом на более мелкие задачи.",
+  "factoryPlan.replan.button": "Разбить заново",
+  "factoryPlan.rules.title": "Правила",
+  "factoryPlan.rules.rules": "Правила для каждого ветки",
+  "factoryPlan.rules.rulesHint":
+    "Одно правило в строке. Ветки, запущенные позже, получат их. Выполняющиеся ветки получат их на следующем ходе.",
+  "factoryPlan.rules.testCommand": "Команда теста",
+  "factoryPlan.rules.testCommandHint": "Запускается после каждой задачи. Оставьте пустым, если теста нет.",
+  "factoryPlan.rules.doneWhen": "Задача считается готовой, когда",
+  "factoryPlan.rules.doneWhenHint": "Используется для задачи без собственных критериев приёмки.",
+  "factoryPlan.rules.testCommandPlaceholder": "Например: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Например: тесты проходят, а функция работает в приложении.",
+  "factoryPlan.rules.save": "Сохранить правила",
+  "factoryPlan.rules.saved": "Правила сохранены.",
+  "factoryPlan.rules.error": "Не удалось сохранить правила.",
+} as const satisfies PartialTranslation<typeof source>;

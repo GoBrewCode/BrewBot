@@ -57,6 +57,7 @@ export function SlpcFilters(props: {
   agents: readonly SlpcBoardAgent[];
   parents: readonly SlpcParentChoice[];
   onFilterChange: (filter: SlpcBoardFilter) => void;
+  searchPlaceholder?: string;
 }) {
   const { t } = useText();
   const [open, setOpen] = createSignal(false);
@@ -78,7 +79,7 @@ export function SlpcFilters(props: {
         type="search"
         class="slpc-search"
         aria-label={t("slpcBoard.search")}
-        placeholder={t("slpcBoard.search")}
+        placeholder={props.searchPlaceholder ?? t("slpcBoard.search")}
         value={props.filter.text}
         onValueChange={(text) => update({ text })}
       />

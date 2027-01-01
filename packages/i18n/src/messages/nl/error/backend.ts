@@ -103,6 +103,8 @@ export const messages = {
     "Het kanaal heeft een start van een opdracht die niet is bevestigd. Controleer het resultaat voordat je het verwijdert.",
   "error.backend.channelNotFound": "Kanaal niet gevonden.",
   "error.backend.channelMemberUnavailable": "Een lid van het kanaal is niet beschikbaar.",
+  "error.backend.channelInstructionsProject":
+    "Dit kanaal is een project. Een persoon stelt de regels in bij Regels. Vraag die persoon de regels daar aan te passen.",
   "error.backend.channelInstructionsTooLong":
     "Kort de instructies in tot 2.000 tekens. Langere instructies worden niet opgeslagen.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -640,6 +642,14 @@ export const messages = {
     "Geef de taskId van een taak die je hebt gestart. Een bericht heeft ook tekst nodig.",
   "error.backend.taskOwnChatOnly":
     "Start een taak alleen vanuit je eigen chat. Een kanaal, een berichtengesprek of een andere taak kan er geen starten.",
+  "error.backend.projectThreadUnconfined":
+    "Deze provider kan een projecttaak op deze computer niet binnen zijn werkkopie houden, daarom voert BrewBot de taak niet uit. Gebruik voor projecttaken Claude of Codex.",
+  "error.backend.projectThreadFolderBlocked":
+    "De map van deze projecttaak overlapt met een map waarin BrewBot niet mag schrijven, daarom voert BrewBot de taak niet uit.",
+  "error.backend.projectThreadToolRefused":
+    "Een projecttaak kan dit hulpmiddel niet gebruiken. Werk alleen in de map van de taak en vraag de persoon om hiervoor jouw eigen chat te gebruiken.",
+  "error.backend.projectThreadModelUnserved":
+    "Het model voor deze projecttaak is niet beschikbaar bij de provider van deze agent.",
   "error.backend.taskUnfinishedLimit":
     "Deze agent heeft al {count} onvoltooide taken. Start een nieuwe taak wanneer er een klaar is.",
   "error.backend.taskOpenLimitReached":

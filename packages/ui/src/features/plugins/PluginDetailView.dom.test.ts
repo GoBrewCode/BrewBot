@@ -1,4 +1,4 @@
-import type { PluginSummary } from "@brewbot/contracts/ipc";
+import type { PluginSummary, PluginUpdatePreview } from "@brewbot/contracts/ipc";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PluginDetailView, type PluginDetailViewProps } from "./PluginDetailView";
@@ -42,7 +42,10 @@ function open(overrides: Partial<PluginDetailViewProps> = {}) {
     actionError: null,
     onBack: vi.fn(),
     onRetryGroups: vi.fn(),
-    onUpdate: vi.fn(async () => undefined),
+    updatePreview: null,
+    onPreviewUpdate: vi.fn(async () => undefined),
+    onConfirmUpdate: vi.fn(async () => undefined),
+    onCancelUpdate: vi.fn(),
     onRemove: vi.fn(async () => undefined),
     onInstall: vi.fn(),
     onUninstall: vi.fn(),
@@ -63,11 +66,90 @@ describe("R-SW-06 plugin detail", () => {
     expect(props.onRemove).not.toHaveBeenCalled();
   });
 
-  it("R-SW-06 update asks first and names the groups that change", async () => {
+  it("R-SW-06 update opens a preview first and installs nothing until it is confirmed", () => {
     const props = open();
     fireEvent.click(screen.getByRole("button", { name: "Update from folder" }));
-    expect(await screen.findByText("Demo group: 2 bots")).toBeTruthy();
-    expect(props.onUpdate).not.toHaveBeenCalled();
+    expect(props.onPreviewUpdate).toHaveBeenCalledTimes(1);
+    expect(props.onConfirmUpdate).not.toHaveBeenCalled();
+  });
+
+  it("R-OFFICE-08 a commit missing on one side shows -- and the commit label once", async () => {
+    open({
+      updatePreview: {
+        draftId: "draft-commit",
+        pluginId: PLUGIN.id,
+        name: PLUGIN.name,
+        version: "1.2.0",
+        nextVersion: "1.2.1",
+        commit: "abcdef1234",
+        nextCommit: null,
+        sourcePath: "https://github.com/demo/pack",
+        added: [],
+        removed: [],
+        changed: ["demo-draft"],
+        scripts: [],
+        unsupported: [],
+        groups: [],
+        bots: [],
+      },
+    });
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.textContent).toContain("Commitabcdef1 → --");
+    expect(dialog.textContent?.split("Commit").length).toBe(2);
+  });
+
+  it("R-OFFICE-08 a plugin used only by bots still names the bots in the preview", async () => {
+    open({
+      updatePreview: {
+        draftId: "draft-bots-only",
+        pluginId: PLUGIN.id,
+        name: PLUGIN.name,
+        version: "1.2.0",
+        nextVersion: "1.2.1",
+        commit: null,
+        nextCommit: null,
+        sourcePath: "/Demo/plugins/writing-pack",
+        added: [],
+        removed: [],
+        changed: ["demo-draft"],
+        scripts: [],
+        unsupported: [],
+        groups: [],
+        bots: ["bot-lead"],
+      },
+    });
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.textContent).toContain("1 bot uses this plugin.");
+    expect(dialog.textContent).not.toContain("No group uses this plugin");
+  });
+
+  it("R-OFFICE-08 the preview names the changes, the groups and the bots before the install", async () => {
+    const preview: PluginUpdatePreview = {
+      draftId: "draft-update-demo",
+      pluginId: PLUGIN.id,
+      name: PLUGIN.name,
+      version: "1.2.0",
+      nextVersion: "1.3.0",
+      commit: "abcdef1234",
+      nextCommit: "1234567890",
+      sourcePath: "https://github.com/demo/pack",
+      added: ["new-skill"],
+      removed: [],
+      changed: ["demo-draft"],
+      scripts: ["new-skill/bin/run.sh"],
+      unsupported: ["hook"],
+      groups: ["group-demo"],
+      bots: ["bot-lead", "bot-qc"],
+    };
+    const props = open({ updatePreview: preview });
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.textContent).toContain("Skills added: new-skill");
+    expect(dialog.textContent).toContain("New or changed runnable files: new-skill/bin/run.sh");
+    expect(dialog.textContent).toContain("Not loaded, so not added: hooks.");
+    expect(dialog.textContent).toContain("Demo group");
+    expect(dialog.textContent).toContain("2 bots use this plugin.");
+    fireEvent.click(screen.getByRole("button", { name: "Update plugin" }));
+    expect(props.onConfirmUpdate).toHaveBeenCalledTimes(1);
   });
 
   it("R-SW-06 the groups list can be searched among 100 groups", () => {

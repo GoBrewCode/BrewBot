@@ -4,6 +4,7 @@ import { type AgentPluginRow, AgentPluginsSection } from "@brewbot/ui/features/p
 import { useText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, Show } from "solid-js";
 import { PluginAddFlow } from "./PluginAddFlow";
+import { PluginUpdateFlow } from "./PluginUpdateFlow";
 import { desktopPluginsHost } from "./plugins-port";
 
 interface DeleteRequest {
@@ -23,6 +24,7 @@ export function AgentPluginsPanel(props: {
   const port = desktopPluginsHost(props.serverId);
   const [rows, setRows] = createSignal<AgentPluginRow[]>([]);
   const [adding, setAdding] = createSignal(false);
+  const [updating, setUpdating] = createSignal<string | null>(null);
   const [busy, setBusy] = createSignal<string | null>(null);
   const [error, setError] = createSignal<string | null>(null);
   const [deleting, setDeleting] = createSignal<DeleteRequest | null>(null);
@@ -85,7 +87,7 @@ export function AgentPluginsPanel(props: {
         onAdd={() => setAdding(true)}
         onRemove={(pluginId) => void act(`remove:${pluginId}`, () => port.agentUninstall(props.agentId, pluginId))}
         onRetry={() => void act("retry", () => port.agentRetry(props.agentId))}
-        onUpdate={(pluginId) => void act(`update:${pluginId}`, () => port.update(pluginId).then(() => undefined))}
+        onUpdate={(pluginId) => setUpdating(pluginId)}
         onDelete={(pluginId) => void askDelete(pluginId)}
       />
       <Show when={adding()}>
@@ -96,6 +98,21 @@ export function AgentPluginsPanel(props: {
           onInstall={(pluginId) => act(`install:${pluginId}`, () => port.agentInstall(props.agentId, pluginId))}
           onClose={() => setAdding(false)}
         />
+      </Show>
+      <Show when={updating()}>
+        {(pluginId) => (
+          <PluginUpdateFlow
+            port={port}
+            pluginId={pluginId()}
+            message={(caught) => errorMessage(caught, t("plugin.bot.loadFailed"))}
+            onDone={() => {
+              setUpdating(null);
+              void load();
+              props.onChanged();
+            }}
+            onClose={() => setUpdating(null)}
+          />
+        )}
       </Show>
       <ConfirmDialog
         open={deleting() !== null}

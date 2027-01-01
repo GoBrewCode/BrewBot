@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Plano",
+  "factoryPlan.loading": "Carregando o plano",
+  "factoryPlan.error": "Não foi possível carregar o plano.",
+  "factoryPlan.empty": "Nenhuma tarefa aguarda aprovação. Adicione uma meta para criar um plano.",
+  "factoryPlan.newGoal": "Nova meta",
+  "factoryPlan.detail.difficulty": "Dificuldade",
+  "factoryPlan.detail.files": "Arquivos",
+  "factoryPlan.detail.waitsFor": "Espera por",
+  "factoryPlan.detail.light": "Leve",
+  "factoryPlan.detail.medium": "Média",
+  "factoryPlan.detail.heavy": "Alta",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Falha no planejamento de {goal}",
+  "factoryPlan.failed.reason": "Motivo: {reason}",
+  "factoryPlan.replan.message": "Mensagem para o bot principal (opcional)",
+  "factoryPlan.replan.messagePlaceholder": "Por exemplo: divida o trabalho de login em tarefas menores.",
+  "factoryPlan.replan.button": "Dividir de novo",
+  "factoryPlan.rules.title": "Regras",
+  "factoryPlan.rules.rules": "Regras para cada tópico",
+  "factoryPlan.rules.rulesHint":
+    "Uma regra por linha. Os tópicos iniciados depois as recebem. Os tópicos em execução as recebem no próximo turno.",
+  "factoryPlan.rules.testCommand": "Comando de teste",
+  "factoryPlan.rules.testCommandHint": "Executado após cada tarefa. Deixe vazio se não houver teste.",
+  "factoryPlan.rules.doneWhen": "Uma tarefa está concluída quando",
+  "factoryPlan.rules.doneWhenHint": "Usado para uma tarefa que não tem critérios de aceitação próprios.",
+  "factoryPlan.rules.testCommandPlaceholder": "Por exemplo: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Por exemplo: os testes passam e o recurso funciona no app.",
+  "factoryPlan.rules.save": "Salvar regras",
+  "factoryPlan.rules.saved": "Regras salvas.",
+  "factoryPlan.rules.error": "Não foi possível salvar as regras.",
+} as const satisfies PartialTranslation<typeof source>;

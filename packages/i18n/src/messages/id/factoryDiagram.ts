@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Memuat diagram…",
+  "factoryDiagram.error": "Diagram tidak dapat dimuat.",
+  "factoryDiagram.retry": "Coba lagi",
+  "factoryDiagram.empty.title": "Belum ada proyek",
+  "factoryDiagram.empty.hint": "Tambahkan folder untuk memulai proyek dengan bot-botnya.",
+  "factoryDiagram.room.open": "Buka {name}",
+  "factoryDiagram.room.criteria": "{met}/{total} kriteria",
+  "factoryDiagram.room.criteriaUnknown": "-- kriteria",
+  "factoryDiagram.room.schedule": "Buka jadwal {name}",
+  "factoryDiagram.chief.choose": "Pilih kepala staf",
+  "factoryDiagram.skills.link": "Keahlian",
+  "factoryDiagram.room.running": "{running} / {limit} berjalan",
+  "factoryDiagram.room.needsYou": "{count} butuh Anda",
+  "factoryDiagram.room.doneToday": "{count} selesai hari ini",
+  "factoryDiagram.room.empty": "Belum ada bot",
+  "factoryDiagram.tag.running": "×{count} berjalan",
+  "factoryDiagram.tag.needsYou": "Butuh Anda",
+  "factoryDiagram.tag.idle": "Menganggur",
+  "factoryDiagram.side.hint":
+    "Seret bot ke proyek untuk menambahkannya. Pilih bot untuk melihat keahlian dan utas-nya.",
+  "factoryDiagram.side.none": "Semua bot sudah ada di proyek.",
+  "factoryDiagram.bot.back": "Semua bot",
+  "factoryDiagram.bot.shared": "Dipakai bersama oleh {count} proyek: {names}",
+  "factoryDiagram.skills.title": "Keahlian & plugin",
+  "factoryDiagram.skills.loading": "Memuat keahlian…",
+  "factoryDiagram.skills.error": "Keahlian tidak dapat dibaca: {reason}",
+  "factoryDiagram.skills.count": { other: "{count} keahlian aktif" },
+  "factoryDiagram.skills.plugins": { other: "{count} plugin" },
+  "factoryDiagram.skills.none": "Tidak ada keahlian di bot ini.",
+  "factoryDiagram.skills.retry": "Coba lagi",
+  "factoryDiagram.bot.list": "Bot",
+  "factoryDiagram.bot.role.none": "Tanpa peran",
+  "factoryDiagram.skills.manage": "Kelola keahlian & plugin",
+} as const satisfies PartialTranslation<typeof source>;

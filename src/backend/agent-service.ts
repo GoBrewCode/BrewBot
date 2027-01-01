@@ -224,7 +224,7 @@ import {
   workspaceAccessEnforced,
 } from "@brewbot/contracts/ipc";
 import { OUTLOOK_MAIL_MCP_URL } from "@brewbot/contracts/outlook-mcp";
-import type { DynamicRecord } from "@brewbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { AGENT_THREAD_READS_LIMIT } from "@brewbot/contracts/team-protocol/agent-thread-reads-v1";
 import type { AttentionQueueItem } from "@brewbot/contracts/team-protocol/attention-queue-v1";
 import { browserPermissionRequests } from "@brewbot/contracts/team-protocol/browser-permissions-v1";
@@ -361,6 +361,7 @@ import {
   ProfileGenerationFailed,
 } from "./agent/profile-generation";
 import { ProfileSave, standingProfileChanged, toProfileSaveFailed } from "./agent/profile-save";
+import { isProjectTaskSender, type ProjectTurnEnd, projectTaskSenderId } from "./agent/project-thread";
 import { pickPoolAccount, pickSpreadPoolAccount } from "./agent/provider-account-pool";
 import type { ProviderAccountStore } from "./agent/provider-account-store";
 import { ProviderAccounts } from "./agent/provider-accounts";
@@ -440,7 +441,13 @@ import {
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
 import type { AgentTables } from "./agent-data/agent-tables";
 import type { AgentStore } from "./agent-store";
-import { type AgentTaskBranchFailed, AgentTasks, publicHold, type ShownTaskReport } from "./agent-tasks/agent-tasks";
+import {
+  type AgentTaskBranchFailed,
+  AgentTasks,
+  type OpenProjectThreadInput,
+  publicHold,
+  type ShownTaskReport,
+} from "./agent-tasks/agent-tasks";
 import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
 import { AgentWaits } from "./agent-waits/agent-waits";
@@ -462,6 +469,7 @@ import type { MessagePinRefused } from "./conversations/message-pins";
 import type { CrmHandle } from "./crm/crm";
 import { crmChangedEvent } from "./crm/crm-changed-event";
 import type { ConversationPageOptions } from "./database/conversation-queries";
+import { databaseRows } from "./database/database-rows";
 import type { ProviderSession } from "./database/provider-sessions";
 import type { ServerRecapPerson } from "./database/server-recap";
 import { memberMessageStats } from "./database/usage-report";
@@ -688,6 +696,7 @@ export interface AgentServiceOptions {
   extraRoutineSources?: () => Iterable<RoutineDueSource>;
   channelPersonAgentLevel?: (personId: string, agentId: string) => AgentAccessLevel;
   channelRemotePerson?: (personId: string) => boolean;
+  channelOwnsProject?: (channelId: string) => boolean;
   deleteWithRevokedApproval?: (
     agentId: string,
     remove: () => Effect.Effect<void, AgentRemovalFailed>,
@@ -775,6 +784,13 @@ interface WorkflowModelInput {
   light?: boolean;
 }
 
+function parseTokenRecord(text: string): DynamicRecord | null {
+  const value = JSON.parse(text);
+  return isDynamicRecord(value) ? value : null;
+}
+
+const USAGE_TOKEN_KEYS = ["uncachedInput", "cachedInput", "cacheCreation", "output"] as const;
+
 export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly channels: ChannelService;
   readonly messaging: MessagingThreads;
@@ -847,6 +863,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   readonly #providers: ProviderRuntime;
   readonly #providerUseChanges = Semaphore.makeUnsafe(1);
   readonly #endpoints: CustomEndpoints;
+  readonly #projectTurnListeners = new Set<(event: ProjectTurnEnd) => void>();
   readonly #prepareAgentWorkspace: (agent: AgentSummary) => Effect.Effect<void, AgentLifecycleFailed>;
   readonly #hostedSites: HostedSiteCoordinator;
   readonly #conversation: ConversationRuntime;
@@ -1721,6 +1738,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       },
     });
     this.#compaction = new ContextCompaction({
+      effectiveAgent: (agent, providerThreadId) =>
+        this.#threads.effectiveAgent(agent, this.#conversation.publicThreadId(agent.id, providerThreadId)).agent,
       timeoutMs: options.contextCompactionTimeoutMs,
       cacheExpiryDelayMs: options.cacheExpiryCompactionDelayMs,
       cacheExpiryEnabled: options.cacheExpiryCompaction,
@@ -1990,6 +2009,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         return !!taskId && mailbox.taskHasSender(taskId, isMcpTaskSender);
       },
       branchThread: (threadId) => this.#tasks.isBranchThread(threadId),
+      threadScope: (threadId) => this.#tasks.threadScope(threadId),
       importedHistory: (threadId) => store.database.threadHasEvent(threadId, HISTORY_IMPORTED_EVENT),
       ...(approvalAutomation === undefined
         ? {}
@@ -2290,6 +2310,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       memoriesChanged: (channelId) => this.#emit({ type: "channel-memories-changed", channelId }),
       ...(options.channelPersonAgentLevel ? { personAgentLevel: options.channelPersonAgentLevel } : {}),
       ...(options.channelRemotePerson ? { remotePerson: options.channelRemotePerson } : {}),
+      ...(options.channelOwnsProject ? { ownsProject: options.channelOwnsProject } : {}),
       routines: {
         list: (channelId) => this.#channelRoutines.list(channelId),
         create: (input) => this.#channelRoutines.create(input),
@@ -2606,6 +2627,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       endpoints: this.#endpoints,
       drain: this.#drain,
       routines: this.#routines,
+      effectiveAgent: (agent, publicThreadId) => this.#threads.effectiveAgent(agent, publicThreadId).agent,
       hooks: {
         channelAssignment: (deliveryId) => this.channels.store.assignmentForDelivery(deliveryId),
         taskThreadId: (deliveryId) => {
@@ -2646,6 +2668,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       deltas: this.#deltas,
       usageLimits: this.#usageLimits,
       planContinuation: this.#planContinuation,
+      effectiveAgent: (agent, providerThreadId) =>
+        this.#threads.effectiveAgent(agent, this.#conversation.publicThreadId(agent.id, providerThreadId)).agent,
       hooks: {
         emitFailure: (failure) => this.emit("failure", failure),
         emit: (event) => this.#emit(event),
@@ -2698,6 +2722,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         forgetRoutineSource: (sessionId) => this.#threads.forgetRoutineSource(sessionId),
         conversationTurnEnded: (agentId, sideThreadId, counts, memoryCommitted) =>
           this.#memoryReview.turnEnded(agentId, sideThreadId, counts, memoryCommitted),
+        projectTurnEnded: (agentId, threadId, turnId, outcome) =>
+          threadId === null ? undefined : this.#projectTurnEnded(agentId, threadId, turnId, outcome),
         turnStopped: (agentId, taskId, turnId) =>
           this.#stoppedTurn(agentId, taskId) === turnId ||
           (taskId === null && this.#requestedNewChats.get(agentId)?.by === "self"),
@@ -2914,6 +2940,13 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       codexSubagentParent: (childThreadId) => this.#turn.codexSubagentParent(childThreadId),
       hooks: {
         listAgents: () => this.listAgents(),
+        projectThread: (providerThreadId) => {
+          const agentId = this.#conversation.agentForThread(providerThreadId);
+          const taskId = agentId
+            ? this.#tasks.taskForThread(this.#conversation.publicThreadId(agentId, providerThreadId))
+            : null;
+          return taskId !== null && this.#tasks.isProjectThread(taskId);
+        },
         listModels: () => this.listModels(),
         hiddenModels: (provider) => this.#hiddenModels?.(provider),
         agentModels: (choice) => this.#agentModels(choice),
@@ -8590,6 +8623,78 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     );
   }).bind(this);
 
+  readonly openProjectThread = Effect.fn("AgentService.openProjectThread")(function* (
+    this: AgentService,
+    input: OpenProjectThreadInput & { itemId: string; text: string },
+  ): Effect.fn.Return<AgentTask, AgentLifecycleFailed> {
+    const agent = this.#store.get(input.agentId);
+    if (!agent)
+      return yield* new AgentLifecycleFailed({
+        operation: "open project thread",
+        cause: new Error(sourceText("error.backend.threadNotFound")),
+      });
+    const provider = providerForAgent(agent);
+    if (workspaceOnlyUnavailable(provider))
+      return yield* new AgentLifecycleFailed({
+        operation: "open project thread",
+        cause: new Error(sourceText("error.backend.projectThreadUnconfined")),
+      });
+    if (input.model !== null && !this.#endpoints.servesClient(input.model, provider, null))
+      return yield* new AgentLifecycleFailed({
+        operation: "open project thread",
+        cause: new Error(sourceText("error.backend.projectThreadModelUnserved")),
+      });
+    const task = this.#tasks.openProjectThread({
+      agentId: agent.id,
+      projectChannelId: input.projectChannelId,
+      title: input.title,
+      workspacePath: input.workspacePath,
+      blockedFolders: input.blockedFolders,
+      model: input.model,
+      effort: input.effort,
+    });
+    yield* this.sendMessage(
+      { agentId: agent.id, taskId: task.taskId, text: input.text },
+      { id: projectTaskSenderId(input.itemId), name: input.title },
+      undefined,
+      false,
+      false,
+      false,
+    );
+    return yield* lifecycleStep("read project thread", () =>
+      this.#tasks.publicTask(this.#tasks.require(agent.id, task.taskId)),
+    );
+  }).bind(this);
+
+  readonly sendProjectThreadMessage = Effect.fn("AgentService.sendProjectThreadMessage")(function* (
+    this: AgentService,
+    input: { agentId: string; taskId: string; itemId: string; text: string },
+  ): Effect.fn.Return<QueuedMessageReceipt, AgentLifecycleFailed> {
+    if (!this.#tasks.isProjectThread(input.taskId))
+      return yield* new AgentLifecycleFailed({
+        operation: "send project thread message",
+        cause: new Error(sourceText("error.backend.threadNotFound")),
+      });
+    const title = this.#tasks.publicTask(this.#tasks.require(input.agentId, input.taskId)).title;
+    return yield* this.sendMessage(
+      { agentId: input.agentId, taskId: input.taskId, text: input.text },
+      { id: projectTaskSenderId(input.itemId), name: title },
+      undefined,
+      false,
+      false,
+      false,
+    );
+  }).bind(this);
+
+  readProjectThread(agentId: string, taskId: string): { task: AgentTask; lastAnswer: string | null } {
+    const record = this.#tasks.require(agentId, taskId);
+    const messages = this.#conversation.ensureSnapshot(agentId, record.threadId).messages;
+    return {
+      task: this.#tasks.publicTask(record),
+      lastAnswer: messages.findLast((message) => message.author === "assistant")?.text ?? null,
+    };
+  }
+
   readonly setWorkflowBuilderRuntime = Effect.fn("AgentService.setWorkflowBuilderRuntime")(function* (
     this: AgentService,
     input: SetWorkflowBuilderRuntimeInput,
@@ -8763,6 +8868,45 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
             }),
       ),
     );
+  }
+
+  cheaperModelFor(agentId: string): string | null {
+    const agent = this.#store.get(agentId);
+    if (!agent) return null;
+    return backgroundModel(agent, this.#agentModels(agent))?.id ?? null;
+  }
+
+  threadUsage(agentId: string, taskId: string): { tokensJson: string | null; costUsd: number | null } | null {
+    if (!this.#tasks.has(agentId, taskId)) return null;
+    const task = this.#tasks.require(agentId, taskId);
+    const records = this.#store.database
+      .listProviderSessions(task.threadId)
+      .flatMap((session) =>
+        databaseRows(
+          this.#store.database.connection
+            .prepare(
+              "SELECT tokens_json, estimated_cost_usd FROM agent_usage_records WHERE agent_id = ? AND session_id = ?",
+            )
+            .all(agentId, session.id),
+        ),
+      );
+    const sums = new Map<string, number>();
+    let costUsd: number | null = null;
+    for (const record of records) {
+      const tokens = parseTokenRecord(String(record.tokens_json));
+      if (tokens) {
+        for (const key of USAGE_TOKEN_KEYS) {
+          const value = tokens[key];
+          if (typeof value === "number") sums.set(key, (sums.get(key) ?? 0) + value);
+        }
+      }
+      if (typeof record.estimated_cost_usd === "number") costUsd = (costUsd ?? 0) + record.estimated_cost_usd;
+    }
+    const tokensJson =
+      records.length === 0
+        ? null
+        : JSON.stringify(Object.fromEntries(USAGE_TOKEN_KEYS.map((key) => [key, sums.get(key) ?? null])));
+    return { tokensJson, costUsd };
   }
 
   stopTask(input: AgentTaskInput): Effect.Effect<void, AgentLifecycleFailed> {
@@ -9612,7 +9756,19 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   }
 
   #sentByOwner(memberId: string | undefined): boolean {
+    if (memberId !== undefined && isProjectTaskSender(memberId)) return false;
     return memberId === undefined || !(this.channels.hooks.remotePerson?.(memberId) ?? false);
+  }
+
+  onProjectTurnEnd(listener: (event: ProjectTurnEnd) => void): () => void {
+    this.#projectTurnListeners.add(listener);
+    return () => this.#projectTurnListeners.delete(listener);
+  }
+
+  #projectTurnEnded(agentId: string, threadId: string, turnId: string, outcome: string): void {
+    const taskId = this.#tasks.taskForThread(threadId);
+    if (taskId === null || !this.#tasks.isProjectThread(taskId)) return;
+    for (const listener of this.#projectTurnListeners) listener({ agentId, taskId, turnId, outcome });
   }
 
   readonly #steerSentMessage = Effect.fn("AgentService.steerSentMessage")(function* (

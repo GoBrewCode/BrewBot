@@ -145,6 +145,7 @@ export interface ChannelHooks {
   memoriesChanged?(channelId: string): void;
   personAgentLevel?(personId: string, agentId: string): AgentAccessLevel;
   remotePerson?(personId: string): boolean;
+  ownsProject?(channelId: string): boolean;
   routines?: ChannelRoutineToolPort;
   error(error: unknown): void;
   routingFailed?(failure: { channelId: string; taskId: string; lead: AgentSummary | undefined; error: unknown }): void;
@@ -727,6 +728,13 @@ export class ChannelService {
         : null;
       if (!existing && command.update)
         return yield* channelFailure(new Error(sourceText("error.backend.channelNotFound")));
+      if (
+        existing &&
+        actor.id.startsWith(CHANNEL_HANDOFF_AUTHOR_PREFIX) &&
+        command.draft.instructions !== existing.instructions &&
+        this.hooks.ownsProject?.(command.channelId)
+      )
+        return yield* channelFailure(new Error(sourceText("error.backend.channelInstructionsProject")));
       if (
         command.draft.instructions.length > INPUT_LIMITS.agentDescription &&
         command.draft.instructions !== existing?.instructions

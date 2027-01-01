@@ -415,7 +415,7 @@ export const messages = {
   "mobile.chat.message.saveToPhotos": "写真に保存",
   "mobile.chat.message.saveToFiles": "ファイルに保存",
   "mobile.chat.message.saveAllToFiles": "すべてファイルに保存",
-  "mobile.chat.message.saveImagesToPhotos": { one: "画像を写真に保存", other: "{count} 枚の画像を写真に保存" },
+  "mobile.chat.message.saveImagesToPhotos": { other: "{count} 枚の画像を写真に保存" },
   "mobile.chat.message.oneFile": "ファイルを1つ",
   "mobile.chat.message.text": "メッセージのテキスト",
   "mobile.chat.message.addReaction": "リアクションを追加",

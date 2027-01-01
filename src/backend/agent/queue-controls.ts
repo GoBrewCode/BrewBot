@@ -63,6 +63,7 @@ export interface QueueControlsOptions {
   endpoints: CustomEndpoints;
   drain: DrainScheduler;
   routines: RoutineScheduler;
+  effectiveAgent: (agent: AgentSummary, publicThreadId: string | null) => AgentSummary;
   hooks: QueueControlsHooks;
 }
 
@@ -75,6 +76,7 @@ export class QueueControls {
   readonly #endpoints: CustomEndpoints;
   readonly #drain: DrainScheduler;
   readonly #routines: RoutineScheduler;
+  readonly #effectiveAgent: (agent: AgentSummary, publicThreadId: string | null) => AgentSummary;
   readonly #hooks: QueueControlsHooks;
   readonly #holdWakes = new Set<ReturnType<typeof setTimeout>>();
 
@@ -87,6 +89,7 @@ export class QueueControls {
     this.#endpoints = options.endpoints;
     this.#drain = options.drain;
     this.#routines = options.routines;
+    this.#effectiveAgent = options.effectiveAgent;
     this.#hooks = options.hooks;
   }
 
@@ -290,7 +293,8 @@ export class QueueControls {
         const routineTurn =
           this.#hooks.routineRunsTurn(agent, publicThreadId, turnId) ||
           Boolean(routineRun && this.#routines.cards.route(routineRun));
-        const turnModel = this.#drain.modelForTurn(agent.id, turnId) ?? agent.model;
+        const turnModel =
+          this.#drain.modelForTurn(agent.id, turnId) ?? this.#effectiveAgent(agent, publicThreadId).model;
         if (!this.#endpoints.servesClient(turnModel, client.provider, this.#providers.configRevision(client)))
           throw new Error(REMOVED_ENDPOINT_MESSAGE);
         return { client, session, snapshot, context, turnId, routineTurn, routineRun, publicThreadId, turnModel };

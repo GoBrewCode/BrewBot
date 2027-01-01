@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Rencana",
+  "factoryPlan.loading": "Memuat rencana",
+  "factoryPlan.error": "Rencana tidak bisa dimuat.",
+  "factoryPlan.empty": "Tidak ada tugas yang menunggu persetujuan. Tambahkan tujuan untuk membuat rencana.",
+  "factoryPlan.newGoal": "Tujuan baru",
+  "factoryPlan.detail.difficulty": "Kesulitan",
+  "factoryPlan.detail.files": "File",
+  "factoryPlan.detail.waitsFor": "Menunggu",
+  "factoryPlan.detail.light": "Ringan",
+  "factoryPlan.detail.medium": "Sedang",
+  "factoryPlan.detail.heavy": "Berat",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Perencanaan untuk {goal} gagal",
+  "factoryPlan.failed.reason": "Alasan: {reason}",
+  "factoryPlan.replan.message": "Pesan untuk bot utama (opsional)",
+  "factoryPlan.replan.messagePlaceholder": "Contoh: pecah pekerjaan login menjadi tugas yang lebih kecil.",
+  "factoryPlan.replan.button": "Pecah lagi",
+  "factoryPlan.rules.title": "Aturan",
+  "factoryPlan.rules.rules": "Aturan untuk setiap utas",
+  "factoryPlan.rules.rulesHint":
+    "Satu aturan per baris. Utas yang dimulai nanti akan menerimanya. Utas yang berjalan menerimanya pada giliran berikutnya.",
+  "factoryPlan.rules.testCommand": "Perintah tes",
+  "factoryPlan.rules.testCommandHint": "Dijalankan setelah setiap tugas. Kosongkan jika tidak ada tes.",
+  "factoryPlan.rules.doneWhen": "Tugas selesai ketika",
+  "factoryPlan.rules.doneWhenHint": "Dipakai untuk tugas yang tidak punya kriteria penerimaan sendiri.",
+  "factoryPlan.rules.testCommandPlaceholder": "Contoh: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Contoh: tes lulus dan fitur berjalan di aplikasi.",
+  "factoryPlan.rules.save": "Simpan aturan",
+  "factoryPlan.rules.saved": "Aturan disimpan.",
+  "factoryPlan.rules.error": "Aturan tidak bisa disimpan.",
+} as const satisfies PartialTranslation<typeof source>;

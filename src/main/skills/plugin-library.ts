@@ -9,6 +9,8 @@ import {
   type PluginPreview,
   type PluginPreviewSkill,
   type PluginSummary,
+  type PluginUnsupportedPart,
+  type PluginUpdatePreview,
   pluginSkillId,
 } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
@@ -20,7 +22,14 @@ import { githubRepositoryClient } from "./github-skill-source";
 import { withQuotedFrontmatter } from "./local-skill-library";
 import { MANAGED_SKILL_SLUGS } from "./managed-skill-service";
 import { fetchGithubPlugin, type GithubPluginOrigin } from "./plugin-github-source";
-import { archiveDirectory, inspectArchive, MAX_BYTES, normalizedFiles, SKILL_FRONTMATTER } from "./skill-package";
+import {
+  archiveDirectory,
+  inspectArchive,
+  MAX_BYTES,
+  normalizedFiles,
+  readSkillArchive,
+  SKILL_FRONTMATTER,
+} from "./skill-package";
 
 const logger = createBrewBotLogger("plugin-library");
 
@@ -36,6 +45,19 @@ const STAGING_FOLDER = ".staging";
 const NAME_LIMIT = 80;
 const VERSION_LIMIT = 32;
 const DESCRIPTION_LIMIT = 1_000;
+const SCRIPT_FILE = /\.(?:sh|py|js|ts|rb|ps1)$/iu;
+const UNSUPPORTED_MANIFEST_KEYS = {
+  hooks: "hook",
+  commands: "command",
+  agents: "agent",
+  mcpServers: "mcp",
+} as const satisfies Record<string, PluginUnsupportedPart>;
+const STANDARD_PARTS: readonly (readonly [string, PluginUnsupportedPart])[] = [
+  ["hooks", "hook"],
+  ["commands", "command"],
+  ["agents", "agent"],
+  [".mcp.json", "mcp"],
+];
 
 interface Manifest {
   name: string;
@@ -50,12 +72,17 @@ interface StoredSkill {
   description: string;
 }
 
-interface Packaged extends StoredSkill {
+interface Listed {
+  files: string[];
+  scripts: string[];
+}
+
+interface Packaged extends StoredSkill, Listed {
   bytes: Uint8Array;
   problem: null;
 }
 
-interface Broken extends StoredSkill {
+interface Broken extends StoredSkill, Listed {
   bytes: null;
   problem: string;
 }
@@ -66,7 +93,10 @@ interface ScannedFolder {
   root: string;
   manifest: Manifest;
   skills: ScannedSkill[];
+  unsupported: PluginUnsupportedPart[];
 }
+
+type UpdatePreview = Omit<PluginUpdatePreview, "groups" | "bots">;
 
 interface StoredPlugin extends Manifest {
   id: string;
@@ -84,6 +114,7 @@ interface Draft {
   folder: ScannedFolder;
   createdAt: number;
   github: GithubPluginOrigin | null;
+  pluginId: string | null;
 }
 
 export class PluginLibraryFailure extends Schema.TaggedError<PluginLibraryFailure>()("PluginLibraryFailure", {
@@ -135,7 +166,7 @@ export class PluginLibrary {
 
   private draftPreview(scanned: ScannedFolder, github: GithubPluginOrigin | null): PluginPreview {
     const draftId = randomUUID();
-    this.#drafts.set(draftId, { folder: scanned, createdAt: Date.now(), github });
+    this.#drafts.set(draftId, { folder: scanned, createdAt: Date.now(), github, pluginId: null });
     return {
       draftId,
       name: scanned.manifest.name,
@@ -143,6 +174,7 @@ export class PluginLibrary {
       description: scanned.manifest.description,
       sourcePath: github?.url ?? scanned.root,
       skills: scanned.skills.map(previewSkill),
+      unsupported: scanned.unsupported,
     };
   }
 
@@ -151,7 +183,7 @@ export class PluginLibrary {
       Effect.gen({ self: this }, function* () {
         this.expireDrafts();
         const draft = this.#drafts.get(input.draftId);
-        if (!draft) return yield* failure(sourceText("error.skill.pluginDraftExpired"));
+        if (!draft || draft.pluginId !== null) return yield* failure(sourceText("error.skill.pluginDraftExpired"));
         const picked = new Set(input.skillPaths);
         if (picked.size === 0) return yield* failure(sourceText("error.skill.pluginNoneSelected"));
         const chosen: Packaged[] = [];
@@ -192,34 +224,67 @@ export class PluginLibrary {
   }
 
   update(pluginId: string): Effect.Effect<PluginSummary, PluginLibraryFailure> {
+    return Effect.gen({ self: this }, function* () {
+      const preview = yield* this.previewUpdate(pluginId);
+      if (preview.draftId === null) return summaryOf(yield* this.require(pluginId));
+      return yield* this.confirmUpdate(preview.draftId);
+    });
+  }
+
+  previewUpdate(pluginId: string): Effect.Effect<UpdatePreview, PluginLibraryFailure> {
+    return Effect.gen({ self: this }, function* () {
+      this.expireDrafts();
+      const current = yield* this.require(pluginId);
+      const source = current.github
+        ? yield* this.scanGithub(current.github.url)
+        : current.sourcePath !== null && !current.builtIn
+          ? { folder: yield* scanFolder(current.sourcePath), github: null }
+          : null;
+      if (!source) return yield* failure(sourceText("error.skill.pluginBuiltIn"));
+      const { folder, github } = source;
+      const plan = yield* planUpdate(current, folder, github);
+      const base = {
+        pluginId,
+        name: folder.manifest.name,
+        version: current.version,
+        nextVersion: folder.manifest.version,
+        commit: current.github?.commit ?? null,
+        nextCommit: (github ?? current.github)?.commit ?? null,
+        sourcePath: github?.url ?? folder.root,
+        unsupported: folder.unsupported,
+      };
+      if (!plan.next) return { ...base, draftId: null, added: [], removed: [], changed: [], scripts: [] };
+      const previous = new Map(current.skills.map((skill) => [skill.slug, skill]));
+      const changed: string[] = [];
+      const scripts: string[] = [];
+      for (const skill of plan.chosen) {
+        const known = previous.has(skill.slug);
+        const before = known ? yield* previousBundle(this.root, current, skill.slug) : null;
+        if (known && (before === null || !Buffer.from(before).equals(Buffer.from(skill.bytes))))
+          changed.push(skill.slug);
+        for (const path of yield* libSync(() => scriptDelta(before, skill))) scripts.push(`${skill.slug}/${path}`);
+      }
+      const nextSlugs = new Set(plan.chosen.map((skill) => skill.slug));
+      const added = [...nextSlugs].filter((slug) => !previous.has(slug));
+      const removed = current.skills.map((skill) => skill.slug).filter((slug) => !nextSlugs.has(slug));
+      const draftId = randomUUID();
+      this.#drafts.set(draftId, { folder, createdAt: Date.now(), github, pluginId });
+      return { ...base, draftId, added, removed, changed, scripts };
+    });
+  }
+
+  confirmUpdate(draftId: string): Effect.Effect<PluginSummary, PluginLibraryFailure> {
     return this.serialize(
       Effect.gen({ self: this }, function* () {
-        const current = yield* this.require(pluginId);
-        const source = current.github
-          ? yield* this.scanGithub(current.github.url)
-          : current.sourcePath !== null && !current.builtIn
-            ? { folder: yield* scanFolder(current.sourcePath), github: null }
-            : null;
-        if (!source) return yield* failure(sourceText("error.skill.pluginBuiltIn"));
-        const { folder, github } = source;
-        const present = new Set(folder.skills.map((skill) => skill.path));
-        const excluded = new Set(current.excluded);
-        const chosen = folder.skills.filter(isPackaged).filter((skill) => !excluded.has(skill.path));
-        if (chosen.length === 0) return yield* failure(sourceText("error.skill.pluginNoUsableSkill"));
-        const hash = contentHash(folder.manifest, chosen);
-        if (hash === current.contentHash) return summaryOf(current);
-        const next: StoredPlugin = {
-          ...current,
-          ...folder.manifest,
-          revision: current.revision + 1,
-          github: github ?? current.github,
-          contentHash: hash,
-          excluded: current.excluded.filter((path) => present.has(path)),
-          skills: chosen.map(storedSkill),
-          updatedAt: new Date().toISOString(),
-        };
-        yield* publish(this.root, next, chosen);
-        return summaryOf(next);
+        this.expireDrafts();
+        const draft = this.#drafts.get(draftId);
+        if (!draft || draft.pluginId === null) return yield* failure(sourceText("error.skill.pluginDraftExpired"));
+        this.#drafts.delete(draftId);
+        const current = yield* this.require(draft.pluginId);
+        const plan = yield* planUpdate(current, draft.folder, draft.github);
+        if (!plan.next) return summaryOf(current);
+        yield* publish(this.root, plan.next, plan.chosen);
+        return summaryOf(plan.next);
       }),
     );
   }
@@ -339,6 +404,63 @@ export class PluginLibrary {
   }
 }
 
+function planUpdate(
+  current: StoredPlugin,
+  folder: ScannedFolder,
+  github: GithubPluginOrigin | null,
+): Effect.Effect<{ chosen: Packaged[]; next: StoredPlugin | null }, PluginLibraryFailure> {
+  return Effect.gen(function* () {
+    const excluded = new Set(current.excluded);
+    const chosen = folder.skills.filter(isPackaged).filter((skill) => !excluded.has(skill.path));
+    if (chosen.length === 0) return yield* failure(sourceText("error.skill.pluginNoUsableSkill"));
+    const hash = contentHash(folder.manifest, chosen);
+    if (hash === current.contentHash) return { chosen, next: null };
+    const present = new Set(folder.skills.map((skill) => skill.path));
+    const next: StoredPlugin = {
+      ...current,
+      ...folder.manifest,
+      revision: current.revision + 1,
+      github: github ?? current.github,
+      contentHash: hash,
+      excluded: current.excluded.filter((path) => present.has(path)),
+      skills: chosen.map(storedSkill),
+      updatedAt: new Date().toISOString(),
+    };
+    return { chosen, next };
+  });
+}
+
+function previousBundle(root: string, record: StoredPlugin, slug: string): Effect.Effect<Uint8Array | null> {
+  return Effect.map(
+    Effect.result(libIO(() => readFile(join(root, record.id, String(record.revision), `${slug}.zip`)))),
+    (result) => (Result.isSuccess(result) ? new Uint8Array(result.success) : null),
+  );
+}
+
+function readFiles(bytes: Uint8Array | null): Record<string, Uint8Array> | null {
+  if (bytes === null) return null;
+  try {
+    return readSkillArchive(bytes).files;
+  } catch {
+    return null;
+  }
+}
+
+function scriptDelta(before: Uint8Array | null, skill: Packaged): string[] {
+  const previous = readFiles(before);
+  const current = readSkillArchive(skill.bytes).files;
+  return skill.scripts.filter((path) => {
+    const old = previous?.[path];
+    return old === undefined || !Buffer.from(old).equals(Buffer.from(current[path] ?? new Uint8Array()));
+  });
+}
+
+function fileInfo(bytes: Uint8Array): Listed {
+  const { files, executable } = readSkillArchive(bytes);
+  const names = Object.keys(files).sort();
+  return { files: names, scripts: names.filter((name) => executable.has(name) || SCRIPT_FILE.test(name)) };
+}
+
 function failure(message: string): PluginLibraryFailure {
   return new PluginLibraryFailure({ cause: new Error(message) });
 }
@@ -360,7 +482,7 @@ function storedSkill(skill: StoredSkill): StoredSkill {
 }
 
 function previewSkill(skill: ScannedSkill): PluginPreviewSkill {
-  return { ...storedSkill(skill), problem: skill.problem };
+  return { ...storedSkill(skill), problem: skill.problem, files: skill.files, scripts: skill.scripts };
 }
 
 function summaryOf(record: StoredPlugin): PluginSummary {
@@ -403,10 +525,11 @@ const scanFolder = Effect.fn("PluginLibrary.scanFolder")(function* (folder: stri
   );
   if (!(yield* libIO(() => stat(root))).isDirectory())
     return yield* failure(sourceText("error.skill.localSourceNotFolder"));
-  const manifest = yield* readManifest(root);
+  const { manifest, declared } = yield* readManifest(root);
   const found = yield* visit(root, root, 0);
-  if (found.length === 0) return yield* failure(sourceText("error.skill.pluginNoSkills"));
-  return { root, manifest, skills: checkSkills(found) };
+  const unsupported = [...new Set([...declared, ...(yield* standardParts(root))])];
+  if (found.length === 0 && unsupported.length === 0) return yield* failure(sourceText("error.skill.pluginNoSkills"));
+  return { root, manifest, skills: checkSkills(found), unsupported };
 });
 
 function visit(root: string, directory: string, depth: number): Effect.Effect<ScannedSkill[], PluginLibraryFailure> {
@@ -438,13 +561,13 @@ function packageSkill(root: string, directory: string): Effect.Effect<ScannedSki
       Effect.try({
         try: () => {
           const bytes = withQuotedFrontmatter(archived.success);
-          return { bytes, info: inspectArchive(bytes) };
+          return { bytes, info: inspectArchive(bytes), ...fileInfo(bytes) };
         },
         catch: (cause) => cause,
       }),
     );
     if (Result.isFailure(inspected)) return broken(root, directory, messageOf(inspected.failure));
-    const { bytes, info } = inspected.success;
+    const { bytes, info, files, scripts } = inspected.success;
     const skill = {
       path: relativePath(root, directory),
       slug: info.slug,
@@ -452,8 +575,14 @@ function packageSkill(root: string, directory: string): Effect.Effect<ScannedSki
       description: info.description,
     };
     if (MANAGED_SKILL_SLUGS.has(info.slug))
-      return { ...skill, bytes: null, problem: sourceText("error.skill.pluginSkillManaged", { slug: info.slug }) };
-    return { ...skill, bytes, problem: null };
+      return {
+        ...skill,
+        bytes: null,
+        problem: sourceText("error.skill.pluginSkillManaged", { slug: info.slug }),
+        files,
+        scripts,
+      };
+    return { ...skill, bytes, problem: null, files, scripts };
   });
 }
 
@@ -464,12 +593,12 @@ function checkSkills(found: ScannedSkill[]): ScannedSkill[] {
     if (skill.problem !== null) return skill;
     if (slugs.has(skill.slug))
       return {
-        ...storedSkill(skill),
+        ...skill,
         bytes: null,
         problem: sourceText("error.skill.pluginSkillDuplicate", { slug: skill.slug }),
       };
     if (total + skill.bytes.byteLength > MAX_BYTES)
-      return { ...storedSkill(skill), bytes: null, problem: sourceText("error.skill.pluginTooLarge") };
+      return { ...skill, bytes: null, problem: sourceText("error.skill.pluginTooLarge") };
     slugs.add(skill.slug);
     total += skill.bytes.byteLength;
     return skill;
@@ -478,14 +607,25 @@ function checkSkills(found: ScannedSkill[]): ScannedSkill[] {
 
 function broken(root: string, path: string, problem: string): Broken {
   const name = basename(path);
-  return { path: relativePath(root, path), slug: name, name, description: "", bytes: null, problem };
+  return {
+    path: relativePath(root, path),
+    slug: name,
+    name,
+    description: "",
+    bytes: null,
+    problem,
+    files: [],
+    scripts: [],
+  };
 }
 
 function relativePath(root: string, path: string): string {
   return relative(root, path).split(sep).join("/") || ".";
 }
 
-function readManifest(root: string): Effect.Effect<Manifest, PluginLibraryFailure> {
+function readManifest(
+  root: string,
+): Effect.Effect<{ manifest: Manifest; declared: PluginUnsupportedPart[] }, PluginLibraryFailure> {
   return Effect.gen(function* () {
     for (const manifestPath of MANIFEST_PATHS) {
       const path = join(root, manifestPath);
@@ -498,9 +638,23 @@ function readManifest(root: string): Effect.Effect<Manifest, PluginLibraryFailur
         catch: () => failure(sourceText("error.skill.pluginManifestInvalid")),
       });
       if (!isDynamicRecord(parsed)) return yield* failure(sourceText("error.skill.pluginManifestInvalid"));
-      return manifestFrom(parsed, root);
+      return { manifest: manifestFrom(parsed, root), declared: declaredParts(parsed) };
     }
-    return manifestFrom({}, root);
+    return { manifest: manifestFrom({}, root), declared: [] };
+  });
+}
+
+function declaredParts(value: DynamicRecord): PluginUnsupportedPart[] {
+  return Object.entries(UNSUPPORTED_MANIFEST_KEYS).flatMap(([key, part]) =>
+    value[key] === undefined || value[key] === null ? [] : [part],
+  );
+}
+
+function standardParts(root: string): Effect.Effect<PluginUnsupportedPart[], PluginLibraryFailure> {
+  return Effect.gen(function* () {
+    const found: PluginUnsupportedPart[] = [];
+    for (const [path, part] of STANDARD_PARTS) if ((yield* optionalStat(join(root, path))) !== null) found.push(part);
+    return found;
   });
 }
 

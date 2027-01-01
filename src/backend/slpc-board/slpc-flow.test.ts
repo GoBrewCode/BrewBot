@@ -2037,6 +2037,29 @@ describe("auto accept of a channel", () => {
   const turnOn = (board: SlpcBoardHandle) =>
     Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
 
+  it("never auto-accepts a task of a project channel, so a person approves its plan", async () => {
+    const board = await Effect.runPromise(
+      createSlpcBoard({
+        database: { connection: db },
+        changed: () => {},
+        now: () => new Date(Date.UTC(2026, 11, 23, 12, 0, tick++)),
+        group: groups,
+        projects: { owns: (channelId) => channelId === GROUP, route: () => {}, stopItem: async () => {} },
+        onError: (error) => {
+          throw error;
+        },
+      }),
+    );
+    boards.push(board);
+    await Effect.runPromise(board.setSettings({ enabled: true }));
+    await withRoles(board);
+    const { itemId } = await create(board, "Planned task", bot("bot-lead"));
+
+    await turnOn(board);
+
+    expect((await itemOf(board, itemId ?? 0)).approvedAt).toBeNull();
+  });
+
   it("waits for a person while it is off, and starts the waiting work when it is turned on", async () => {
     const board = await openBoard();
     await withRoles(board);

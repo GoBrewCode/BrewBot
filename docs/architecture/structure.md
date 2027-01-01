@@ -123,6 +123,8 @@ its test beside it.
 | `migration-tests` | Migration tests and their harness |
 | `migrations` | Frozen database migrations |
 | `processes` | Child process start, limits, stop |
+| `project-git` | Git worktrees, landing and push of project tasks |
+| `projects` | Projects: the service, scheduler, approval, review and plan ([projects](../projects.md)) |
 | `providers` | Shared provider code; one folder per large provider |
 | `released-schemas` | Schemas of released versions |
 | `routine-flows` | Routine flows |

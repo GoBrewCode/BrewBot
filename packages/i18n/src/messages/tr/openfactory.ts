@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "Ajan fabrikası",
   "openfactory.run.button": "Bir klasörü denetle",
   "openfactory.run.running": "Denetleniyor…",
+  "openfactory.run.again": "Yeniden kontrol et",
+  "openfactory.next.createTask": "Görev oluştur",
   "openfactory.run.failed": "OpenFactory denetimi başarısız oldu.",
   "openfactory.empty.title": "Henüz bir denetim çalıştırılmadı.",
   "openfactory.empty.hint":

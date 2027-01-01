@@ -186,9 +186,9 @@ function RailPreview(props: {
     if (!props.crm) return undefined;
     return () => setCurrent("crm");
   }
-  function slpcBoardAction(): (() => void) | undefined {
+  function openFactoryAction(): (() => void) | undefined {
     if (!props.slpcBoard) return undefined;
-    return () => setCurrent("slpcBoard");
+    return () => setCurrent("openFactory");
   }
   return (
     <div class="app-window" style={{ height: "100vh" }}>
@@ -225,8 +225,7 @@ function RailPreview(props: {
           onUsage={() => setCurrent("usage")}
           onCrm={crmAction()}
           onCrmConnectors={crmConnectorsAction()}
-          onSlpcBoard={slpcBoardAction()}
-          onOffice={props.slpcBoard ? () => setCurrent("office") : undefined}
+          onOpenFactory={openFactoryAction()}
           hiddenItems={hidden()}
           onHiddenChange={(item, hide) =>
             setHidden((items) => (hide ? [...items, item] : items.filter((other) => other !== item)))

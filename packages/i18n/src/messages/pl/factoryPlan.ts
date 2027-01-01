@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Plan",
+  "factoryPlan.loading": "Wczytywanie planu",
+  "factoryPlan.error": "Nie udało się wczytać planu.",
+  "factoryPlan.empty": "Żadne zadanie nie czeka na zatwierdzenie. Dodaj cel, aby utworzyć plan.",
+  "factoryPlan.newGoal": "Nowy cel",
+  "factoryPlan.detail.difficulty": "Trudność",
+  "factoryPlan.detail.files": "Pliki",
+  "factoryPlan.detail.waitsFor": "Czeka na",
+  "factoryPlan.detail.light": "Lekka",
+  "factoryPlan.detail.medium": "Średnia",
+  "factoryPlan.detail.heavy": "Ciężka",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Planowanie nie powiodło się dla: {goal}",
+  "factoryPlan.failed.reason": "Powód: {reason}",
+  "factoryPlan.replan.message": "Wiadomość dla bota głównego (opcjonalnie)",
+  "factoryPlan.replan.messagePlaceholder": "Na przykład: podziel pracę nad logowaniem na mniejsze zadania.",
+  "factoryPlan.replan.button": "Podziel ponownie",
+  "factoryPlan.rules.title": "Zasady",
+  "factoryPlan.rules.rules": "Zasady dla każdego wątku",
+  "factoryPlan.rules.rulesHint":
+    "Jedna zasada w wierszu. Wątki uruchomione później je dostaną. Działające wątki dostaną je w swojej następnej turze.",
+  "factoryPlan.rules.testCommand": "Polecenie testowe",
+  "factoryPlan.rules.testCommandHint": "Uruchamiane po każdym zadaniu. Zostaw puste, jeśli nie ma testu.",
+  "factoryPlan.rules.doneWhen": "Zadanie jest ukończone, gdy",
+  "factoryPlan.rules.doneWhenHint": "Używane dla zadania, które nie ma własnych kryteriów akceptacji.",
+  "factoryPlan.rules.testCommandPlaceholder": "Na przykład: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Na przykład: testy przechodzą i funkcja działa w aplikacji.",
+  "factoryPlan.rules.save": "Zapisz zasady",
+  "factoryPlan.rules.saved": "Zasady zapisane.",
+  "factoryPlan.rules.error": "Nie udało się zapisać zasad.",
+} as const satisfies PartialTranslation<typeof source>;

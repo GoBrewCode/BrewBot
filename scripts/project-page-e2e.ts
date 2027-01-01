@@ -1,0 +1,390 @@
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { type Browser, chromium, type Locator, type Page } from "playwright-core";
+
+// Drives the Agent factory in the Storybook preview playground with real mouse and keyboard input.
+// Start Storybook (`bun run storybook`) or point BREWBOT_STORYBOOK_URL at a running one.
+const ROOT = resolve(import.meta.dirname, "..");
+const OUT = resolve(ROOT, ".brewbot-build/project-page-e2e");
+const STORYBOOK = process.env.BREWBOT_STORYBOOK_URL ?? "http://localhost:6230";
+const PLAYGROUND = "app--playground";
+const SEND_BACK_FAILS = "app--playground-send-back-fails";
+const SAVE_FAILS = "app--playground-channel-save-fails";
+const SAVE_FAILED = "The channel could not be saved.";
+const REVIEW_OFFLINE = "The review service is offline.";
+const NOT_REVIEWED = "Nothing to review yet.";
+const RUNNING = "BrewBot is running this task. Stop it first.";
+
+interface Result {
+  name: string;
+  ok: boolean;
+  detail: string;
+  screenshots: string[];
+}
+const results: Result[] = [];
+
+function slug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 60);
+}
+
+async function scenario(
+  browser: Browser,
+  name: string,
+  story: string,
+  body: (page: Page, shot: (label: string) => Promise<string>) => Promise<string>,
+): Promise<void> {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const screenshots: string[] = [];
+  const shot = async (label: string): Promise<string> => {
+    const file = `${slug(name)}-${label}.png`;
+    await page.screenshot({ path: resolve(OUT, file) });
+    screenshots.push(file);
+    return file;
+  };
+  try {
+    await page.goto(`${STORYBOOK}/iframe.html?id=${story}&viewMode=story&globals=locale:en`);
+    await page.waitForSelector("#storybook-root *", { timeout: 30_000 });
+    const detail = await body(page, shot);
+    assert.deepEqual(errors, [], "the page raised no error");
+    results.push({ name, ok: true, detail, screenshots });
+  } catch (error) {
+    await shot("failed").catch(() => undefined);
+    results.push({ name, ok: false, detail: error instanceof Error ? error.message : String(error), screenshots });
+  } finally {
+    await page.close();
+  }
+}
+
+async function openProject(page: Page, name: string): Promise<void> {
+  await page.getByRole("button", { name: "Agent factory" }).first().click();
+  await page.getByRole("region", { name: "Agent factory" }).waitFor();
+  await page.getByRole("button", { name: `Open ${name}` }).click();
+  await page.getByRole("heading", { name: `${name} · main` }).waitFor();
+}
+
+function section(page: Page, name: string): Locator {
+  return page
+    .getByRole("navigation", { name: "Project sections" })
+    .getByRole("button", { name: new RegExp(`^${name}`) });
+}
+
+function teamRow(page: Page, bot: string): Locator {
+  return page.getByRole("region", { name: "Team" }).getByRole("listitem").filter({ hasText: bot });
+}
+
+function boardCard(page: Page, column: string, taskId: number): Locator {
+  return page.getByRole("region", { name: column }).locator(`[data-task-id="${taskId}"]`);
+}
+
+async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
+  const start = await from.boundingBox();
+  const end = await to.boundingBox();
+  if (!start || !end) throw new Error("drag: a card or column has no box");
+  await page.mouse.move(start.x + 20, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 12 });
+  await page.mouse.up();
+}
+
+async function selectSkillsBot(page: Page, bot: string): Promise<void> {
+  await page
+    .getByRole("navigation", { name: "Skills and bots" })
+    .getByRole("button", { name: new RegExp(`^${bot}`) })
+    .focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("region", { name: `Skills of ${bot}` }).waitFor();
+}
+
+async function run(): Promise<void> {
+  mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    await scenario(
+      browser,
+      "team: removing a bot asks first; Cancel changes nothing; Remove bot removes it",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Team").click();
+        await page.getByRole("region", { name: "Team" }).waitFor();
+        const research = teamRow(page, "Research");
+        await research.getByRole("button", { name: "Remove", exact: true }).click();
+        const alert = research.getByRole("alert");
+        await alert.waitFor();
+        assert.equal(await alert.getByText("Remove Research from sample-project?").count(), 1);
+        const tasks = await alert.getByRole("listitem").allTextContents();
+        assert.ok(
+          tasks.some((text) => text.includes("#202")),
+          `the open tasks are listed: ${tasks.join(", ")}`,
+        );
+        await shot("asks-first");
+        await alert.getByRole("button", { name: "Cancel", exact: true }).click();
+        await alert.waitFor({ state: "detached" });
+        assert.equal(await teamRow(page, "Research").count(), 1, "Cancel keeps Research on the team");
+        await research.getByRole("button", { name: "Remove", exact: true }).click();
+        await research.getByRole("alert").getByRole("button", { name: "Remove bot", exact: true }).click();
+        await teamRow(page, "Research").waitFor({ state: "detached" });
+        await shot("removed");
+        return "asks first, Cancel keeps Research, Remove bot removes Research";
+      },
+    );
+
+    await scenario(
+      browser,
+      "team: a failed removal shows its error and the bot stays",
+      SAVE_FAILS,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Team").click();
+        await page.getByRole("region", { name: "Team" }).waitFor();
+        const research = teamRow(page, "Research");
+        await research.getByRole("button", { name: "Remove", exact: true }).click();
+        await research.getByRole("alert").getByRole("button", { name: "Remove bot", exact: true }).click();
+        await page.getByText(SAVE_FAILED, { exact: true }).waitFor();
+        await shot("save-failed");
+        assert.equal(await teamRow(page, "Research").count(), 1, "the bot stays after the failed removal");
+        return "the failed removal showed its error and Research stayed";
+      },
+    );
+
+    await scenario(
+      browser,
+      "work: a drag to Done is refused with a reason; a running task does not move",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await page.getByRole("region", { name: "Needs you" }).waitFor();
+        await drag(page, boardCard(page, "Needs you", 201), page.getByRole("region", { name: "Done" }));
+        await page.getByText(NOT_REVIEWED).first().waitFor();
+        assert.equal(
+          await boardCard(page, "Needs you", 201).count(),
+          1,
+          "the task without a review stays in Needs you",
+        );
+        assert.equal(await boardCard(page, "Done", 201).count(), 0, "the task without a review is not in Done");
+        await shot("no-review-refused");
+        await drag(page, boardCard(page, "Doing", 203), page.getByRole("region", { name: "Done" }));
+        await page.getByText(RUNNING).first().waitFor();
+        assert.equal(await boardCard(page, "Doing", 203).count(), 1, "the running task stays in Doing");
+        await shot("running-refused");
+        return `refused "${NOT_REVIEWED}" and "${RUNNING}"; both cards stayed put`;
+      },
+    );
+
+    await scenario(
+      browser,
+      "review: a failed Send back keeps the typed reason",
+      SEND_BACK_FAILS,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Review", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Send back with reason", exact: true }).click();
+        const reason = page.getByRole("textbox", { name: "Reason" });
+        await reason.click();
+        const typed = "Add a test for the empty range.";
+        await page.keyboard.type(typed);
+        await page.getByRole("button", { name: "Send back", exact: true }).click();
+        await page.getByText(REVIEW_OFFLINE).first().waitFor();
+        assert.equal(await reason.inputValue(), typed, "the typed reason is still there after the failure");
+        await shot("send-back-failed");
+        return `the reason stayed and "${REVIEW_OFFLINE}" was shown`;
+      },
+    );
+
+    await scenario(
+      browser,
+      "skills: removing a skill from one of two bots keeps it on the other",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page
+          .getByRole("navigation", { name: "Pages" })
+          .getByRole("button", { name: "Skills", exact: true })
+          .click();
+        await page.getByRole("region", { name: "All skills" }).waitFor();
+        await selectSkillsBot(page, "Chief");
+        await page
+          .getByRole("region", { name: "Skills of Chief" })
+          .getByRole("button", { name: "Remove Source check from Chief" })
+          .click();
+        await page
+          .getByRole("region", { name: "Skills of Chief" })
+          .getByRole("switch", { name: "Turn Source check on or off for Chief" })
+          .waitFor({ state: "detached" });
+        await shot("removed-from-chief");
+        await selectSkillsBot(page, "Research");
+        const kept = page
+          .getByRole("region", { name: "Skills of Research" })
+          .getByRole("switch", { name: "Turn Source check on or off for Research" });
+        await kept.waitFor();
+        assert.equal(await kept.isChecked(), true, "Research still has Source check on");
+        await shot("research-keeps-it");
+        return "Chief lost Source check; Research kept it";
+      },
+    );
+
+    await scenario(
+      browser,
+      "project page: the window's Back and Back to projects each do their own thing",
+      PLAYGROUND,
+      async (page, shot) => {
+        const clickCentre = async (button: Locator) => {
+          const box = await button.boundingBox();
+          if (!box) throw new Error("the button has no box");
+          await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        };
+        await openProject(page, "sample-project");
+        await clickCentre(page.getByRole("button", { name: "Back to projects", exact: true }));
+        await page.getByRole("button", { name: "Open sample-project" }).waitFor();
+        assert.equal(
+          await page.getByRole("button", { name: "Forward to Agent factory" }).count(),
+          0,
+          "Back to projects does not move the window history",
+        );
+        await shot("page-back");
+        await openProject(page, "sample-project");
+        await clickCentre(page.getByRole("button", { name: "Back to Agent factory", exact: true }));
+        await page.getByRole("button", { name: "Forward to Agent factory", exact: true }).waitFor();
+        assert.equal(
+          await page.getByRole("heading", { name: "sample-project · main" }).count(),
+          0,
+          "the project is left",
+        );
+        await shot("window-back");
+        return "Back to projects returned to the list without moving history; the window Back moved history and left the project";
+      },
+    );
+
+    await scenario(
+      browser,
+      "flow: cards, project, seven sections, task, Back, Diagram, Schedule chip, search",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page.getByRole("button", { name: "Agent factory" }).first().click();
+        const factory = page.getByRole("region", { name: "Agent factory" });
+        await factory.waitFor();
+        const projects = factory.getByRole("list", { name: "Projects" });
+        await projects.getByRole("button", { name: "Open sample-project" }).waitFor();
+        await projects.getByRole("button", { name: "Open sample-notes" }).waitFor();
+        await shot("cards");
+        await projects.getByRole("button", { name: "Open sample-project" }).click();
+        await page.getByRole("heading", { name: "sample-project · main" }).waitFor();
+        const headings: Array<[string, string]> = [
+          ["Work", "Tasks"],
+          ["Plan", "Plan"],
+          ["Checks", "Checks"],
+          ["Rules", "Rules"],
+          ["Team", "Team"],
+          ["History", "History"],
+          ["Settings", "Settings"],
+        ];
+        for (const [name, heading] of headings) {
+          await section(page, name).click();
+          await page.getByRole("heading", { name: heading, level: 3, exact: true }).waitFor();
+          const current = await page
+            .getByRole("navigation", { name: "Project sections" })
+            .locator('[aria-current="page"]')
+            .textContent();
+          assert.ok(current?.startsWith(name), `the ${name} section is the current one: ${current}`);
+        }
+        await section(page, "Work").click();
+        await page.getByRole("region", { name: "Needs you" }).waitFor();
+        await page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Open task" })
+          .first()
+          .click();
+        await page.getByRole("button", { name: "Close", exact: true }).waitFor();
+        await shot("task-open");
+        await page.keyboard.press("Escape");
+        await page.getByRole("button", { name: "Close", exact: true }).waitFor({ state: "detached" });
+        const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-task-id") ?? null);
+        assert.equal(focused, "201", "Esc closes the task and returns the focus to its card");
+        await page.getByRole("button", { name: "Back to projects" }).click();
+        await factory.waitFor();
+        await page.getByRole("button", { name: "Diagram" }).click();
+        await page.getByRole("region", { name: "Team chart" }).waitFor();
+        await page.getByRole("button", { name: "Cards" }).click();
+        await projects.getByRole("button", { name: "Schedule for sample-project" }).click();
+        await page.getByRole("region", { name: "Schedule" }).waitFor();
+        await page.getByText(/^Showing sample-project/).waitFor();
+        await shot("schedule-chip");
+        await page.getByRole("button", { name: "Show all routines" }).click();
+        await page.getByText(/^Showing sample-project/).waitFor({ state: "detached" });
+        await page.getByRole("button", { name: "Cards" }).click();
+        await projects.getByRole("button", { name: "Open sample-project" }).click();
+        await page.getByRole("heading", { name: "sample-project · main" }).waitFor();
+        await section(page, "Work").click();
+        const search = page.getByRole("searchbox", { name: "Search by words or #number" });
+        await search.click();
+        await page.keyboard.type("202");
+        await page.getByRole("region", { name: "Needs you" }).locator('[data-task-id="202"]').waitFor();
+        assert.equal(
+          await page.getByRole("region", { name: "Needs you" }).locator('[data-task-id="201"]').count(),
+          0,
+          "the search hides the other tasks",
+        );
+        await page.getByRole("region", { name: "Needs you" }).locator('[data-task-id="202"]').click();
+        await page.getByRole("button", { name: "Close", exact: true }).waitFor();
+        await shot("searched-task");
+        return "cards, project, seven sections, Esc returned focus to #201, Back, Diagram, Schedule chip cleared, search opened #202";
+      },
+    );
+
+    await scenario(
+      browser,
+      "diagram: Esc cancels a drag and nothing changes; removing a bot asks first",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page.getByRole("button", { name: "Agent factory" }).first().click();
+        await page.getByRole("button", { name: "Diagram" }).click();
+        const chart = page.getByRole("region", { name: "Team chart" });
+        await chart.waitFor();
+        const room = chart.getByRole("button", { name: /^Research Needs you/ });
+        assert.equal(await room.count(), 1, "Research is in the room at the start");
+        const handle = page.locator(".slpc-org-bot", { hasText: "Research" }).first();
+        await handle.hover();
+        const start = await handle.boundingBox();
+        if (!start) throw new Error("diagram: no bot handle to drag");
+        await page.mouse.down();
+        await page.mouse.move(start.x + 300, start.y + 250, { steps: 8 });
+        await page.locator(".slpc-org-ghost").waitFor();
+        await shot("dragging");
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+        await page.locator(".slpc-org-ghost").waitFor({ state: "detached" });
+        assert.equal(await room.count(), 1, "Esc cancels the drag; Research stays in the room");
+        assert.equal(await page.getByRole("button", { name: "Remove", exact: true }).count(), 0, "no removal is asked");
+        await shot("esc-cancelled");
+        await room.click();
+        await chart.getByRole("button", { name: "Remove Research", exact: true }).click();
+        await page.getByRole("button", { name: "Remove", exact: true }).waitFor();
+        await shot("asks-first");
+        await page.getByRole("button", { name: "Cancel", exact: true }).click();
+        await chart.waitFor();
+        assert.equal(await room.count(), 1, "Cancel leaves Research in the room");
+        return "Esc cancelled a real drag and Research stayed; removing asks first and Cancel keeps Research";
+      },
+    );
+  } finally {
+    await browser.close();
+    const ok = results.every((result) => result.ok);
+    writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify({ ok, results }, null, 2)}\n`);
+    for (const result of results)
+      process.stdout.write(`${result.ok ? "PASS" : "FAIL"} ${result.name}: ${result.detail}\n`);
+    process.stdout.write(
+      `cases ${results.length}, failed ${results.filter((result) => !result.ok).length}; report ${resolve(OUT, "report.json")}\n`,
+    );
+    if (!ok) process.exitCode = 1;
+  }
+}
+
+await run();

@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Equipo",
+  "factoryTeam.empty": "Todavía no hay ningún bot en este proyecto.",
+  "factoryTeam.mainBadge": "Principal",
+  "factoryTeam.setMain": "Hacer bot principal",
+  "factoryTeam.add": "Añadir bot",
+  "factoryTeam.addTitle": "Añadir un bot a {project}",
+  "factoryTeam.addNone": "Todos los bots ya están en este proyecto.",
+  "factoryTeam.removeAsk": "¿Quitar a {name} de {project}?",
+  "factoryTeam.removeTasks": "Tareas abiertas de {name}. Seguirán en el tablero:",
+  "factoryTeam.removeNoTasks": "{name} no tiene ninguna tarea abierta.",
+  "factoryTeam.removeConfirm": "Quitar bot",
+  "factoryTeam.tasks": "Tareas ahora",
+  "factoryTeam.threads": "Hilos",
+  "factoryTeam.threadsCount": "{running} de {limit}",
+  "factoryTeam.noThreads": "Ningún hilo en ejecución",
+  "factoryTeam.stop": "Detener",
+  "factoryTeam.skills": "Habilidades y plugins",
+  "factoryTeam.loading": "Cargando el equipo…",
+  "factoryTeam.error": "No se pudo cargar el equipo.",
+  "factoryTeam.addConfirm": "Añadir",
+  "factoryTeam.remove": "Quitar",
+  "factoryTeam.cancel": "Cancelar",
+  "factoryTeam.done": "Hecho",
+  "factoryTeam.working": "Trabajando",
+  "factoryTeam.stopped": "Detenida",
+} as const satisfies PartialTranslation<typeof source>;

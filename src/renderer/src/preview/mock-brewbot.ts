@@ -318,7 +318,7 @@ import { createMockMessaging } from "./mock-messaging";
 import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
-import { mockOpenFactory } from "./mock-openfactory";
+import { mockOpenFactory, mockProjects } from "./mock-openfactory";
 import { createMockPasswordManagers } from "./mock-password-managers";
 import { createMockPhoneChat } from "./mock-phone-chat";
 import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
@@ -348,6 +348,8 @@ export interface MockBrewBotOptions
     MockHostUpdateOptions,
     MockRoutineResultsOptions {
   appInfo?: AppInfo;
+  projectsFailSendBack?: boolean;
+  channelsFailSave?: boolean;
   analyticsPreference?: AnalyticsPreference;
   analyticsDefault?: boolean;
   languagePreference?: AppLanguagePreference;
@@ -1540,6 +1542,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     emitAgentEvent,
     (agentId) => agents.find((entry) => entry.id === agentId)?.name ?? agentId,
     options.channels,
+    options.channelsFailSave,
   );
   const mockProviderRuntimes = createMockProviderRuntimes(options, runtime);
   const mockVoice = createMockVoice(options, runtime);
@@ -2051,6 +2054,13 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     crm: mockCrm(options.crm ?? {}, () => emitAgentEvent({ type: "crm-changed" })),
     slpcBoard: mockSlpcBoard(() => emitAgentEvent({ type: "slpc-board-changed" })),
     openFactory: mockOpenFactory(() => emitAgentEvent({ type: "crm-changed" })),
+    projects: mockProjects({
+      failSendBack: options.projectsFailSendBack,
+      channelMemberIds: async (channelId) => {
+        const channel = (await mockChannels.listChannels()).find((entry) => entry.id === channelId);
+        return channel ? channel.members.map((member) => member.agentId) : null;
+      },
+    }),
     email: mockEmail(options.email ?? mockEmailDemo(), (type) => emitAgentEvent({ type })),
     routineResults: mockRoutineResults(routines, options, (agentId) =>
       emitAgentEvent({ type: "routines-changed", agentId }),

@@ -2,7 +2,8 @@
 
 The Agent factory page runs the OpenFactory audit on one project folder and shows the report. It is
 local-only: the audit reads the folder on the computer that runs BrewBot, and the page shows only on
-the local server, never on a joined server.
+the local server, never on a joined server. The same page also lists the projects of this computer; see
+[projects and the agent factory](projects.md).
 
 ## Use it
 

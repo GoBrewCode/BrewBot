@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "Verwijderde kanalen verbergen",
   "sidebar.new.agent": "Nieuwe agent",
   "sidebar.new.channel": "Nieuw kanaal",
+  "sidebar.projects.title": "Projecten",
+  "sidebar.projects.new": "Nieuw project",
   "sidebar.new.section": "Nieuwe map",
   "sidebar.new.menu": "Nieuwe agent of map",
   "sidebar.new.menuWithChannel": "Nieuwe agent, kanaal of map",

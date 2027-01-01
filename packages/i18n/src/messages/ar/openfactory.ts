@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "مصنع الوكلاء",
   "openfactory.run.button": "فحص مجلد",
   "openfactory.run.running": "جارٍ الفحص…",
+  "openfactory.run.again": "تحقق مرة أخرى",
+  "openfactory.next.createTask": "إنشاء مهمة",
   "openfactory.run.failed": "فشل فحص OpenFactory.",
   "openfactory.empty.title": "لم يُشغَّل أي فحص بعد.",
   "openfactory.empty.hint": "اختر مجلد مشروع لترى مستوفاه لمعايير مصنع الوكلاء التسعة.",

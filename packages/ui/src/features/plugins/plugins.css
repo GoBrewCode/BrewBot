@@ -205,6 +205,39 @@
   color: var(--brewbot-text-muted);
 }
 
+.plugin-skill-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.plugin-skill-scripts {
+  color: var(--brewbot-warning-text);
+  overflow-wrap: anywhere;
+}
+
+.plugin-skill-files {
+  margin-inline-start: var(--brewbot-space-6);
+  font-size: var(--brewbot-text-sm);
+}
+
+.plugin-skill-files ul {
+  display: flex;
+  max-height: 12rem;
+  flex-direction: column;
+  gap: var(--brewbot-space-1);
+  margin: var(--brewbot-space-1) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.plugin-skill-files code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
 .plugin-skill-choice-copy,
 .group-plugin-choice-copy {
   display: flex;

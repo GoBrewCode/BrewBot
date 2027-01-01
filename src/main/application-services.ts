@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { readdir, readFile, rm } from "node:fs/promises";
 import { homedir, hostname, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -9,7 +9,11 @@ import { createInterface } from "node:readline";
 import type { Readable } from "node:stream";
 import { avatarHeadColor } from "@brewbot/brand/bloub-avatar";
 import type { HostLiveActivityResult } from "@brewbot/contracts/account-live";
-import { isKeyOnlyProvider, isManagedRuntimeProvider } from "@brewbot/contracts/agent-providers";
+import {
+  agentProviderDescriptor,
+  isKeyOnlyProvider,
+  isManagedRuntimeProvider,
+} from "@brewbot/contracts/agent-providers";
 import { agentTemplateShareOrigin } from "@brewbot/contracts/agent-template-links";
 import { decodeMcpLinkResult } from "@brewbot/contracts/brewbot-mcp";
 import { leadingAddress } from "@brewbot/contracts/chat-tag-references";
@@ -75,7 +79,7 @@ import { ANALYTICS_GENERATIONS, openPanelTransport, ReportQueue } from "@brewbot
 import { fileReportStorage } from "@brewbot/telemetry/node";
 import { makeWASocket } from "@brewbot/whatsapp/baileys";
 import { makeBrewBotSignalRepository } from "@brewbot/whatsapp/signal-repository";
-import { Effect, Fiber, ManagedRuntime, Schema, Semaphore } from "effect";
+import { Effect, Fiber, ManagedRuntime, Result, Schema, Semaphore } from "effect";
 import {
   app,
   BrowserWindow,
@@ -147,6 +151,19 @@ import { openFactoryRunner } from "../backend/openfactory/openfactory-runner";
 import { OpenFactoryStore } from "../backend/openfactory/openfactory-store";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { setWindowsProcessTreeLauncher } from "../backend/processes/windows-process-tree";
+import { projectGit } from "../backend/project-git/project-git";
+import { confineTestTarget } from "../backend/project-git/project-git-confine";
+import { createProjectApproval } from "../backend/projects/project-approval";
+import { runProjectCheck } from "../backend/projects/project-check";
+import { createProjectJournal } from "../backend/projects/project-journal";
+import { projectReviewGit } from "../backend/projects/project-review";
+import {
+  createProjectScheduler,
+  type SchedulerAgent,
+  type SchedulerBoard,
+} from "../backend/projects/project-scheduler";
+import { createProjectService } from "../backend/projects/project-service";
+import { ProjectStore } from "../backend/projects/project-store";
 import { agentLaunchPath } from "../backend/providers/cli";
 import { diskRestoreEnded, diskRestoring } from "../backend/providers/disk-restore";
 import { sweepProviderTemp } from "../backend/providers/provider-temp";
@@ -163,6 +180,7 @@ import { AgentRoutineStore } from "../backend/routines/agent-routine-store";
 import { SidebarLayoutStore } from "../backend/sidebar-layout-store";
 import { createSlpcBoard, type SlpcBoardHandle } from "../backend/slpc-board/slpc-board";
 import { slpcGroupPort } from "../backend/slpc-board/slpc-group-port";
+import { SlpcStore } from "../backend/slpc-board/slpc-store";
 import { StorageUsageScanner, StorageUsageService } from "../backend/storage/storage-usage";
 import { UserFilesBytes } from "../backend/storage/user-files-bytes";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/vault/password-vault";
@@ -202,7 +220,13 @@ import { AGENT_ACCESS_FILE, AgentAccessStore, otherMembersAgentIds } from "./age
 import { type AgentAdminSettingsService, createAgentAdminSettings } from "./agents/agent-admin-settings";
 import { checkDatabaseIntegrityOffMainThread, spawnAgentDatabaseHost } from "./agents/agent-database-host-process";
 import { type AgentDefaultsSettingsService, createAgentDefaultsSettings } from "./agents/agent-defaults-settings";
-import { type AgentFolders, createAgentFolders } from "./agents/agent-folders";
+import {
+  type AgentFolders,
+  createAgentFolders,
+  isDirectory,
+  isProtectedFolder,
+  realFolder,
+} from "./agents/agent-folders";
 import { type AgentHostSettingsService, createAgentHostSettings } from "./agents/agent-host-settings";
 import { AgentInitializationGate } from "./agents/agent-initialization";
 import { type AgentInstructionsFiles, createAgentInstructionsFiles } from "./agents/agent-instructions-files";
@@ -401,6 +425,7 @@ import { WEBHOOK_EVENT_FILES_DIRECTORY, webhookEventFiles } from "./host-events/
 import { WebhookRelay } from "./host-events/webhook-relay";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
 import type { OpenFactoryIpcDependencies } from "./ipc/openfactory-handlers";
+import type { ProjectIpcDependencies } from "./ipc/project-handlers";
 import { DefaultServer } from "./local-servers/default-server";
 import {
   formatLocalServerMembersRequest,
@@ -541,6 +566,8 @@ import {
 import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
 import { directProcessLaunch, ProcessLauncher } from "./process-launcher";
+import { projectChannelPort } from "./projects/project-channel-port";
+import { projectGitInspector } from "./projects/project-git-inspector";
 import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
 import { CustomProviderStore } from "./providers/custom-provider-store";
 import { HermesInstaller } from "./providers/hermes-installer";
@@ -912,6 +939,7 @@ export interface ApplicationServices extends RemoteSessionServices {
   crm: CrmHandle;
   slpcBoard: SlpcBoardHandle;
   openFactory: OpenFactoryIpcDependencies;
+  projects: ProjectIpcDependencies;
   pluginLibrary: PluginLibrary;
   channelPlugins: ChannelPlugins;
   channelPluginStore: ChannelPluginStore;
@@ -3106,6 +3134,7 @@ export async function createApplicationServices({
     extraRoutineSources: () => (workflowTriggers ? [workflowTriggers] : []),
     channelPersonAgentLevel: (personId, agentId) => host.channelPersonAgentLevel(personId, agentId),
     channelRemotePerson: (personId) => host.channelPersonIsRemote(personId),
+    channelOwnsProject: (channelId) => projectStore.get(channelId) !== null,
     deleteWithRevokedApproval: (agentId, remove) =>
       Effect.suspend(() => {
         const workflowIds = workflowStore.workflowsOfAgent(agentId);
@@ -3588,10 +3617,156 @@ export async function createApplicationServices({
     crmHandle = null;
     return Effect.runPromise(crm.close());
   });
+  const projectGitService = projectGit({
+    launch: processLauncher ? processLauncher.launch : directProcessLaunch,
+    dataRoot: join(app.getPath("userData"), "project-tasks"),
+  });
+  const projectStore = new ProjectStore(store.database.connection);
+  const projectBoard = new SlpcStore(store.database.connection, () => new Date().toISOString());
+  const projectAgent: SchedulerAgent = {
+    name: (agentId) => service.listAgents().find((agent) => agent.id === agentId)?.name ?? agentId,
+    oneTurnAtATime: (agentId) => {
+      const agent = service.listAgents().find((entry) => entry.id === agentId);
+      return agent !== undefined && !agentProviderDescriptor(agent.provider).concurrentTurns;
+    },
+    cheaperModel: (agentId) => service.cheaperModelFor(agentId),
+    openThread: async (input) => {
+      const outcome = await Effect.runPromise(
+        Effect.result(
+          service.openProjectThread({
+            agentId: input.agentId,
+            projectChannelId: input.projectChannelId,
+            itemId: input.itemId,
+            text: input.text,
+            title: input.title,
+            workspacePath: input.workspacePath,
+            blockedFolders: input.blockedFolders,
+            model: input.model,
+            effort: null,
+          }),
+        ),
+      );
+      if (Result.isFailure(outcome))
+        throw new Error(
+          outcome.failure.cause instanceof Error ? outcome.failure.cause.message : outcome.failure.operation,
+        );
+      return outcome.success.id;
+    },
+    send: async (input) => {
+      const outcome = await Effect.runPromise(Effect.result(service.sendProjectThreadMessage(input)));
+      if (Result.isFailure(outcome))
+        throw new Error(
+          outcome.failure.cause instanceof Error ? outcome.failure.cause.message : outcome.failure.operation,
+        );
+    },
+    lastAnswer: (agentId, taskId) => {
+      try {
+        return service.readProjectThread(agentId, taskId).lastAnswer;
+      } catch {
+        return null;
+      }
+    },
+    threadExists: (agentId, taskId) => {
+      try {
+        service.readProjectThread(agentId, taskId);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    stop: async (agentId, taskId) => {
+      const outcome = await Effect.runPromise(Effect.result(service.stopTask({ agentId, taskId })));
+      if (Result.isFailure(outcome))
+        throw new Error(
+          outcome.failure.cause instanceof Error ? outcome.failure.cause.message : outcome.failure.operation,
+        );
+    },
+    usage: (agentId, taskId) => service.threadUsage(agentId, taskId),
+    onTurnEnd: (listener) => service.onProjectTurnEnd(listener),
+  };
+  const projectBoardPort: SchedulerBoard = {
+    items: (channelId) =>
+      projectBoard.groupItems(channelId).map((item) => ({
+        id: item.id,
+        title: item.title,
+        description: item.description,
+        criteria: item.acceptanceCriteria,
+        state: item.state,
+        assigneeAgentId: item.assigneeAgentId,
+        approvedAt: item.approvedAt,
+        goal: item.goal,
+      })),
+    note: (_channelId, itemId, detail) => {
+      projectBoard.note(Number(itemId), "BrewBot", "updated", detail);
+      service.notifySlpcBoardChanged();
+    },
+    activate: (_channelId, itemId) => {
+      projectBoard.transition(Number(itemId), "Active", "BrewBot");
+      service.notifySlpcBoardChanged();
+    },
+    createTask: (channelId, goalId, task) => {
+      const created = projectBoard.create(
+        {
+          type: "Task",
+          title: task.title,
+          description: task.description,
+          acceptanceCriteria: task.criteria,
+          parentId: Number(goalId),
+          channelId,
+        },
+        "BrewBot",
+      );
+      projectBoard.assign(created.id, { agentId: task.assigneeAgentId }, "BrewBot");
+      return String(created.id);
+    },
+  };
+  let startProjectTasks = (): void => undefined;
+  const projectJournal = createProjectJournal(
+    store.database.connection,
+    () => new Date().toISOString(),
+    (error) => logger.warn("BrewBot could not write a project event.", toLogValue(error)),
+  );
+  const projectScheduler = createProjectScheduler({
+    journal: projectJournal,
+    store: projectStore,
+    git: projectGitService,
+    agent: projectAgent,
+    board: projectBoardPort,
+    confine: confineTestTarget,
+    scratchFolder: (channelId) => {
+      const folder = join(app.getPath("userData"), "project-tasks", "plan", channelId);
+      mkdirSync(folder, { recursive: true });
+      return folder;
+    },
+    channelRules: (channelId) =>
+      service.channels.store.exists(channelId) ? service.channels.store.get(channelId).instructions : "",
+    report: (error) => logger.warn("BrewBot could not run a project task.", toLogValue(error)),
+  });
+  const projectApproval = createProjectApproval({
+    database: store.database.connection,
+    journal: projectJournal,
+    store: projectStore,
+    git: projectGitService,
+    bot: projectScheduler,
+    changed: () => {
+      service.notifySlpcBoardChanged();
+      startProjectTasks();
+    },
+  });
+  startProjectTasks = () => {
+    for (const project of projectStore.list()) void projectScheduler.tick(project.channelId).catch(() => undefined);
+  };
+  const projectRoutes = {
+    owns: (channelId: string) => projectStore.get(channelId) !== null,
+    route: (channelId: string, itemId: string) => projectScheduler.route(channelId, itemId),
+    stopItem: (channelId: string, itemId: string) =>
+      projectScheduler.stopItem(channelId, itemId).catch(() => undefined),
+  };
   const slpcBoard = await Effect.runPromise(
     createSlpcBoard({
       database: store.database,
       changed: () => service.notifySlpcBoardChanged(),
+      projects: projectRoutes,
       settings: slpcBoardSettingsStore(slpcBoardPreference),
       group: slpcGroupPort(service.channels, () => host.channelActor()),
       usage: (agentId, turnId, since) => store.database.usage.readTurnTotals(agentId, turnId, since),
@@ -3607,6 +3782,19 @@ export async function createApplicationServices({
     return Effect.runPromise(slpcBoard.close());
   });
   const openFactoryStore = new OpenFactoryStore(store.database.connection);
+  const projectService = createProjectService({
+    store: projectStore,
+    git: projectGitInspector(projectGitService),
+    reviewGit: projectReviewGit(projectGitService),
+    channels: projectChannelPort(service.channels, () => host.channelActor()),
+    realFolder,
+    isDirectory,
+    protectedFolder: (path) => isProtectedFolder(path, [], service.sharedRoot, app.getPath("userData")),
+    homeFolder: homedir(),
+    approval: projectApproval,
+    tasks: projectScheduler,
+    journal: projectJournal,
+  });
   const openFactoryRunnerService = openFactoryRunner(processLauncher ? processLauncher.launch : directProcessLaunch);
   const email = createEmailService({
     directory: app.getPath("userData"),
@@ -3853,6 +4041,8 @@ export async function createApplicationServices({
   });
   agentEventHandlers.push((event) => {
     if (event.type === "channels-changed") Effect.runFork(channelPlugins.channelChanged(event.channelId));
+    if (event.type === "channels-changed" && projectStore.get(event.channelId) !== null)
+      void projectScheduler.tick(event.channelId).catch(() => undefined);
   });
   const marketplaceAgents = new AgentMarketplaceService(marketplaceAuth, service, skills);
   const agentTemplates = new AgentTemplateService(
@@ -5865,6 +6055,11 @@ export async function createApplicationServices({
         rosterLoaded: rosterLoaded.pipe(Effect.andThen(host.limitEarlierMemberMcpServers())),
         beforeProviderStart: Fiber.join(computerUseWarmUp).pipe(Effect.asVoid),
       });
+      yield* Effect.promise(() =>
+        projectScheduler
+          .recover()
+          .catch((error: unknown) => logger.warn("BrewBot could not resume project tasks.", toLogValue(error))),
+      );
       Effect.runFork(channelPlugins.startup());
       Effect.runFork(slpcBoard.reconcileAll());
       if (quitting()) return;
@@ -6116,6 +6311,13 @@ export async function createApplicationServices({
       store: openFactoryStore,
       getMainWindow: windows.getMainWindow,
       translate: language.translate,
+    },
+    projects: {
+      service: projectService,
+      getMainWindow: windows.getMainWindow,
+      translate: language.translate,
+      runCheck: (channelId: string) =>
+        runProjectCheck(projectService.rootOf(channelId), openFactoryRunnerService, openFactoryStore),
     },
     pluginLibrary,
     channelPlugins,

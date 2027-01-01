@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Piano",
+  "factoryPlan.loading": "Caricamento del piano",
+  "factoryPlan.error": "Impossibile caricare il piano.",
+  "factoryPlan.empty": "Nessuna attività attende approvazione. Aggiungi un obiettivo per creare un piano.",
+  "factoryPlan.newGoal": "Nuovo obiettivo",
+  "factoryPlan.detail.difficulty": "Difficoltà",
+  "factoryPlan.detail.files": "File",
+  "factoryPlan.detail.waitsFor": "Attende",
+  "factoryPlan.detail.light": "Leggera",
+  "factoryPlan.detail.medium": "Media",
+  "factoryPlan.detail.heavy": "Alta",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Pianificazione non riuscita per {goal}",
+  "factoryPlan.failed.reason": "Motivo: {reason}",
+  "factoryPlan.replan.message": "Messaggio per il bot principale (facoltativo)",
+  "factoryPlan.replan.messagePlaceholder": "Per esempio: dividi il lavoro sul login in attività più piccole.",
+  "factoryPlan.replan.button": "Dividi di nuovo",
+  "factoryPlan.rules.title": "Regole",
+  "factoryPlan.rules.rules": "Regole per ogni thread",
+  "factoryPlan.rules.rulesHint":
+    "Una regola per riga. I thread avviati dopo le ricevono. I thread in esecuzione le ricevono al turno successivo.",
+  "factoryPlan.rules.testCommand": "Comando di test",
+  "factoryPlan.rules.testCommandHint": "Eseguito dopo ogni attività. Lascia vuoto se non c'è un test.",
+  "factoryPlan.rules.doneWhen": "Un'attività è completata quando",
+  "factoryPlan.rules.doneWhenHint": "Usato per un'attività che non ha criteri di accettazione propri.",
+  "factoryPlan.rules.testCommandPlaceholder": "Per esempio: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Per esempio: i test passano e la funzione funziona nell'app.",
+  "factoryPlan.rules.save": "Salva regole",
+  "factoryPlan.rules.saved": "Regole salvate.",
+  "factoryPlan.rules.error": "Impossibile salvare le regole.",
+} as const satisfies PartialTranslation<typeof source>;

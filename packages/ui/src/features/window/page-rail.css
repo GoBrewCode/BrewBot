@@ -13,6 +13,40 @@
   -webkit-app-region: drag;
 }
 
+.window-rail-label {
+  display: none;
+}
+
+.window-rail[data-wide] {
+  width: 200px;
+  align-items: stretch;
+  padding-inline: var(--brewbot-space-2);
+}
+
+.window-rail[data-wide] .window-rail-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-rail[data-wide] :is(.window-rail-group, .window-rail-end, .window-rail-server-slot) {
+  align-items: stretch;
+}
+
+.window-rail[data-wide] .window-rail-button:has(> .window-rail-label) {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--brewbot-space-3);
+  padding-inline: var(--brewbot-space-2);
+  font-size: var(--brewbot-text-md);
+}
+
+.window-rail[data-wide] .window-rail-button:not(:has(> .window-rail-label)) {
+  align-self: flex-start;
+}
+
 .window-rail-logo {
   position: absolute;
   top: 0;

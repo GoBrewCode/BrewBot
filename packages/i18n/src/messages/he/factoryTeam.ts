@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "צוות",
+  "factoryTeam.empty": "עדיין אין בוט בפרויקט הזה.",
+  "factoryTeam.mainBadge": "ראשי",
+  "factoryTeam.setMain": "הפיכה לבוט ראשי",
+  "factoryTeam.add": "הוספת בוט",
+  "factoryTeam.addTitle": "הוספת בוט ל-{project}",
+  "factoryTeam.addNone": "כל הבוטים כבר נמצאים בפרויקט הזה.",
+  "factoryTeam.removeAsk": "להסיר את {name} מ-{project}?",
+  "factoryTeam.removeTasks": "משימות פתוחות ש-{name} מחזיק. הן יישארו על הלוח:",
+  "factoryTeam.removeNoTasks": "ל-{name} אין משימה פתוחה.",
+  "factoryTeam.removeConfirm": "הסרת הבוט",
+  "factoryTeam.tasks": "משימות עכשיו",
+  "factoryTeam.threads": "שרשורים",
+  "factoryTeam.threadsCount": "{running} מתוך {limit}",
+  "factoryTeam.noThreads": "אין שרשור שפועל",
+  "factoryTeam.stop": "עצירה",
+  "factoryTeam.skills": "מיומנויות ותוספים",
+  "factoryTeam.loading": "טוען את הצוות…",
+  "factoryTeam.error": "לא ניתן לטעון את הצוות.",
+  "factoryTeam.addConfirm": "הוספה",
+  "factoryTeam.remove": "הסרה",
+  "factoryTeam.cancel": "ביטול",
+  "factoryTeam.done": "בוצע",
+  "factoryTeam.working": "עובד",
+  "factoryTeam.stopped": "נעצר",
+} as const satisfies PartialTranslation<typeof source>;

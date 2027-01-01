@@ -27,6 +27,9 @@ table, IPC channel or product string, or when a term in the code disagrees with 
   (`SidebarPinnedGroup`, `create_section`), an IPC endpoint group (`IpcEndpointGroup`,
   `define-ipc-group.ts`), or an ARIA `role="group"`. An IPC **channel** is the wire name of an
   endpoint in `IPC_ENDPOINTS` (`ipc-endpoints.ts`); the product contract is `ipc-chat-channels.ts`.
+- **project**: a channel with a folder and git settings (`ProjectSummary`, `projects`, `project_runs`). Its
+  tasks are board items, and its page is Agent factory ([projects](projects.md)). A project is not a
+  sidebar section.
 - **connector**: a built-in sign-in to an outside service that BrewBot turns into agent tools, one
   for each BrewBot computer (`GitHubConnectorService`, `github-connector:*`,
   `GITHUB_CONNECTOR_MCP_SERVER_ID`). A user-added MCP server or a marketplace plugin is not a

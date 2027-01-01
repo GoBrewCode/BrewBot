@@ -10,8 +10,21 @@ import {
   TYPE_KEY,
 } from "./slpc-board-model";
 
+export interface SlpcPlanDetail {
+  difficulty: keyof typeof DIFFICULTY_KEY | null;
+  files: readonly string[];
+  waitsFor: readonly string[];
+}
+
+const DIFFICULTY_KEY = {
+  light: "factoryPlan.detail.light",
+  medium: "factoryPlan.detail.medium",
+  heavy: "factoryPlan.detail.heavy",
+} as const;
+
 export interface SlpcPlanToApproveProps {
   title: string;
+  details?: (item: SlpcWorkItem) => SlpcPlanDetail | undefined;
   items: readonly SlpcWorkItem[];
   members: readonly SlpcBoardAgent[];
   busy: boolean;
@@ -98,6 +111,34 @@ export function SlpcPlanToApprove(props: SlpcPlanToApproveProps) {
                         <Badge variant="secondary">{t(TYPE_KEY[item.type])}</Badge>
                         <span class="slpc-muted">{assigneeName(item)}</span>
                       </div>
+                      <Show when={props.details?.(item)}>
+                        {(detail) => (
+                          <dl class="slpc-plan-detail">
+                            <div>
+                              <dt>{t("factoryPlan.detail.difficulty")}</dt>
+                              <dd>
+                                {detail().difficulty === null
+                                  ? t("factoryPlan.detail.none")
+                                  : t(DIFFICULTY_KEY[detail().difficulty ?? "light"])}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt>{t("factoryPlan.detail.files")}</dt>
+                              <dd>
+                                {detail().files.length === 0 ? t("factoryPlan.detail.none") : detail().files.join(", ")}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt>{t("factoryPlan.detail.waitsFor")}</dt>
+                              <dd>
+                                {detail().waitsFor.length === 0
+                                  ? t("factoryPlan.detail.none")
+                                  : detail().waitsFor.join(", ")}
+                              </dd>
+                            </div>
+                          </dl>
+                        )}
+                      </Show>
                       <div class="slpc-plan-actions">
                         <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => startEdit(item)}>
                           {t("slpcBoard.plan.edit")}

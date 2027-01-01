@@ -15,8 +15,10 @@ import {
   isChannelPluginUsageInput,
   isPluginIdInput,
   isPluginLinkInput,
+  isPluginUpdateInput,
   type PluginIdInput,
   type PluginLinkInput,
+  type PluginUpdateInput,
 } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 
@@ -42,6 +44,7 @@ export const parseChannelPluginRetry = (value: unknown): ChannelPluginRetryInput
 export const parseChannelPluginUsage = (value: unknown): ChannelPluginUsageInput =>
   checked(value, isChannelPluginUsageInput);
 export const parseAgentPluginInput = (value: unknown): AgentPluginInput => checked(value, isAgentPluginInput);
+export const parsePluginUpdateInput = (value: unknown): PluginUpdateInput => checked(value, isPluginUpdateInput);
 export const parsePluginLinkInput = (value: unknown): PluginLinkInput => checked(value, isPluginLinkInput);
 export const parseAgentPluginChange = (value: unknown): AgentPluginChangeInput =>
   checked(value, isAgentPluginChangeInput);

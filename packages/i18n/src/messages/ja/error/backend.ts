@@ -100,6 +100,8 @@ export const messages = {
     "チャンネルに開始が未確認の割り当てがあります。削除する前に結果を確認してください。",
   "error.backend.channelNotFound": "チャンネルが見つかりません。",
   "error.backend.channelMemberUnavailable": "チャンネルのメンバーを使用できません。",
+  "error.backend.channelInstructionsProject":
+    "このチャンネルはプロジェクトです。ルールは「ルール」で人が設定します。そちらで編集してもらってください。",
   "error.backend.channelInstructionsTooLong":
     "指示を2,000文字以内に短くしてください。これより長い指示は保存されません。",
   "error.backend.channelWaitBeforeNewConversation":
@@ -632,6 +634,14 @@ export const messages = {
   "error.backend.taskControlInvalid": "開始したタスクの taskId を指定してください。メッセージにはテキストも必要です。",
   "error.backend.taskOwnChatOnly":
     "タスクは自分のチャットからのみ開始してください。チャンネル、メッセージングの会話、別のタスクからは開始できません。",
+  "error.backend.projectThreadUnconfined":
+    "このプロバイダーは、このコンピューター上でプロジェクトタスクを作業コピー内に閉じ込めておけないため、BrewBot は実行しません。プロジェクトタスクには Claude か Codex を使ってください。",
+  "error.backend.projectThreadFolderBlocked":
+    "このプロジェクトタスクのフォルダーは、BrewBot が書き込んではいけないフォルダーと重なっているため、BrewBot は実行しません。",
+  "error.backend.projectThreadToolRefused":
+    "プロジェクトタスクはこのツールを使えません。そのフォルダー内でのみ作業し、この件は自分のチャットで行うよう人に依頼してください。",
+  "error.backend.projectThreadModelUnserved":
+    "このプロジェクトタスクのモデルは、このエージェントのプロバイダーでは利用できません。",
   "error.backend.taskUnfinishedLimit":
     "このエージェントにはすでに未完了のタスクが {count} 件あります。いずれかが終わってから、別のタスクを開始してください。",
   "error.backend.taskOpenLimitReached":

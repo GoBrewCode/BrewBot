@@ -1,3 +1,4 @@
+import { Spinner } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { Loading, Match, Show, Switch } from "solid-js";
 import {
@@ -7,6 +8,7 @@ import {
   EmailPage,
   LibraryPanel,
   OpenFactoryPage,
+  SkillsPage,
   SlpcBoardPage,
   WorkflowsPage,
 } from "../../lazy-views";
@@ -22,6 +24,15 @@ import { type SettingsKind, useWindowPage } from "./window-page-context";
 
 export function WindowPageView(props: { followUps: FollowUpSearch | undefined }) {
   const { t } = useText();
+  const pageSpinner = () => (
+    <div
+      role="status"
+      aria-label={t("common.loading")}
+      style={{ display: "grid", "place-items": "center", "min-height": "40vh" }}
+    >
+      <Spinner size="lg" />
+    </div>
+  );
   const windowPage = useWindowPage();
   const usage = useUsage();
   const { servers } = useServers();
@@ -87,8 +98,13 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
                 </Loading>
               </Match>
               <Match when={usage.state.view === "openFactory"}>
-                <Loading>
+                <Loading fallback={pageSpinner()}>
                   <OpenFactoryPage />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "skills"}>
+                <Loading fallback={pageSpinner()}>
+                  <SkillsPage serverId={serverId()} agentId={usage.state.agentId} onBack={usage.closeUsage} />
                 </Loading>
               </Match>
               <Match when={usage.state.view === "dashboard"}>

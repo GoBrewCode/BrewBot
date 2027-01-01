@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Команда",
+  "factoryTeam.empty": "В этом проекте пока нет ботов.",
+  "factoryTeam.mainBadge": "Главный",
+  "factoryTeam.setMain": "Сделать главным ботом",
+  "factoryTeam.add": "Добавить бота",
+  "factoryTeam.addTitle": "Добавить бота в проект «{project}»",
+  "factoryTeam.addNone": "Все боты уже есть в этом проекте.",
+  "factoryTeam.removeAsk": "Удалить {name} из проекта «{project}»?",
+  "factoryTeam.removeTasks": "Открытые задачи, которые ведёт {name}. Они останутся на доске:",
+  "factoryTeam.removeNoTasks": "У {name} нет открытых задач.",
+  "factoryTeam.removeConfirm": "Удалить бота",
+  "factoryTeam.tasks": "Задачи сейчас",
+  "factoryTeam.threads": "Ветки",
+  "factoryTeam.threadsCount": "{running} из {limit}",
+  "factoryTeam.noThreads": "Ветки не выполняются",
+  "factoryTeam.stop": "Остановить",
+  "factoryTeam.skills": "Навыки и плагины",
+  "factoryTeam.loading": "Загрузка команды…",
+  "factoryTeam.error": "Не удалось загрузить команду.",
+  "factoryTeam.addConfirm": "Добавить",
+  "factoryTeam.remove": "Удалить",
+  "factoryTeam.cancel": "Отмена",
+  "factoryTeam.done": "Готово",
+  "factoryTeam.working": "Работает",
+  "factoryTeam.stopped": "Остановлено",
+} as const satisfies PartialTranslation<typeof source>;

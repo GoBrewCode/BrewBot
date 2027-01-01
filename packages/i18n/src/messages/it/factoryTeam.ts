@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Team",
+  "factoryTeam.empty": "Nessun bot è ancora in questo progetto.",
+  "factoryTeam.mainBadge": "Principale",
+  "factoryTeam.setMain": "Rendi bot principale",
+  "factoryTeam.add": "Aggiungi bot",
+  "factoryTeam.addTitle": "Aggiungi un bot a {project}",
+  "factoryTeam.addNone": "Tutti i bot sono già in questo progetto.",
+  "factoryTeam.removeAsk": "Rimuovere {name} da {project}?",
+  "factoryTeam.removeTasks": "Attività aperte di {name}. Resteranno nella bacheca:",
+  "factoryTeam.removeNoTasks": "{name} non ha attività aperte.",
+  "factoryTeam.removeConfirm": "Rimuovi bot",
+  "factoryTeam.tasks": "Attività ora",
+  "factoryTeam.threads": "Thread",
+  "factoryTeam.threadsCount": "{running} su {limit}",
+  "factoryTeam.noThreads": "Nessun thread in esecuzione",
+  "factoryTeam.stop": "Ferma",
+  "factoryTeam.skills": "Skill e plugin",
+  "factoryTeam.loading": "Caricamento del team…",
+  "factoryTeam.error": "Impossibile caricare il team.",
+  "factoryTeam.addConfirm": "Aggiungi",
+  "factoryTeam.remove": "Rimuovi",
+  "factoryTeam.cancel": "Annulla",
+  "factoryTeam.done": "Fatto",
+  "factoryTeam.working": "In lavorazione",
+  "factoryTeam.stopped": "Fermata",
+} as const satisfies PartialTranslation<typeof source>;

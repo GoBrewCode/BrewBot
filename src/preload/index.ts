@@ -437,7 +437,19 @@ import {
   decodePluginPreviewOrNull,
   decodePluginSummary,
   decodePluginSummaryList,
+  decodePluginUpdatePreview,
 } from "./plugins-decoding";
+import {
+  decodeProjectActivity,
+  decodeProjectFolder,
+  decodeProjectFolderOrNull,
+  decodeProjectOverviewList,
+  decodeProjectReview,
+  decodeProjectSummary,
+  decodeProjectSummaryList,
+  decodeProjectUnassignedWorkList,
+  decodeProjectWorktreeSize,
+} from "./projects-decoding";
 import { decodeProviderRuntimeSnapshot } from "./provider-runtime";
 import {
   decodeRoutineResultDeliveries,
@@ -1182,6 +1194,28 @@ const brewbotApi: BrewBotDesktopApi = {
   openFactory: bridgeGroup(IPC_ENDPOINTS.openFactory, {
     chooseFolderAndRun: decodeOpenFactoryRun,
     list: decodeOpenFactoryRunList,
+  }),
+  projects: bridgeGroup(IPC_ENDPOINTS.projects, {
+    chooseFolder: decodeProjectFolderOrNull,
+    initFolder: decodeProjectFolder,
+    create: decodeProjectSummary,
+    attachFolder: decodeProjectSummary,
+    list: decodeProjectSummaryList,
+    unassignedWork: decodeProjectUnassignedWorkList,
+    update: decodeProjectSummary,
+    archive: decodeVoid,
+    runCheck: decodeOpenFactoryRun,
+    overview: decodeProjectOverviewList,
+    activity: decodeProjectActivity,
+    review: decodeProjectReview,
+    approve: decodeVoid,
+    sendBack: decodeVoid,
+    replan: decodeVoid,
+    stopTask: decodeVoid,
+    resumeTask: decodeVoid,
+    worktreeSize: decodeProjectWorktreeSize,
+    removeWorktree: decodeVoid,
+    openFile: decodeVoid,
   }),
   crm: bridgeGroup(IPC_ENDPOINTS.crm, {
     overview: decodeCrmOverview,
@@ -2067,6 +2101,7 @@ const brewbotApi: BrewBotDesktopApi = {
     preview: decodePluginPreviewOrNull,
     previewGithub: decodePluginPreview,
     add: decodePluginSummary,
+    updatePreview: decodePluginUpdatePreview,
     update: decodePluginSummary,
     remove: decodeNothing,
   }),

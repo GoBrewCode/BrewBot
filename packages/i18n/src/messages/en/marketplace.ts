@@ -769,7 +769,7 @@ export const messages = defineMessages("marketplace", {
     "This deletes the skill from the skill library. You can't undo this.",
   "marketplace.skills.library.confirm": "Delete skill",
   "marketplace.skills.library.removedFrom": { one: "Removed from {count} agent", other: "Removed from {count} agents" },
-  "marketplace.skills.library.unused": "Not on any agent",
+  "marketplace.skills.library.unused": "Not on any bot",
   "marketplace.skills.library.selectAll": "Select all",
   "marketplace.skills.library.deleteCount": { one: "Delete {count}", other: "Delete {count}" },
   "marketplace.skills.library.select": "Select {name}",

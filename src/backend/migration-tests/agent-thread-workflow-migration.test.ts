@@ -70,6 +70,11 @@ function expectThreadsKept(before: Contents, after: Contents): void {
       routine_id: null,
       ...row,
       workflow_id: null,
+      workspace_path: null,
+      blocked_folders: null,
+      model: null,
+      effort: null,
+      project_channel_id: null,
     })),
   );
   expect(after.projection_threads).toEqual(before.projection_threads);
@@ -114,7 +119,7 @@ describe("agent thread workflow migration", () => {
       const before = contents(db);
       migrateBrewBotDatabase(db);
       expectThreadsKept(before, contents(db));
-      expect(threadColumns(db).at(-1)).toBe("workflow_id");
+      expect(threadColumns(db).slice(-6, -5)).toEqual(["workflow_id"]);
       expect(workflowIndex(db)).toContain("WHERE workflow_id IS NOT NULL");
       expectHealthy(db);
     });
@@ -143,6 +148,11 @@ describe("agent thread workflow migration", () => {
       "channel_plugins",
       "agent_plugins",
       "openfactory_runs",
+      "projects",
+      "project_runs",
+      "project_commits",
+      "project_task_edges",
+      "project_task_files",
     ];
     expect(Object.keys(after).filter((table) => !addedTables.includes(table))).toEqual(Object.keys(before));
     for (const table of addedTables) expect(after[table], table).toEqual([]);

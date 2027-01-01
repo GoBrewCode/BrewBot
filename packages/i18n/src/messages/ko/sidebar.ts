@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "삭제된 채널 숨기기",
   "sidebar.new.agent": "새 에이전트",
   "sidebar.new.channel": "새 채널",
+  "sidebar.projects.title": "프로젝트",
+  "sidebar.projects.new": "새 프로젝트",
   "sidebar.new.section": "새 폴더",
   "sidebar.new.menu": "새 에이전트 또는 폴더",
   "sidebar.new.menuWithChannel": "새 에이전트, 채널 또는 폴더",

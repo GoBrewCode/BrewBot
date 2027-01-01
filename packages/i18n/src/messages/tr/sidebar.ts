@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "Kaldırılmış kanalları sakla",
   "sidebar.new.agent": "Ajan ekle",
   "sidebar.new.channel": "Kanal ekle",
+  "sidebar.projects.title": "Projeler",
+  "sidebar.projects.new": "Yeni proje",
   "sidebar.new.section": "Yeni klasör",
   "sidebar.new.menu": "Yeni ajan veya klasör",
   "sidebar.new.menuWithChannel": "Yeni ajan, kanal veya klasör",

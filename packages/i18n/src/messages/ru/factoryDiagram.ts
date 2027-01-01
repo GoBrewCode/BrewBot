@@ -1,0 +1,48 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Загружаем диаграмму…",
+  "factoryDiagram.error": "Не удалось загрузить диаграмму.",
+  "factoryDiagram.retry": "Повторить",
+  "factoryDiagram.empty.title": "Проектов пока нет",
+  "factoryDiagram.empty.hint": "Добавьте папку, чтобы начать проект с его ботами.",
+  "factoryDiagram.room.open": "Открыть {name}",
+  "factoryDiagram.room.criteria": "{met}/{total} критериев",
+  "factoryDiagram.room.criteriaUnknown": "-- критериев",
+  "factoryDiagram.room.schedule": "Открыть расписание: {name}",
+  "factoryDiagram.chief.choose": "Выберите начальника штаба",
+  "factoryDiagram.skills.link": "Навыки",
+  "factoryDiagram.room.running": "{running} / {limit} выполняется",
+  "factoryDiagram.room.needsYou": "Нужно ваше участие: {count}",
+  "factoryDiagram.room.doneToday": "Сегодня готово: {count}",
+  "factoryDiagram.room.empty": "Ботов пока нет",
+  "factoryDiagram.tag.running": "×{count} выполняется",
+  "factoryDiagram.tag.needsYou": "Нужно ваше участие",
+  "factoryDiagram.tag.idle": "Простаивает",
+  "factoryDiagram.side.hint":
+    "Перетащите бота в проект, чтобы добавить его. Выберите бота, чтобы увидеть его навыки и ветки.",
+  "factoryDiagram.side.none": "Каждый бот входит в проект.",
+  "factoryDiagram.bot.back": "Все боты",
+  "factoryDiagram.bot.shared": "Используется в проектах ({count}): {names}",
+  "factoryDiagram.skills.title": "Навыки и плагины",
+  "factoryDiagram.skills.loading": "Загружаем навыки…",
+  "factoryDiagram.skills.error": "Не удалось прочитать навыки: {reason}",
+  "factoryDiagram.skills.count": {
+    one: "{count} навык включён",
+    few: "{count} навыка включено",
+    many: "{count} навыков включено",
+    other: "{count} навыка включено",
+  },
+  "factoryDiagram.skills.plugins": {
+    one: "{count} плагин",
+    few: "{count} плагина",
+    many: "{count} плагинов",
+    other: "{count} плагина",
+  },
+  "factoryDiagram.skills.none": "На этом боте нет навыков.",
+  "factoryDiagram.skills.retry": "Повторить",
+  "factoryDiagram.bot.list": "Боты",
+  "factoryDiagram.bot.role.none": "Без роли",
+  "factoryDiagram.skills.manage": "Управление навыками и плагинами",
+} as const satisfies PartialTranslation<typeof source>;

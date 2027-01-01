@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "Agentenfabriek",
   "openfactory.run.button": "Map controleren",
   "openfactory.run.running": "Bezig met controleren…",
+  "openfactory.run.again": "Opnieuw controleren",
+  "openfactory.next.createTask": "Taak maken",
   "openfactory.run.failed": "De OpenFactory-controle is mislukt.",
   "openfactory.empty.title": "Er is nog geen controle uitgevoerd.",
   "openfactory.empty.hint":

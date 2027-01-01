@@ -162,6 +162,7 @@ import { openFactoryIpcHandlers } from "./ipc/openfactory-handlers";
 import { passwordManagersIpcHandlers } from "./ipc/password-managers-handlers";
 import { phoneChatIpcHandlers } from "./ipc/phone-chat-handlers";
 import { pluginIpcHandlers } from "./ipc/plugin-handlers";
+import { projectIpcHandlers } from "./ipc/project-handlers";
 import { providerAdminIpcHandlers } from "./ipc/provider-admin-handlers";
 import { providerDetectionIpcHandlers } from "./ipc/provider-detection-handlers";
 import { providerIpcHandlers } from "./ipc/provider-handlers";
@@ -975,6 +976,7 @@ function registerIpcHandlers({
   crm,
   slpcBoard,
   openFactory,
+  projects,
   pluginLibrary,
   channelPlugins,
   channelPluginStore,
@@ -1224,6 +1226,7 @@ function registerIpcHandlers({
     ...crmIpcHandlers({ crm, remoteServers }),
     ...slpcBoardIpcHandlers({ slpcBoard, remoteServers }),
     ...openFactoryIpcHandlers({ ...openFactory, getMainWindow: getDialogParent }),
+    ...projectIpcHandlers({ ...projects, getMainWindow: getDialogParent }),
     ...emailIpcHandlers({ email, remoteServers, getMainWindow: getDialogParent, translate: language.translate }),
     ...routineResultIpcHandlers({ routineResults, remoteServers }),
     ...channelMemoryIpcHandlers({ service, remoteServers }),

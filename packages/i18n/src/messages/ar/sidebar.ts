@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "إخفاء القنوات المحذوفة",
   "sidebar.new.agent": "وكيل جديد",
   "sidebar.new.channel": "قناة جديدة",
+  "sidebar.projects.title": "المشاريع",
+  "sidebar.projects.new": "مشروع جديد",
   "sidebar.new.section": "مجلد جديد",
   "sidebar.new.menu": "وكيل أو مجلد جديد",
   "sidebar.new.menuWithChannel": "وكيل أو قناة أو مجلد جديد",

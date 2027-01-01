@@ -46,3 +46,10 @@ export function pluginsAfterSlpcSwitch(current: readonly string[], on: boolean, 
   if (on) return current.includes(SLPC_PLUGIN_ID) ? [...current] : [...current, SLPC_PLUGIN_ID];
   return current.filter((pluginId) => pluginId !== SLPC_PLUGIN_ID);
 }
+
+export const UNSUPPORTED_PART_KEYS = {
+  hook: "plugin.part.hook",
+  command: "plugin.part.command",
+  agent: "plugin.part.agent",
+  mcp: "plugin.part.mcp",
+} as const;

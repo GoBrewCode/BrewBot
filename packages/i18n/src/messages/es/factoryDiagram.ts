@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Cargando el diagrama…",
+  "factoryDiagram.error": "No se pudo cargar el diagrama.",
+  "factoryDiagram.retry": "Reintentar",
+  "factoryDiagram.empty.title": "Todavía no hay proyectos",
+  "factoryDiagram.empty.hint": "Agrega una carpeta para empezar un proyecto con sus bots.",
+  "factoryDiagram.room.open": "Abrir {name}",
+  "factoryDiagram.room.criteria": "{met}/{total} criterios",
+  "factoryDiagram.room.criteriaUnknown": "-- criterios",
+  "factoryDiagram.room.schedule": "Abrir la programación de {name}",
+  "factoryDiagram.chief.choose": "Elige un jefe de gabinete",
+  "factoryDiagram.skills.link": "Habilidades",
+  "factoryDiagram.room.running": "{running} / {limit} en ejecución",
+  "factoryDiagram.room.needsYou": "{count} te necesitan",
+  "factoryDiagram.room.doneToday": "{count} hechas hoy",
+  "factoryDiagram.room.empty": "Todavía no hay bots",
+  "factoryDiagram.tag.running": "×{count} en ejecución",
+  "factoryDiagram.tag.needsYou": "Te necesita",
+  "factoryDiagram.tag.idle": "Inactivo",
+  "factoryDiagram.side.hint":
+    "Arrastra un bot a un proyecto para añadirlo. Elige un bot para ver sus habilidades e hilos.",
+  "factoryDiagram.side.none": "Todos los bots están en un proyecto.",
+  "factoryDiagram.bot.back": "Todos los bots",
+  "factoryDiagram.bot.shared": "Compartido por {count} proyectos: {names}",
+  "factoryDiagram.skills.title": "Habilidades y plugins",
+  "factoryDiagram.skills.loading": "Cargando habilidades…",
+  "factoryDiagram.skills.error": "No se pudieron leer las habilidades: {reason}",
+  "factoryDiagram.skills.count": { one: "{count} habilidad activa", other: "{count} habilidades activas" },
+  "factoryDiagram.skills.plugins": { one: "{count} plugin", other: "{count} plugins" },
+  "factoryDiagram.skills.none": "Este bot no tiene habilidades.",
+  "factoryDiagram.skills.retry": "Reintentar",
+  "factoryDiagram.bot.list": "Bots",
+  "factoryDiagram.bot.role.none": "Sin rol",
+  "factoryDiagram.skills.manage": "Gestionar habilidades y plugins",
+} as const satisfies PartialTranslation<typeof source>;

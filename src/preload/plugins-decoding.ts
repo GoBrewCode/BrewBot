@@ -3,6 +3,7 @@ import {
   isChannelPluginList,
   isPluginPreview,
   isPluginSummary,
+  isPluginUpdatePreview,
   type PluginPreview,
 } from "@brewbot/contracts/ipc";
 import { guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decoding";
@@ -10,6 +11,7 @@ import { guardedDecoder, guardedListDecoder } from "@brewbot/contracts/ipc-decod
 export const decodePluginSummary = guardedDecoder(isPluginSummary, "plugin response");
 export const decodePluginSummaryList = guardedListDecoder(isPluginSummary, "plugin list response");
 export const decodePluginPreview = guardedDecoder(isPluginPreview, "plugin preview response");
+export const decodePluginUpdatePreview = guardedDecoder(isPluginUpdatePreview, "plugin update preview response");
 export const decodePluginPreviewOrNull = (value: unknown): PluginPreview | null =>
   value === null ? null : decodePluginPreview(value);
 export const decodeChannelPluginList = guardedDecoder(isChannelPluginList, "channel plugin list response");

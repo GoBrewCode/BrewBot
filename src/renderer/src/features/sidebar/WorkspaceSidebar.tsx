@@ -224,7 +224,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const onAgentsPage = () => windowPage.page() === "agents";
   const channelViewActive = (): SidebarChannelViews["active"] => {
     const page = windowPage.page();
-    if (page === "slpcBoard") {
+    if (page === "openFactory") {
       const channelId = usage.state.channelView?.channelId;
       return channelId ? { channelId, view: "work" } : null;
     }
@@ -271,7 +271,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
             {
               id: "all-work",
               label: t("sidebar.nav.allWork"),
-              active: page === "slpcBoard" && !usage.state.channelView,
+              active: page === "openFactory" && !usage.state.channelView,
               onSelect: () => windowPage.openSlpcBoard(null),
             },
           ]
@@ -327,7 +327,9 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         }}
         chatHistory={{
           back: backTarget(),
-          forward: chatName(chatHistory.next()),
+          forward: chatHistory.pageForward()
+            ? { name: chatHistory.pageForward()?.name ?? "" }
+            : chatName(chatHistory.next()),
           keys: chatHistoryKeys(t),
           onBack: chatHistory.goBack,
           onForward: chatHistory.goForward,

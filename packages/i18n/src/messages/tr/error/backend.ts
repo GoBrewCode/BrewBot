@@ -100,6 +100,8 @@ export const messages = {
     "Kanalda onaylanmamış bir atama başlangıcı var. Silmeden önce sonucunu kontrol edin.",
   "error.backend.channelNotFound": "Böyle bir kanal yok.",
   "error.backend.channelMemberUnavailable": "Bir kanal üyesine ulaşılamıyor.",
+  "error.backend.channelInstructionsProject":
+    "Bu kanal bir proje. Kuralları bir kişi Kurallar bölümünden belirler. O kişiden kuralları orada düzenlemesini isteyin.",
   "error.backend.channelInstructionsTooLong": "Talimatları 2.000 karaktere kısaltın. Daha uzun talimatlar kaydedilmez.",
   "error.backend.channelWaitBeforeNewConversation":
     "Bu kanaldaki iş bitene kadar bekleyin, sonra yeni bir konuşma başlatın.",
@@ -606,6 +608,13 @@ export const messages = {
   "error.backend.taskControlInvalid": "Başlattığınız bir görevin taskId değerini verin. Bir mesajın metni de olmalı.",
   "error.backend.taskOwnChatOnly":
     "Görevi yalnızca kendi sohbetinizden başlatın. Bir kanal, bir mesajlaşma konuşması veya başka bir görev yeni bir görev başlatamaz.",
+  "error.backend.projectThreadUnconfined":
+    "Bu sağlayıcı, bu bilgisayarda bir proje görevini çalışma kopyasının içinde tutamıyor, bu yüzden BrewBot görevi çalıştırmıyor. Proje görevleri için Claude veya Codex kullanın.",
+  "error.backend.projectThreadFolderBlocked":
+    "Bu proje görevinin klasörü, BrewBot'un yazmaması gereken bir klasörle çakışıyor, bu yüzden BrewBot görevi çalıştırmıyor.",
+  "error.backend.projectThreadToolRefused":
+    "Bir proje görevi bu aracı kullanamaz. Yalnızca görevin klasöründe çalışın ve bunun için kişiden kendi sohbetinizi kullanmasını isteyin.",
+  "error.backend.projectThreadModelUnserved": "Bu proje görevinin modeli, bu ajanın sağlayıcısında kullanılamıyor.",
   "error.backend.taskUnfinishedLimit":
     "Bu ajanın zaten {count} bitmemiş görevi var. Bunlardan biri bittiğinde başka bir görev başlatın.",
   "error.backend.taskOpenLimitReached":

@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Diagram laden…",
+  "factoryDiagram.error": "Het diagram kon niet worden geladen.",
+  "factoryDiagram.retry": "Opnieuw proberen",
+  "factoryDiagram.empty.title": "Nog geen projecten",
+  "factoryDiagram.empty.hint": "Voeg een map toe om een project met zijn bots te starten.",
+  "factoryDiagram.room.open": "{name} openen",
+  "factoryDiagram.room.criteria": "{met}/{total} criteria",
+  "factoryDiagram.room.criteriaUnknown": "-- criteria",
+  "factoryDiagram.room.schedule": "Het schema van {name} openen",
+  "factoryDiagram.chief.choose": "Kies een stafchef",
+  "factoryDiagram.skills.link": "Vaardigheden",
+  "factoryDiagram.room.running": "{running} / {limit} actief",
+  "factoryDiagram.room.needsYou": "{count} vragen om jou",
+  "factoryDiagram.room.doneToday": "{count} vandaag klaar",
+  "factoryDiagram.room.empty": "Nog geen bots",
+  "factoryDiagram.tag.running": "×{count} actief",
+  "factoryDiagram.tag.needsYou": "Heeft jou nodig",
+  "factoryDiagram.tag.idle": "Inactief",
+  "factoryDiagram.side.hint":
+    "Sleep een bot naar een project om het toe te voegen. Kies een bot om zijn vaardigheden en threads te zien.",
+  "factoryDiagram.side.none": "Elke bot zit in een project.",
+  "factoryDiagram.bot.back": "Alle bots",
+  "factoryDiagram.bot.shared": "Gedeeld door {count} projecten: {names}",
+  "factoryDiagram.skills.title": "Vaardigheden & plug-ins",
+  "factoryDiagram.skills.loading": "Vaardigheden laden…",
+  "factoryDiagram.skills.error": "Vaardigheden konden niet worden gelezen: {reason}",
+  "factoryDiagram.skills.count": { one: "{count} vaardigheid aan", other: "{count} vaardigheden aan" },
+  "factoryDiagram.skills.plugins": { one: "{count} plug-in", other: "{count} plug-ins" },
+  "factoryDiagram.skills.none": "Geen vaardigheden op deze bot.",
+  "factoryDiagram.skills.retry": "Opnieuw proberen",
+  "factoryDiagram.bot.list": "Bots",
+  "factoryDiagram.bot.role.none": "Geen rol",
+  "factoryDiagram.skills.manage": "Vaardigheden & plug-ins beheren",
+} as const satisfies PartialTranslation<typeof source>;

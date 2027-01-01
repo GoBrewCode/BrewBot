@@ -118,21 +118,21 @@ export class UsageLimitGate {
     });
   }
 
-  mayDrain(agentId: string): boolean {
-    const agent = this.#agent(agentId);
+  mayDrain(agentId: string, model: string | null = null): boolean {
+    const agent = this.#agent(agentId, model);
     return !agent || !this.#limits.has(limitKey(providerForAgent(agent), accountOf(agent), agent.model));
   }
 
-  waitsForBackup(agentId: string): boolean {
-    const agent = this.#agent(agentId);
+  waitsForBackup(agentId: string, model: string | null = null): boolean {
+    const agent = this.#agent(agentId, model);
     return (
       agent !== undefined &&
       this.#limits.get(limitKey(providerForAgent(agent), accountOf(agent), agent.model))?.backupWait === true
     );
   }
 
-  retry(agentId: string): void {
-    const agent = this.#agent(agentId);
+  retry(agentId: string, model: string | null = null): void {
+    const agent = this.#agent(agentId, model);
     if (!agent) return;
     const key = limitKey(providerForAgent(agent), accountOf(agent), agent.model);
     if (this.#limits.has(key)) this.#tries.set(agentId, key);
@@ -143,15 +143,15 @@ export class UsageLimitGate {
     if (this.isFailed(limit) && !this.#limits.has(key)) this.#tries.set(agentId, key);
   }
 
-  passesOver(agentId: string): boolean {
-    const agent = this.#agent(agentId);
+  passesOver(agentId: string, model: string | null = null): boolean {
+    const agent = this.#agent(agentId, model);
     if (!agent) return false;
     const limit = { provider: providerForAgent(agent), accountId: accountOf(agent), model: agent.model };
     return this.isFailed(limit) && this.#tries.get(agentId) !== limitKey(limit.provider, limit.accountId, limit.model);
   }
 
-  failedWithoutLimit(agentId: string): boolean {
-    const agent = this.#agent(agentId);
+  failedWithoutLimit(agentId: string, model: string | null = null): boolean {
+    const agent = this.#agent(agentId, model);
     if (!agent) return false;
     const failure = this.#failures.get(limitKey(providerForAgent(agent), accountOf(agent), agent.model));
     return (
@@ -164,16 +164,16 @@ export class UsageLimitGate {
     );
   }
 
-  mayTry(agentId: string): boolean {
-    const agent = this.#agent(agentId);
+  mayTry(agentId: string, model: string | null = null): boolean {
+    const agent = this.#agent(agentId, model);
     return (
       agent !== undefined &&
       this.#tries.get(agentId) === limitKey(providerForAgent(agent), accountOf(agent), agent.model)
     );
   }
 
-  tryStarted(agentId: string): void {
-    const agent = this.#agent(agentId);
+  tryStarted(agentId: string, model: string | null = null): void {
+    const agent = this.#agent(agentId, model);
     if (!agent || this.#tries.get(agentId) === limitKey(providerForAgent(agent), accountOf(agent), agent.model))
       this.#tries.delete(agentId);
   }
@@ -568,8 +568,9 @@ export class UsageLimitGate {
     if (limit?.unannounced) this.#announce(agentId, limit);
   }
 
-  #agent(agentId: string) {
-    return this.#store.list().find((candidate) => candidate.id === agentId);
+  #agent(agentId: string, model: string | null = null) {
+    const agent = this.#store.list().find((candidate) => candidate.id === agentId);
+    return agent && model !== null ? { ...agent, model } : agent;
   }
 
   #refusedAccount(limit: UsageLimitKey): ProviderFailure | undefined {

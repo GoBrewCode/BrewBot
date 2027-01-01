@@ -841,6 +841,14 @@
   display: contents;
 }
 
+.app-frame-edge-layout > .window-page:has(> :is(.factory-stage, .skills-page))::before {
+  content: "";
+  flex: none;
+  height: var(--left-header-height);
+  margin-inline-start: var(--top-row-tabs-start, var(--left-panel-width));
+  -webkit-app-region: drag;
+}
+
 .app-frame-edge-layout.app-frame-with-server-rail:not([data-window-page-kind="agents"]) > .window-page {
   inset-inline-start: calc(var(--server-rail-width) + 1px);
 }

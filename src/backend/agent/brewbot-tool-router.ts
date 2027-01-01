@@ -336,6 +336,7 @@ import {
   updateProfileToolSchema,
   widensAgentSettings,
 } from "./profile-tools";
+import { projectThreadMayCall } from "./project-thread";
 import {
   apiKeyFormSpec,
   BROWSER_TAKEOVER_BLOCKS_TOOLS,
@@ -387,6 +388,7 @@ import {
   OPENCODE_DEFERRED_MCP_NOTE,
   resolveDeferredTool,
   UnknownToolNamesError,
+  visibleDynamicTools,
 } from "./tool-catalog";
 import { ToolOperationFailed, toolStep, toToolOperationFailed } from "./tool-operation";
 import type { AgentBrowserHost } from "./turn-lifecycle";
@@ -621,6 +623,7 @@ const MAC_PERMISSION_NAMES: Record<MacPermissionId, string> = {
 
 export interface BrewBotToolRouterHooks {
   listAgents(): AgentSummary[];
+  projectThread(providerThreadId: string): boolean;
   listModels(): AgentModelOption[];
   hiddenModels?(provider: AgentProvider): ReadonlySet<string> | undefined;
   agentModels(choice: Pick<AgentModelChoice, "provider" | "providerAccountId">): AgentModelOption[];
@@ -1010,6 +1013,21 @@ export class BrewBotToolRouter {
           let params = this.#asSubagentParent(request.params);
           const fromSubagent = params.threadId !== request.params.threadId;
           const caller = this.#conversation.agentForThread(params.threadId);
+          const named = params.tool === "tool_call" ? resolveDeferredTool(params, client.provider) : params;
+          // Fail closed: an unresolved or nested tool_call has no checkable name, so a project thread refuses it.
+          if (
+            this.#hooks.projectThread(params.threadId) &&
+            (!named ||
+              !projectThreadMayCall(
+                named,
+                visibleDynamicTools(client.provider).map((namespace) => namespace.name),
+                COMPUTER_USE_MCP_SERVER_ID,
+              ))
+          ) {
+            if (!request.signal?.aborted && client.running)
+              client.respond(request.id, brewBotToolFailure(sourceText("error.backend.projectThreadToolRefused")));
+            return;
+          }
           const mcpSender = caller && this.#turnRequesters(caller, params.turnId).find(isMcpTaskSender);
           if (caller && mcpSender) {
             const call = params.tool === "tool_call" ? resolveDeferredTool(params, client.provider) : params;

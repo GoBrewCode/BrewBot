@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "Gelöschte Kanäle ausblenden",
   "sidebar.new.agent": "Neuer Agent",
   "sidebar.new.channel": "Neuer Kanal",
+  "sidebar.projects.title": "Projekte",
+  "sidebar.projects.new": "Neues Projekt",
   "sidebar.new.section": "Neuer Ordner",
   "sidebar.new.menu": "Neuer Agent oder Ordner",
   "sidebar.new.menuWithChannel": "Neuer Agent, Kanal oder Ordner",

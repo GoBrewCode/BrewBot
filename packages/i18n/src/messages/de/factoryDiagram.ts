@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "Diagramm wird geladen…",
+  "factoryDiagram.error": "Das Diagramm konnte nicht geladen werden.",
+  "factoryDiagram.retry": "Erneut versuchen",
+  "factoryDiagram.empty.title": "Noch keine Projekte",
+  "factoryDiagram.empty.hint": "Füge einen Ordner hinzu, um ein Projekt mit seinen Bots zu starten.",
+  "factoryDiagram.room.open": "{name} öffnen",
+  "factoryDiagram.room.criteria": "{met}/{total} Kriterien",
+  "factoryDiagram.room.criteriaUnknown": "-- Kriterien",
+  "factoryDiagram.room.schedule": "Zeitplan von {name} öffnen",
+  "factoryDiagram.chief.choose": "Stabschef auswählen",
+  "factoryDiagram.skills.link": "Fähigkeiten",
+  "factoryDiagram.room.running": "{running} / {limit} laufen",
+  "factoryDiagram.room.needsYou": "{count} brauchen dich",
+  "factoryDiagram.room.doneToday": "{count} heute erledigt",
+  "factoryDiagram.room.empty": "Noch keine Bots",
+  "factoryDiagram.tag.running": "×{count} laufend",
+  "factoryDiagram.tag.needsYou": "Braucht dich",
+  "factoryDiagram.tag.idle": "Inaktiv",
+  "factoryDiagram.side.hint":
+    "Ziehe einen Bot in ein Projekt, um ihn hinzuzufügen. Wähle einen Bot, um seine Fähigkeiten und Threads zu sehen.",
+  "factoryDiagram.side.none": "Jeder Bot ist in einem Projekt.",
+  "factoryDiagram.bot.back": "Alle Bots",
+  "factoryDiagram.bot.shared": "Von {count} Projekten geteilt: {names}",
+  "factoryDiagram.skills.title": "Fähigkeiten & Plugins",
+  "factoryDiagram.skills.loading": "Fähigkeiten werden geladen…",
+  "factoryDiagram.skills.error": "Fähigkeiten konnten nicht gelesen werden: {reason}",
+  "factoryDiagram.skills.count": { one: "{count} Fähigkeit aktiv", other: "{count} Fähigkeiten aktiv" },
+  "factoryDiagram.skills.plugins": { one: "{count} Plugin", other: "{count} Plugins" },
+  "factoryDiagram.skills.none": "Keine Fähigkeiten auf diesem Bot.",
+  "factoryDiagram.skills.retry": "Erneut versuchen",
+  "factoryDiagram.bot.list": "Bots",
+  "factoryDiagram.bot.role.none": "Keine Rolle",
+  "factoryDiagram.skills.manage": "Fähigkeiten & Plugins verwalten",
+} as const satisfies PartialTranslation<typeof source>;

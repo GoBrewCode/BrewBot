@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "โรงงานเอเจนต์",
   "openfactory.run.button": "ตรวจโฟลเดอร์",
   "openfactory.run.running": "กำลังตรวจ…",
+  "openfactory.run.again": "ตรวจอีกครั้ง",
+  "openfactory.next.createTask": "สร้างงาน",
   "openfactory.run.failed": "การตรวจ OpenFactory ล้มเหลว",
   "openfactory.empty.title": "ยังไม่มีการตรวจ",
   "openfactory.empty.hint": "เลือกโฟลเดอร์โปรเจกต์เพื่อดูว่าโฟลเดอร์นั้นผ่านเกณฑ์ทั้งเก้าของมาตรฐานโรงงานเอเจนต์แค่ไหน",

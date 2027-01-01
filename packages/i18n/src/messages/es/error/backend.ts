@@ -103,6 +103,8 @@ export const messages = {
     "El canal tiene un inicio de tarea sin confirmar. Comprueba el resultado antes de eliminarlo.",
   "error.backend.channelNotFound": "No se encontró el canal.",
   "error.backend.channelMemberUnavailable": "Un miembro del canal no está disponible.",
+  "error.backend.channelInstructionsProject":
+    "Este canal es un proyecto. Una persona define sus reglas en Reglas. Pídele que las edite allí.",
   "error.backend.channelInstructionsTooLong":
     "Acorta las instrucciones a 2000 caracteres. Las instrucciones más largas no se guardan.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -632,6 +634,14 @@ export const messages = {
   "error.backend.taskControlInvalid": "Indica el taskId de una tarea que iniciaste. Un mensaje también necesita texto.",
   "error.backend.taskOwnChatOnly":
     "Inicia una tarea solo desde tu propio chat. Un canal, una conversación de mensajería u otra tarea no pueden iniciarla.",
+  "error.backend.projectThreadUnconfined":
+    "Este proveedor no puede mantener una tarea del proyecto dentro de su copia de trabajo en este equipo, así que BrewBot no la ejecuta. Usa Claude o Codex para las tareas del proyecto.",
+  "error.backend.projectThreadFolderBlocked":
+    "La carpeta de esta tarea del proyecto se solapa con una carpeta en la que BrewBot no debe escribir, así que BrewBot no la ejecuta.",
+  "error.backend.projectThreadToolRefused":
+    "Una tarea del proyecto no puede usar esta herramienta. Trabaja solo en su carpeta y pide a la persona que use tu propio chat para esto.",
+  "error.backend.projectThreadModelUnserved":
+    "El modelo de esta tarea del proyecto no está disponible con el proveedor de este agente.",
   "error.backend.taskUnfinishedLimit":
     "Este agente ya tiene {count} tareas sin terminar. Inicia otra tarea cuando una de ellas termine.",
   "error.backend.taskOpenLimitReached":

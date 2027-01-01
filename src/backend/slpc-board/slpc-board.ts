@@ -16,7 +16,7 @@ import type { BrewBotDatabase } from "../brewbot-database";
 import { attempt, boardError } from "./slpc-attempt";
 import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
 import { SlpcFactoryReader } from "./slpc-factory";
-import { createSlpcFlow, type SlpcFlow, type SlpcWriter } from "./slpc-flow";
+import { createSlpcFlow, type SlpcFlow, type SlpcProjectRoute, type SlpcWriter } from "./slpc-flow";
 import type { SlpcGroupPort } from "./slpc-group-port";
 import { type SlpcCloseGate, slpcBotRefusal } from "./slpc-permissions";
 import { currentVerdict, reviewOf } from "./slpc-review";
@@ -26,6 +26,7 @@ import { SlpcStore, SlpcStoreError } from "./slpc-store";
 export interface SlpcBoardDependencies {
   database: Pick<BrewBotDatabase, "connection">;
   changed: () => void;
+  projects?: SlpcProjectRoute;
   now?: () => Date;
   settings?: SlpcBoardSettingsStore;
   group?: SlpcGroupPort | null;
@@ -74,6 +75,7 @@ class SlpcBoard extends Context.Service<
           runningLimit: (channelId) => settings.get().runningLimits?.[channelId] ?? null,
           changed: () => dependencies.changed(),
           onError: dependencies.onError ?? (() => {}),
+          projects: dependencies.projects,
         });
         const changed = Effect.sync(() => dependencies.changed());
         const factory = new SlpcFactoryReader({
