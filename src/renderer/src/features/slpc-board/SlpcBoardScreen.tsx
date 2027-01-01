@@ -1,4 +1,5 @@
 import {
+  type AgentTasksSnapshot,
   type ChannelDraft,
   missingSlpcRoles,
   type SlpcCompanyRole,
@@ -12,6 +13,8 @@ import { Button } from "@brewbot/ui";
 import { SlpcBoardView, type SlpcBoardViewProps } from "@brewbot/ui/features/slpc-board/SlpcBoardView";
 import { SlpcChannelTeam } from "@brewbot/ui/features/slpc-board/SlpcChannelTeam";
 import { SlpcDeleteDialog } from "@brewbot/ui/features/slpc-board/SlpcDeleteDialog";
+import { SlpcFactory } from "@brewbot/ui/features/slpc-board/SlpcFactory";
+import { SlpcFactoryMetrics } from "@brewbot/ui/features/slpc-board/SlpcFactoryMetrics";
 import { SlpcIntakeDialog } from "@brewbot/ui/features/slpc-board/SlpcIntakeDialog";
 import { type SlpcCompanyGoal, SlpcNewGoalDialog } from "@brewbot/ui/features/slpc-board/SlpcNewGoalDialog";
 import { SlpcOrgChart, slpcCompanyHolder } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
@@ -30,11 +33,13 @@ import {
   type SlpcViewMode,
   visibleBoardColumns,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import type { FactoryBotStatuses } from "@brewbot/ui/features/slpc-board/slpc-factory";
 import type { SlpcOrgSpot } from "@brewbot/ui/features/slpc-board/slpc-org-drag";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { setToonStageOpen, useToonStageOpen } from "../../toon-stage-preference";
+import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { toggleChannelMember } from "../channels/channels-draft";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";
 import { createSlpcBoardColumns } from "./slpc-board-columns";
@@ -43,6 +48,7 @@ import type { SlpcBoardHost } from "./slpc-board-port";
 import { readSlpcBoardView, writeSlpcBoardView } from "./slpc-board-view";
 import { createSlpcChannelRoles } from "./slpc-channel-roles";
 import { defaultChief, slpcCompanyGoalMessage } from "./slpc-company";
+import { createFactoryClock, createSlpcFactoryDetails } from "./slpc-factory-details";
 import { createSlpcOrgChart } from "./slpc-org-chart";
 import { readOrgLayout, writeOrgLayout } from "./slpc-org-layout";
 import { createSlpcOrgLinks, type SlpcOrgWorkflowHost } from "./slpc-org-links";
@@ -66,6 +72,7 @@ export interface SlpcBoardScreenProps {
   office?: boolean;
   workflowHost?: SlpcOrgWorkflowHost;
   onOpenWorkflow?: (workflowId: string) => void;
+  botStatuses?: () => FactoryBotStatuses;
 }
 
 async function countSubItems(host: SlpcBoardHost, itemId: number) {
@@ -94,6 +101,16 @@ async function readyGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice
     ),
   );
   return roles.filter((group): group is SlpcGroupChoice => group !== null);
+}
+
+/** Reads each bot's live task snapshot; the AgentTasks provider is above every page that renders this. */
+function SlpcMetricsWithTasks(props: { items: readonly SlpcListItem[]; agents: readonly SlpcBoardAgent[] }) {
+  const agentTasks = useAgentTasks();
+  return createMemo(() => {
+    const snapshots: Record<string, AgentTasksSnapshot | undefined> = {};
+    for (const agent of props.agents) snapshots[agent.id] = agentTasks.snapshot(agent.id);
+    return <SlpcFactoryMetrics items={props.items} agents={props.agents} botSnapshots={snapshots} />;
+  })();
 }
 
 export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
@@ -322,6 +339,69 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     }
   }
 
+  const factoryChannel = createMemo(() => {
+    const channelId = board.filter().channelId;
+    return channelId !== null && team.loaded() ? channelId : null;
+  });
+  const factoryItems = createMemo(() => {
+    const channelId = factoryChannel();
+    return channelId === null ? null : board.items().filter((item) => item.channelId === channelId);
+  });
+  const factoryDetails = createSlpcFactoryDetails(() => props.host, factoryItems);
+  const clock = createFactoryClock();
+  const factory = createMemo(() => {
+    const channelId = factoryChannel();
+    if (channelId === null) return undefined;
+    const group = () => groups().find((candidate) => candidate.id === channelId);
+    return (
+      <SlpcFactory
+        title={groupName(channelId)}
+        goal={group()?.title ?? null}
+        rules={
+          group()
+            ?.instructions?.split("\n")
+            .filter((rule) => rule.trim() !== "") ?? []
+        }
+        items={factoryItems() ?? []}
+        details={factoryDetails()}
+        agents={props.agents}
+        roles={team.roles()}
+        memberIds={group()?.memberIds}
+        botStatuses={props.botStatuses?.()}
+        now={clock()}
+        busy={board.busy()}
+        onSelectItem={(id) => board.select(id)}
+        onApproveAll={() => void approveAllShown()}
+        onOpenBot={() => props.onOpenGroup?.(channelId)}
+      />
+    );
+  });
+
+  /** One metric screen per channel; each bot's live agent tasks feed the concurrent count. */
+  const metrics = createMemo(() => {
+    const channelId = board.filter().channelId;
+    if (channelId === null) return undefined;
+    return <SlpcMetricsWithTasks items={board.items()} agents={props.agents} />;
+  });
+
+  async function approveAllShown(): Promise<void> {
+    const channelId = board.filter().channelId;
+    if (channelId === null) return;
+    const pending = board.items().filter((item) => item.channelId === channelId && awaitsApproval(item));
+    if (pending.length === 0) return;
+    setApprovalError(undefined);
+    try {
+      const result = await props.host.approve({ channelId, items: approveEntries(pending) });
+      const refused = result.items.filter((outcome) => !outcome.approved);
+      if (refused.length > 0) {
+        setApprovalError(new Error(refused[0]?.error ?? "error.slpc.approval"));
+      }
+      void board.reload();
+    } catch (caught) {
+      setApprovalError(caught);
+    }
+  }
+
   function moveItem(item: SlpcListItem, state: SlpcState): void {
     void columns.move(item, state, () =>
       awaitsApproval(item) && state === SLPC_START_STATE
@@ -409,8 +489,10 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         status={board.status()}
         error={board.error()}
         onRetry={() => void board.retry()}
-        view={view()}
+        view={factoryChannel() === null ? view() : "board"}
         onViewChange={setView}
+        metrics={metrics()}
+        factory={factory()}
         columns={visibleBoardColumns(columns.columns())}
         boardError={columns.error()}
         onLoadMore={(state) => void columns.loadMore(state)}
@@ -454,7 +536,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                   setOrgLayout(positions);
                 }}
                 onNewDepartment={props.onNewDepartment}
-                onOpen={props.onOpenGroup}
+                onOpen={props.onOpenProject}
                 workflows={links.workflows()}
                 onConnect={
                   props.workflowHost === undefined

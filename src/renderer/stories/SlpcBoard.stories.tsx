@@ -187,7 +187,15 @@ function reviewDetail(stage: SlpcStage, state: SlpcState, review: Partial<SlpcRe
     interventions: [],
     children: [],
     allowedNextStates: [],
-    review: { stage, round: 1, maxRounds: 3, verdict: null, requirements: REVIEW_REQUIREMENTS, ...review },
+    review: {
+      stage,
+      round: 1,
+      maxRounds: 3,
+      formalReturns: 0,
+      verdict: null,
+      requirements: REVIEW_REQUIREMENTS,
+      ...review,
+    },
   };
 }
 

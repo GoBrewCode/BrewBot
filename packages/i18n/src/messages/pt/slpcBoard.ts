@@ -2,6 +2,7 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/slpcBoard";
 
 export const messages = {
+  "slpcBoard.review.formalReturns": "Devolvido apenas pela forma: {count}× (sem usar rodada)",
   "slpcBoard.queue.title": "Na fila ({count})",
   "slpcBoard.queue.limit": "{running} de {limit} bots em execução",
   "slpcBoard.queue.noLimit": "Esta fábrica não tem limite de execução",

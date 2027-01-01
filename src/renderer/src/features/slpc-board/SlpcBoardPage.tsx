@@ -2,6 +2,7 @@ import type { ChannelDraft } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
 import { useNavigation } from "../../navigation";
+import { createAgentActivity } from "../agents/agent-activity";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import { channelDraftOf } from "../channels/channels-draft";
@@ -14,12 +15,15 @@ import { SlpcBoardScreen } from "./SlpcBoardScreen";
 import { desktopSlpcBoardHost } from "./slpc-board-port";
 import { slpcBoardAvailable } from "./slpc-board-rail";
 import { completeSlpcTeam } from "./slpc-complete-team";
+import { factoryBotStatuses } from "./slpc-factory-details";
 import { openGroupTask } from "./slpc-open-task";
 
 export function SlpcBoardPage(props: { serverId: string }) {
   const { servers } = useServers();
   const { agentList } = useAgents();
   const usage = useUsage();
+  const { agentStates } = createAgentActivity();
+  const botStatuses = () => factoryBotStatuses(agentStates());
   const channels = useChannels();
   const windowPage = useWindowPage();
   const { focusChannelMessage } = useNavigation();
@@ -84,6 +88,7 @@ export function SlpcBoardPage(props: { serverId: string }) {
       <SlpcBoardScreen
         host={desktopSlpcBoardHost(serverId)}
         agents={agentList()}
+        botStatuses={botStatuses}
         groups={groups()}
         channelId={channelId || null}
         office={office !== ""}

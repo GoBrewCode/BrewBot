@@ -13,13 +13,14 @@ export const SYSTEM_ACTOR = "BrewBot";
 const NOTE_CHARACTERS = 2_000;
 export const COMPLETED = "completed: ";
 export const REWORK = "rework ";
+export const FORMAL_RETURN = "formal return: ";
 export const QC_PASS = "qc pass: ";
 export const QC_FAIL = "qc fail: ";
 export const QC_DEFECT = "qc defect";
 export const QC_NO_VERDICT = "qc no verdict: ";
 
 const REQUIREMENT_ID = /(?<![A-Za-z0-9_-])R-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+(?![A-Za-z0-9_])/gu;
-const REWORK_NUMBER = /^rework ([0-9]+): /u;
+export const REWORK_NUMBER = /^rework ([0-9]+): /u;
 
 export interface SlpcVerdictNote {
   readonly id: number;
@@ -44,6 +45,12 @@ export function reworkNoteOf(activity: readonly SlpcActivity[]): SlpcActivity | 
 export function roundOf(activity: readonly SlpcActivity[]): number {
   const match = reworkNoteOf(activity)?.detail.match(REWORK_NUMBER);
   return match ? Number(match[1]) : 1;
+}
+
+export function formalReturnsOf(activity: readonly SlpcActivity[]): number {
+  return systemNotes(activity, REWORK).filter((entry) =>
+    entry.detail.replace(REWORK_NUMBER, "").startsWith(FORMAL_RETURN),
+  ).length;
 }
 
 export function recordedAnswer(answer: string | null): string {
@@ -149,6 +156,7 @@ export function reviewOfItem(item: SlpcWorkItem, activity: readonly SlpcActivity
     stage: stageOf(item, verdict),
     round: roundOf(activity),
     maxRounds: SLPC_MAX_ROUNDS,
+    formalReturns: formalReturnsOf(activity),
     verdict,
     requirements: requirementsOf(item.acceptanceCriteria, latestAnswer(activity)),
   };

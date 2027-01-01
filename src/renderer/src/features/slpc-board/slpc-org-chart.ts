@@ -44,15 +44,25 @@ export function createSlpcOrgChart(input: {
     const request = generation;
     try {
       const { departments: counts } = await input.host.overview();
+      const previous = untrack(() => departments());
       const next = await Promise.all(
-        groups.map(async ({ id, name, memberIds }) => ({
-          id,
-          name,
-          memberIds: memberIds ?? [],
-          roles: await input.host.roles(id),
-          openItems: await openItems(id),
-          counts: counts.find((entry) => entry.channelId === id),
-        })),
+        groups.map(async ({ id, name, memberIds }) => {
+          const before = previous.find((department) => department.id === id);
+          const roles = await input.host.roles(id);
+          const lead = roles.find((entry) => entry.role === "lead")?.agentId ?? null;
+          const hadLead = before?.roles.some((entry) => entry.role === "lead") ?? false;
+          return {
+            id,
+            name,
+            memberIds: memberIds ?? [],
+            roles,
+            openItems: await openItems(id),
+            counts: counts.find((entry) => entry.channelId === id),
+            // A lead swap shows until the next read clears it (R-ORG-02 of #60).
+            leadChanged:
+              hadLead && lead !== null && before?.roles.find((entry) => entry.role === "lead")?.agentId !== lead,
+          };
+        }),
       );
       if (request !== generation) return;
       lastDepartments.set(input.host, next);
