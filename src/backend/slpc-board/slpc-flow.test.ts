@@ -14,6 +14,7 @@ import type {
   SlpcGroupTask,
   SlpcGroupTurn,
 } from "./slpc-group-port";
+import { FORMAL_RETURN, roundOf } from "./slpc-review";
 import type { SlpcType } from "./slpc-schema";
 import { SlpcStore } from "./slpc-store";
 
@@ -1214,19 +1215,218 @@ describe("R-FLOW-03 three rounds, then a person decides", () => {
   });
 });
 
-describe("R-FLOW-04 every requirement ID must be named", () => {
-  it("R-FLOW-04 a result that does not name every requirement ID starts a rework and opens no QC task", async () => {
+describe("R-RWK-01 a result that names no requirement ID comes back for form only", () => {
+  it("R-RWK-01 a formal return repeats the round number, opens one rework task and no QC task", async () => {
     const board = await openBoard();
     await withRoles(board);
     const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
     await approveOne(board, item.id);
     await finishRoot(board, item.id, "R-DONE-01 done");
+    await Effect.runPromise(board.reconcile(GROUP));
 
     expect((await itemOf(board, item.id)).state).toBe("Active");
     expect(groups.tasksFor("bot-qc")).toHaveLength(0);
-    expect(groups.tasksFor("bot-peer")[1]?.instruction).toContain("The result does not name R-DONE-02");
+    expect(countNotes(await notesOf(board, item.id), "rework 1: ")).toBe(1);
+    expect(countNotes(await notesOf(board, item.id), `rework 1: ${FORMAL_RETURN}`)).toBe(1);
+    expect(groups.tasksFor("bot-peer")[1]?.instruction).toContain("R-DONE-02");
+    expect(groups.tasksFor("bot-peer")[1]?.instruction).toContain("formal return");
   });
 
+  it("R-RWK-01 two formal returns in a row burn no rework round, so round 3 stays open to content rework", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    for (const answer of ["R-DONE-01 done", "no ids again", "still no ids"]) {
+      await finishRoot(board, item.id, answer);
+      await Effect.runPromise(board.reconcile(GROUP));
+    }
+
+    expect(countNotes(await notesOf(board, item.id), "rework 1: ")).toBe(3);
+    expect(countNotes(await notesOf(board, item.id), `rework 1: ${FORMAL_RETURN}`)).toBe(3);
+    const stopped = (await activityOf(board, item.id)).some((entry) => entry.startsWith("Round 3 of 3 stopped"));
+    expect(stopped).toBe(false);
+  });
+
+  it("R-RWK-01 a formal return burns no round: one formal plus two content fails still leaves round 3 open", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "no ids at all");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 1 broke");
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 2 broke");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    // With the old behaviour the formal return consumed round 1, so the second content fail
+    // escalated to Blocked. Now it only opens content rework round 3.
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    expect(countNotes(await notesOf(board, item.id), "rework 2: ")).toBe(1);
+    expect(countNotes(await notesOf(board, item.id), "rework 3: ")).toBe(1);
+    expect((await activityOf(board, item.id)).some((entry) => entry.startsWith("rework 3: formal"))).toBe(false);
+  });
+
+  it("R-RWK-01 three formal returns in a row stop the item for a person, and no further task opens", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    for (const answer of ["no ids 1", "no ids 2", "no ids 3"]) {
+      await finishRoot(board, item.id, answer);
+      await Effect.runPromise(board.reconcile(GROUP));
+    }
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    await finishRoot(board, item.id, "no ids 4");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    const detail = await Effect.runPromise(board.item(item.id));
+    expect((await itemOf(board, item.id)).state).toBe("Blocked");
+    const stopped = (detail?.interventions ?? []).filter(
+      (entry) => entry.type === "escalation" && entry.description.includes("form stop, not a content failure"),
+    );
+    expect(stopped).toHaveLength(1);
+    expect(stopped[0]?.description).toContain("R-DONE-02");
+    expect(groups.tasksFor("bot-peer")).toHaveLength(4); // one dispatch + one rework per formal return
+    expect(countNotes(await notesOf(board, item.id), "rework 1: ")).toBe(3);
+  });
+
+  it("R-RWK-01 a person reopening after a form stop keeps round 1 and starts the count over", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    for (const answer of ["no ids 1", "no ids 2", "no ids 3"]) {
+      await finishRoot(board, item.id, answer);
+      await Effect.runPromise(board.reconcile(GROUP));
+    }
+    await finishRoot(board, item.id, "no ids 4");
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, item.id)).state).toBe("Blocked");
+
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Active" }, "you"));
+    await finishRoot(board, item.id, "no ids again");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    // reopening after a form stop keeps round 1, and the count starts over
+    expect(countNotes(await notesOf(board, item.id), `rework 1: ${FORMAL_RETURN}`)).toBe(4);
+    expect(countNotes(await notesOf(board, item.id), "rework 2: ")).toBe(0);
+    const stops = ((await Effect.runPromise(board.item(item.id)))?.interventions ?? []).filter(
+      (entry) => entry.type === "escalation" && entry.description.includes("form stop"),
+    );
+    expect(stops).toHaveLength(1);
+  });
+
+  async function formStop(board: SlpcBoardHandle, id: number): Promise<void> {
+    for (const answer of ["no ids 1", "no ids 2", "no ids 3", "no ids 4"]) await finishRoot(board, id, answer);
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, id)).state).toBe("Blocked");
+  }
+
+  async function threeQcRoundsLeft(board: SlpcBoardHandle, id: number): Promise<void> {
+    for (const round of [1, 2]) {
+      await finishRoot(board, id, "R-DONE-01 first\nR-DONE-02 second");
+      await Effect.runPromise(board.reconcile(GROUP));
+      expect((await itemOf(board, id)).state).toBe("Resolved");
+      await verdict(board, id, "fail", `round ${round} broke`);
+      expect((await itemOf(board, id)).state).toBe("Active");
+    }
+    await finishRoot(board, id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, id, "fail", "round 3 broke");
+    expect((await itemOf(board, id)).state).toBe("Blocked");
+  }
+
+  it("R-RWK-01 a note that a bot writes between two formal returns does not reset the count", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    for (const answer of ["no ids 1", "no ids 2", "no ids 3", "no ids 4"]) {
+      await Effect.runPromise(
+        board.applyAsAgent(
+          { kind: "intervention", itemId: item.id, type: "correction", source: "agent", description: "I try again" },
+          bot("bot-peer"),
+        ),
+      );
+      await finishRoot(board, item.id, answer);
+    }
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, item.id)).state).toBe("Blocked");
+    const stops = ((await Effect.runPromise(board.item(item.id)))?.interventions ?? []).filter(
+      (entry) => entry.type === "escalation" && entry.description.includes("form stop"),
+    );
+    expect(stops).toHaveLength(1);
+    expect(groups.tasksFor("bot-peer")).toHaveLength(4);
+  });
+
+  it("R-RWK-01 a person reopening after a form stop keeps round 1 and all three QC rounds", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await formStop(board, item.id);
+
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Active" }, "you"));
+    expect(roundOf((await Effect.runPromise(board.item(item.id)))?.activity ?? [])).toBe(1);
+    await threeQcRoundsLeft(board, item.id);
+  });
+
+  it("R-RWK-01 a person answering in the chat after a form stop keeps round 1 and all three QC rounds", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await formStop(board, item.id);
+
+    groups.answered = { taskId: "chat-1", text: `#${item.id} R-DONE-01 first R-DONE-02 second` };
+    await Effect.runPromise(board.reconcile(GROUP));
+    groups.answered = null;
+    expect((await itemOf(board, item.id)).state).toBe("Resolved");
+    expect(roundOf((await Effect.runPromise(board.item(item.id)))?.activity ?? [])).toBe(1);
+
+    await verdict(board, item.id, "fail", "round 1 broke");
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 2 broke");
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 3 broke");
+    expect((await itemOf(board, item.id)).state).toBe("Blocked");
+  });
+
+  it("R-RWK-01 a missing ID at content round 3 of 3 still gets a formal return, not a stop", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const item = make("Task", "Two criteria", null, "R-DONE-01 first\nR-DONE-02 second");
+    await approveOne(board, item.id);
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 1 broke");
+    await finishRoot(board, item.id, "R-DONE-01 first\nR-DONE-02 second");
+    await Effect.runPromise(board.reconcile(GROUP));
+    await verdict(board, item.id, "fail", "round 2 broke");
+    await finishRoot(board, item.id, "no ids at all");
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    expect((await itemOf(board, item.id)).state).toBe("Active");
+    expect(countNotes(await notesOf(board, item.id), `rework 3: ${FORMAL_RETURN}`)).toBe(1);
+    expect(
+      (await Effect.runPromise(board.item(item.id)))?.interventions.some(
+        (entry) => entry.type === "escalation" && entry.description.includes("form stop"),
+      ) ?? false,
+    ).toBe(false);
+  });
+});
+
+describe("R-FLOW-04 requirement ID parsing", () => {
   it("R-FLOW-04 R-DONE-1 is not found in an answer that names R-DONE-10", async () => {
     const board = await openBoard();
     await withRoles(board);
