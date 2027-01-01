@@ -48,6 +48,7 @@ function fakeHost(roles: (channelId: string) => Promise<SlpcChannelRole[]>) {
     settings: vi.fn(async () => ({ enabled: true })),
     setSettings: vi.fn(async (input) => input),
     roles: vi.fn(roles),
+    concurrency: vi.fn(async () => ({ running: 0, limit: null, queue: [] })),
     setRole: vi.fn(async () => []),
     newGoal: vi.fn(async () => ({ itemId: null, item: null })),
     approve: vi.fn(async () => ({ items: [] })),

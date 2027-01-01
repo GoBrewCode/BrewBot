@@ -6,6 +6,7 @@ import type {
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelRole,
+  SlpcConcurrency,
   SlpcFactoryInput,
   SlpcFactoryRunPage,
   SlpcFactoryRunsInput,
@@ -28,6 +29,7 @@ export interface SlpcBoardHost {
   settings(): Promise<SlpcBoardSettings>;
   setSettings(input: SlpcBoardSettings): Promise<SlpcBoardSettings>;
   roles(channelId: string): Promise<SlpcChannelRole[]>;
+  concurrency(channelId: string): Promise<SlpcConcurrency>;
   setRole(input: SlpcSetRoleInput): Promise<SlpcChannelRole[]>;
   newGoal(input: SlpcNewGoalInput): Promise<SlpcApplyResult>;
   approve(input: SlpcApproveInput): Promise<SlpcApproveResult>;
@@ -58,6 +60,7 @@ function createDesktopHost(serverId: string): SlpcBoardHost {
     settings: () => api().enabled(serverId),
     setSettings: (input) => api().setEnabled(input, serverId),
     roles: (channelId) => api().roles({ channelId }, serverId),
+    concurrency: (channelId) => api().concurrency({ channelId }, serverId),
     setRole: (input) => api().setRole(input, serverId),
     newGoal: (input) => api().newGoal(input, serverId),
     approve: (input) => api().approve(input, serverId),

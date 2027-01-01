@@ -710,6 +710,23 @@ export function isSlpcChannelRoles(value: unknown): value is SlpcChannelRole[] {
   );
 }
 
+export function isSlpcConcurrency(value: unknown): value is SlpcConcurrency {
+  return (
+    isDynamicRecord(value) &&
+    typeof value.running === "number" &&
+    (value.limit === null || typeof value.limit === "number") &&
+    Array.isArray(value.queue) &&
+    value.queue.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) &&
+        typeof entry.itemId === "number" &&
+        typeof entry.position === "number" &&
+        typeof entry.queuedAt === "string" &&
+        isOneOf(SLPC_QUEUE_REASONS, entry.reason),
+    )
+  );
+}
+
 export function isSlpcItemDetailOrNull(value: unknown): value is SlpcItemDetail | null {
   return value === null || isSlpcItemDetail(value);
 }

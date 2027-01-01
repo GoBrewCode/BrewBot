@@ -103,6 +103,12 @@ export function slpcBoardIpcHandlers({
         local: (input) => Effect.runPromise(slpcBoard.roles(input.channelId)),
         remote: remote("roles", isSlpcChannelRoles),
       }),
+      concurrency: scopedHandler(parseSlpcChannel, {
+        local: (input) => Effect.runPromise(slpcBoard.concurrency(input.channelId)),
+        remote: () => {
+          throw new Error(sourceText("error.slpc.serverTooOld"));
+        },
+      }),
       setRole: scopedHandler(parseSlpcSetRole, {
         local: (input) => Effect.runPromise(slpcBoard.setRole(input)),
         remote: remote("setRole", isSlpcChannelRoles),
