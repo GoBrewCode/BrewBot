@@ -17,6 +17,7 @@ let root: string;
 let database: BrewBotDatabase;
 let channels: ChannelService;
 let errors: unknown[];
+let projectHook: () => Effect.Effect<void> = () => Effect.void;
 
 function agent(id: string, name: string): AgentSummary {
   return {
@@ -59,6 +60,7 @@ beforeEach(async () => {
       error: (error) => {
         errors.push(error);
       },
+      removeProjectWorktrees: () => projectHook(),
     },
   );
   const draft = {
@@ -69,6 +71,21 @@ beforeEach(async () => {
     leadAgentId: "bot-lead",
   };
   await Effect.runPromise(channels.command({ type: "save", operationId: "make", channelId: CHANNEL, draft }, PERSON));
+});
+
+describe("deleting a channel with a failing project hook", () => {
+  it("still deletes the channel", async () => {
+    projectHook = () => Effect.die(new Error("the project hook broke"));
+
+    await Effect.runPromise(channels.deleteChannel(CHANNEL));
+
+    const row = database.connection
+      .prepare("SELECT channel_id FROM projection_channels WHERE channel_id = ?")
+      .get(CHANNEL);
+    expect(row).toBeUndefined();
+    expect(errors).toHaveLength(1);
+    errors = [];
+  });
 });
 
 afterEach(async () => {

@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "الفريق",
+  "factoryTeam.empty": "لا يوجد بوت في هذا المشروع بعد.",
+  "factoryTeam.mainBadge": "رئيسي",
+  "factoryTeam.setMain": "تعيين بوت رئيسي",
+  "factoryTeam.add": "إضافة بوت",
+  "factoryTeam.addTitle": "إضافة بوت إلى {project}",
+  "factoryTeam.addNone": "كل البوتات موجودة في هذا المشروع بالفعل.",
+  "factoryTeam.removeAsk": "هل تريد إزالة {name} من {project}؟",
+  "factoryTeam.removeTasks": "المهام المفتوحة لدى {name}. ستبقى على اللوحة:",
+  "factoryTeam.removeNoTasks": "لا توجد مهام مفتوحة لدى {name}.",
+  "factoryTeam.removeConfirm": "إزالة البوت",
+  "factoryTeam.tasks": "المهام الآن",
+  "factoryTeam.threads": "السلاسل",
+  "factoryTeam.threadsCount": "{running} من {limit}",
+  "factoryTeam.noThreads": "لا توجد سلاسل قيد التشغيل",
+  "factoryTeam.stop": "إيقاف",
+  "factoryTeam.skills": "المهارات والإضافات",
+  "factoryTeam.loading": "جارٍ تحميل الفريق…",
+  "factoryTeam.error": "تعذّر تحميل الفريق.",
+  "factoryTeam.addConfirm": "إضافة",
+  "factoryTeam.remove": "إزالة",
+  "factoryTeam.cancel": "إلغاء",
+  "factoryTeam.done": "تم",
+  "factoryTeam.working": "يعمل",
+  "factoryTeam.stopped": "متوقف",
+} as const satisfies PartialTranslation<typeof source>;

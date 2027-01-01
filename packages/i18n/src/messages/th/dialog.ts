@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "เลือกโฟลเดอร์ที่จะแชร์",
   "dialog.chooseAgentFolder": "เลือกโฟลเดอร์สำหรับ {agent}",
   "dialog.chooseOpenFactoryFolder": "เลือกโฟลเดอร์โปรเจกต์สำหรับการตรวจ OpenFactory",
+  "dialog.chooseProjectFolder": "เลือกโฟลเดอร์โปรเจกต์",
   "dialog.chooseChannelFolder": "เลือกโฟลเดอร์สำหรับ {channel}",
   "dialog.chooseAgentExclusion": "เลือกโฟลเดอร์ที่ {agent} ต้องไม่เปลี่ยนแปลง",
   "dialog.chooseSkill": "เลือกโฟลเดอร์สกิลหรือ ZIP",

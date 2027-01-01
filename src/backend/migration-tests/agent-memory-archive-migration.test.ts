@@ -2,6 +2,7 @@
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "../brewbot-database-schema";
+import { LATER_EMPTY_PROJECT_TABLES } from "./migration-harness";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -61,6 +62,12 @@ function withActiveMemories(before: Contents): Contents {
     proactive_assistance_accounts: [],
     channel_plugins: [],
     openfactory_runs: [],
+    projects: [],
+    project_runs: [],
+    project_commits: [],
+    project_task_edges: [],
+    project_task_files: [],
+    ...LATER_EMPTY_PROJECT_TABLES,
     agent_plugins: [],
     slpc_channel_roles: [],
     slpc_intakes: [],

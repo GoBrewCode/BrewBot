@@ -1,0 +1,485 @@
+.factory-diagram {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 560px;
+  color: var(--brewbot-text-primary);
+}
+
+.slpc-org.slpc-org-stand {
+  transform: scale(1.2);
+  transform-origin: bottom center;
+}
+
+.slpc-org-factory .slpc-org-person[data-org-company] {
+  justify-self: center;
+  width: 180px;
+}
+
+.slpc-org-factory [data-org-company="supervisor"] {
+  margin-top: 28px;
+}
+
+.slpc-org-factory .slpc-org-card.ui-button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-factory-plate);
+  color: var(--brewbot-factory-plate-text);
+  font-size: var(--factory-text);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.slpc-org-factory .slpc-org-card.ui-button:hover {
+  background: var(--brewbot-factory-plate-hover);
+}
+
+.slpc-org-factory .slpc-org-card .slpc-org-name {
+  display: block;
+  font-size: var(--factory-text);
+  max-width: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slpc-org-stand {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.slpc-org-stand::before,
+.slpc-org-stand::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  width: 56px;
+  transform: translateX(-50%);
+}
+
+.slpc-org-stand::before {
+  bottom: 0;
+  height: 10px;
+  border-radius: 0 0 4px 4px;
+  background: color-mix(in srgb, var(--brewbot-warning) 55%, var(--brewbot-text-primary));
+}
+
+.slpc-org-stand::after {
+  bottom: 8px;
+  height: 6px;
+  border-radius: var(--brewbot-radius-xs);
+  background: color-mix(in srgb, var(--brewbot-warning) 75%, var(--brewbot-bg-surface));
+}
+
+.slpc-org-stand-empty {
+  display: block;
+  height: 62px;
+}
+
+.slpc-org-factory {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+}
+
+.slpc-org.slpc-org-factory {
+  border: 0;
+  border-radius: 0;
+}
+
+.slpc-org-factory .slpc-org-departments {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--brewbot-space-6) var(--brewbot-space-6);
+  padding: var(--brewbot-space-6) var(--brewbot-space-4);
+}
+
+.slpc-org-factory .slpc-org-department {
+  translate: var(--department-x, 0) var(--department-y, 0);
+  width: 340px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--brewbot-radius-card);
+}
+
+.slpc-org-factory .slpc-org-area {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 10px 4px;
+  overflow: hidden;
+  width: 340px;
+  min-height: 236px;
+  padding: 104px 6px 14px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--brewbot-radius-card);
+  background: none;
+}
+
+.slpc-org-factory .slpc-org-team,
+.slpc-org-factory .slpc-org-team > li,
+.slpc-org-factory .slpc-org-open,
+.slpc-org-factory .slpc-org-notes {
+  display: contents;
+}
+
+.slpc-org-factory .slpc-org-tree {
+  --factory-text: max(var(--brewbot-text-xs), calc(var(--brewbot-text-xs) / var(--factory-scale, 1)));
+  transform: translate(var(--camera-x, 0), var(--camera-y, 0)) scale(var(--factory-scale, 1));
+}
+
+.slpc-org-factory .slpc-org-notes > :not(.slpc-org-open) {
+  order: 1;
+  flex: 0 0 100%;
+}
+
+.factory-diagram-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.factory-diagram-wall-back {
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 34%, var(--brewbot-bg-surface));
+}
+
+.factory-diagram-wall-left,
+.factory-diagram-wall-right {
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 52%, var(--brewbot-bg-surface));
+}
+
+.factory-diagram-empty {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: auto 0 var(--brewbot-space-4);
+  padding: var(--brewbot-space-1) var(--brewbot-space-3);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-factory-floor);
+  color: var(--brewbot-factory-on-floor);
+  font-size: var(--factory-text);
+}
+
+.factory-diagram-floor {
+  fill: var(--brewbot-factory-floor);
+}
+
+.factory-diagram-lip {
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 70%, var(--brewbot-text-primary));
+}
+
+.slpc-org-factory .slpc-team-missing {
+  font-size: var(--factory-text);
+}
+
+.slpc-org-factory .slpc-org-choose {
+  display: flex;
+  justify-content: center;
+  padding: var(--brewbot-space-2) 0;
+}
+
+.slpc-org-factory .slpc-org-stand {
+  filter: drop-shadow(0 5px 4px var(--brewbot-factory-shadow));
+}
+
+.slpc-org-factory .slpc-org-area > :not(.factory-diagram-backdrop):not(.factory-diagram-room-head) {
+  position: relative;
+  z-index: 1;
+}
+
+.factory-diagram-room-head {
+  font-size: var(--factory-text);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-card) var(--brewbot-radius-card) 0 0;
+  background: var(--brewbot-bg-surface-raised);
+  box-sizing: border-box;
+}
+
+.factory-diagram-room-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 var(--brewbot-space-1);
+  min-width: 0;
+}
+
+.factory-diagram-room-title > strong {
+  flex-shrink: 1;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.factory-diagram-room-title .ui-button {
+  margin-inline-start: auto;
+}
+
+.factory-diagram-branch,
+.factory-diagram-criteria {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--factory-text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.factory-diagram-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--brewbot-space-1);
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--factory-text);
+}
+
+.factory-diagram-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-text-muted);
+}
+
+.factory-diagram-dot[data-tone="running"] {
+  background: var(--brewbot-warning);
+}
+
+.factory-diagram-dot[data-tone="needs"] {
+  background: var(--brewbot-danger);
+}
+
+.factory-diagram-dot[data-tone="done"] {
+  background: var(--brewbot-success);
+}
+
+.slpc-org-factory .slpc-org-person {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 76px;
+  width: 76px;
+  margin: 0;
+}
+
+.slpc-org-factory .slpc-org-person[data-org-lead] {
+  display: flex;
+  flex: 0 0 84px;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+}
+
+.slpc-org-factory .slpc-org-person[data-org-lead] .slpc-org-card.ui-button {
+  width: 84px;
+}
+
+.slpc-org-factory .factory-diagram-status {
+  display: block;
+  color: var(--brewbot-factory-plate-text);
+  font-size: var(--factory-text);
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.slpc-org-factory .factory-diagram-status[data-kind="running"] {
+  color: var(--brewbot-factory-plate-running);
+  opacity: 1;
+}
+
+.slpc-org-factory .factory-diagram-status[data-kind="needs"] {
+  color: var(--brewbot-factory-plate-needs);
+  opacity: 1;
+}
+
+.slpc-org-factory .slpc-org-bots {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brewbot-space-1);
+}
+
+.slpc-org-factory .slpc-org-bot > .slpc-org-name {
+  text-align: start;
+}
+
+.slpc-org-factory .slpc-org-bot.ui-button {
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-md);
+}
+
+.slpc-org-factory .slpc-org-back.ui-button {
+  align-self: flex-start;
+  padding-inline-start: 0;
+}
+
+.factory-diagram-projects {
+  display: grid;
+  gap: var(--brewbot-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--brewbot-text-xs);
+}
+
+.factory-diagram-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--brewbot-space-2);
+  align-items: baseline;
+}
+
+.factory-diagram-project-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.factory-diagram-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--brewbot-space-2);
+  color: var(--brewbot-text-secondary);
+}
+
+.factory-diagram-skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brewbot-space-2);
+  padding-top: var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+}
+
+.factory-diagram-skills h3 {
+  margin: 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+  font-weight: var(--brewbot-weight-semibold);
+  text-transform: uppercase;
+}
+
+.factory-diagram-skills p {
+  margin: 0;
+  color: var(--brewbot-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .slpc-org.slpc-org-factory {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 520px auto;
+  }
+
+  .slpc-org.slpc-org-factory .slpc-org-panel {
+    max-height: 420px;
+    overflow-y: auto;
+    border-top: 1px solid var(--brewbot-border);
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .slpc-org.slpc-org-factory {
+    flex: none;
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+
+  .slpc-org-factory .slpc-org-canvas {
+    flex: none;
+    height: auto;
+    overflow: visible;
+    cursor: default;
+    touch-action: auto;
+  }
+
+  .slpc-org-factory .slpc-org-tree {
+    --factory-text: var(--brewbot-text-xs);
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .slpc-org-factory .slpc-org-lines,
+  .slpc-org-factory .slpc-org-zoom {
+    display: none;
+  }
+
+  .slpc-org-factory .slpc-org-departments {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--brewbot-space-4);
+    padding: var(--brewbot-space-4) var(--brewbot-space-2);
+  }
+
+  .slpc-org-factory .slpc-org-department {
+    width: 100%;
+    translate: none;
+  }
+
+  .slpc-org-factory .slpc-org-area {
+    width: 100%;
+    min-height: 180px;
+    padding: 0 0 14px;
+  }
+
+  .slpc-org-factory .slpc-org-area > .factory-diagram-room-head {
+    position: static;
+    order: -1;
+    flex: 0 0 100%;
+    border-radius: var(--brewbot-radius-card) var(--brewbot-radius-card) 0 0;
+  }
+
+  .slpc-org-factory .slpc-org-person,
+  .slpc-org-factory .slpc-org-person[data-org-lead] {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .slpc-org-factory .slpc-org-card.ui-button {
+    min-width: 76px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slpc-org-factory [class*="toon"],
+  .slpc-org-factory [class*="toon"] * {
+    animation: none;
+    transition: none;
+  }
+}

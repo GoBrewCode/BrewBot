@@ -146,11 +146,11 @@
   display: inline-flex;
 }
 
-.openfactory-state-icon[data-state="pass"],
-.openfactory-state-icon[data-state="skip"] {
+.openfactory-state-icon[data-state="pass"] {
   color: var(--brewbot-success-text);
 }
 
+.openfactory-state-icon[data-state="skip"],
 .openfactory-state-icon[data-state="ask"] {
   color: var(--brewbot-text-secondary);
 }
@@ -203,10 +203,17 @@
 
 .openfactory-history-list li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-1-5) 0;
   min-width: 0;
+}
+
+.openfactory-meta-folder {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--brewbot-text-secondary);
 }
 
 .openfactory-history-when {

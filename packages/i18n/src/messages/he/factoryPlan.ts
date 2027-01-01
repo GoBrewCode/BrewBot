@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "תוכנית",
+  "factoryPlan.loading": "טוען את התוכנית",
+  "factoryPlan.error": "לא ניתן לטעון את התוכנית.",
+  "factoryPlan.empty": "אין משימה שממתינה לאישור. הוסיפו מטרה כדי ליצור תוכנית.",
+  "factoryPlan.newGoal": "מטרה חדשה",
+  "factoryPlan.detail.difficulty": "קושי",
+  "factoryPlan.detail.files": "קבצים",
+  "factoryPlan.detail.waitsFor": "ממתינה ל",
+  "factoryPlan.detail.light": "קל",
+  "factoryPlan.detail.medium": "בינוני",
+  "factoryPlan.detail.heavy": "כבד",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "התכנון של {goal} נכשל",
+  "factoryPlan.failed.reason": "סיבה: {reason}",
+  "factoryPlan.replan.message": "הודעה לבוט הראשי (אופציונלי)",
+  "factoryPlan.replan.messagePlaceholder": "לדוגמה: פצלו את עבודת ההתחברות למשימות קטנות יותר.",
+  "factoryPlan.replan.button": "חלוקה מחדש",
+  "factoryPlan.rules.title": "כללים",
+  "factoryPlan.rules.rules": "כללים לכל שרשור",
+  "factoryPlan.rules.rulesHint":
+    "כלל אחד בכל שורה. שרשורים שמתחילים אחר כך יקבלו אותם. שרשורים שפועלים יקבלו אותם בתור הבא שלהם.",
+  "factoryPlan.rules.testCommand": "פקודת בדיקה",
+  "factoryPlan.rules.testCommandHint": "רצה אחרי כל משימה. השאירו ריק אם אין בדיקה.",
+  "factoryPlan.rules.doneWhen": "משימה נחשבת גמורה כאשר",
+  "factoryPlan.rules.doneWhenHint": "משמש למשימה שאין לה קריטריוני קבלה משלה.",
+  "factoryPlan.rules.testCommandPlaceholder": "לדוגמה: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "לדוגמה: הבדיקות עוברות והתכונה עובדת באפליקציה.",
+  "factoryPlan.rules.save": "שמירת הכללים",
+  "factoryPlan.rules.saved": "הכללים נשמרו.",
+  "factoryPlan.rules.error": "לא ניתן לשמור את הכללים.",
+} as const satisfies PartialTranslation<typeof source>;

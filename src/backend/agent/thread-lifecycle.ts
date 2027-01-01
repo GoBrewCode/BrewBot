@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { projectTasksAllowed } from "@brewbot/contracts/agent-providers";
 import {
   AGENT_INSTRUCTION_FILE_NAMES,
   type AgentInstructionFileName,
@@ -26,6 +27,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger } from "@brewbot/logging";
 import { Deferred, Effect, Result, Schema, Semaphore } from "effect";
 import type { AgentStore } from "../agent-store";
+import type { ThreadScope } from "../agent-threads/agent-thread-store";
 import type { ProviderSession } from "../database/provider-sessions";
 import { causeHelpers } from "../effect-boundary";
 import type { MailboxStore } from "../mailbox/mailbox-store";
@@ -63,8 +65,10 @@ import {
 } from "../providers/cli";
 import { codexSupportsNativeWait } from "../providers/codex/codex-command-waits";
 import { providerCheckTimeoutMs } from "../providers/disk-restore";
+import { prepareProjectGitGuard } from "../providers/project-git-guard";
 import { TimeoutError, withTimeout } from "../with-timeout";
 import type { AgentMemories } from "./agent-memories";
+import { listBotSkills } from "./bot-skills";
 import { CodexArchiveRetries } from "./codex-archive-retries";
 import { readCodexMcpConfig } from "./codex-mcp-config";
 import { readCodexKeepsHostedWebSearch } from "./codex-model-source";
@@ -90,6 +94,7 @@ import {
 import { decodeCapturedSteps, readCapturedSteps } from "./handoff-tool-steps";
 import { type HomeSkill, listHomeSkills, skillFolderNames, userSkillFolderNames } from "./home-skills";
 import { mcpFallbackRunsServer, mcpToolCallFallback } from "./mcp-tools";
+import { projectThreadAllowsTool } from "./project-thread";
 import { isProviderTimeout } from "./provider-status";
 import { sessionSettingsIdentity } from "./session-settings";
 import type { SkillInstallSource } from "./skill-learning";
@@ -111,7 +116,9 @@ import {
   codexSandboxMode,
   existingAgentFolders,
   providerWorkspace,
+  scopedWriteAreas,
   unwritableAgentFolders,
+  type WriteScope,
   workspaceExcludedFolders,
 } from "./workspace-sandbox";
 
@@ -259,6 +266,7 @@ export interface ThreadLifecycleOptions {
   channelThread?: (threadId: string) => boolean;
   mcpTaskThread?: (threadId: string) => boolean;
   branchThread?: (threadId: string) => boolean;
+  threadScope?: (threadId: string) => ThreadScope | null;
   importedHistory?: (threadId: string) => boolean;
   asksFirst?: (agentId: string) => boolean;
 }
@@ -280,6 +288,9 @@ export class ThreadLifecycle {
   readonly #mcpProxiedServerIds: (configs: readonly McpServerConfig[]) => readonly string[];
   readonly #agentEnvironment: () => Readonly<Record<string, string>>;
   readonly #codexCommandCertificates: () => Readonly<{ SSL_CERT_FILE?: string }>;
+  #projectGitHooksDirectory(): string {
+    return join(this.#store.database.userDataPath, "project-git-hooks");
+  }
   readonly #passwordVaultConnected: () => boolean;
   readonly #vaultItems: (agentId: string) => VaultContents;
   readonly #serverHost: boolean;
@@ -296,6 +307,7 @@ export class ThreadLifecycle {
   readonly #channelThread: (threadId: string) => boolean;
   readonly #mcpTaskThread: (threadId: string) => boolean;
   readonly #branchThread: (threadId: string) => boolean;
+  readonly #threadScope: (threadId: string) => ThreadScope | null;
   readonly #importedHistory: (threadId: string) => boolean;
   readonly #asksFirst: (agentId: string) => boolean;
   readonly #pendingHandoffs = new Map<string, string>();
@@ -346,6 +358,7 @@ export class ThreadLifecycle {
     this.#channelThread = options.channelThread ?? (() => false);
     this.#mcpTaskThread = options.mcpTaskThread ?? (() => false);
     this.#branchThread = options.branchThread ?? (() => false);
+    this.#threadScope = options.threadScope ?? (() => null);
     this.#importedHistory = options.importedHistory ?? (() => false);
     this.#asksFirst = options.asksFirst ?? (() => false);
   }
@@ -691,6 +704,7 @@ export class ThreadLifecycle {
     publicThreadId: string,
     previousSessionId: string,
   ) {
+    const scoped = this.effectiveAgent(agent, publicThreadId).agent;
     const carriedSessionId = client.carriedSessionId?.bind(client);
     if (!carriedSessionId) return null;
     const carried = yield* carriedSessionId(previousSessionId).pipe(toThreadOperationFailed);
@@ -712,8 +726,8 @@ export class ThreadLifecycle {
           threadId: publicThreadId,
           provider: client.provider,
           externalSessionId: carried,
-          model: agent.model,
-          effort: agent.reasoningEffort,
+          model: scoped.model,
+          effort: scoped.reasoningEffort,
         });
     });
     this.#conversation.bindThread(carried, agent.id, publicThreadId);
@@ -847,10 +861,17 @@ export class ThreadLifecycle {
 
   readonly #startParams = Effect.fn("ThreadLifecycle.startParams")(function* (
     this: ThreadLifecycle,
-    agent: AgentSummary,
+    owner: AgentSummary,
     client: AgentClient,
     publicThreadId: string,
   ) {
+    const { agent, scope } = this.effectiveAgent(owner, publicThreadId);
+    if (scope && !projectTasksAllowed(client.provider))
+      return yield* new ThreadOperationFailed({
+        cause: new Error(
+          sourceText("error.backend.projectThreadUnconfined", { provider: providerLabel(client.provider) }),
+        ),
+      });
     yield* checkAgentFolders(agent);
     const mcpServers = this.#agentMcpServers(agent, publicThreadId);
     const toolRuntimes = this.#toolRuntimes();
@@ -858,12 +879,13 @@ export class ThreadLifecycle {
     const environment = this.#agentEnvironment();
     const section = this.#sectionTeammates(agent.id);
     const proxy = client.provider === "codex" ? yield* this.#proxyFingerprint(mcpServers) : null;
-    const instructionsFile = yield* this.#instructionsFile(agent, client);
+    const instructionsFile = yield* this.#instructionsFile(owner, client);
     const { sharedRoot, ...workspace } = yield* providerWorkspace(
       agent,
       client.provider,
       this.#store.sharedRoot,
-      this.writeAreas(),
+      this.writeAreasFor(agent, scope),
+      scope,
     ).pipe(toThreadOperationFailed);
     const config = yield* this.codexConfigEffect(
       agent,
@@ -873,6 +895,7 @@ export class ThreadLifecycle {
       toolRuntimes,
       environment,
       workspace.runtimeWorkspaceRoots,
+      scope,
     );
     const params: DynamicRecord = {
       ...config,
@@ -882,7 +905,8 @@ export class ThreadLifecycle {
       approvalPolicy: this.approvalPolicy(agent),
       approvalsReviewer: "user",
       sandbox: codexSandboxMode(agent),
-      ...this.#workspaceOnlyParam(agent, client),
+      ...this.#workspaceOnlyParam(agent, client, scope),
+      ...this.#projectSkillsParam(owner, client, scope),
       ...this.#computerUseParam(agent, client),
       ...this.#mcpAgentParam(agent, client),
       ...this.#channelToolsParam(client, publicThreadId),
@@ -891,17 +915,18 @@ export class ThreadLifecycle {
         { ...agent, workspacePath: workspace.cwd },
         client,
         section,
-        yield* this.#homeSkills(agent, client),
+        yield* this.#homeSkills(owner, client, scope !== undefined),
         this.#runsBesideOwnChat(agent, publicThreadId),
         mcpServers,
         instructionsFile,
-        yield* this.#workspaceSkills(agent, client),
+        yield* this.#workspaceSkills(owner, client, scope !== undefined),
         sharedRoot,
         [...new Set([...workspace.runtimeWorkspaceRoots.slice(2), ...unwritableAgentFolders(agent)])],
         this.#mcpTaskThread(publicThreadId),
+        scope !== undefined,
       ),
       serviceName: "openbot",
-      dynamicTools: visibleDynamicTools(client.provider),
+      dynamicTools: visibleDynamicTools(client.provider, scope ? projectThreadAllowsTool : undefined),
     };
     return { agent, mcpServers, toolRuntimes, own, environment, proxy, instructionsFile, params };
   });
@@ -1112,6 +1137,7 @@ export class ThreadLifecycle {
     toolRuntimes: McpToolRuntimes,
     environment: Readonly<Record<string, string>>,
     workspaceRoots: readonly string[],
+    scope?: WriteScope,
   ): Effect.fn.Return<
     {
       config?: {
@@ -1131,6 +1157,10 @@ export class ThreadLifecycle {
     ThreadOperationFailed
   > {
     if (client.provider !== "codex") return {};
+    const projectGit =
+      scope === undefined
+        ? {}
+        : yield* threadStep(() => prepareProjectGitGuard(this.#projectGitHooksDirectory(), process.env));
     const usable = yield* usableMcpServers(configs, toolRuntimes, this.#mcpEndpoint, agent.id).pipe(
       toThreadOperationFailed,
     );
@@ -1152,14 +1182,17 @@ export class ThreadLifecycle {
           ...CODEX_DIRECT_ONLY_NAMESPACES,
           ...codexDirectMcpNamespaces(servers),
         ],
-        ...(yield* codexSandboxConfig(agent, this.#store.sharedRoot, this.writeAreas(), workspaceRoots).pipe(
-          toThreadOperationFailed,
-        )),
+        ...(yield* codexSandboxConfig(
+          agent,
+          this.#store.sharedRoot,
+          this.writeAreasFor(agent, scope),
+          workspaceRoots,
+          scope,
+        ).pipe(toThreadOperationFailed)),
         ...Object.fromEntries(
-          Object.entries({ ...this.#codexCommandCertificates(), ...environment }).map(([name, value]) => [
-            `shell_environment_policy.set.${name}`,
-            value,
-          ]),
+          Object.entries({ ...this.#codexCommandCertificates(), ...environment, ...projectGit }).map(
+            ([name, value]) => [`shell_environment_policy.set.${name}`, value],
+          ),
         ),
       },
     };
@@ -1326,25 +1359,54 @@ export class ThreadLifecycle {
     return agentMcpServers(this.#mcpServers(agent.id), agentComputerUseEnabled(agent));
   }
 
+  effectiveAgent(
+    owner: AgentSummary,
+    publicThreadId: string | null | undefined,
+  ): { agent: AgentSummary; scope: WriteScope | undefined } {
+    const scope = publicThreadId ? this.#threadScope(publicThreadId) : null;
+    if (scope === null) return { agent: owner, scope: undefined };
+    return {
+      agent: {
+        ...owner,
+        access: "workspace",
+        computerUse: false,
+        workspacePath: scope.workspacePath,
+        model: scope.model ?? owner.model,
+        reasoningEffort: scope.effort ?? owner.reasoningEffort,
+      },
+      scope: { blocked: scope.blockedFolders },
+    };
+  }
+
+  writeAreasFor(agent: AgentSummary, scope: WriteScope | undefined): string[] {
+    return scope ? scopedWriteAreas(agent.workspacePath) : this.writeAreas();
+  }
+
   #workspaceOnlyParam(
     agent: AgentSummary,
     client: AgentClient,
-  ): { workspaceOnly?: true; excludedFolders?: string[]; writeAreas?: string[] } {
+    scope?: WriteScope,
+  ): { workspaceOnly?: true; excludedFolders?: string[]; writeAreas?: string[]; projectGitHooks?: string } {
     if (
       agentProviderDescriptor(client.provider).workspaceEnforcement !== "tool-sandbox" ||
       !workspaceAccessEnforced(agent)
     )
       return {};
-    const excluded = workspaceExcludedFolders(agent);
+    const excluded = workspaceExcludedFolders(agent, scope);
     return {
       workspaceOnly: true,
       ...(excluded.length ? { excludedFolders: excluded } : {}),
-      writeAreas: this.writeAreas(),
+      writeAreas: this.writeAreasFor(agent, scope),
+      ...(scope ? { projectGitHooks: this.#projectGitHooksDirectory() } : {}),
     };
   }
 
-  writeAreasParam(agent: AgentSummary, client: AgentClient): { writeAreas?: string[] } {
-    const { writeAreas } = this.#workspaceOnlyParam(agent, client);
+  #projectSkillsParam(owner: AgentSummary, client: AgentClient, scope?: WriteScope): { skillsWorkspace?: string } {
+    return scope && client.provider === "claude" ? { skillsWorkspace: owner.workspacePath } : {};
+  }
+
+  writeAreasParam(agent: AgentSummary, client: AgentClient, scope?: WriteScope): { writeAreas?: string[] } {
+    const { writeAreas } = this.#workspaceOnlyParam(agent, client, scope);
     return writeAreas ? { writeAreas } : {};
   }
 
@@ -1471,12 +1533,14 @@ export class ThreadLifecycle {
     sharedRoot = this.#store.sharedRoot,
     folders?: readonly string[],
     mcpTask = false,
+    projectTask = false,
   ): DynamicRecord {
     const memoryEnabled = agentBrewBotMemoryActive(agent);
     const memories = memoryEnabled ? this.#memories.essentialFor(agent.id) : [];
     const mcpToolsByToolCall = mcpToolCallFallback(client, agent.model);
     const options = {
       ...(folders ? { folders } : {}),
+      projectTask,
       computerUseNotReady:
         agentComputerUseEnabled(agent) && !mcpServers.some((config) => config.id === COMPUTER_USE_MCP_SERVER_ID),
       mcpTask,
@@ -1547,21 +1611,27 @@ export class ThreadLifecycle {
       : { developerInstructions: instructions };
   }
 
-  readonly #homeSkills = Effect.fn("ThreadLifecycle.homeSkills")(function* (agent: AgentSummary, client: AgentClient) {
+  readonly #homeSkills = Effect.fn("ThreadLifecycle.homeSkills")(function* (
+    agent: AgentSummary,
+    client: AgentClient,
+    project: boolean,
+  ) {
     const descriptor = agentProviderDescriptor(client.provider);
-    if (descriptor.homeSkills !== "instructions") return [];
-    const read = new Set<string>();
+    const botSkills = project && client.provider !== "claude" ? yield* listBotSkills(agent.workspacePath) : [];
+    if (descriptor.homeSkills !== "instructions") return botSkills;
+    const read = new Set<string>(botSkills.map((skill) => skill.slug));
     for (const folder of descriptor.skillFolders)
       for (const name of yield* skillFolderNames(join(agent.workspacePath, folder))) read.add(name);
-    return (yield* listHomeSkills()).filter((skill) => !read.has(skill.slug));
+    return [...botSkills, ...(yield* listHomeSkills()).filter((skill) => !read.has(skill.slug))];
   });
 
   readonly #workspaceSkills = Effect.fn("ThreadLifecycle.workspaceSkills")(function* (
     agent: AgentSummary,
     client: AgentClient,
+    project: boolean,
   ) {
     const named = client.provider === "codex" || agentProviderDescriptor(client.provider).homeSkills === "instructions";
-    if (!named) return [];
+    if (!named || project) return [];
     return yield* userSkillFolderNames(join(agent.workspacePath, ".agents", "skills"));
   });
 
@@ -1600,20 +1670,22 @@ export class ThreadLifecycle {
 
   readonly threadParams = Effect.fn("ThreadLifecycle.threadParams")(function* (
     this: ThreadLifecycle,
-    agent: AgentSummary,
+    owner: AgentSummary,
     client: AgentClient,
     externalThreadId: string,
   ): Effect.fn.Return<DynamicRecord, ThreadOperationFailed> {
-    const publicThreadId = this.#conversation.publicThreadId(agent.id, externalThreadId);
+    const publicThreadId = this.#conversation.publicThreadId(owner.id, externalThreadId);
+    const { agent, scope } = this.effectiveAgent(owner, publicThreadId);
     yield* checkAgentFolders(agent);
     const configs = this.#agentMcpServers(agent, publicThreadId);
     const toolRuntimes = this.#toolRuntimes();
-    const instructionsFile = yield* this.#instructionsFile(agent, client);
+    const instructionsFile = yield* this.#instructionsFile(owner, client);
     const { sharedRoot, ...workspace } = yield* providerWorkspace(
       agent,
       client.provider,
       this.#store.sharedRoot,
-      this.writeAreas(),
+      this.writeAreasFor(agent, scope),
+      scope,
     ).pipe(toThreadOperationFailed);
     return {
       threadId: externalThreadId,
@@ -1623,7 +1695,8 @@ export class ThreadLifecycle {
       approvalPolicy: this.approvalPolicy(agent),
       approvalsReviewer: "user",
       sandbox: codexSandboxMode(agent),
-      ...this.#workspaceOnlyParam(agent, client),
+      ...this.#workspaceOnlyParam(agent, client, scope),
+      ...this.#projectSkillsParam(owner, client, scope),
       ...this.#computerUseParam(agent, client),
       ...this.#mcpAgentParam(agent, client),
       ...this.#channelToolsParam(client, publicThreadId),
@@ -1632,16 +1705,19 @@ export class ThreadLifecycle {
         { ...agent, workspacePath: workspace.cwd },
         client,
         this.#sectionTeammates(agent.id),
-        yield* this.#homeSkills(agent, client),
+        yield* this.#homeSkills(owner, client, scope !== undefined),
         this.#runsBesideOwnChat(agent, publicThreadId),
         configs,
         instructionsFile,
-        yield* this.#workspaceSkills(agent, client),
+        yield* this.#workspaceSkills(owner, client, scope !== undefined),
         sharedRoot,
         [...new Set([...workspace.runtimeWorkspaceRoots.slice(2), ...unwritableAgentFolders(agent)])],
         this.#mcpTaskThread(publicThreadId),
+        scope !== undefined,
       ),
-      ...(client.provider === "codex" ? {} : { dynamicTools: visibleDynamicTools(client.provider) }),
+      ...(client.provider === "codex"
+        ? {}
+        : { dynamicTools: visibleDynamicTools(client.provider, scope ? projectThreadAllowsTool : undefined) }),
       ...(yield* this.codexConfigEffect(
         agent,
         client,
@@ -1650,6 +1726,7 @@ export class ThreadLifecycle {
         toolRuntimes,
         this.#agentEnvironment(),
         workspace.runtimeWorkspaceRoots,
+        scope,
       )),
     };
   }).bind(this);
@@ -1773,6 +1850,7 @@ export class ThreadLifecycle {
     const agent = this.#store.list().find((candidate) => candidate.id === agentId);
     if (!apply || !agent || agent.provider !== client.provider) return null;
     const publicThreadId = this.#conversation.publicThreadId(agentId, externalThreadId);
+    const scoped = this.effectiveAgent(agent, publicThreadId).agent;
     const session = this.#store.database.activeProviderSession(publicThreadId, client.provider);
     if (session?.externalSessionId !== externalThreadId) return null;
     const applied = yield* apply(externalThreadId, requested).pipe(toThreadOperationFailed);
@@ -1786,8 +1864,8 @@ export class ThreadLifecycle {
           threadId: publicThreadId,
           provider: client.provider,
           externalSessionId: next,
-          model: agent.model,
-          effort: agent.reasoningEffort,
+          model: scoped.model,
+          effort: scoped.reasoningEffort,
         });
     });
     this.#hooks.endThreadWork(externalThreadId);

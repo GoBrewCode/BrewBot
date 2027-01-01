@@ -101,6 +101,8 @@ export const messages = {
     "Kanał ma niepotwierdzone rozpoczęcie przydziału. Sprawdź jego wynik przed usunięciem.",
   "error.backend.channelNotFound": "Nie znaleziono kanału.",
   "error.backend.channelMemberUnavailable": "Członek kanału jest niedostępny.",
+  "error.backend.channelInstructionsProject":
+    "Ten kanał jest projektem. Zasady ustawia osoba w sekcji Zasady. Poproś ją, żeby zmieniła je tam.",
   "error.backend.channelInstructionsTooLong":
     "Skróć instrukcje do 2000 znaków. Dłuższe instrukcje nie zostaną zapisane.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -613,6 +615,14 @@ export const messages = {
     "Podaj taskId zadania, które zostało przez Ciebie uruchomione. Wiadomość wymaga też tekstu.",
   "error.backend.taskOwnChatOnly":
     "Zadanie możesz rozpocząć tylko z własnego czatu. Kanał, rozmowa w komunikatorze ani inne zadanie nie mogą go rozpocząć.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} nie może zablokować git push z zadania projektu, więc BrewBot go tu nie uruchamia. Claude i Codex mogą to zrobić.",
+  "error.backend.projectThreadFolderBlocked":
+    "Folder tego zadania projektu nachodzi na folder, w którym BrewBot nie może zapisywać, więc BrewBot go nie uruchamia.",
+  "error.backend.projectThreadToolRefused":
+    "Zadanie projektu nie może użyć tego narzędzia. Pracuj tylko w jego folderze i poproś osobę, żeby w tej sprawie użyła twojego własnego czatu.",
+  "error.backend.projectThreadModelUnserved":
+    "Model dla tego zadania projektu nie jest dostępny u dostawcy tego agenta.",
   "error.backend.taskUnfinishedLimit":
     "Liczba niezakończonych zadań tego agenta: {count}. Rozpocznij kolejne zadanie, gdy jedno z nich się zakończy.",
   "error.backend.taskOpenLimitReached":

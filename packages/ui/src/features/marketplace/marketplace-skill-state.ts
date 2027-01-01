@@ -58,7 +58,7 @@ export function bySort(sort: MarketplaceSkillSort) {
   };
 }
 
-export function useSkillWords(model: () => MarketplaceModel) {
+export function useSkillWords(model: () => Pick<MarketplaceModel, "agents" | "installedSkill">) {
   const { t, format } = useText();
 
   const agentNames = (agents: readonly MarketplaceAgent[]): string => {

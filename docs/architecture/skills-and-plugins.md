@@ -70,6 +70,27 @@ In a channel, the `$` list holds the skills of each agent in the channel, one en
 name, so an agent without that skill reads the name only. When the list of one agent fails, the list
 shows the skills that loaded and tries again after a reconnect.
 
+A project thread runs in a git worktree, so the CLI's own skill folders there do not hold the bot's skills.
+The bot's enabled skills are therefore given to each provider from the bot's own workspace, and the worktree
+gets no skill file:
+
+- Claude: `ThreadConfig.skillsWorkspace` (set only for a project thread) names the bot's workspace.
+  `claudeWorkspaceSkillPlugin` makes the `openbot` plugin from `<bot workspace>/.claude/skills`, so
+  disabled skills (moved to `.brewbot/skills-disabled`) are left out. No plugin is given when the bot has no
+  `.claude/skills` folder.
+- Other providers: the developer instructions of the thread list each enabled skill of
+  `<bot workspace>/.agents/skills` with its description, in the same block as the user's own skills
+  (`homeSkillInstructions`). The block gives the bot's skills folder as an absolute path, with `<name>/SKILL.md`,
+  and the workspace skill names are not listed again.
+- The bot's skill folder is not in the sandbox's `allowWrite`, so a project thread can read it but not write it.
+- A skill enable or disable call reaches an open project thread: the next project launch has the new list.
+
+`bun run test:project-threads` (the skills section) checks this with the real AgentService and the Claude
+stand-in CLI: the plugin argument and the list it resolves to, the ordinary chat of the same bot, disable and
+enable through the product call, a restart, the launch settings, git status of the worktrees, a bot without
+skills, and the Codex `thread/start` input (a stand-in client, not a Codex process).
+`scripts/project-skills-e2e.ts` checks two bots on one project, two threads of one bot and an unusual skill name.
+
 MCP servers do not use folders. `projection_mcp_servers` in SQLite is the source of truth for the
 whole computer. No shared MCP file format exists: Claude Code reads `.mcp.json` and
 `~/.claude.json`, Codex reads `config.toml`, OpenCode reads `opencode.json`, and Cursor, Cline and
@@ -290,7 +311,7 @@ The Account Worker serves the whole catalog as JSON at `/v1/plugins/catalog` (`a
 
 ## Plugin management and group plugins
 
-The Plugins & skills page was removed from the page rail. Plugin management moves into each bot's settings. The add dialog (`PluginAddDialog.tsx`) and the detail view (`PluginDetailView.tsx`) are reused there. Its controller (`plugins-controller.ts`) reads `window.brewbot.plugins` and `window.brewbot.channelPlugins`. "Add from folder" calls `plugins.preview`, which returns null when the person cancels the system dialog; the add dialog sends the chosen skill paths with `plugins.add`. A broken skill is listed and cannot be chosen. The detail view lists every group with a state per group: install or remove it in place, and retry the bots that failed. Update and remove ask first and name the groups that change.
+The Plugins & skills page was removed from the page rail. Plugin management moves into each bot's settings. The add dialog (`PluginAddDialog.tsx`) and the detail view (`PluginDetailView.tsx`) are reused there. Its controller (`plugins-controller.ts`) reads `window.brewbot.plugins` and `window.brewbot.channelPlugins`. "Add from folder" calls `plugins.preview`, which returns null when the person cancels the system dialog; the add dialog sends the chosen skill paths with `plugins.add`. A broken skill is listed and cannot be chosen. The detail view lists every group with a state per group: install or remove it in place, and retry the bots that failed. Update shows a preview first and remove asks first; both name the groups and bots that change.
 
 A group installs a plugin for each of its bots. The group settings have a Plugins section (`GroupPluginsSettings.tsx`) that shows the installed plugins and the state of each bot: installed, failed with its reason and a Retry, or waiting. The create-group dialog has an "SLPC team" switch that checks the SLPC plugin, and a list of the library's plugins. After the group is saved, the dialog installs the checked plugins one after the other (`group-plugins-controller.ts`). A failed install keeps the group and is shown in its Plugins section with a Retry; the group is never saved again.
 
@@ -299,6 +320,10 @@ Skills install in the folder of each bot. A bot in two groups gets the plugins o
 ### Plugins from GitHub and plugins of one bot
 
 A plugin can come from a folder or from a GitHub link. `plugins.previewGithub` takes a link to `github.com/<owner>/<repo>`, optionally with `/tree/<ref>/<path>` and a `.git` suffix (`src/main/skills/github-skill-source.ts`, `parseGithubLink`); a `blob` link is refused. The main process resolves the ref to a commit, reads the file list of that folder (`githubRepositoryClient`), and refuses a truncated list, a symbolic link, a path that leaves the folder, more than 500 files, or more than 20 MB in total before it downloads anything. It fetches only from `api.github.com` and `raw.githubusercontent.com`, writes the files to `<library>/.staging/<uuid>` (`src/main/skills/plugin-github-source.ts`), reads them with the same scan as a folder (manifest, skill discovery, limits and symlink checks in `skill-package.ts`), and removes the staging folder in every case. Nothing from the repository runs. A GitHub draft keeps its link and commit; the stored plugin has `github: { url, commit }` and `sourcePath: null`. Records from before this change have no `github` field and read as folder plugins. `plugins.update` re-resolves the link for a GitHub plugin and keeps the last revision when GitHub fails.
+
+The preview of a folder or GitHub plugin says what it will load and what it will not. Each skill lists its file names, and a skill with a file that has the executable bit or a script extension (`.sh`, `.py`, `.js`, `.ts`, `.rb`, `.ps1`) is marked as runnable, because a bot can run that file when it uses the skill. Hooks, commands, agents and MCP servers (from the manifest keys or the `hooks/`, `commands/`, `agents/` folders and `.mcp.json`) are listed as not loaded; BrewBot never runs them. A package with only those parts previews with no skill and cannot be added.
+
+`plugins.updatePreview` fetches the source and returns the change before anything is installed: the version and commit, the skills added, removed or changed, the new runnable files, the not-loaded parts, and the groups and bots that use the plugin. It keeps the fetched content in the same draft store as the add flow, for 30 minutes. `plugins.update({ draftId })` installs exactly that content; a newer source does not change it. A draft that is not confirmed or has expired leaves the last revision in place, and a source with no change returns no draft.
 
 Bots have their own plugins in `agent_plugins(agent_id, plugin_id, revision, installed_at)` (migration 92). A bot gets the union of its own plugins and the plugins of its live channels (`ChannelPluginStore.wantedPluginIds`). Removing a plugin from a channel keeps it on a bot that has it itself, and removing a bot's own copy keeps it on a bot whose channel still has it. `channel-plugins:agent-install`, `agent-uninstall`, `agent-retry` and `agent-usage` change a bot's own plugins; they are local only, like the channel operations. `channel-plugins:for-agent` reports `own` and the failure `error` of each skill. Deleting a bot removes its rows in the removal flow (`AgentRemovalHooks.removeAgentPlugins`).
 

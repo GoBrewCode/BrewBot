@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "Usine à agents",
   "openfactory.run.button": "Vérifier un dossier",
   "openfactory.run.running": "Vérification…",
+  "openfactory.run.again": "Vérifier à nouveau",
+  "openfactory.next.createTask": "Créer une tâche",
   "openfactory.run.failed": "La vérification OpenFactory a échoué.",
   "openfactory.empty.title": "Aucune vérification n'a encore été lancée.",
   "openfactory.empty.hint":

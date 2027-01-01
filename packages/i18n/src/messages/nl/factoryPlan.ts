@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Plan",
+  "factoryPlan.loading": "Plan laden",
+  "factoryPlan.error": "Het plan kon niet worden geladen.",
+  "factoryPlan.empty": "Geen taak wacht op goedkeuring. Voeg een doel toe om een plan te maken.",
+  "factoryPlan.newGoal": "Nieuw doel",
+  "factoryPlan.detail.difficulty": "Moeilijkheid",
+  "factoryPlan.detail.files": "Bestanden",
+  "factoryPlan.detail.waitsFor": "Wacht op",
+  "factoryPlan.detail.light": "Licht",
+  "factoryPlan.detail.medium": "Gemiddeld",
+  "factoryPlan.detail.heavy": "Zwaar",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Plannen mislukt voor {goal}",
+  "factoryPlan.failed.reason": "Reden: {reason}",
+  "factoryPlan.replan.message": "Bericht voor de hoofdbot (optioneel)",
+  "factoryPlan.replan.messagePlaceholder": "Bijvoorbeeld: splits het loginwerk in kleinere taken.",
+  "factoryPlan.replan.button": "Opnieuw splitsen",
+  "factoryPlan.rules.title": "Regels",
+  "factoryPlan.rules.rules": "Regels voor elke thread",
+  "factoryPlan.rules.rulesHint":
+    "Een regel per regel. Threads die later starten krijgen ze. Threads die lopen krijgen ze bij hun volgende beurt.",
+  "factoryPlan.rules.testCommand": "Testcommando",
+  "factoryPlan.rules.testCommandHint": "Draait na elke taak. Leeg laten als er geen test is.",
+  "factoryPlan.rules.doneWhen": "Een taak is klaar wanneer",
+  "factoryPlan.rules.doneWhenHint": "Gebruikt voor een taak die geen eigen acceptatiecriteria heeft.",
+  "factoryPlan.rules.testCommandPlaceholder": "Bijvoorbeeld: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Bijvoorbeeld: de tests slagen en de functie werkt in de app.",
+  "factoryPlan.rules.save": "Regels opslaan",
+  "factoryPlan.rules.saved": "Regels opgeslagen.",
+  "factoryPlan.rules.error": "De regels konden niet worden opgeslagen.",
+} as const satisfies PartialTranslation<typeof source>;

@@ -6,6 +6,7 @@ import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY, SERVER_VIEW_STORAGE_KEY } from "../src/layout-constants";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import { createMockBrewBot, type MockBrewBotOptions } from "../src/preview/mock-brewbot";
+import { sampleProjectChannels } from "../src/preview/mock-openfactory";
 import { STORY_AGENT_STATUS, STORY_AGENT_SUMMARIES, STORY_APP_INFO, STORY_SERVERS } from "./fixtures";
 
 const [storyLocalServer, storyRemoteServer] = STORY_SERVERS;
@@ -38,7 +39,15 @@ function SidebarStatePlayground(props: { compact: boolean; serverView?: ServerVi
 }
 
 export const Playground: Story = {
-  render: () => <BrewBotPlayground />,
+  render: () => <BrewBotPlayground options={{ channels: sampleProjectChannels() }} />,
+};
+
+export const PlaygroundSendBackFails: Story = {
+  render: () => <BrewBotPlayground options={{ projectsFailSendBack: true, channels: sampleProjectChannels() }} />,
+};
+
+export const PlaygroundChannelSaveFails: Story = {
+  render: () => <BrewBotPlayground options={{ channels: sampleProjectChannels(), channelsFailSave: true }} />,
 };
 
 export const ExpandedSidebar: Story = {

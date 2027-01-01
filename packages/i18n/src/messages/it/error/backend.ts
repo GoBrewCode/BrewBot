@@ -100,6 +100,8 @@ export const messages = {
     "Il canale ha l’avvio di un’assegnazione non confermato. Controlla il risultato prima di eliminarlo.",
   "error.backend.channelNotFound": "Il canale non è stato trovato.",
   "error.backend.channelMemberUnavailable": "Uno dei membri del canale non è disponibile.",
+  "error.backend.channelInstructionsProject":
+    "Questo canale è un progetto. Le regole le imposta una persona in Regole. Chiedile di modificarle lì.",
   "error.backend.channelInstructionsTooLong":
     "Riduci le istruzioni a 2.000 caratteri. Le istruzioni più lunghe non vengono salvate.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -634,6 +636,14 @@ export const messages = {
     "Indica il taskId di un'attività che hai avviato. Un messaggio richiede anche un testo.",
   "error.backend.taskOwnChatOnly":
     "Avvia un'attività solo dalla tua chat. Un canale, una conversazione di messaggistica o un'altra attività non possono avviarne una.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} non può bloccare git push da un'attività di progetto, quindi BrewBot non la esegue qui. Claude e Codex possono farlo.",
+  "error.backend.projectThreadFolderBlocked":
+    "La cartella di questa attività di progetto si sovrappone a una cartella in cui BrewBot non può scrivere, quindi BrewBot non la esegue.",
+  "error.backend.projectThreadToolRefused":
+    "Un'attività di progetto non può usare questo strumento. Lavora solo nella sua cartella e chiedi alla persona di usare la tua chat per questo.",
+  "error.backend.projectThreadModelUnserved":
+    "Il modello di questa attività di progetto non è disponibile dal provider di questo agente.",
   "error.backend.taskUnfinishedLimit":
     "Questo agente ha già {count} attività non finite. Avvia un'altra attività quando una di esse finisce.",
   "error.backend.taskOpenLimitReached":

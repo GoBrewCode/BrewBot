@@ -7,6 +7,8 @@ export interface AgentToonProps {
   seed: string;
   size: "sm" | "md" | "lg";
   working?: boolean;
+  /** "hover" keeps the head still until the figure is hovered or focused. */
+  motion?: "always" | "hover";
 }
 
 export function AgentToon(props: AgentToonProps) {
@@ -30,7 +32,7 @@ export function AgentToon(props: AgentToonProps) {
         agent={props.agent}
         seed={seed()}
         class="toon-head"
-        motion="always"
+        motion={props.motion ?? "always"}
         mood={props.working ? "working" : "idle"}
       />
     </span>

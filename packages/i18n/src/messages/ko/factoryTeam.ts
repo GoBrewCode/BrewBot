@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "팀",
+  "factoryTeam.empty": "이 프로젝트에는 아직 봇이 없습니다.",
+  "factoryTeam.mainBadge": "메인",
+  "factoryTeam.setMain": "메인 봇으로 설정",
+  "factoryTeam.add": "봇 추가",
+  "factoryTeam.addTitle": "{project}에 봇 추가",
+  "factoryTeam.addNone": "모든 봇이 이미 이 프로젝트에 있습니다.",
+  "factoryTeam.removeAsk": "{project}에서 {name}을(를) 제거할까요?",
+  "factoryTeam.removeTasks": "{name}이(가) 맡은 진행 중인 작업. 작업은 보드에 남습니다:",
+  "factoryTeam.removeNoTasks": "{name}에게 진행 중인 작업이 없습니다.",
+  "factoryTeam.removeConfirm": "봇 제거",
+  "factoryTeam.tasks": "지금 작업",
+  "factoryTeam.threads": "스레드",
+  "factoryTeam.threadsCount": "{limit}개 중 {running}개",
+  "factoryTeam.noThreads": "실행 중인 스레드 없음",
+  "factoryTeam.stop": "중지",
+  "factoryTeam.skills": "스킬과 플러그인",
+  "factoryTeam.loading": "팀을 불러오는 중…",
+  "factoryTeam.error": "팀을 불러올 수 없습니다.",
+  "factoryTeam.addConfirm": "추가",
+  "factoryTeam.remove": "제거",
+  "factoryTeam.cancel": "취소",
+  "factoryTeam.done": "완료",
+  "factoryTeam.working": "작업 중",
+  "factoryTeam.stopped": "중지됨",
+} as const satisfies PartialTranslation<typeof source>;

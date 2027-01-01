@@ -335,7 +335,7 @@ export class BootRecovery {
           .readHistory(
             {
               threadId: session.externalSessionId,
-              cwd: agent.workspacePath,
+              cwd: this.#threads.effectiveAgent(agent, threadId).agent.workspacePath,
               items: delivery.turnId ? "none" : "full",
             },
             (fragment) =>
@@ -369,7 +369,12 @@ export class BootRecovery {
         }
         if (turn?.status === "completed") {
           if (threadId && delivery.sender.kind === "routine" && this.#hooks.isRoutineThread(threadId)) {
-            yield* this.#importSession(agent.id, session, client.readHistory.bind(client), agent.workspacePath).pipe(
+            yield* this.#importSession(
+              agent.id,
+              session,
+              client.readHistory.bind(client),
+              this.#threads.effectiveAgent(agent, threadId).agent.workspacePath,
+            ).pipe(
               Effect.catch((failure) =>
                 Effect.sync(() => this.#hooks.emitError("provider_history_backfill_pending", failure.cause, agent.id)),
               ),

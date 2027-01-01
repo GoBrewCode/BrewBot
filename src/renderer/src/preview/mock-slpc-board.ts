@@ -1,5 +1,6 @@
 import type {
   BrewBotDesktopApi,
+  SlpcActivity,
   SlpcApplyResult,
   SlpcChannelRole,
   SlpcFactoryColumn,
@@ -46,6 +47,27 @@ function item(id: number, patch: Partial<SlpcWorkItem>): SlpcWorkItem {
 
 function seed(): SlpcWorkItem[] {
   return [
+    item(201, {
+      title: "Add the export button",
+      state: "New",
+      channelId: "sample-project",
+      type: "Task",
+      assigneeAgentId: "chief",
+    }),
+    item(202, {
+      title: "Fix the date filter",
+      state: "Active",
+      channelId: "sample-project",
+      type: "Task",
+      assigneeAgentId: "research",
+    }),
+    item(203, {
+      title: "Update the schema",
+      state: "Resolved",
+      channelId: "sample-project",
+      type: "Task",
+      assigneeAgentId: "research",
+    }),
     item(1, {
       type: "Epic",
       title: "Demo goal",
@@ -88,12 +110,99 @@ function seed(): SlpcWorkItem[] {
       rootTaskId: "demo-root-7",
       interruptedTaskId: "demo-root-7",
     }),
+    item(10, {
+      type: "Epic",
+      title: "Add CSV export",
+      state: "New",
+      goal: true,
+      channelId: "sample-project",
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "chief",
+    }),
+    item(11, { title: "Add the export menu item", state: "New", parentId: 10, channelId: "sample-project" }),
+    item(12, { title: "Write the CSV encoder", state: "New", parentId: 10, channelId: "sample-project" }),
+    item(13, { title: "Add export tests", state: "New", parentId: 10, channelId: "sample-project" }),
+    item(20, {
+      type: "Epic",
+      title: "Rework the login flow",
+      state: "New",
+      goal: true,
+      channelId: "sample-project",
+      approvedAt: STAMP,
+      approvedBy: "you",
+      assigneeAgentId: "chief",
+    }),
   ];
 }
 
 function nextStates(entry: SlpcWorkItem): readonly SlpcState[] {
   return [...SLPC_BOARD_STATES.filter((next) => next !== entry.state), ...(entry.id === 2 ? ["Removed" as const] : [])];
 }
+
+/** Six history events of different kinds for item 1, newest first in the log. */
+const HISTORY_SAMPLE: readonly SlpcActivity[] = [
+  {
+    id: 1,
+    workItemId: 1,
+    actor: "BrewBot",
+    event: "updated",
+    oldState: null,
+    newState: null,
+    detail: "project:sent back\nAdd the test",
+    createdAt: "2026-12-23T09:20:00.000Z",
+  },
+  {
+    id: 2,
+    workItemId: 1,
+    actor: "BrewBot",
+    event: "updated",
+    oldState: null,
+    newState: null,
+    detail: "project:pushed\n6a1f2c3",
+    createdAt: "2026-12-23T09:05:00.000Z",
+  },
+  {
+    id: 3,
+    workItemId: 1,
+    actor: "BrewBot",
+    event: "updated",
+    oldState: null,
+    newState: null,
+    detail: "project:approved",
+    createdAt: "2026-12-23T09:00:00.000Z",
+  },
+  {
+    id: 4,
+    workItemId: 1,
+    actor: "research",
+    event: "review",
+    oldState: null,
+    newState: null,
+    detail: "Review passed",
+    createdAt: "2026-12-23T08:30:00.000Z",
+  },
+  {
+    id: 5,
+    workItemId: 1,
+    actor: "demo-lead",
+    event: "assigned",
+    oldState: null,
+    newState: null,
+    detail: "Assigned to chief",
+    createdAt: "2026-12-23T08:10:00.000Z",
+  },
+  {
+    id: 6,
+    workItemId: 1,
+    actor: "demo-lead",
+    event: "state_changed",
+    oldState: "New",
+    newState: "Active",
+    detail: "",
+    createdAt: "2026-12-23T08:00:00.000Z",
+  },
+];
 
 export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] {
   let settings = DEFAULT_SLPC_BOARD_SETTINGS;
@@ -159,7 +268,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       if (!found) return null;
       return {
         item: found,
-        activity: [],
+        activity: found.id === 201 ? HISTORY_SAMPLE : [],
         interventions: [],
         children: items.filter((entry) => entry.parentId === found.id),
         allowedNextStates: nextStates(found),

@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Plan",
+  "factoryPlan.loading": "Plan yükleniyor",
+  "factoryPlan.error": "Plan yüklenemedi.",
+  "factoryPlan.empty": "Onay bekleyen görev yok. Plan oluşturmak için bir hedef ekleyin.",
+  "factoryPlan.newGoal": "Yeni hedef",
+  "factoryPlan.detail.difficulty": "Zorluk",
+  "factoryPlan.detail.files": "Dosyalar",
+  "factoryPlan.detail.waitsFor": "Bekliyor",
+  "factoryPlan.detail.light": "Hafif",
+  "factoryPlan.detail.medium": "Orta",
+  "factoryPlan.detail.heavy": "Ağır",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "{goal} için planlama başarısız oldu",
+  "factoryPlan.failed.reason": "Neden: {reason}",
+  "factoryPlan.replan.message": "Ana bot için mesaj (isteğe bağlı)",
+  "factoryPlan.replan.messagePlaceholder": "Örneğin: giriş işini daha küçük görevlere bölün.",
+  "factoryPlan.replan.button": "Yeniden böl",
+  "factoryPlan.rules.title": "Kurallar",
+  "factoryPlan.rules.rules": "Her mesaj dizisi için kurallar",
+  "factoryPlan.rules.rulesHint":
+    "Her satıra bir kural. Daha sonra başlayan mesaj dizileri bunları alır. Çalışan mesaj dizileri bir sonraki turlarında alır.",
+  "factoryPlan.rules.testCommand": "Test komutu",
+  "factoryPlan.rules.testCommandHint": "Her görevden sonra çalışır. Test yoksa boş bırakın.",
+  "factoryPlan.rules.doneWhen": "Bir görev şu durumda tamamlanmış sayılır",
+  "factoryPlan.rules.doneWhenHint": "Kendi kabul ölçütü olmayan bir görev için kullanılır.",
+  "factoryPlan.rules.testCommandPlaceholder": "Örneğin: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Örneğin: testler geçer ve özellik uygulamada çalışır.",
+  "factoryPlan.rules.save": "Kuralları kaydet",
+  "factoryPlan.rules.saved": "Kurallar kaydedildi.",
+  "factoryPlan.rules.error": "Kurallar kaydedilemedi.",
+} as const satisfies PartialTranslation<typeof source>;

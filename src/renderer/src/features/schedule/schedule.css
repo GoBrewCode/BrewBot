@@ -5,3 +5,29 @@
   background: var(--brewbot-bg-canvas);
   padding: var(--brewbot-space-4) var(--brewbot-space-6) var(--brewbot-space-6);
 }
+
+.schedule-filter {
+  display: flex;
+  padding: var(--brewbot-space-2) var(--brewbot-space-4) 0;
+}
+
+.schedule-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brewbot-space-1);
+  padding: 2px var(--brewbot-space-2);
+  border-radius: var(--brewbot-radius-pill);
+  background: var(--brewbot-surface-hover);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-xs);
+}
+
+.schedule-filter-clear {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--brewbot-text-md);
+  line-height: 1;
+  padding: 0 2px;
+}

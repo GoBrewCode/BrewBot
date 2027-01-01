@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "בחירת תיקייה לשיתוף",
   "dialog.chooseAgentFolder": "בחירת תיקייה עבור {agent}",
   "dialog.chooseOpenFactoryFolder": "בחר תיקיית פרויקט לבדיקת OpenFactory",
+  "dialog.chooseProjectFolder": "בחירת תיקיית פרויקט",
   "dialog.chooseChannelFolder": "בחירת תיקייה עבור {channel}",
   "dialog.chooseAgentExclusion": "בחירת תיקייה ש-{agent} אינו רשאי לשנות",
   "dialog.chooseSkill": "בחירת תיקיית מיומנות או קובץ ZIP",

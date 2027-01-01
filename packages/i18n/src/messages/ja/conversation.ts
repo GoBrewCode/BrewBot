@@ -234,7 +234,7 @@ export const messages = {
   "conversation.tasks.section.unread": "未読",
   "conversation.tasks.section.read": "既読",
   "conversation.tasks.section.working": "作業中",
-  "conversation.tasks.showAll": { one: "すべて表示（{count}）", other: "すべて表示（{count}）" },
+  "conversation.tasks.showAll": { other: "すべて表示（{count}）" },
   "conversation.tasks.showLess": "表示を減らす",
   "conversation.tasks.state.completed": "回答済み",
   "conversation.tasks.state.failed": "失敗",

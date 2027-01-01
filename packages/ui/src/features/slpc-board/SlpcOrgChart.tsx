@@ -3,6 +3,7 @@ import { Badge, Button, ExternalLink, IconButton, Link2, Maximize2, Minus, Plus,
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { AgentToon } from "@brewbot/ui/features/agents/AgentToon";
 import { useText } from "@brewbot/ui/text";
+import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { isOpenRun, SlpcOrgPanel, type SlpcOrgSelection } from "./SlpcOrgPanel";
 import { SlpcTeamGap } from "./SlpcTeamGap";
@@ -19,6 +20,8 @@ export interface SlpcDepartment {
   counts?: SlpcDepartmentCounts | undefined;
   /** The lead bot changed since the previous read; the chart shows a warning badge. */
   leadChanged?: boolean | undefined;
+  /** Simple projects have no team roles, so they show no missing-role warning. */
+  mode?: "simple" | "slpc" | undefined;
 }
 
 export interface SlpcOrgChartProps {
@@ -41,6 +44,17 @@ export interface SlpcOrgChartProps {
   onRemoveWorkflow?: ((workflowId: string) => void) | undefined;
   onStopWorkflow?: ((workflowId: string) => void) | undefined;
   onOpenWorkflow?: ((workflowId: string) => void) | undefined;
+  /** "factory" draws each department as an area of pedestal seats; the default is the Office look. */
+  variant?: "office" | "factory" | undefined;
+  /** Replaces the department title and counts (factory). */
+  areaHeader?: ((department: SlpcDepartment) => JSX.Element) | undefined;
+  /** Status line under a seat's name (factory). */
+  seatStatus?: ((channelId: string, agentId: string) => JSX.Element) | undefined;
+  /** Extra block in the side panel for the selected bot (skills, factory). */
+  botDetail?: ((agentId: string) => JSX.Element) | undefined;
+  /** False hides the Supervisor company card and links Chief to the departments directly. */
+  supervisorShown?: boolean | undefined;
+  onSelectBot?: ((channelId: string, agentId: string) => void) | undefined;
 }
 
 export function slpcCompanyHolder(departments: readonly SlpcDepartment[], role: SlpcCompanyRole): string | null {
@@ -61,6 +75,10 @@ interface OrgLine {
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 1.5;
 const FIT_MARGIN = 32;
+const FIT_MAX_FACTORY = 1.8;
+const MAX_SCALE_FACTORY = 1.8;
+const FIT_MIN_FACTORY = 0.7;
+const LONE_DEPARTMENT_FILL = 0.6;
 const ZOOM_STEP = 1.2;
 const TEAM_ROW_GAP = 24;
 const HOME: SlpcOrgPoint = { x: 0, y: 0 };
@@ -94,9 +112,11 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     props.agents.filter((agent) => department.memberIds.includes(agent.id) && roleIn(department, agent.id) === role);
   const supervisorId = () => slpcCompanyHolder(props.departments, "supervisor");
   const connectable = () => props.onConnect !== undefined && props.departments.length > 1;
+  const [autoLayout, setAutoLayout] = createSignal(false);
   const placeOf = (id: string): SlpcOrgPoint => {
     const drag = moving();
-    return drag?.id === id ? drag : (props.positions?.[id] ?? HOME);
+    if (drag?.id === id) return drag;
+    return autoLayout() ? HOME : (props.positions?.[id] ?? HOME);
   };
   const seatCard = (seat: SlpcSeat) =>
     tree?.querySelector(`[data-org-seat="${CSS.escape(seatKey(seat))}"]`) ??
@@ -113,6 +133,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     if (!tree) return;
     const next: OrgLine[] = [];
     const [chief, supervisor] = tree.querySelectorAll("[data-org-company]");
+    const factory = props.variant === "factory";
     const link = (from: Element, to: Element) => {
       const start = from.getBoundingClientRect();
       const end = to.getBoundingClientRect();
@@ -124,13 +145,14 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
         tone: toneOf(to),
       });
     };
-    if (chief && supervisor) {
-      link(chief, supervisor);
-      for (const area of tree.querySelectorAll("[data-org-department]")) link(supervisor, area);
+    if (chief) {
+      const top = supervisor && props.supervisorShown !== false ? supervisor : null;
+      if (top) link(chief, top);
+      for (const area of tree.querySelectorAll("[data-org-department]")) link(top ?? chief, area);
     }
     for (const area of tree.querySelectorAll("[data-org-department]")) {
       const lead = area.querySelector("[data-org-lead]")?.getBoundingClientRect();
-      if (!lead) continue;
+      if (!lead || factory) continue;
       for (const member of area.querySelectorAll(".slpc-org-team > li")) {
         const box = (member.firstElementChild ?? member).getBoundingClientRect();
         next.push({
@@ -163,9 +185,34 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
       }
     setLines(next);
   };
+  const overlapping = () => {
+    const boxes = [...(tree?.querySelectorAll("[data-org-company], [data-org-department]") ?? [])].map((node) =>
+      node.getBoundingClientRect(),
+    );
+    return boxes.some((a, i) =>
+      boxes.some(
+        (b, j) => j > i && a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2,
+      ),
+    );
+  };
   createEffect(
-    () => [props.workflows, props.departments, props.agents, props.positions, moving()],
-    () => measure(),
+    () => props.positions,
+    () => {
+      setAutoLayout(false);
+    },
+  );
+  createEffect(
+    () => [props.workflows, props.departments, props.agents, props.positions, moving(), autoLayout()],
+    () => {
+      if (
+        props.variant === "factory" &&
+        !autoLayout() &&
+        Object.keys(props.positions ?? {}).length > 0 &&
+        overlapping()
+      )
+        setAutoLayout(true);
+      measure();
+    },
   );
 
   createEffect(
@@ -175,6 +222,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     },
   );
 
+  const fitLimit = () => (props.variant === "factory" ? FIT_MAX_FACTORY : 1);
   const fitView = () => {
     if (!canvas || !tree) return;
     const boxes = [...tree.querySelectorAll("[data-org-company], [data-org-department]")].map((node) =>
@@ -189,9 +237,11 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     const width = end.x - start.x;
     const height = end.y - start.y;
     if (width <= 0 || height <= 0) return;
+    const single = props.variant === "factory" && props.departments.length <= 1;
+    const fillHeight = single ? canvas.clientHeight * LONE_DEPARTMENT_FILL : canvas.clientHeight - FIT_MARGIN * 2;
     const scale = Math.max(
-      MIN_SCALE,
-      Math.min(1, (canvas.clientWidth - FIT_MARGIN * 2) / width, (canvas.clientHeight - FIT_MARGIN * 2) / height),
+      props.variant === "factory" ? FIT_MIN_FACTORY : MIN_SCALE,
+      Math.min(fitLimit(), (canvas.clientWidth - FIT_MARGIN * 2) / width, fillHeight / height),
     );
     setCamera({
       scale,
@@ -203,7 +253,10 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     arranged = true;
     const center = at ?? { x: (canvas?.clientWidth ?? 0) / 2, y: (canvas?.clientHeight ?? 0) / 2 };
     setCamera((from) => {
-      const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, from.scale * factor));
+      const scale = Math.min(
+        props.variant === "factory" ? MAX_SCALE_FACTORY : MAX_SCALE,
+        Math.max(MIN_SCALE, from.scale * factor),
+      );
       const change = scale / from.scale;
       return { scale, x: center.x - (center.x - from.x) * change, y: center.y - (center.y - from.y) * change };
     });
@@ -301,19 +354,35 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     };
     return (
       <div class="slpc-org-person" data-org-agent={agent().id} data-org-lead={lead ? "" : undefined}>
-        <Show when={lead} fallback={<AgentAvatar agent={agent()} class="slpc-org-avatar" motion="hover" />}>
-          <AgentToon agent={agent()} seed={agent().id} size="sm" />
+        <Show
+          when={lead || props.variant === "factory"}
+          fallback={<AgentAvatar agent={agent()} class="slpc-org-avatar" motion="hover" />}
+        >
+          <Show when={props.variant === "factory"} fallback={<AgentToon agent={agent()} seed={agent().id} size="sm" />}>
+            <span class="slpc-org-stand">
+              <AgentToon
+                agent={agent()}
+                seed={agent().id}
+                size="sm"
+                working={lead}
+                motion={lead ? "always" : "hover"}
+              />
+            </span>
+          </Show>
         </Show>
         <Button
           variant="ghost"
           class="slpc-org-card"
           data-org-seat={seatKey({ channelId: department().id, agentId: agent().id })}
           aria-pressed={selected() ? "true" : "false"}
-          onClick={() => setSelection({ channelId: department().id, agentId: agent().id })}
+          onClick={() => {
+            setSelection({ channelId: department().id, agentId: agent().id });
+            props.onSelectBot?.(department().id, agent().id);
+          }}
         >
           <span class="slpc-org-name">
-            <span>{agent().name}</span>
-            <Show when={department().openItems?.[agent().id]}>
+            <span title={agent().name}>{agent().name}</span>
+            <Show when={props.variant !== "factory" && department().openItems?.[agent().id]}>
               {(count) => (
                 <Badge variant="secondary" title={t("slpcBoard.team.working", { count: count() })}>
                   {format.number(count())}
@@ -321,7 +390,9 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
               )}
             </Show>
           </span>
-          <span class="slpc-muted">{t(roleText(role()))}</span>
+          <Show when={props.variant === "factory"} fallback={<span class="slpc-muted">{t(roleText(role()))}</span>}>
+            {props.seatStatus?.(department().id, agent().id)}
+          </Show>
           <Show when={connectable()}>
             <span class="slpc-org-port" aria-hidden="true" />
           </Show>
@@ -388,7 +459,11 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
   const area = (department: () => SlpcDepartment) => (
     <li
       class="slpc-org-department"
-      style={{ translate: `${placeOf(department().id).x}px ${placeOf(department().id).y}px` }}
+      style={
+        props.variant === "factory"
+          ? { "--department-x": `${placeOf(department().id).x}px`, "--department-y": `${placeOf(department().id).y}px` }
+          : { translate: `${placeOf(department().id).x}px ${placeOf(department().id).y}px` }
+      }
     >
       <fieldset
         class="slpc-org-area"
@@ -410,29 +485,40 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
             <Link2 aria-hidden="true" />
           </IconButton>
         </Show>
-        <h2 class="slpc-org-title">
-          <Button variant="ghost" size="sm" onClick={() => setSelection({ channelId: department().id, agentId: null })}>
-            {department().name}
-          </Button>
-          <Show when={department().leadChanged}>
-            <Badge variant="destructive" title={t("slpcBoard.org.leadChanged")}>
-              {t("slpcBoard.org.leadChanged")}
-            </Badge>
-          </Show>
-          {/* ponytail: no onOpen prop means no factory screen exists; card hides the button, add when #59 ships */}
-          <Show when={props.onOpen !== undefined}>
-            <IconButton
-              variant="ghost"
-              size="icon-sm"
-              data-org-open={department().id}
-              label={t("slpcBoard.org.open", { name: department().name })}
-              onClick={() => props.onOpen?.(department().id)}
-            >
-              <ExternalLink aria-hidden="true" />
-            </IconButton>
-          </Show>
-        </h2>
-        <Show when={department().counts}>{(counts) => progress(counts())}</Show>
+        <Show
+          when={props.areaHeader}
+          fallback={
+            <h2 class="slpc-org-title">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelection({ channelId: department().id, agentId: null })}
+              >
+                {department().name}
+              </Button>
+              <Show when={department().leadChanged}>
+                <Badge variant="destructive" title={t("slpcBoard.org.leadChanged")}>
+                  {t("slpcBoard.org.leadChanged")}
+                </Badge>
+              </Show>
+              {/* ponytail: no onOpen prop means no factory screen exists; card hides the button, add when #59 ships */}
+              <Show when={props.onOpen !== undefined}>
+                <IconButton
+                  variant="ghost"
+                  size="icon-sm"
+                  data-org-open={department().id}
+                  label={t("slpcBoard.org.open", { name: department().name })}
+                  onClick={() => props.onOpen?.(department().id)}
+                >
+                  <ExternalLink aria-hidden="true" />
+                </IconButton>
+              </Show>
+            </h2>
+          }
+        >
+          {(header) => header()(department())}
+        </Show>
+        <Show when={props.variant !== "factory" && department().counts}>{(counts) => progress(counts())}</Show>
         <For each={membersWith(department(), "lead")} keyed={(agent) => agent.id}>
           {(agent) => person(department, agent, true)}
         </For>
@@ -447,11 +533,13 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
           </For>
         </ul>
         <div class="slpc-org-notes">
-          <SlpcTeamGap
-            roles={department().roles.filter((entry) => department().memberIds.includes(entry.agentId))}
-            busy={props.busy}
-            onComplete={props.onComplete && (() => props.onComplete?.(department().id))}
-          />
+          <Show when={department().mode !== "simple"}>
+            <SlpcTeamGap
+              roles={department().roles.filter((entry) => department().memberIds.includes(entry.agentId))}
+              busy={props.busy}
+              onComplete={props.onComplete && (() => props.onComplete?.(department().id))}
+            />
+          </Show>
           <Show when={membersWith(department(), null).length > 0}>
             <div class="slpc-org-open">
               <For each={membersWith(department(), null)} keyed={(agent) => agent.id}>
@@ -471,7 +559,24 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
     const holder = () => props.agents.find((agent) => agent.id === (role === "chief" ? props.chiefId : supervisorId()));
     return (
       <div class="slpc-org-person" data-org-company={role}>
-        <Show when={holder()}>{(agent) => <AgentToon agent={agent()} seed={agent().id} size="md" />}</Show>
+        <Show
+          when={holder()}
+          fallback={
+            props.variant === "factory" ? (
+              <span class="slpc-org-stand slpc-org-stand-empty" aria-hidden="true" />
+            ) : undefined
+          }
+        >
+          {(agent) =>
+            props.variant === "factory" ? (
+              <span class="slpc-org-stand">
+                <AgentToon agent={agent()} seed={agent().id} size="md" working />
+              </span>
+            ) : (
+              <AgentToon agent={agent()} seed={agent().id} size="md" />
+            )
+          }
+        </Show>
         <Button
           variant="ghost"
           class="slpc-org-card"
@@ -479,18 +584,27 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
           onClick={() => setSelection(role)}
         >
           <span class="slpc-org-name">
-            <Show when={role === "chief"}>
+            <Show when={role === "chief" && (props.variant !== "factory" || holder() !== undefined)}>
               <Star aria-hidden="true" />
             </Show>
-            <span>{holder()?.name ?? t("slpcBoard.org.choose")}</span>
+            <span>
+              {holder()?.name ?? (props.variant === "factory" ? t(ROLE_KEY[role]) : t("slpcBoard.org.choose"))}
+            </span>
           </span>
-          <span class="slpc-muted">{t(ROLE_KEY[role])}</span>
+          <Show when={props.variant !== "factory" || holder() === undefined || role !== "chief"}>
+            <span class="slpc-muted">
+              {props.variant === "factory" && holder() === undefined ? t("slpcBoard.org.choose") : t(ROLE_KEY[role])}
+            </span>
+          </Show>
         </Button>
       </div>
     );
   };
   return (
-    <section class="slpc-org" aria-label={t("slpcBoard.org.label")}>
+    <section
+      class={props.variant === "factory" ? "slpc-org slpc-org-factory" : "slpc-org"}
+      aria-label={t("slpcBoard.org.label")}
+    >
       <div
         class="slpc-org-canvas"
         ref={(element) => {
@@ -511,7 +625,15 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
         >
           <div
             class="slpc-org-tree"
-            style={{ transform: `translate(${camera().x}px, ${camera().y}px) scale(${camera().scale})` }}
+            style={
+              props.variant === "factory"
+                ? {
+                    "--camera-x": `${camera().x}px`,
+                    "--camera-y": `${camera().y}px`,
+                    "--factory-scale": String(camera().scale),
+                  }
+                : { transform: `translate(${camera().x}px, ${camera().y}px) scale(${camera().scale})` }
+            }
             ref={(element) => {
               tree = element;
               observer.observe(element);
@@ -555,8 +677,20 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
                 )}
               </Show>
             </svg>
-            {company("chief")}
-            {company("supervisor")}
+            <Show
+              when={
+                props.variant === "factory" &&
+                (props.chiefId === null || !props.agents.some((agent) => agent.id === props.chiefId))
+              }
+              fallback={company("chief")}
+            >
+              <div class="slpc-org-choose" data-org-company="chief">
+                <Button variant="outline" size="sm" onClick={() => setSelection("chief")}>
+                  {t("factoryDiagram.chief.choose")}
+                </Button>
+              </div>
+            </Show>
+            <Show when={props.supervisorShown !== false}>{company("supervisor")}</Show>
             <ul class="slpc-org-departments">
               <For each={props.departments} keyed={(department) => department.id}>
                 {area}

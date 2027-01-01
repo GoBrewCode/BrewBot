@@ -449,7 +449,9 @@ Use `bun run storybook` and **Web → Workspace → Connected** for shared UI te
 See [web client delivery](web-client.md) for the release gate and focused checks.
 
 To chat from a phone browser with no account, see [phone chat](phone-chat.md). To check a project
-folder against the agent factory standard, see [the agent factory check](openfactory.md).
+folder against the agent factory standard, see [the agent factory check](openfactory.md). To run a
+project's tasks in their own git worktrees and land them on the main branch, see
+[projects and the agent factory](projects.md).
 When a dev command or the dev app does not behave as expected, read
 [Development environment](development-environment.md).
 

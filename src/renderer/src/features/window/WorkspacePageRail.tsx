@@ -162,7 +162,6 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
         serverSettingsShownSection() === "providers" && serverSettingsTarget()?.id === activeServer()?.id;
       return providers ? "providers" : null;
     }
-    if (page === "slpcBoard" && usage.state.channelView?.office) return "office";
     return page === "pricing" ? null : page;
   };
   return (
@@ -194,7 +193,7 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onDashboard={groupRailAction("dashboard")}
       onDashboardWindow={dashboardWindowAction()}
       onPreloadWorkflows={() => void WorkflowsPage.preload()}
-      onSchedule={groupRailAction("schedule")}
+      onSchedule={openFactoryRailAction() ? undefined : groupRailAction("schedule")}
       onOpenFactory={openFactoryRailAction()}
       onPreloadOpenFactory={() => void OpenFactoryPage.preload()}
       onWorkflows={groupRailAction("workflows")}
@@ -208,12 +207,15 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       }}
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
-      onSlpcBoard={groupRailAction("slpcBoard")}
+      onSlpcBoard={openFactoryRailAction() ? undefined : groupRailAction("slpcBoard")}
       onOffice={
-        windowPage.pageAvailable("slpcBoard")
-          ? (button) => windowPage.openSlpcBoard(button, undefined, { channelId: null, office: true })
-          : undefined
+        openFactoryRailAction() || !windowPage.pageAvailable("slpcBoard")
+          ? undefined
+          : (button) => windowPage.openSlpcBoard(button, undefined, { channelId: null, office: true })
       }
+      onSkills={(button) => windowPage.openSkills(button)}
+      wide={layout.railWide()}
+      onWideChange={layout.setRailWide}
       hiddenItems={layout.railHidden()}
       onHiddenChange={layout.setRailHidden}
       onMarketplace={() => {

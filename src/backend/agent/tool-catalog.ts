@@ -248,10 +248,19 @@ export function visibleToolDefinitions(provider: AgentProviderId) {
   return OWN_WEB_SEARCH_PROVIDERS.has(provider) ? OWN_WEB_SEARCH_TOOL_DEFINITIONS : ALL_TOOL_DEFINITIONS;
 }
 
-export function visibleDynamicTools(provider: AgentProviderId) {
-  if (provider === "kimi") return KIMI_DYNAMIC_TOOLS;
-  if (provider === "antigravity") return ANTIGRAVITY_DYNAMIC_TOOLS;
-  return OWN_WEB_SEARCH_PROVIDERS.has(provider) ? OWN_WEB_SEARCH_DYNAMIC_TOOLS : ALL_DYNAMIC_TOOLS;
+export function visibleDynamicTools(provider: AgentProviderId, allowed?: (name: string) => boolean) {
+  const tools =
+    provider === "kimi"
+      ? KIMI_DYNAMIC_TOOLS
+      : provider === "antigravity"
+        ? ANTIGRAVITY_DYNAMIC_TOOLS
+        : OWN_WEB_SEARCH_PROVIDERS.has(provider)
+          ? OWN_WEB_SEARCH_DYNAMIC_TOOLS
+          : ALL_DYNAMIC_TOOLS;
+  if (!allowed) return tools;
+  return tools.flatMap((namespace) =>
+    namespace.name === "openbot" ? [{ ...namespace, tools: namespace.tools.filter((tool) => allowed(tool.name)) }] : [],
+  );
 }
 
 function mcpCatalogTools(catalog: typeof BUILTIN_TOOL_CATALOG): Map<string, DynamicToolNamespace["tools"][number]> {

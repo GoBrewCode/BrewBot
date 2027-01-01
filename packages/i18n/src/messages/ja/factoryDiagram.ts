@@ -1,0 +1,38 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryDiagram";
+
+export const messages = {
+  "factoryDiagram.loading": "ダイアグラムを読み込んでいます…",
+  "factoryDiagram.error": "ダイアグラムを読み込めませんでした。",
+  "factoryDiagram.retry": "再試行",
+  "factoryDiagram.empty.title": "プロジェクトはまだありません",
+  "factoryDiagram.empty.hint": "フォルダーを追加すると、ボットを使ってプロジェクトを始められます。",
+  "factoryDiagram.room.open": "{name} を開く",
+  "factoryDiagram.room.criteria": "{met}/{total} 件の基準",
+  "factoryDiagram.room.criteriaUnknown": "-- 件の基準",
+  "factoryDiagram.room.schedule": "{name} のスケジュールを開く",
+  "factoryDiagram.chief.choose": "スタッフ長を選択",
+  "factoryDiagram.skills.link": "スキル",
+  "factoryDiagram.room.running": "{running} / {limit} 実行中",
+  "factoryDiagram.room.needsYou": "{count} 件がお手元の対応待ち",
+  "factoryDiagram.room.doneToday": "今日完了 {count} 件",
+  "factoryDiagram.room.empty": "ボットはまだありません",
+  "factoryDiagram.tag.running": "×{count} 実行中",
+  "factoryDiagram.tag.needsYou": "対応が必要",
+  "factoryDiagram.tag.idle": "待機中",
+  "factoryDiagram.side.hint":
+    "ボットをプロジェクトにドラッグすると追加されます。ボットを選ぶと、そのスキルとスレッドを確認できます。",
+  "factoryDiagram.side.none": "すべてのボットがプロジェクトに所属しています。",
+  "factoryDiagram.bot.back": "すべてのボット",
+  "factoryDiagram.bot.shared": "{count} 件のプロジェクトで共有: {names}",
+  "factoryDiagram.skills.title": "スキルとプラグイン",
+  "factoryDiagram.skills.loading": "スキルを読み込んでいます…",
+  "factoryDiagram.skills.error": "スキルを読み取れませんでした: {reason}",
+  "factoryDiagram.skills.count": { other: "有効なスキル {count} 件" },
+  "factoryDiagram.skills.plugins": { other: "プラグイン {count} 件" },
+  "factoryDiagram.skills.none": "このボットにはスキルがありません。",
+  "factoryDiagram.skills.retry": "再試行",
+  "factoryDiagram.bot.list": "ボット",
+  "factoryDiagram.bot.role.none": "役割なし",
+  "factoryDiagram.skills.manage": "スキルとプラグインを管理",
+} as const satisfies PartialTranslation<typeof source>;

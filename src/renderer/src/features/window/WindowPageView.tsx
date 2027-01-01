@@ -1,5 +1,6 @@
+import { Spinner } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { Loading, Match, Show, Switch } from "solid-js";
+import { createEffect, Loading, Match, Show, Switch } from "solid-js";
 import {
   AgentUsagePanel,
   CrmPage,
@@ -7,11 +8,13 @@ import {
   EmailPage,
   LibraryPanel,
   OpenFactoryPage,
+  SkillsPage,
   SlpcBoardPage,
   WorkflowsPage,
 } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import type { FollowUpSearch } from "../follow-ups/FollowUps";
+import { openFactoryAvailable } from "../openfactory/openfactory-access";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { UsageMachine } from "../usage/UsageMachine";
@@ -22,9 +25,24 @@ import { type SettingsKind, useWindowPage } from "./window-page-context";
 
 export function WindowPageView(props: { followUps: FollowUpSearch | undefined }) {
   const { t } = useText();
+  const pageSpinner = () => (
+    <div
+      role="status"
+      aria-label={t("common.loading")}
+      style={{ display: "grid", "place-items": "center", "min-height": "40vh" }}
+    >
+      <Spinner size="lg" />
+    </div>
+  );
   const windowPage = useWindowPage();
   const usage = useUsage();
   const { servers } = useServers();
+  const factoryUnavailable = () =>
+    usage.state.view === "openFactory" &&
+    !openFactoryAvailable(servers().find((server) => server.id === usage.state.serverId));
+  createEffect(factoryUnavailable, (unavailable) => {
+    if (unavailable && !windowPage.pageAvailable("slpcBoard")) usage.closeUsage();
+  });
   const settingsKind = (): SettingsKind | null => {
     const page = windowPage.page();
     if (page === "settings") return "personal";
@@ -81,14 +99,23 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
                   <CrmPage serverId={serverId()} />
                 </Loading>
               </Match>
-              <Match when={usage.state.view === "slpcBoard"}>
+              <Match
+                when={
+                  usage.state.view === "slpcBoard" || (factoryUnavailable() && windowPage.pageAvailable("slpcBoard"))
+                }
+              >
                 <Loading>
                   <SlpcBoardPage serverId={serverId()} />
                 </Loading>
               </Match>
-              <Match when={usage.state.view === "openFactory"}>
-                <Loading>
+              <Match when={usage.state.view === "openFactory" && !factoryUnavailable()}>
+                <Loading fallback={pageSpinner()}>
                   <OpenFactoryPage />
+                </Loading>
+              </Match>
+              <Match when={usage.state.view === "skills"}>
+                <Loading fallback={pageSpinner()}>
+                  <SkillsPage serverId={serverId()} agentId={usage.state.agentId} onBack={usage.closeUsage} />
                 </Loading>
               </Match>
               <Match when={usage.state.view === "dashboard"}>

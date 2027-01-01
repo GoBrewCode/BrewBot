@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "智能体工厂",
   "openfactory.run.button": "检查文件夹",
   "openfactory.run.running": "正在检查…",
+  "openfactory.run.again": "再次检查",
+  "openfactory.next.createTask": "创建任务",
   "openfactory.run.failed": "OpenFactory 检查失败。",
   "openfactory.empty.title": "还没有运行过检查。",
   "openfactory.empty.hint": "选择一个项目文件夹，查看它对智能体工厂标准九项准则的达成情况。",

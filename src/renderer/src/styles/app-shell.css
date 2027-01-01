@@ -26,6 +26,10 @@
   --server-rail-width: 72px;
 }
 
+.app-frame.app-frame-rail-wide {
+  --server-rail-width: 200px;
+}
+
 .remote-compatibility-screen {
   display: flex;
   min-width: 0;

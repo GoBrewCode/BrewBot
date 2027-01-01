@@ -68,6 +68,8 @@ function computerUseNotReadyRule(serverHost: boolean): string {
   return `Computer Use is on for you, but it is not ready on this ${serverHost ? "server" : "computer"} now, so you have no ${COMPUTER_USE_MCP_SERVER_NAME} tools; do not search for them or use another desktop-control plugin. When a task needs a desktop application on this ${serverHost ? "server" : "computer"} outside the embedded browser, say in one plain sentence that Computer Use is not ready${next}.`;
 }
 
+const PROJECT_TASK_RULE =
+  "Work only in this task's folder, its working directory. Do not run git commit, push, checkout, switch, or branch commands; BrewBot commits your changes after each turn.";
 const COMPUTER_USE_IN_MCP_TASK_RULE = `Computer Use is not available in this task, because another server or an app sent it, so you have no ${COMPUTER_USE_MCP_SERVER_NAME} tools; do not search for them or use another desktop-control plugin. When a step needs a desktop application outside the embedded browser, say in one plain sentence that Computer Use is not available in a task from another server or app, so you cannot do that step here. Do not say that it is not ready. No setting, permission or access turns it on in such a task, for the sender or on this computer: when asked what to change, say so, and say that the user can ask in your own chat instead. Do not ask for a change to settings, permissions or access.`;
 
 const ROUTINE_SIGN_IN_RULE =
@@ -161,6 +163,7 @@ export interface DeveloperInstructionOptions {
   sectionTeammates?: SectionTeammates | null;
   computerUseNotReady?: boolean;
   mcpTask?: boolean;
+  projectTask?: boolean;
   sideThread?: boolean;
   homeSkills?: readonly HomeSkill[];
   workspaceSkills?: readonly string[];
@@ -723,6 +726,7 @@ export function developerInstructionParts(
           "This conversation is a side thread. Your other threads can work in the same working directory at the same time and change the same files. Read a file again just before you change it. Do not run git commands that change the branch, the index, or the history, such as checkout, switch, reset, stash, rebase, or commit, unless the user asks for it in this thread.",
         ]
       : []),
+    ...(options.projectTask ? [PROJECT_TASK_RULE] : []),
     ...agentState(homeSkillInstructions(options.homeSkills ?? [])),
     options.mcpTask
       ? COMPUTER_USE_IN_MCP_TASK_RULE

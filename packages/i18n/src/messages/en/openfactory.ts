@@ -4,10 +4,12 @@ export const messages = defineMessages("openfactory", {
   "openfactory.page.title": "Agent factory",
   "openfactory.run.button": "Check a folder",
   "openfactory.run.running": "Checking…",
+  "openfactory.run.again": "Check again",
+  "openfactory.next.createTask": "Create task",
   "openfactory.run.failed": "The OpenFactory check failed.",
   "openfactory.empty.title": "No check has run yet.",
   "openfactory.empty.hint":
-    "Pick a project folder to see how it meets the nine criteria of the agent factory standard.",
+    "Run a check to see how this project meets the nine criteria of the agent factory standard.",
   "openfactory.summary.meets": "Meets the standard",
   "openfactory.summary.gaps": "Has gaps",
   "openfactory.summary.score": "{score} criteria met",

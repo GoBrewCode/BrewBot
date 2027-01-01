@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "ทีม",
+  "factoryTeam.empty": "ยังไม่มีบอทในโปรเจกต์นี้",
+  "factoryTeam.mainBadge": "หลัก",
+  "factoryTeam.setMain": "ตั้งเป็นบอทหลัก",
+  "factoryTeam.add": "เพิ่มบอท",
+  "factoryTeam.addTitle": "เพิ่มบอทใน {project}",
+  "factoryTeam.addNone": "บอททั้งหมดอยู่ในโปรเจกต์นี้แล้ว",
+  "factoryTeam.removeAsk": "นำ {name} ออกจาก {project} ใช่ไหม",
+  "factoryTeam.removeTasks": "งานที่เปิดอยู่ของ {name} งานจะยังอยู่บนบอร์ด:",
+  "factoryTeam.removeNoTasks": "{name} ไม่มีงานที่เปิดอยู่",
+  "factoryTeam.removeConfirm": "นำบอทออก",
+  "factoryTeam.tasks": "งานตอนนี้",
+  "factoryTeam.threads": "เธรด",
+  "factoryTeam.threadsCount": "{running} จาก {limit}",
+  "factoryTeam.noThreads": "ไม่มีเธรดที่กำลังทำงาน",
+  "factoryTeam.stop": "หยุด",
+  "factoryTeam.skills": "สกิลและปลั๊กอิน",
+  "factoryTeam.loading": "กำลังโหลดทีม…",
+  "factoryTeam.error": "โหลดทีมไม่ได้",
+  "factoryTeam.addConfirm": "เพิ่ม",
+  "factoryTeam.remove": "นำออก",
+  "factoryTeam.cancel": "ยกเลิก",
+  "factoryTeam.done": "เสร็จ",
+  "factoryTeam.working": "กำลังทำงาน",
+  "factoryTeam.stopped": "หยุดแล้ว",
+} as const satisfies PartialTranslation<typeof source>;

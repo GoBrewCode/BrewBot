@@ -11,7 +11,10 @@ const PREVIEW: PluginPreview = {
   version: "0.3.0",
   description: "From GitHub.",
   sourcePath: "https://github.com/acme/demo-plugins/tree/main/pack",
-  skills: [{ path: "skills/demo", slug: "demo", name: "demo", description: "Demo.", problem: null }],
+  unsupported: [],
+  skills: [
+    { path: "skills/demo", slug: "demo", name: "demo", description: "Demo.", problem: null, files: [], scripts: [] },
+  ],
 };
 
 function open(overrides: Partial<PluginAddDialogProps> = {}) {

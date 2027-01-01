@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "Pabrik agen",
   "openfactory.run.button": "Periksa folder",
   "openfactory.run.running": "Memeriksa…",
+  "openfactory.run.again": "Periksa lagi",
+  "openfactory.next.createTask": "Buat tugas",
   "openfactory.run.failed": "Pemeriksaan OpenFactory gagal.",
   "openfactory.empty.title": "Belum ada pemeriksaan yang dijalankan.",
   "openfactory.empty.hint":

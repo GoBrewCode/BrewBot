@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "計画",
+  "factoryPlan.loading": "計画を読み込んでいます",
+  "factoryPlan.error": "計画を読み込めませんでした。",
+  "factoryPlan.empty": "承認を待つタスクはありません。目標を追加して計画を作成してください。",
+  "factoryPlan.newGoal": "新しい目標",
+  "factoryPlan.detail.difficulty": "難易度",
+  "factoryPlan.detail.files": "ファイル",
+  "factoryPlan.detail.waitsFor": "待機先",
+  "factoryPlan.detail.light": "軽い",
+  "factoryPlan.detail.medium": "中くらい",
+  "factoryPlan.detail.heavy": "重い",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "{goal} の計画に失敗しました",
+  "factoryPlan.failed.reason": "理由: {reason}",
+  "factoryPlan.replan.message": "メインボットへのメッセージ (任意)",
+  "factoryPlan.replan.messagePlaceholder": "例: ログインの作業を小さなタスクに分けてください。",
+  "factoryPlan.replan.button": "再分割",
+  "factoryPlan.rules.title": "ルール",
+  "factoryPlan.rules.rules": "すべてのスレッドのルール",
+  "factoryPlan.rules.rulesHint":
+    "1 行に 1 ルール。後から始まるスレッドはこれを受け取ります。実行中のスレッドは次のターンで受け取ります。",
+  "factoryPlan.rules.testCommand": "テストコマンド",
+  "factoryPlan.rules.testCommandHint": "タスクごとに実行します。テストしない場合は空欄にしてください。",
+  "factoryPlan.rules.doneWhen": "タスクが完了する条件",
+  "factoryPlan.rules.doneWhenHint": "独自の受け入れ基準がないタスクに使われます。",
+  "factoryPlan.rules.testCommandPlaceholder": "例: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "例: テストが通り、アプリで機能が動作する。",
+  "factoryPlan.rules.save": "ルールを保存",
+  "factoryPlan.rules.saved": "ルールを保存しました。",
+  "factoryPlan.rules.error": "ルールを保存できませんでした。",
+} as const satisfies PartialTranslation<typeof source>;

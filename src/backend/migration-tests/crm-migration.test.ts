@@ -5,6 +5,7 @@ import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "../brewbot-databa
 import { CRM_TABLES_AFTER_MIGRATION } from "../crm/crm-schema";
 import { CRM_SCHEMA_SQL } from "../migrations/0063-crm";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "../migrations/0065-thread-event-compaction";
+import { LATER_EMPTY_PROJECT_TABLES } from "./migration-harness";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -172,6 +173,12 @@ describe("CRM migration", () => {
         proactive_assistance_accounts: [],
         channel_plugins: [],
         openfactory_runs: [],
+        projects: [],
+        project_runs: [],
+        project_commits: [],
+        project_task_edges: [],
+        project_task_files: [],
+        ...LATER_EMPTY_PROJECT_TABLES,
         agent_plugins: [],
         slpc_channel_roles: [],
         slpc_intakes: [],
@@ -211,6 +218,12 @@ describe("CRM migration", () => {
       proactive_assistance_accounts: [],
       channel_plugins: [],
       openfactory_runs: [],
+      projects: [],
+      project_runs: [],
+      project_commits: [],
+      project_task_edges: [],
+      project_task_files: [],
+      ...LATER_EMPTY_PROJECT_TABLES,
       agent_plugins: [],
       slpc_channel_roles: [],
       slpc_intakes: [],

@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "계획",
+  "factoryPlan.loading": "계획을 불러오는 중",
+  "factoryPlan.error": "계획을 불러올 수 없습니다.",
+  "factoryPlan.empty": "승인을 기다리는 작업이 없습니다. 목표를 추가해 계획을 만드세요.",
+  "factoryPlan.newGoal": "새 목표",
+  "factoryPlan.detail.difficulty": "난이도",
+  "factoryPlan.detail.files": "파일",
+  "factoryPlan.detail.waitsFor": "대기 대상",
+  "factoryPlan.detail.light": "가벼움",
+  "factoryPlan.detail.medium": "보통",
+  "factoryPlan.detail.heavy": "어려움",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "{goal} 계획 실패",
+  "factoryPlan.failed.reason": "이유: {reason}",
+  "factoryPlan.replan.message": "메인 봇에게 보낼 메시지 (선택)",
+  "factoryPlan.replan.messagePlaceholder": "예: 로그인 작업을 더 작은 작업으로 나눠 주세요.",
+  "factoryPlan.replan.button": "다시 나누기",
+  "factoryPlan.rules.title": "규칙",
+  "factoryPlan.rules.rules": "모든 스레드의 규칙",
+  "factoryPlan.rules.rulesHint":
+    "한 줄에 규칙 하나. 나중에 시작하는 스레드가 받습니다. 실행 중인 스레드는 다음 턴에 받습니다.",
+  "factoryPlan.rules.testCommand": "테스트 명령",
+  "factoryPlan.rules.testCommandHint": "작업마다 실행됩니다. 테스트가 없으면 비워 두세요.",
+  "factoryPlan.rules.doneWhen": "작업이 완료되는 조건",
+  "factoryPlan.rules.doneWhenHint": "자체 수락 기준이 없는 작업에 사용됩니다.",
+  "factoryPlan.rules.testCommandPlaceholder": "예: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "예: 테스트가 통과하고 앱에서 기능이 동작한다.",
+  "factoryPlan.rules.save": "규칙 저장",
+  "factoryPlan.rules.saved": "규칙을 저장했습니다.",
+  "factoryPlan.rules.error": "규칙을 저장할 수 없습니다.",
+} as const satisfies PartialTranslation<typeof source>;

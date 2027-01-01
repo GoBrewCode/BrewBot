@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Ekip",
+  "factoryTeam.empty": "Bu projede henüz bot yok.",
+  "factoryTeam.mainBadge": "Ana",
+  "factoryTeam.setMain": "Ana bot yap",
+  "factoryTeam.add": "Bot ekle",
+  "factoryTeam.addTitle": "{project} projesine bot ekle",
+  "factoryTeam.addNone": "Tüm botlar zaten bu projede.",
+  "factoryTeam.removeAsk": "{name}, {project} projesinden kaldırılsın mı?",
+  "factoryTeam.removeTasks": "{name} üzerindeki açık görevler. Panoda kalırlar:",
+  "factoryTeam.removeNoTasks": "{name} üzerinde açık görev yok.",
+  "factoryTeam.removeConfirm": "Botu kaldır",
+  "factoryTeam.tasks": "Şu anki görevler",
+  "factoryTeam.threads": "Mesaj dizileri",
+  "factoryTeam.threadsCount": "{limit} içinden {running}",
+  "factoryTeam.noThreads": "Çalışan mesaj dizisi yok",
+  "factoryTeam.stop": "Durdur",
+  "factoryTeam.skills": "Beceriler ve eklentiler",
+  "factoryTeam.loading": "Ekip yükleniyor…",
+  "factoryTeam.error": "Ekip yüklenemedi.",
+  "factoryTeam.addConfirm": "Ekle",
+  "factoryTeam.remove": "Kaldır",
+  "factoryTeam.cancel": "İptal",
+  "factoryTeam.done": "Bitti",
+  "factoryTeam.working": "Çalışıyor",
+  "factoryTeam.stopped": "Durduruldu",
+} as const satisfies PartialTranslation<typeof source>;

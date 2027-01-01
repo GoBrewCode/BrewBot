@@ -15,6 +15,7 @@ export const claudeWorkspaceSandbox = Effect.fn("ClaudeWorkspace.sandbox")(funct
   roots: readonly string[],
   excluded: readonly string[] = [],
   writeAreas: readonly string[] = [],
+  denyRead: readonly string[] = [],
 ): Effect.fn.Return<NonNullable<Settings["sandbox"]>> {
   const allowWrite = yield* sandboxWritePaths(writableRoots(roots), writeAreas);
   return {
@@ -23,7 +24,11 @@ export const claudeWorkspaceSandbox = Effect.fn("ClaudeWorkspace.sandbox")(funct
     autoAllowBashIfSandboxed: true,
     allowUnsandboxedCommands: false,
     enableWeakerNetworkIsolation: true,
-    filesystem: { allowWrite, ...(excluded.length ? { denyWrite: [...excluded] } : {}) },
+    filesystem: {
+      allowWrite,
+      ...(excluded.length ? { denyWrite: [...excluded] } : {}),
+      ...(denyRead.length ? { denyRead: [...denyRead] } : {}),
+    },
   };
 });
 

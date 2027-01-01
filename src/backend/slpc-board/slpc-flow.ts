@@ -64,6 +64,13 @@ function finished(state: string): state is SlpcTaskOutcome {
   return state === "completed" || state === "failed" || state === "cancelled";
 }
 
+export interface SlpcProjectRoute {
+  owns(channelId: string): boolean;
+  planned(channelId: string): ReadonlySet<string>;
+  route(channelId: string, itemId: string): void;
+  stopItem(channelId: string, itemId: string): Promise<void>;
+}
+
 export interface SlpcFlowDependencies {
   readonly db: DatabaseSync;
   readonly store: SlpcStore;
@@ -74,6 +81,7 @@ export interface SlpcFlowDependencies {
   readonly runningLimit?: (channelId: string) => number | null;
   readonly changed: () => void;
   readonly onError: (error: unknown) => void;
+  readonly projects?: SlpcProjectRoute;
 }
 
 interface SlpcApprovalRequest extends Omit<SlpcApproveInput, "channelId"> {
@@ -100,12 +108,12 @@ export interface SlpcFlow {
   verdict(change: VerdictChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
   /** Approves the item without a person when its channel has auto accept on. */
-  acceptWaiting(itemId: number | null): Effect.Effect<void>;
+  acceptWaiting(itemId: number | null, explicit?: boolean): Effect.Effect<void>;
   /** The running work items of the channel, its limit, and the approved items that wait for a free place. */
   concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
   /** The same read as concurrency(), synchronous, for the factory summary. */
   concurrencySnapshot(channelId: string): SlpcConcurrency;
-  reconcile(channelId: string): Effect.Effect<void>;
+  reconcile(channelId: string, switchedOn?: boolean): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
 }
 
@@ -406,9 +414,15 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
 
   const dispatch = (itemId: number): Effect.Effect<void> =>
     Effect.gen(function* () {
-      if (!deps.enabled() || port === null || inFlight.has(itemId)) return;
+      if (!deps.enabled()) return;
       const detail = yield* attempt(() => store.getItem(itemId));
       const item = detail?.item ?? null;
+      const projects = deps.projects;
+      if (item !== null && item.channelId !== null && projects?.owns(item.channelId) === true) {
+        projects.route(item.channelId, String(itemId));
+        return;
+      }
+      if (port === null || inFlight.has(itemId)) return;
       if (detail === null || item === null || item.channelId === null || item.rootTaskId !== null) return;
       if (item.approvedAt === null || CLOSED_OR_REMOVED.includes(item.state)) return;
       if (yield* attempt(() => store.isDefect(item.id))) return;
@@ -888,11 +902,16 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     return true;
   };
 
-  const reconcile = (channelId: string): Effect.Effect<void> =>
+  const reconcile = (channelId: string, switchedOn = false): Effect.Effect<void> =>
     Effect.gen(function* () {
       if (!deps.enabled() || port === null || port.group(channelId) === null) return;
       if (deps.autoAccept(channelId)) {
-        for (const item of yield* attempt(() => store.groupItems(channelId))) yield* acceptWaiting(item.id);
+        const owned = deps.projects?.owns(channelId) === true;
+        const planned = owned ? (deps.projects?.planned(channelId) ?? new Set<string>()) : null;
+        for (const item of yield* attempt(() => store.groupItems(channelId))) {
+          if (planned !== null && switchedOn && !planned.has(String(item.id))) continue;
+          yield* acceptWaiting(item.id, switchedOn);
+        }
       }
       const items = yield* attempt(() => store.groupItems(channelId));
       for (const item of items) {
@@ -960,11 +979,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     return false;
   };
 
-  const acceptWaiting: SlpcFlow["acceptWaiting"] = (itemId) =>
+  const acceptWaiting: SlpcFlow["acceptWaiting"] = (itemId, explicit = false) =>
     Effect.gen(function* () {
       const item = itemId === null ? null : yield* attempt(() => read(itemId));
       if (item === null || item.channelId === null || item.goal || item.approvedAt !== null) return;
       if (!deps.enabled() || port === null || !deps.autoAccept(item.channelId)) return;
+      if (deps.projects?.owns(item.channelId) === true && !explicit) return;
       if (item.state === "Blocked" || !PENDING_STATES.includes(item.state)) return;
       if (port.group(item.channelId)?.archived !== false || (yield* attempt(() => splitStillRuns(item)))) return;
       const refusal = yield* attempt(() =>
@@ -1074,6 +1094,9 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       );
       if (before.rootTaskId !== null && before.channelId !== null)
         yield* cancelTask(before.channelId, before.rootTaskId);
+      const projects = deps.projects;
+      if (before.channelId !== null && projects?.owns(before.channelId) === true)
+        yield* Effect.promise(() => projects.stopItem(before.channelId ?? "", String(itemId)));
       const parent = before.parentId;
       if (parent !== null) yield* childFinished(parent);
       deps.changed();

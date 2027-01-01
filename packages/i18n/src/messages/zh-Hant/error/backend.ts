@@ -89,6 +89,7 @@ export const messages = {
   "error.backend.channelUnconfirmedStart": "該頻道有一項尚未確認啟動的分配。請先確認其結果，再刪除頻道。",
   "error.backend.channelNotFound": "找不到該頻道。",
   "error.backend.channelMemberUnavailable": "頻道里有成員無法使用。",
+  "error.backend.channelInstructionsProject": "此頻道是專案。規則由人在「規則」中設定。請讓對方在那裡修改規則。",
   "error.backend.channelInstructionsTooLong": "請將說明縮短到 2,000 個字元以內。更長的說明不會被儲存。",
   "error.backend.channelWaitBeforeNewConversation": "請等此頻道中的工作停止後再開始新對話。",
   "error.backend.channelWaitBeforeCompact": "請等此頻道中的工作停止後再壓縮。",
@@ -540,6 +541,13 @@ export const messages = {
   "error.backend.taskToolInvalid": "請給任務一個不超過 120 個字元的標題，以及說明要做什麼的簡介。",
   "error.backend.taskControlInvalid": "請提供你啟動的任務的 taskId。訊息還需要文字。",
   "error.backend.taskOwnChatOnly": "只能在你自己的對話中開始任務。頻道、訊息連線對話或其他任務都不能開始任務。",
+  "error.backend.projectThreadUnconfined":
+    "{provider} 無法阻止專案任務中的 git push，因此 BrewBot 不在這裡執行它。Claude 和 Codex 可以做到。",
+  "error.backend.projectThreadFolderBlocked":
+    "此專案任務的資料夾與 BrewBot 不得寫入的資料夾重疊，因此 BrewBot 不會執行它。",
+  "error.backend.projectThreadToolRefused":
+    "專案任務不能使用此工具。只能在其資料夾中工作，並請對方為此使用你自己的聊天。",
+  "error.backend.projectThreadModelUnserved": "此專案任務使用的模型在該助手的提供方中不可用。",
   "error.backend.taskUnfinishedLimit": "該助手已有 {count} 個未完成的任務。請等其中一個結束後再啟動新任務。",
   "error.backend.taskOpenLimitReached": "該助手已有 {count} 個未關閉的任務。請先關閉一個任務，再開始或開啟另一個。",
   "error.backend.taskRemoteUnsupported": "任務僅適用於這台電腦上的助手。",

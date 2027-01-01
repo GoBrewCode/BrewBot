@@ -175,6 +175,7 @@ import { encodedAfterProvider, listedModelValue } from "../encoded-model-id";
 import { IdleThreadPool } from "../idle-thread-pool";
 import type { CustomProviderConfig, CustomProviderSource } from "../opencode/opencode-config";
 import { PendingServerRequests } from "../pending-server-requests";
+import { prepareProjectGitGuard, projectSecretPaths } from "../project-git-guard";
 import {
   type ProviderClientOperationError,
   providerCall,
@@ -426,11 +427,20 @@ interface ThreadConfig {
   computerUse: boolean;
   channelTools: boolean;
   workspaceOnly: boolean;
+  projectGitHooks: string | null;
   excludedFolders: string[];
   writeAreas: string[];
   excludedInstructionFiles: string[];
   agentId: string | null;
+  skillsWorkspace: string | null;
 }
+
+const claudeBotSkillsPresent = Effect.fn("ClaudeClient.botSkillsPresent")(function* (workspace: string) {
+  return yield* providerCall(() => stat(join(workspace, ".claude", "skills"))).pipe(
+    Effect.map((info) => info.isDirectory()),
+    Effect.catch(() => Effect.succeed(false)),
+  );
+});
 
 interface ActiveTurn {
   id: string;
@@ -2252,8 +2262,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     const stateDirectory = this.#stateDirectory;
     const userSetup = !config.profileGeneration && this.#userSetup();
     const skillPlugin =
-      config.workspaceOnly && stateDirectory
-        ? yield* claudeWorkspaceSkillPlugin(stateDirectory, config.cwd).pipe(
+      config.workspaceOnly && stateDirectory && (yield* claudeBotSkillsPresent(config.skillsWorkspace ?? config.cwd))
+        ? yield* claudeWorkspaceSkillPlugin(stateDirectory, config.skillsWorkspace ?? config.cwd).pipe(
             Effect.catch((error) =>
               Effect.sync(() => {
                 queryLogger.warn("Claude starts without the skills in the workspace .claude/skills.", {
@@ -2340,12 +2350,19 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ...pinnedSettings,
       ...(brewBotSettings.env || pinnedSettings.env ? { env: { ...brewBotSettings.env, ...pinnedSettings.env } } : {}),
     };
+    const projectGit =
+      config.projectGitHooks === null ? null : prepareProjectGitGuard(config.projectGitHooks, process.env);
     const sandbox = config.workspaceOnly
-      ? yield* claudeWorkspaceSandbox(config.additionalDirectories, config.excludedFolders, config.writeAreas)
+      ? yield* claudeWorkspaceSandbox(
+          config.additionalDirectories,
+          config.excludedFolders,
+          config.writeAreas,
+          projectGit === null ? [] : projectSecretPaths(homedir()),
+        )
       : null;
     const homeHooks = homeSetup?.hooks ?? null;
     const settingsFile =
-      Object.keys(signInSettings).length > 0 || homeHooks || endpoint
+      Object.keys(signInSettings).length > 0 || homeHooks || endpoint || projectGit !== null
         ? stateDirectory
           ? yield* writeClaudeFlagSettings(
               stateDirectory,
@@ -2358,6 +2375,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
                   ...brewBotSettings.env,
                   ...pinnedSettings.env,
                   ...endpointEnvironment,
+                  ...(projectGit ?? {}),
                 },
                 ...(sandbox ? { sandbox } : {}),
               },
@@ -2442,8 +2460,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       onElicitation,
       ...(settingsFile
         ? { settings: settingsFile }
-        : Object.keys(flagSettings).length > 0
-          ? { settings: flagSettings }
+        : Object.keys(flagSettings).length > 0 || projectGit !== null
+          ? { settings: { ...flagSettings, env: { ...flagSettings.env, ...(projectGit ?? {}) } } }
           : {}),
       ...(sandbox && !settingsFile ? { sandbox } : {}),
       ...this.#queryHooks(config, threadId),
@@ -5449,6 +5467,7 @@ function readThreadConfig(params: unknown): ThreadConfig {
     computerUse: computerUseParam(params),
     channelTools: isRecord(params) && params.channelTools === true,
     workspaceOnly: isRecord(params) && params.workspaceOnly === true,
+    projectGitHooks: isRecord(params) && isString(params.projectGitHooks) ? params.projectGitHooks : null,
     excludedFolders:
       isRecord(params) && Array.isArray(params.excludedFolders)
         ? params.excludedFolders.filter((value): value is string => isString(value))
@@ -5459,6 +5478,7 @@ function readThreadConfig(params: unknown): ThreadConfig {
         ? params.excludedInstructionFiles.filter((value): value is string => isString(value))
         : [],
     agentId: mcpAgentParam(params),
+    skillsWorkspace: isRecord(params) && isString(params.skillsWorkspace) ? params.skillsWorkspace : null,
   };
 }
 

@@ -115,6 +115,7 @@ export function WorkspaceFrame(props: WorkspaceFrameProps) {
           "app-frame-edge": platform.appInfo() !== null,
           "app-frame-edge-layout": platform.appInfo() !== null && (props.narrowEdge === true || !layout.narrowWindow()),
           "app-frame-with-server-rail": layout.serverRailVisible(),
+          "app-frame-rail-wide": layout.railWide(),
           "app-frame-page-open": pageOpen(),
           "app-frame-platform-darwin": platform.appInfo()?.platform === "darwin",
         },

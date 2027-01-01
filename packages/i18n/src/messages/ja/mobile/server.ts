@@ -309,7 +309,7 @@ export const messages = {
   "mobile.server.threads.agentLabel": "{name} とスレッドを始める",
   "mobile.server.threads.section.needsYou": "要対応",
   "mobile.server.threads.section.closed": "アーカイブ済み",
-  "mobile.server.threads.showAll": { one: "すべて表示（{count}）", other: "すべて表示（{count}）" },
+  "mobile.server.threads.showAll": { other: "すべて表示（{count}）" },
   "mobile.server.drawer.threadsUnread": { other: "未読 {count} 件" },
   "mobile.server.drawer.threadsWorking": { other: "{count} 件が作業中" },
   "mobile.server.threads.new": "新しいスレッド",

@@ -95,6 +95,8 @@ export const messages = defineMessages("error.backend", {
     "The channel has an unconfirmed assignment start. Check its outcome before deleting it.",
   "error.backend.channelNotFound": "Channel not found.",
   "error.backend.channelMemberUnavailable": "A channel member is unavailable.",
+  "error.backend.channelInstructionsProject":
+    "This channel is a project. A person sets its rules in Rules. Ask them to edit the rules there.",
   "error.backend.channelInstructionsTooLong":
     "Shorten the instructions to 2,000 characters. Longer instructions are not saved.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -629,6 +631,14 @@ export const messages = defineMessages("error.backend", {
   "error.backend.taskControlInvalid": "Give the taskId of a task that you started. A message also needs text.",
   "error.backend.taskOwnChatOnly":
     "Start a task only from your own chat. A channel, a messaging conversation or another task cannot start one.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} cannot block git push from a project task, so BrewBot does not run it here. Claude and Codex can do it.",
+  "error.backend.projectThreadFolderBlocked":
+    "This project task's folder overlaps a folder BrewBot must not write, so BrewBot does not run it.",
+  "error.backend.projectThreadToolRefused":
+    "A project task cannot use this tool. Work only in its folder, and ask the person to use your own chat for this.",
+  "error.backend.projectThreadModelUnserved":
+    "The model for this project task is not available from this agent's provider.",
   "error.backend.taskUnfinishedLimit":
     "This agent already has {count} unfinished tasks. Start another task when one of them ends.",
   "error.backend.taskOpenLimitReached":

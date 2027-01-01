@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   MotionTooltip,
+  PanelLeft,
   Pin,
   PinOff,
   Plug,
@@ -81,6 +82,7 @@ function RailButton(props: {
       onClick={(event) => props.onClick(event.currentTarget)}
     >
       {props.children}
+      <span class="window-rail-label">{props.label}</span>
     </Button>
   );
   const button = () => (
@@ -105,6 +107,7 @@ function RailButton(props: {
               }}
             >
               {props.children}
+              <span class="window-rail-label">{props.label}</span>
             </ContextMenu.Trigger>
             <RailContextMenu label={props.label} items={items()} button={() => element} />
           </ContextMenu.Root>
@@ -134,6 +137,11 @@ function RailButton(props: {
       )}
     </Show>
   );
+}
+
+function railSlotOf(page: PageRailPage | null, ownOffice: boolean): string | null {
+  const entry = railEntryOf(page);
+  return entry === "slpcBoard" || (page === "office" && !ownOffice) ? "openFactory" : entry;
 }
 
 const START_RING_PLACES = 5;
@@ -265,15 +273,15 @@ export type PageRailPage =
   | "office"
   | "email"
   | "openFactory"
+  | "skills"
   | "marketplace"
   | "settings";
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
-  "slpcBoard",
+  "openFactory",
   "office",
   "dashboard",
   "schedule",
-  "openFactory",
   "workflows",
   "crm",
 ] as const satisfies readonly PageRailPage[];
@@ -300,6 +308,7 @@ export interface PageRailProps {
   onPreloadWorkflows?: (() => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onOpenFactory?: ((button: HTMLElement) => void) | undefined;
+  onOffice?: ((button: HTMLElement) => void) | undefined;
   onPreloadOpenFactory?: (() => void) | undefined;
   onWorkflows?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
@@ -308,7 +317,9 @@ export interface PageRailProps {
   onCrm?: ((button: HTMLElement) => void) | undefined;
   onCrmConnectors?: ((button: HTMLElement) => void) | undefined;
   onSlpcBoard?: ((button: HTMLElement) => void) | undefined;
-  onOffice?: ((button: HTMLElement) => void) | undefined;
+  onSkills?: ((button: HTMLElement) => void) | undefined;
+  wide?: boolean | undefined;
+  onWideChange?: ((wide: boolean) => void) | undefined;
   onMarketplace?: (() => void) | undefined;
   hiddenItems?: readonly PageRailHideableItem[] | undefined;
   onHiddenChange?: ((item: PageRailHideableItem, hidden: boolean) => void) | undefined;
@@ -323,6 +334,7 @@ export interface PageRailProps {
 interface RailPage {
   id: PageRailPinnablePage;
   label: string;
+  icon?: PageRailPage;
   open: (button: HTMLElement) => void;
   preload?: (() => void) | undefined;
   menu?: readonly RailMenuItem[] | undefined;
@@ -346,7 +358,14 @@ function RailMoreMenu(props: {
   };
   const pinned = (page: PageRailPinnablePage) => props.pinned.includes(page);
   const currentInMenu = () =>
-    props.pages.some((page) => page.id === railEntryOf(props.current) && !props.shown.includes(page.id));
+    props.pages.some(
+      (page) =>
+        page.id ===
+          railSlotOf(
+            props.current,
+            props.pages.some((entry) => entry.id === "office"),
+          ) && !props.shown.includes(page.id),
+    );
   return (
     <DropdownMenu.Root
       placement="right-start"
@@ -364,6 +383,7 @@ function RailMoreMenu(props: {
           aria-current={currentInMenu() ? "page" : undefined}
         >
           <RailIcon name="more" />
+          <span class="window-rail-label">{t("app.rail.more")}</span>
         </DropdownMenu.Trigger>
       </MotionTooltip>
       <DropdownMenu.Portal>
@@ -376,7 +396,7 @@ function RailMoreMenu(props: {
                   onFocus={() => page().preload?.()}
                   onSelectAfterClose={() => trigger && page().open(trigger)}
                 >
-                  <RailIcon name={page().id} class="agent-context-icon size-4" />
+                  <RailIcon name={page().icon ?? page().id} class="agent-context-icon size-4" />
                   <span>{page().label}</span>
                 </DropdownMenu.Item>
                 <DropdownMenu.CheckboxItem
@@ -521,8 +541,18 @@ export function PageRail(props: PageRailProps) {
   });
   const pages = createMemo((): RailPage[] => {
     const list: RailPage[] = [];
+    const onOpenFactory = props.onOpenFactory;
     const onSlpcBoard = props.onSlpcBoard;
-    if (onSlpcBoard) list.push({ id: "slpcBoard", label: t("app.rail.slpcBoard"), open: onSlpcBoard });
+    if (onOpenFactory) {
+      list.push({
+        id: "openFactory",
+        label: t("app.rail.openFactory"),
+        open: onOpenFactory,
+        preload: props.onPreloadOpenFactory,
+      });
+    } else if (onSlpcBoard) {
+      list.push({ id: "openFactory", label: t("app.rail.slpcBoard"), icon: "slpcBoard", open: onSlpcBoard });
+    }
     const onOffice = props.onOffice;
     if (onOffice) list.push({ id: "office", label: t("app.rail.office"), open: onOffice });
     const onDashboard = props.onDashboard;
@@ -540,15 +570,6 @@ export function PageRail(props: PageRailProps) {
     }
     const onSchedule = props.onSchedule;
     if (onSchedule) list.push({ id: "schedule", label: t("app.rail.schedule"), open: onSchedule });
-    const onOpenFactory = props.onOpenFactory;
-    if (onOpenFactory) {
-      list.push({
-        id: "openFactory",
-        label: t("app.rail.openFactory"),
-        open: onOpenFactory,
-        preload: props.onPreloadOpenFactory,
-      });
-    }
     const onWorkflows = props.onWorkflows;
     if (onWorkflows) {
       list.push({
@@ -589,6 +610,7 @@ export function PageRail(props: PageRailProps) {
         aria-label={t("app.rail.label")}
         hidden={props.hidden}
         disabled={!props.onHiddenChange}
+        data-wide={props.wide ? "" : undefined}
         ref={(element: HTMLElement) => {
           rail = element;
         }}
@@ -612,7 +634,7 @@ export function PageRail(props: PageRailProps) {
             {(page) => (
               <RailButton
                 label={page().label}
-                current={railEntryOf(props.current) === page().id}
+                current={railSlotOf(props.current, !!props.onOffice) === page().id}
                 suppressTooltip={moreOpen()}
                 menu={[
                   ...(page().menu ?? []),
@@ -621,10 +643,21 @@ export function PageRail(props: PageRailProps) {
                 onClick={page().open}
                 onPreload={page().preload}
               >
-                <RailIcon name={page().id} />
+                <RailIcon name={page().icon ?? page().id} />
               </RailButton>
             )}
           </For>
+          <Show when={props.onSkills}>
+            {(onSkills) => (
+              <RailButton
+                label={t("app.rail.skills")}
+                current={props.current === "skills"}
+                onClick={(button) => onSkills()(button)}
+              >
+                <RailIcon name="skills" />
+              </RailButton>
+            )}
+          </Show>
           <RailMoreMenu
             open={moreOpen()}
             onOpenChange={setMoreOpen}
@@ -707,6 +740,21 @@ export function PageRail(props: PageRailProps) {
                 <span class="window-rail-notice" aria-hidden="true" />
               </Show>
             </RailButton>
+            <Show when={props.onWideChange}>
+              {(onWideChange) => (
+                <Button
+                  variant="ghost"
+                  type="button"
+                  class="window-rail-button"
+                  aria-label={props.wide ? t("app.rail.collapse") : t("app.rail.expand")}
+                  aria-expanded={props.wide === true ? "true" : "false"}
+                  onClick={() => onWideChange()(props.wide !== true)}
+                >
+                  <PanelLeft aria-hidden="true" class="rail-icon" />
+                  <span class="window-rail-label">{props.wide ? t("app.rail.collapse") : t("app.rail.expand")}</span>
+                </Button>
+              )}
+            </Show>
           </div>
           <div class="window-rail-server-slot">{props.server}</div>
         </div>

@@ -18,6 +18,9 @@ export const CrmScreen = lazy(() =>
 export const SlpcBoardPage = lazy(() =>
   import("./features/slpc-board/SlpcBoardPage").then((module) => ({ default: module.SlpcBoardPage })),
 );
+export const SkillsPage = lazy(() =>
+  import("./features/skills/SkillsPage").then((module) => ({ default: module.SkillsPage })),
+);
 export const OpenFactoryPage = lazy(() =>
   import("./features/openfactory/OpenFactoryPage").then((module) => ({ default: module.OpenFactoryPage })),
 );

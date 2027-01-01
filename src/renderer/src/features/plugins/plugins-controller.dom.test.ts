@@ -18,6 +18,7 @@ describe("R-SW-06 the groups of the selected plugin", () => {
       agentRetry: unused,
       agentUsage: async () => [],
       add: unused,
+      updatePreview: unused,
       update: unused,
       remove: unused,
       groupsUsing,

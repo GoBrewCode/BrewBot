@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Tim",
+  "factoryTeam.empty": "Belum ada bot di proyek ini.",
+  "factoryTeam.mainBadge": "Utama",
+  "factoryTeam.setMain": "Jadikan bot utama",
+  "factoryTeam.add": "Tambah bot",
+  "factoryTeam.addTitle": "Tambahkan bot ke {project}",
+  "factoryTeam.addNone": "Semua bot sudah ada di proyek ini.",
+  "factoryTeam.removeAsk": "Hapus {name} dari {project}?",
+  "factoryTeam.removeTasks": "Tugas terbuka yang dipegang {name}. Tugas tetap ada di papan:",
+  "factoryTeam.removeNoTasks": "{name} tidak punya tugas terbuka.",
+  "factoryTeam.removeConfirm": "Hapus bot",
+  "factoryTeam.tasks": "Tugas sekarang",
+  "factoryTeam.threads": "Utas",
+  "factoryTeam.threadsCount": "{running} dari {limit}",
+  "factoryTeam.noThreads": "Tidak ada utas yang berjalan",
+  "factoryTeam.stop": "Hentikan",
+  "factoryTeam.skills": "Keahlian dan plugin",
+  "factoryTeam.loading": "Memuat tim…",
+  "factoryTeam.error": "Tim tidak bisa dimuat.",
+  "factoryTeam.addConfirm": "Tambah",
+  "factoryTeam.remove": "Hapus",
+  "factoryTeam.cancel": "Batal",
+  "factoryTeam.done": "Selesai",
+  "factoryTeam.working": "Bekerja",
+  "factoryTeam.stopped": "Dihentikan",
+} as const satisfies PartialTranslation<typeof source>;

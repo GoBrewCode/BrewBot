@@ -98,6 +98,7 @@ export interface ContextUsageAtTurnEnd {
 }
 
 export interface ContextCompactionOptions {
+  effectiveAgent?: (agent: AgentSummary, providerThreadId: string) => AgentSummary;
   timeoutMs?: number | undefined;
   cacheExpiryDelayMs?: number | undefined;
   cacheExpiryEnabled?: (() => boolean) | undefined;
@@ -168,6 +169,7 @@ export class ContextCompaction {
   readonly #rotatesSession: ContextCompactionOptions["rotatesSession"];
   readonly #adoptPreparedSession: ContextCompactionOptions["adoptPreparedSession"];
   readonly #compactionMode: (agent: AgentSummary) => AgentClient["contextCompaction"];
+  readonly #effectiveAgent: (agent: AgentSummary, providerThreadId: string) => AgentSummary;
   readonly #isStopping: () => boolean;
   readonly #compactionSize: (provider: AgentClient["provider"]) => number | null;
   readonly #budgets = new Map<string, ThreadContextBudget>();
@@ -196,6 +198,7 @@ export class ContextCompaction {
   #usageTimer: NodeJS.Timeout | null = null;
 
   constructor(options: ContextCompactionOptions) {
+    this.#effectiveAgent = options.effectiveAgent ?? ((agent) => agent);
     this.#changed = options.changed ?? (() => {});
     this.#compacted = options.compacted ?? (() => {});
     this.#reported = options.reported ?? (() => {});
@@ -706,7 +709,7 @@ export class ContextCompaction {
           return client
             .request(
               "thread/compact/start",
-              runsInRequest ? { threadId, cwd: agent.workspacePath } : { threadId },
+              runsInRequest ? { threadId, cwd: this.#effectiveAgent(agent, threadId).workspacePath } : { threadId },
               decodeRecordResponse,
               runsInRequest ? this.#runTimeoutMs : undefined,
             )

@@ -8,6 +8,13 @@ import { migrateBrewBotDatabase } from "../brewbot-database-schema";
 
 export const HARNESS_APPLIED_AT = "2026-11-01T09:00:00.000Z";
 
+export const LATER_EMPTY_PROJECT_TABLES = {
+  project_plan_failures: [],
+  project_plan_threads: [],
+  project_task_holds: [],
+  project_task_plan: [],
+};
+
 const Changes = <Item extends Schema.Constraint>(item: Item) =>
   Schema.Array(Schema.Union([item, Schema.Tuple([Schema.Number, Schema.Number])]));
 const ReleasedSchema = Schema.Struct({ migrations: Changes(Schema.Number), objects: Changes(Schema.String) });

@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "ซ่อนช่องที่ลบแล้ว",
   "sidebar.new.agent": "เอเจนต์ใหม่",
   "sidebar.new.channel": "ช่องใหม่",
+  "sidebar.projects.title": "โปรเจกต์",
+  "sidebar.projects.new": "โปรเจกต์ใหม่",
   "sidebar.new.section": "โฟลเดอร์ใหม่",
   "sidebar.new.menu": "เอเจนต์หรือโฟลเดอร์ใหม่",
   "sidebar.new.menuWithChannel": "เอเจนต์ ช่อง หรือโฟลเดอร์ใหม่",

@@ -101,6 +101,8 @@ export const messages = {
     "Awal penugasan di saluran ini belum dikonfirmasi. Periksa hasilnya sebelum menghapus saluran.",
   "error.backend.channelNotFound": "Saluran tidak ditemukan.",
   "error.backend.channelMemberUnavailable": "Salah satu anggota saluran tidak tersedia.",
+  "error.backend.channelInstructionsProject":
+    "Kanal ini adalah proyek. Aturannya diatur orang di Aturan. Minta mereka mengubah aturan di sana.",
   "error.backend.channelInstructionsTooLong":
     "Persingkat instruksi menjadi maksimal 2.000 karakter. Instruksi yang lebih panjang tidak disimpan.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -649,6 +651,13 @@ export const messages = {
   "error.backend.taskControlInvalid": "Berikan taskId dari tugas yang Anda mulai. Pesan juga memerlukan teks.",
   "error.backend.taskOwnChatOnly":
     "Mulai tugas hanya dari obrolan Anda sendiri. Saluran, percakapan di aplikasi perpesanan, atau tugas lain tidak dapat memulai tugas.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} tidak bisa memblokir git push dari tugas proyek, jadi BrewBot tidak menjalankannya di sini. Claude dan Codex bisa melakukannya.",
+  "error.backend.projectThreadFolderBlocked":
+    "Folder tugas proyek ini tumpang tindih dengan folder yang tidak boleh ditulis BrewBot, jadi BrewBot tidak menjalankannya.",
+  "error.backend.projectThreadToolRefused":
+    "Tugas proyek tidak bisa memakai alat ini. Kerjakan hanya di folder tugasnya, dan minta orang itu memakai chat pribadi Anda untuk hal ini.",
+  "error.backend.projectThreadModelUnserved": "Model untuk tugas proyek ini tidak tersedia dari penyedia agen ini.",
   "error.backend.taskUnfinishedLimit":
     "Agen ini sudah memiliki {count} tugas yang belum selesai. Mulai tugas lain setelah salah satunya berakhir.",
   "error.backend.taskOpenLimitReached":

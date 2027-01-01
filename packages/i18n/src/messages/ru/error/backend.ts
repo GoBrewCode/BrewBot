@@ -99,6 +99,8 @@ export const messages = {
     "Для канала не подтверждён запуск назначения. Прежде чем удалять канал, проверьте итог.",
   "error.backend.channelNotFound": "Такого канала нет.",
   "error.backend.channelMemberUnavailable": "Участник канала сейчас недоступен.",
+  "error.backend.channelInstructionsProject":
+    "Этот канал — проект. Правила задает человек в разделе «Правила». Попросите его изменить их там.",
   "error.backend.channelInstructionsTooLong":
     "Сократите инструкции до 2000 символов. Более длинные инструкции не сохраняются.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -617,6 +619,13 @@ export const messages = {
   "error.backend.taskControlInvalid": "Укажите taskId задачи, которую вы запустили. Сообщению также нужен текст.",
   "error.backend.taskOwnChatOnly":
     "Задачу можно начать только из своего чата. Канал, диалог в мессенджере или другая задача не может её начать.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} не может заблокировать git push из задачи проекта, поэтому BrewBot её здесь не запускает. Claude и Codex могут это сделать.",
+  "error.backend.projectThreadFolderBlocked":
+    "Папка этой задачи проекта пересекается с папкой, в которую BrewBot не может писать, поэтому BrewBot её не запускает.",
+  "error.backend.projectThreadToolRefused":
+    "Задача проекта не может использовать этот инструмент. Работайте только в её папке и попросите человека использовать для этого ваш собственный чат.",
+  "error.backend.projectThreadModelUnserved": "Модель для этой задачи проекта недоступна у провайдера этого агента.",
   "error.backend.taskUnfinishedLimit":
     "У этого агента уже есть незавершённые задачи: {count}. Начните новую задачу, когда одна из них завершится.",
   "error.backend.taskOpenLimitReached":

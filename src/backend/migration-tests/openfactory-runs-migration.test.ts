@@ -2,6 +2,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "../brewbot-database-schema";
+import { LATER_EMPTY_PROJECT_TABLES } from "./migration-harness";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -60,7 +61,16 @@ describe("R-OFB-02 openfactory_runs migration", () => {
     seed(db);
     const before = contents(db);
     migrateBrewBotDatabase(db);
-    expect(contents(db)).toEqual({ ...before, openfactory_runs: [] });
+    expect(contents(db)).toEqual({
+      ...before,
+      openfactory_runs: [],
+      projects: [],
+      project_runs: [],
+      project_commits: [],
+      project_task_edges: [],
+      project_task_files: [],
+      ...LATER_EMPTY_PROJECT_TABLES,
+    });
     insertRun(db, "/tmp/demo");
     expect(db.prepare("SELECT run_id, folder, report_json, ran_at FROM openfactory_runs").all()).toEqual([
       { run_id: 1, folder: "/tmp/demo", report_json: REPORT, ran_at: NOW },
@@ -82,7 +92,16 @@ describe("R-OFB-02 openfactory_runs migration", () => {
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version=94").all()).toEqual([]);
     db.exec("DROP TRIGGER fail_marker");
     migrateBrewBotDatabase(db);
-    expect(contents(db)).toEqual({ ...before, openfactory_runs: [] });
+    expect(contents(db)).toEqual({
+      ...before,
+      openfactory_runs: [],
+      projects: [],
+      project_runs: [],
+      project_commits: [],
+      project_task_edges: [],
+      project_task_files: [],
+      ...LATER_EMPTY_PROJECT_TABLES,
+    });
     expectHealthy(db);
   });
 

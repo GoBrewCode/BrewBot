@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "Wybierz folder do udostępnienia",
   "dialog.chooseAgentFolder": "Wybierz folder dla agenta {agent}",
   "dialog.chooseOpenFactoryFolder": "Wybierz folder projektu do sprawdzenia OpenFactory",
+  "dialog.chooseProjectFolder": "Wybierz folder projektu",
   "dialog.chooseChannelFolder": "Wybierz folder dla kanału {channel}",
   "dialog.chooseAgentExclusion": "Wybierz folder, którego {agent} nie może zmieniać",
   "dialog.chooseSkill": "Wybierz folder umiejętności lub plik ZIP",

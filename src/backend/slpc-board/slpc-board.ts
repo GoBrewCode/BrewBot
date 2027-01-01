@@ -16,7 +16,7 @@ import type { BrewBotDatabase } from "../brewbot-database";
 import { attempt, boardError } from "./slpc-attempt";
 import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
 import { SlpcFactoryReader } from "./slpc-factory";
-import { createSlpcFlow, type SlpcFlow, type SlpcWriter } from "./slpc-flow";
+import { createSlpcFlow, type SlpcFlow, type SlpcProjectRoute, type SlpcWriter } from "./slpc-flow";
 import type { SlpcGroupPort } from "./slpc-group-port";
 import { type SlpcCloseGate, slpcBotRefusal } from "./slpc-permissions";
 import { currentVerdict, reviewOf } from "./slpc-review";
@@ -26,6 +26,7 @@ import { SlpcStore, SlpcStoreError } from "./slpc-store";
 export interface SlpcBoardDependencies {
   database: Pick<BrewBotDatabase, "connection">;
   changed: () => void;
+  projects?: SlpcProjectRoute;
   now?: () => Date;
   settings?: SlpcBoardSettingsStore;
   group?: SlpcGroupPort | null;
@@ -36,6 +37,7 @@ export interface SlpcBoardDependencies {
 export type SlpcBoardHandle = SlpcBoardOperations & {
   enabled(): boolean;
   reconcile(channelId: string): Effect.Effect<void>;
+  acceptCreated(itemIds: number[]): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
   /** The running work items of a channel, its running limit, and its queue. Read only. */
   concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
@@ -56,7 +58,8 @@ function memorySettings(): SlpcBoardSettingsStore {
 
 class SlpcBoard extends Context.Service<
   SlpcBoard,
-  SlpcBoardOperations & Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll" | "concurrency">
+  SlpcBoardOperations &
+    Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll" | "concurrency" | "acceptCreated">
 >()("openbot/backend/SlpcBoard") {
   static layer(dependencies: SlpcBoardDependencies) {
     return Layer.effect(
@@ -74,6 +77,7 @@ class SlpcBoard extends Context.Service<
           runningLimit: (channelId) => settings.get().runningLimits?.[channelId] ?? null,
           changed: () => dependencies.changed(),
           onError: dependencies.onError ?? (() => {}),
+          projects: dependencies.projects,
         });
         const changed = Effect.sync(() => dependencies.changed());
         const factory = new SlpcFactoryReader({
@@ -91,7 +95,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, writer);
             }
-            yield* flow.acceptWaiting(result.itemId);
+            yield* flow.acceptWaiting(result.itemId, before === null);
             yield* changed;
             return result;
           });
@@ -99,6 +103,8 @@ class SlpcBoard extends Context.Service<
           enabled: () => settings.get().enabled,
           reconcile: (channelId) => flow.reconcile(channelId),
           reconcileAll: () => flow.reconcileAll(),
+          acceptCreated: (itemIds) =>
+            Effect.forEach(itemIds, (itemId) => flow.acceptWaiting(itemId, true), { discard: true }),
           concurrency: (channelId) => flow.concurrency(channelId),
           overview: Effect.fn("SlpcBoard.overview")(function* () {
             return yield* attempt(() => ({
@@ -148,7 +154,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, { name: caller.name, bot: true });
             }
-            yield* flow.acceptWaiting(result.itemId);
+            yield* flow.acceptWaiting(result.itemId, false);
             yield* changed;
             return result;
           }),
@@ -169,7 +175,9 @@ class SlpcBoard extends Context.Service<
               (id) => (next.runningLimits?.[id] ?? Number.POSITIVE_INFINITY) > (before.runningLimits?.[id] ?? 0),
             );
             if (!before.enabled && next.enabled) yield* flow.reconcileAll();
-            else for (const channelId of new Set([...accepting, ...widened])) yield* flow.reconcile(channelId);
+            else
+              for (const channelId of new Set([...accepting, ...widened]))
+                yield* flow.reconcile(channelId, accepting.includes(channelId));
             yield* changed;
             return next;
           }),

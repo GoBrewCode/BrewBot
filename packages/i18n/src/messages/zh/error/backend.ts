@@ -87,6 +87,7 @@ export const messages = {
   "error.backend.channelUnconfirmedStart": "该频道有一项尚未确认启动的分配。请先确认其结果，再删除频道。",
   "error.backend.channelNotFound": "找不到该频道。",
   "error.backend.channelMemberUnavailable": "频道里有成员无法使用。",
+  "error.backend.channelInstructionsProject": "此频道是项目。规则由人在“规则”中设置。请让对方在那里修改规则。",
   "error.backend.channelInstructionsTooLong": "请将说明缩短到 2,000 个字符以内。更长的说明不会被保存。",
   "error.backend.channelWaitBeforeNewConversation": "请等此频道中的工作停止后再开始新对话。",
   "error.backend.channelWaitBeforeCompact": "请等此频道中的工作停止后再压缩。",
@@ -537,6 +538,13 @@ export const messages = {
   "error.backend.taskToolInvalid": "请给任务一个不超过 120 个字符的标题，以及说明要做什么的简介。",
   "error.backend.taskControlInvalid": "请提供你启动的任务的 taskId。消息还需要文本。",
   "error.backend.taskOwnChatOnly": "只能在你自己的对话中开始任务。频道、消息连接对话或其他任务都不能开始任务。",
+  "error.backend.projectThreadUnconfined":
+    "{provider} 无法阻止项目任务中的 git push，因此 BrewBot 不在这里运行它。Claude 和 Codex 可以做到。",
+  "error.backend.projectThreadFolderBlocked":
+    "此项目任务的文件夹与 BrewBot 不得写入的文件夹重叠，因此 BrewBot 不会运行它。",
+  "error.backend.projectThreadToolRefused":
+    "项目任务不能使用此工具。只能在其文件夹中工作，并请对方为此使用你自己的聊天。",
+  "error.backend.projectThreadModelUnserved": "此项目任务使用的模型在该助手的提供方中不可用。",
   "error.backend.taskUnfinishedLimit": "该助手已有 {count} 个未完成的任务。请等其中一个结束后再启动新任务。",
   "error.backend.taskOpenLimitReached": "该助手已有 {count} 个未关闭的任务。请先关闭一个任务，再开始或打开另一个。",
   "error.backend.taskRemoteUnsupported": "任务仅适用于这台电脑上的助手。",

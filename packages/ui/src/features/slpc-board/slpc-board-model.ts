@@ -29,6 +29,7 @@ export type SlpcBoardStatus = "loading" | "ready" | "error";
 export interface SlpcGroupChoice {
   id: string;
   name: string;
+  mode?: "simple" | "slpc" | undefined;
   memberIds?: readonly string[];
   title?: string;
   instructions?: string;

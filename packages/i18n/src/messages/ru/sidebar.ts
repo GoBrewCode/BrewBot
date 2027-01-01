@@ -11,6 +11,8 @@ export const messages = {
   "sidebar.deletedChannels.hide": "Не показывать удалённые каналы",
   "sidebar.new.agent": "Создать агента",
   "sidebar.new.channel": "Создать канал",
+  "sidebar.projects.title": "Проекты",
+  "sidebar.projects.new": "Новый проект",
   "sidebar.new.section": "Новая папка",
   "sidebar.new.menu": "Новый агент или папка",
   "sidebar.new.menuWithChannel": "Новый агент, канал или папка",

@@ -46,6 +46,7 @@ import {
   type AgentThreadStore,
   copyBranchMessages,
   type ThreadListPosition,
+  type ThreadScope,
 } from "../agent-threads/agent-thread-store";
 import { type MailboxStore, SKIPPABLE_TASK_REPORT_KEY_PREFIX, type TaskWork } from "../mailbox/mailbox-store";
 import type { DynamicToolCallParams } from "../protocol";
@@ -116,6 +117,12 @@ export interface ShownTaskReport {
   messageId: string;
   text: string;
   createdAt: string;
+}
+
+export interface OpenProjectThreadInput extends ThreadScope {
+  agentId: string;
+  projectChannelId: string;
+  title: string;
 }
 
 export interface AgentTasksHooks {
@@ -213,6 +220,27 @@ export class AgentTasks implements TaskLanes {
 
   openTaskIds(agentId: string): readonly string[] {
     return this.#store.openTaskIds(agentId);
+  }
+
+  isProjectThread(taskId: string): boolean {
+    return this.#store.task(taskId)?.projectChannelId != null;
+  }
+
+  openProjectThread(input: OpenProjectThreadInput): AgentThreadRecord {
+    const task = this.#store.create({
+      agentId: input.agentId,
+      origin: "user",
+      title: taskTitle(input.title),
+      titleSource: "agent",
+      projectChannelId: input.projectChannelId,
+      workspacePath: input.workspacePath,
+      blockedFolders: input.blockedFolders,
+      model: input.model ?? undefined,
+      effort: input.effort ?? undefined,
+    });
+    this.#conversation.registerTaskThread(input.agentId, task.threadId);
+    this.changed(input.agentId);
+    return task;
   }
 
   limit(agentId: string): number {
@@ -813,6 +841,17 @@ export class AgentTasks implements TaskLanes {
 
   taskForThread(threadId: string): string | null {
     return this.#store.taskForThread(threadId)?.taskId ?? null;
+  }
+
+  threadScope(threadId: string): ThreadScope | null {
+    const thread = this.#store.taskForThread(threadId);
+    if (thread?.workspacePath == null) return null;
+    return {
+      workspacePath: thread.workspacePath,
+      blockedFolders: thread.blockedFolders,
+      model: thread.model,
+      effort: thread.effort,
+    };
   }
 
   threadIdsForAgent(agentId: string): string[] {

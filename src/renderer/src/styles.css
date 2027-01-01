@@ -132,6 +132,10 @@
 @import "@brewbot/ui/features/crm/crm.css";
 @import "@brewbot/ui/features/slpc-board/slpc-board.css";
 @import "@brewbot/ui/features/openfactory/openfactory.css";
+@import "@brewbot/ui/features/skills/skills.css";
+@import "@brewbot/ui/features/factory/project/factory-project.css";
+@import "@brewbot/ui/features/factory/projects/factory-projects.css";
+@import "@brewbot/ui/features/factory/harness/team-history.css";
 @import "@brewbot/ui/features/plugins/plugins.css";
 @import "@brewbot/ui/features/slpc-team/slpc-team.css";
 @import "@brewbot/ui/features/dashboard/dashboard.css";

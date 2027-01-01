@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "エージェント工場",
   "openfactory.run.button": "フォルダーを点検",
   "openfactory.run.running": "点検中…",
+  "openfactory.run.again": "もう一度確認",
+  "openfactory.next.createTask": "タスクを作成",
   "openfactory.run.failed": "OpenFactory の点検に失敗しました。",
   "openfactory.empty.title": "まだ点検は実行されていません。",
   "openfactory.empty.hint":

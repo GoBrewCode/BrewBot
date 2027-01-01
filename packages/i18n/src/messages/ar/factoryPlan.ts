@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "الخطة",
+  "factoryPlan.loading": "جارٍ تحميل الخطة",
+  "factoryPlan.error": "تعذّر تحميل الخطة.",
+  "factoryPlan.empty": "لا توجد مهمة بانتظار الموافقة. أضف هدفاً لإنشاء خطة.",
+  "factoryPlan.newGoal": "هدف جديد",
+  "factoryPlan.detail.difficulty": "الصعوبة",
+  "factoryPlan.detail.files": "الملفات",
+  "factoryPlan.detail.waitsFor": "تنتظر",
+  "factoryPlan.detail.light": "خفيفة",
+  "factoryPlan.detail.medium": "متوسطة",
+  "factoryPlan.detail.heavy": "ثقيلة",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "فشل تخطيط {goal}",
+  "factoryPlan.failed.reason": "السبب: {reason}",
+  "factoryPlan.replan.message": "رسالة إلى البوت الرئيسي (اختياري)",
+  "factoryPlan.replan.messagePlaceholder": "مثلاً: قسّم عمل تسجيل الدخول إلى مهام أصغر.",
+  "factoryPlan.replan.button": "إعادة التقسيم",
+  "factoryPlan.rules.title": "القواعد",
+  "factoryPlan.rules.rules": "القواعد لكل سلسلة",
+  "factoryPlan.rules.rulesHint":
+    "قاعدة واحدة في كل سطر. تتلقاها السلاسل التي تبدأ لاحقاً. وتتلقاها السلاسل الجارية في دورها التالي.",
+  "factoryPlan.rules.testCommand": "أمر الاختبار",
+  "factoryPlan.rules.testCommandHint": "يعمل بعد كل مهمة. اتركه فارغاً إن لم يوجد اختبار.",
+  "factoryPlan.rules.doneWhen": "تُعدّ المهمة مكتملة عندما",
+  "factoryPlan.rules.doneWhenHint": "يُستخدم للمهمة التي ليس لها معايير قبول خاصة بها.",
+  "factoryPlan.rules.testCommandPlaceholder": "مثلاً: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "مثلاً: تنجح الاختبارات ويعمل الميزان في التطبيق.",
+  "factoryPlan.rules.save": "حفظ القواعد",
+  "factoryPlan.rules.saved": "تم حفظ القواعد.",
+  "factoryPlan.rules.error": "تعذّر حفظ القواعد.",
+} as const satisfies PartialTranslation<typeof source>;

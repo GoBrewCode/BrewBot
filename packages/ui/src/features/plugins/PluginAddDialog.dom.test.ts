@@ -15,14 +15,25 @@ function preview(): PluginPreview {
     version: "1.2.0",
     description: "Demo skills for drafting text.",
     sourcePath: "/Demo/plugins/writing-pack",
+    unsupported: [],
     skills: [
-      { path: "/Demo/writing/draft", slug: "draft", name: "demo-draft", description: "Draft text.", problem: null },
+      {
+        path: "/Demo/writing/draft",
+        slug: "draft",
+        name: "demo-draft",
+        description: "Draft text.",
+        problem: null,
+        files: [],
+        scripts: [],
+      },
       {
         path: "/Demo/writing/outline",
         slug: "outline",
         name: "demo-outline",
         description: "Outline text.",
         problem: null,
+        files: [],
+        scripts: [],
       },
       {
         path: "/Demo/writing/broken",
@@ -30,6 +41,8 @@ function preview(): PluginPreview {
         name: "demo-broken",
         description: "",
         problem: "The SKILL.md file has no name.",
+        files: [],
+        scripts: [],
       },
     ],
   };

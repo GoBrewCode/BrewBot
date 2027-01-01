@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "团队",
+  "factoryTeam.empty": "此项目中还没有机器人。",
+  "factoryTeam.mainBadge": "主",
+  "factoryTeam.setMain": "设为主机器人",
+  "factoryTeam.add": "添加机器人",
+  "factoryTeam.addTitle": "向 {project} 添加机器人",
+  "factoryTeam.addNone": "所有机器人都已在此项目中。",
+  "factoryTeam.removeAsk": "从 {project} 中移除 {name}？",
+  "factoryTeam.removeTasks": "{name} 持有的未完成任务。这些任务会保留在看板上：",
+  "factoryTeam.removeNoTasks": "{name} 没有未完成的任务。",
+  "factoryTeam.removeConfirm": "移除机器人",
+  "factoryTeam.tasks": "当前任务",
+  "factoryTeam.threads": "话题",
+  "factoryTeam.threadsCount": "{running}/{limit}",
+  "factoryTeam.noThreads": "没有正在运行的话题",
+  "factoryTeam.stop": "停止",
+  "factoryTeam.skills": "技能和插件",
+  "factoryTeam.loading": "正在加载团队…",
+  "factoryTeam.error": "无法加载团队。",
+  "factoryTeam.addConfirm": "添加",
+  "factoryTeam.remove": "移除",
+  "factoryTeam.cancel": "取消",
+  "factoryTeam.done": "完成",
+  "factoryTeam.working": "工作中",
+  "factoryTeam.stopped": "已停止",
+} as const satisfies PartialTranslation<typeof source>;

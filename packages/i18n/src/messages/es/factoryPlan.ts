@@ -1,0 +1,35 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryPlan";
+
+export const messages = {
+  "factoryPlan.title": "Plan",
+  "factoryPlan.loading": "Cargando el plan",
+  "factoryPlan.error": "No se pudo cargar el plan.",
+  "factoryPlan.empty": "Ninguna tarea espera aprobación. Añade un objetivo para crear un plan.",
+  "factoryPlan.newGoal": "Nuevo objetivo",
+  "factoryPlan.detail.difficulty": "Dificultad",
+  "factoryPlan.detail.files": "Archivos",
+  "factoryPlan.detail.waitsFor": "Espera a",
+  "factoryPlan.detail.light": "Ligera",
+  "factoryPlan.detail.medium": "Media",
+  "factoryPlan.detail.heavy": "Alta",
+  "factoryPlan.detail.none": "--",
+  "factoryPlan.failed.title": "Falló la planificación de {goal}",
+  "factoryPlan.failed.reason": "Motivo: {reason}",
+  "factoryPlan.replan.message": "Mensaje para el bot principal (opcional)",
+  "factoryPlan.replan.messagePlaceholder": "Por ejemplo: divide el trabajo de inicio de sesión en tareas más pequeñas.",
+  "factoryPlan.replan.button": "Dividir de nuevo",
+  "factoryPlan.rules.title": "Reglas",
+  "factoryPlan.rules.rules": "Reglas para cada hilo",
+  "factoryPlan.rules.rulesHint":
+    "Una regla por línea. Los hilos que empiecen después las reciben. Los hilos en ejecución las reciben en su siguiente turno.",
+  "factoryPlan.rules.testCommand": "Comando de prueba",
+  "factoryPlan.rules.testCommandHint": "Se ejecuta después de cada tarea. Déjalo vacío si no hay prueba.",
+  "factoryPlan.rules.doneWhen": "Una tarea está hecha cuando",
+  "factoryPlan.rules.doneWhenHint": "Se usa para una tarea que no tiene sus propios criterios de aceptación.",
+  "factoryPlan.rules.testCommandPlaceholder": "Por ejemplo: bun test",
+  "factoryPlan.rules.doneWhenPlaceholder": "Por ejemplo: las pruebas pasan y la función funciona en la app.",
+  "factoryPlan.rules.save": "Guardar reglas",
+  "factoryPlan.rules.saved": "Reglas guardadas.",
+  "factoryPlan.rules.error": "No se pudieron guardar las reglas.",
+} as const satisfies PartialTranslation<typeof source>;

@@ -102,6 +102,8 @@ export * from "./ipc-onepassword-connector";
 export * from "./ipc-openfactory";
 export * from "./ipc-password-managers";
 export * from "./ipc-plugins";
+export * from "./ipc-project-activity";
+export * from "./ipc-projects";
 export * from "./ipc-prompt-cache";
 export * from "./ipc-prompt-suggestions";
 export * from "./ipc-provider-admin";

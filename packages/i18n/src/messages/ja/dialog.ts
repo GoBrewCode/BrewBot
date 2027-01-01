@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "共有するフォルダーを選択",
   "dialog.chooseAgentFolder": "{agent} のフォルダーを選択",
   "dialog.chooseOpenFactoryFolder": "OpenFactoryチェックのプロジェクトフォルダーを選択",
+  "dialog.chooseProjectFolder": "プロジェクトのフォルダーを選択",
   "dialog.chooseChannelFolder": "{channel} のフォルダーを選択",
   "dialog.chooseAgentExclusion": "{agent} に変更させないフォルダを選択",
   "dialog.chooseSkill": "スキルのフォルダーまたは ZIP を選択",

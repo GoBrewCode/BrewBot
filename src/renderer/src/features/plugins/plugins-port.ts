@@ -4,6 +4,7 @@ import type {
   ChannelPluginView,
   PluginPreview,
   PluginSummary,
+  PluginUpdatePreview,
   SlpcChannelRole,
   SlpcRole,
 } from "@brewbot/contracts/ipc";
@@ -14,7 +15,8 @@ export interface PluginsHost {
   preview(): Promise<PluginPreview | null>;
   previewGithub(link: string): Promise<PluginPreview>;
   add(input: AddPluginInput): Promise<PluginSummary>;
-  update(pluginId: string): Promise<PluginSummary>;
+  updatePreview(pluginId: string): Promise<PluginUpdatePreview>;
+  update(draftId: string): Promise<PluginSummary>;
   remove(pluginId: string): Promise<void>;
   groupsUsing(pluginId: string): Promise<string[]>;
   groupPlugins(channelId: string): Promise<ChannelPluginView[]>;
@@ -43,7 +45,8 @@ export function desktopPluginsHost(serverId?: string): PluginsHost {
     preview: () => plugins().preview(),
     previewGithub: (link) => plugins().previewGithub({ link }),
     add: (input) => plugins().add(input),
-    update: (pluginId) => plugins().update({ pluginId }),
+    updatePreview: (pluginId) => plugins().updatePreview({ pluginId }),
+    update: (draftId) => plugins().update({ draftId }),
     remove: (pluginId) => plugins().remove({ pluginId }),
     groupsUsing: (pluginId) => groups().usage({ pluginId }, serverId),
     groupPlugins: async (channelId) => (await groups().list({ channelId }, serverId)).plugins,

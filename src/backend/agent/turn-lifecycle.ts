@@ -433,6 +433,7 @@ export interface TurnHooks {
     memoryCommitted: boolean,
   ): Effect.Effect<void>;
   turnStopped(agentId: string, taskId: string | null, turnId: string): boolean;
+  projectTurnEnded(agentId: string, threadId: string | null, turnId: string, outcome: string): void;
   newChatRequested(agentId: string): boolean;
   hasOpenWait(agentId: string, deliveryIds: readonly string[]): boolean;
   closeRoutineSession(externalThreadId: string, archive?: boolean): Effect.Effect<void>;
@@ -510,6 +511,7 @@ export interface TurnLifecycleOptions {
   deltas: DeltaBuffer;
   usageLimits: UsageLimitGate;
   planContinuation: PlanContinuation;
+  effectiveAgent: (agent: AgentSummary, providerThreadId: string) => AgentSummary;
   hooks: TurnHooks;
 }
 
@@ -571,6 +573,7 @@ export class TurnLifecycle {
   readonly #images: ImageGenRuntime;
   readonly #deltas: DeltaBuffer;
   readonly #usageLimits: UsageLimitGate;
+  readonly #effectiveAgent: (agent: AgentSummary, providerThreadId: string) => AgentSummary;
   readonly #planContinuation: PlanContinuation;
   readonly #hooks: TurnHooks;
   readonly fileHistory = new ThreadFileHistory(() => this.#store.database);
@@ -638,6 +641,7 @@ export class TurnLifecycle {
   readonly #quietRepeats = new Set<string>();
   readonly #reportedFailures = new Map<string, string>();
   readonly #endedTurns = new Set<string>();
+  readonly #projectReportedTurns = new Set<string>();
   readonly #channelResultNotes = new Map<string, Set<string>>();
   readonly #completingTurns = new Set<string>();
   readonly #lastEventAt = new Map<string, number>();
@@ -651,6 +655,7 @@ export class TurnLifecycle {
   readonly #archivableRoutineSessions = new Set<string>();
 
   constructor(options: TurnLifecycleOptions) {
+    this.#effectiveAgent = options.effectiveAgent;
     this.#store = options.store;
     this.#mailbox = options.mailbox;
     this.#mailboxSync = options.mailboxSync;
@@ -4027,6 +4032,7 @@ export class TurnLifecycle {
         break;
       }
       const outcome = requeued || compactionContinuation ? "interrupted" : status;
+      this.#reportProjectTurn(agentId, snapshot.threadId, turnId, outcome);
       const ownLane = !taskTurn && this.#conversation.channelForThread(snapshot.threadId) === null;
       if (ownLane && outcome === "failed") this.#failedTurns.set(agentId, turnId);
       else if (ownLane) this.#failedTurns.delete(agentId);
@@ -4587,6 +4593,7 @@ export class TurnLifecycle {
     this.#quietEmptyAnswers.delete(turnId);
     this.#clearQuietEnd(turnId);
     this.#markEnded(turnId);
+    this.#reportProjectTurn(agentId, runningThreadId, turnId, terminal);
     this.#instructions.dropTurn(agentId, turnId);
     const trace = this.#finishTrace(
       agentId,
@@ -4732,6 +4739,16 @@ export class TurnLifecycle {
     });
     yield* this.#hooks.dropRefusedSession(agentId, threadId, images);
   });
+
+  #reportProjectTurn(agentId: string, threadId: string | null, turnId: string, outcome: string): void {
+    if (this.#projectReportedTurns.has(turnId)) return;
+    this.#projectReportedTurns.add(turnId);
+    if (this.#projectReportedTurns.size > ENDED_TURN_LIMIT) {
+      const [oldest] = this.#projectReportedTurns;
+      if (oldest !== undefined) this.#projectReportedTurns.delete(oldest);
+    }
+    this.#hooks.projectTurnEnded(agentId, threadId, turnId, outcome);
+  }
 
   #markEnded(turnId: string): void {
     this.#endedTurns.add(turnId);
@@ -5104,8 +5121,9 @@ export class TurnLifecycle {
   }, Effect.uninterruptible);
 
   #usageSession(agentId: string, threadId: string, source: AgentClient) {
-    const agent = this.#store.get(agentId);
-    if (!agent) return undefined;
+    const owner = this.#store.get(agentId);
+    if (!owner) return undefined;
+    const agent = this.#effectiveAgent(owner, threadId);
     const session =
       this.#store.database
         .listProviderSessions(this.#conversation.publicThreadId(agentId, threadId))

@@ -22,6 +22,13 @@ import { messages as dashboard } from "./dashboard";
 import { messages as dialog } from "./dialog";
 import { messages as email } from "./email";
 import { messages as extension } from "./extension";
+import { messages as factoryDiagram } from "./factoryDiagram";
+import { messages as factoryHistory } from "./factoryHistory";
+import { messages as factoryPlan } from "./factoryPlan";
+import { messages as factoryProject } from "./factoryProject";
+import { messages as factory } from "./factoryProjects";
+import { messages as factoryReview } from "./factoryReview";
+import { messages as factoryTeam } from "./factoryTeam";
 import { messages as files } from "./files";
 import { messages as importAgent } from "./import";
 import { messages as island } from "./island";
@@ -48,6 +55,7 @@ import { messages as sharedTable } from "./sharedTable";
 import { messages as sidebar } from "./sidebar";
 import { messages as sitePage } from "./sitePage";
 import { messages as skill } from "./skill";
+import { messages as skills } from "./skills";
 import { messages as slpcBoard } from "./slpcBoard";
 import { messages as slpcTeam } from "./slpcTeam";
 import { source } from "./source";
@@ -123,4 +131,12 @@ export const zhHant = {
   ...email,
   ...wrapped,
   ...openFactory,
+  ...factory,
+  ...factoryDiagram,
+  ...factoryProject,
+  ...factoryReview,
+  ...factoryHistory,
+  ...factoryPlan,
+  ...factoryTeam,
+  ...skills,
 } as const satisfies PartialTranslation<AppMessages>;

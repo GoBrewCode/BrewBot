@@ -92,6 +92,8 @@ export const messages = {
   "error.backend.channelUnconfirmedStart": "לערוץ יש התחלת הקצאה שלא אושרה. יש לבדוק את תוצאתה לפני המחיקה.",
   "error.backend.channelNotFound": "הערוץ לא נמצא.",
   "error.backend.channelMemberUnavailable": "חבר בערוץ אינו זמין.",
+  "error.backend.channelInstructionsProject":
+    "הערוץ הזה הוא פרויקט. אדם מגדיר את הכללים שלו בכללים. בקשו ממנו לערוך אותם שם.",
   "error.backend.channelInstructionsTooLong": "קצרו את ההוראות ל-2,000 תווים. הוראות ארוכות יותר לא נשמרות.",
   "error.backend.channelWaitBeforeNewConversation": "המתינו עד שהעבודה בערוץ הזה תיפסק, ואז התחילו שיחה חדשה.",
   "error.backend.channelWaitBeforeCompact": "המתינו עד שהעבודה בערוץ הזה תיפסק, ואז דחסו אותו.",
@@ -576,6 +578,13 @@ export const messages = {
   "error.backend.taskControlInvalid": "יש לציין taskId של משימה שהתחלת. הודעה צריכה גם טקסט.",
   "error.backend.taskOwnChatOnly":
     "יש להתחיל משימה רק מהצ'אט שלך. ערוץ, שיחת הודעות או משימה אחרת אינם יכולים להתחיל משימה.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} לא יכול לחסום git push ממשימת פרויקט, לכן BrewBot לא מריץ אותה כאן. Claude ו-Codex יכולים לעשות זאת.",
+  "error.backend.projectThreadFolderBlocked":
+    "התיקייה של משימת הפרויקט הזו חופפת לתיקייה ש-BrewBot לא רשאי לכתוב אליה, לכן BrewBot לא מריץ אותה.",
+  "error.backend.projectThreadToolRefused":
+    "משימת פרויקט לא יכולה להשתמש בכלי הזה. עבדו רק בתיקייה שלה, ובקשו מהאדם להשתמש בצ'אט שלכם לעניין הזה.",
+  "error.backend.projectThreadModelUnserved": "המודל של משימת הפרויקט הזו אינו זמין אצל הספק של הסוכן הזה.",
   "error.backend.taskUnfinishedLimit":
     "לסוכן הזה כבר יש {count} משימות שלא הסתיימו. יש להתחיל משימה נוספת כשאחת מהן תסתיים.",
   "error.backend.taskOpenLimitReached": "לסוכן הזה יש {count} משימות פתוחות. יש לסגור משימה ואז להתחיל או לפתוח אחרת.",

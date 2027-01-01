@@ -1,0 +1,30 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/factoryTeam";
+
+export const messages = {
+  "factoryTeam.title": "Team",
+  "factoryTeam.empty": "Nog geen bot in dit project.",
+  "factoryTeam.mainBadge": "Hoofd",
+  "factoryTeam.setMain": "Maak hoofdbot",
+  "factoryTeam.add": "Bot toevoegen",
+  "factoryTeam.addTitle": "Een bot toevoegen aan {project}",
+  "factoryTeam.addNone": "Alle bots zitten al in dit project.",
+  "factoryTeam.removeAsk": "{name} uit {project} verwijderen?",
+  "factoryTeam.removeTasks": "Open taken van {name}. Ze blijven op het bord staan:",
+  "factoryTeam.removeNoTasks": "{name} heeft geen open taak.",
+  "factoryTeam.removeConfirm": "Bot verwijderen",
+  "factoryTeam.tasks": "Taken nu",
+  "factoryTeam.threads": "Threads",
+  "factoryTeam.threadsCount": "{running} van {limit}",
+  "factoryTeam.noThreads": "Geen thread actief",
+  "factoryTeam.stop": "Stoppen",
+  "factoryTeam.skills": "Vaardigheden en plug-ins",
+  "factoryTeam.loading": "Team laden…",
+  "factoryTeam.error": "Het team kon niet worden geladen.",
+  "factoryTeam.addConfirm": "Toevoegen",
+  "factoryTeam.remove": "Verwijderen",
+  "factoryTeam.cancel": "Annuleren",
+  "factoryTeam.done": "Klaar",
+  "factoryTeam.working": "Bezig",
+  "factoryTeam.stopped": "Gestopt",
+} as const satisfies PartialTranslation<typeof source>;

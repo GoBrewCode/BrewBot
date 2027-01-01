@@ -102,6 +102,8 @@ export const messages = {
     "Le canal a un démarrage de tâche non confirmé. Vérifiez son résultat avant de le supprimer.",
   "error.backend.channelNotFound": "Canal introuvable.",
   "error.backend.channelMemberUnavailable": "Un membre du canal est indisponible.",
+  "error.backend.channelInstructionsProject":
+    "Ce canal est un projet. Une personne définit ses règles dans Règles. Demandez-lui de les modifier là-bas.",
   "error.backend.channelInstructionsTooLong":
     "Raccourcissez les instructions à 2 000 caractères. Les instructions plus longues ne sont pas enregistrées.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -644,6 +646,14 @@ export const messages = {
     "Indiquez le taskId d’une tâche que vous avez lancée. Un message doit aussi contenir du texte.",
   "error.backend.taskOwnChatOnly":
     "Lancez une tâche uniquement depuis votre propre discussion. Un canal, une conversation de messagerie ou une autre tâche ne peut pas en lancer.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} ne peut pas bloquer git push depuis une tâche de projet, donc BrewBot ne la lance pas ici. Claude et Codex peuvent le faire.",
+  "error.backend.projectThreadFolderBlocked":
+    "Le dossier de cette tâche de projet chevauche un dossier dans lequel BrewBot ne doit pas écrire. BrewBot ne l’exécute donc pas.",
+  "error.backend.projectThreadToolRefused":
+    "Une tâche de projet ne peut pas utiliser cet outil. Travaillez uniquement dans son dossier et demandez à la personne d’utiliser votre propre chat pour cela.",
+  "error.backend.projectThreadModelUnserved":
+    "Le modèle de cette tâche de projet n’est pas disponible auprès du fournisseur de cet agent.",
   "error.backend.taskUnfinishedLimit":
     "Cet agent a déjà {count} tâches non terminées. Lancez une autre tâche quand l’une d’elles se termine.",
   "error.backend.taskOpenLimitReached":

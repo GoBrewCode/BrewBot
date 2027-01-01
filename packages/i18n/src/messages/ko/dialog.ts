@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "공유할 폴더 선택",
   "dialog.chooseAgentFolder": "{agent}의 폴더 선택",
   "dialog.chooseOpenFactoryFolder": "OpenFactory 검사에 사용할 프로젝트 폴더 선택",
+  "dialog.chooseProjectFolder": "프로젝트 폴더 선택",
   "dialog.chooseChannelFolder": "{channel}의 폴더 선택",
   "dialog.chooseAgentExclusion": "{agent}이(가) 변경하면 안 되는 폴더 선택",
   "dialog.chooseSkill": "스킬 폴더 또는 ZIP 선택",

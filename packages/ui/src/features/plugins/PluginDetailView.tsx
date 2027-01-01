@@ -1,4 +1,4 @@
-import type { PluginSummary } from "@brewbot/contracts/ipc";
+import type { PluginSummary, PluginUpdatePreview } from "@brewbot/contracts/ipc";
 import {
   Alert,
   AlertDescription,
@@ -12,6 +12,7 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
+import { PluginUpdateDialog } from "./PluginUpdateDialog";
 import { failedBotCount, filterGroups, type PluginGroupUsage } from "./plugin-model";
 
 export interface PluginDetailViewProps {
@@ -23,14 +24,17 @@ export interface PluginDetailViewProps {
   actionError: string | null;
   onBack: () => void;
   onRetryGroups: () => void;
-  onUpdate: () => Promise<unknown>;
+  updatePreview: PluginUpdatePreview | null;
+  onPreviewUpdate: () => Promise<unknown>;
+  onConfirmUpdate: () => Promise<unknown>;
+  onCancelUpdate: () => void;
   onRemove: () => Promise<unknown>;
   onInstall: (channelId: string) => void;
   onUninstall: (channelId: string) => void;
   onRetry: (channelId: string, target: { pluginId: string }) => void;
 }
 
-type Confirm = { kind: "update" } | { kind: "remove" } | null;
+type Confirm = { kind: "remove" } | null;
 
 export function PluginDetailView(props: PluginDetailViewProps) {
   const { t } = useText();
@@ -68,7 +72,7 @@ export function PluginDetailView(props: PluginDetailViewProps) {
         </div>
         <Show when={!plugin().builtIn}>
           <div class="plugin-detail-actions">
-            <Button variant="outline" size="sm" disabled={pending()} onClick={() => setConfirm({ kind: "update" })}>
+            <Button variant="outline" size="sm" disabled={pending()} onClick={() => void props.onPreviewUpdate()}>
               <RefreshCw aria-hidden="true" />
               {t("plugin.detail.update")}
             </Button>
@@ -206,32 +210,34 @@ export function PluginDetailView(props: PluginDetailViewProps) {
         open={confirm() !== null}
         onCancel={() => setConfirm(null)}
         onConfirm={async () => {
-          const request = confirm();
-          if (request?.kind === "update") await props.onUpdate();
-          else await props.onRemove();
+          await props.onRemove();
           setConfirm(null);
         }}
-        title={
-          confirm()?.kind === "update"
-            ? t("plugin.update.title", { name: plugin().name })
-            : t("plugin.remove.title", { name: plugin().name })
-        }
+        title={t("plugin.remove.title", { name: plugin().name })}
         description={
           <>
-            <p>
-              {confirm()?.kind === "update"
-                ? t("plugin.update.description", { name: plugin().name })
-                : t("plugin.remove.description")}
-            </p>
+            <p>{t("plugin.remove.description")}</p>
             <p class="plugin-affected-label">{t("plugin.affected.label")}</p>
             {affectedList()}
           </>
         }
-        tone={confirm()?.kind === "update" ? "default" : "destructive"}
-        confirmLabel={confirm()?.kind === "update" ? t("plugin.update.confirm") : t("plugin.remove.confirm")}
+        tone="destructive"
+        confirmLabel={t("plugin.remove.confirm")}
         pending={pending()}
         initialFocus="cancel"
       />
+      <Show when={props.updatePreview}>
+        {(preview) => (
+          <PluginUpdateDialog
+            preview={preview()}
+            channels={props.groups.map((group) => ({ id: group.channelId, name: group.name }))}
+            pending={pending()}
+            error={props.actionError}
+            onConfirm={() => void props.onConfirmUpdate()}
+            onCancel={() => props.onCancelUpdate()}
+          />
+        )}
+      </Show>
     </article>
   );
 }

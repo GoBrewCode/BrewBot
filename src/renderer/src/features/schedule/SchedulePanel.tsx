@@ -3,6 +3,7 @@ import type {
   RoutineCalendarRunStatus,
   RoutineCalendarWorkflow,
 } from "@brewbot/contracts/ipc";
+import { IconButton, X } from "@brewbot/ui";
 import {
   RoutineCalendar,
   type RoutineCalendarAgent,
@@ -10,7 +11,7 @@ import {
   type RoutineCalendarStatus,
 } from "@brewbot/ui/features/conversation/RoutineCalendar";
 import { useText } from "@brewbot/ui/text";
-import { createEffect, createMemo, createSignal, createStore, onSettled } from "solid-js";
+import { createEffect, createMemo, createSignal, createStore, onSettled, Show } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { useNavigation } from "../../navigation";
 import { useAgents } from "../agents/agents-context";
@@ -33,10 +34,17 @@ import {
 import { desktopScheduleSource, type ScheduleSource } from "./schedule-port";
 import { scheduleRoutineCreate, scheduleRoutinePorts } from "./schedule-routine-create";
 
+export interface SchedulePanelChannel {
+  id: string;
+  name: string;
+  onClear: () => void;
+}
+
 interface SchedulePanelProps {
   serverId: string;
   hostName: string;
-  onBack: () => void;
+  onBack?: (() => void) | undefined;
+  channel?: SchedulePanelChannel | undefined;
 }
 
 export type ScheduleRoutine = HostCalendar["routines"][number];
@@ -229,8 +237,21 @@ export function ScheduleView(props: ScheduleViewProps) {
     setShownWorkflows(workflows);
   }
 
+  function inScope(routine: ScheduleRoutine): boolean {
+    const channel = props.channel;
+    if (!channel) return true;
+    const members = props.channels.find((item) => item.id === channel.id)?.members ?? [];
+    if (routine.owner.kind === "agent") {
+      const agentId = routine.owner.agentId;
+      return members.some((member) => member.agentId === agentId);
+    }
+    return routine.owner.kind === "channel" && routine.owner.channelId === channel.id;
+  }
+
   const visibleRoutines = createMemo(() =>
-    (shownCalendar()?.routines ?? []).filter((routine) => props.channelsSupported || routine.owner.kind !== "channel"),
+    (shownCalendar()?.routines ?? []).filter(
+      (routine) => (props.channelsSupported || routine.owner.kind !== "channel") && inScope(routine),
+    ),
   );
 
   const workflows = createMemo(
@@ -249,7 +270,7 @@ export function ScheduleView(props: ScheduleViewProps) {
           routine.owner.kind === "agent" ? [routine.owner.agentId] : (members.get(routine.owner.channelId) ?? []),
         schedule: routine.schedule,
       })),
-      ...[...workflows()].map(([id, workflow]) => ({
+      ...(props.channel ? [] : [...workflows()]).map(([id, workflow]) => ({
         id,
         name: workflow.name,
         agentIds: [],
@@ -321,6 +342,24 @@ export function ScheduleView(props: ScheduleViewProps) {
   const headerFrame = createPageHeaderFrame();
   return (
     <div class="schedule-pane">
+      <Show when={props.channel}>
+        {(channel) => (
+          <div class="schedule-filter">
+            <span class="schedule-filter-chip">
+              {t("factoryProjects.schedule.filter", { name: channel().name })}
+              <IconButton
+                variant="ghost"
+                size="icon-xs"
+                class="schedule-filter-clear"
+                label={t("factoryProjects.schedule.clear")}
+                onClick={() => channel().onClear()}
+              >
+                <X aria-hidden="true" />
+              </IconButton>
+            </span>
+          </div>
+        )}
+      </Show>
       <RoutineCalendar
         routines={routines()}
         runs={runs()}

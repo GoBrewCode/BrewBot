@@ -5,6 +5,8 @@ export const messages = {
   "openfactory.page.title": "מפעל הסוכנים",
   "openfactory.run.button": "בדיקת תיקייה",
   "openfactory.run.running": "בודק…",
+  "openfactory.run.again": "בדיקה שוב",
+  "openfactory.next.createTask": "יצירת משימה",
   "openfactory.run.failed": "בדיקת OpenFactory נכשלה.",
   "openfactory.empty.title": "עדיין לא רצה אף בדיקה.",
   "openfactory.empty.hint": "בחרו תיקיית פרויקט כדי לראות כיצד היא עומדת בתשעת הקריטריונים של תקן מפעל הסוכנים.",

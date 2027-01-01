@@ -104,6 +104,8 @@ export const messages = {
     "Im Kanal gibt es einen unbestätigten Auftragsstart. Prüfe das Ergebnis, bevor du den Kanal löschst.",
   "error.backend.channelNotFound": "Kanal nicht gefunden.",
   "error.backend.channelMemberUnavailable": "Ein Kanalmitglied ist nicht verfügbar.",
+  "error.backend.channelInstructionsProject":
+    "Dieser Kanal ist ein Projekt. Eine Person legt seine Regeln unter Regeln fest. Bitte sie, die Regeln dort zu ändern.",
   "error.backend.channelInstructionsTooLong":
     "Kürze die Anweisungen auf 2.000 Zeichen. Längere Anweisungen werden nicht gespeichert.",
   "error.backend.channelWaitBeforeNewConversation":
@@ -657,6 +659,14 @@ export const messages = {
     "Gib die taskId einer Aufgabe an, die du gestartet hast. Eine Nachricht braucht auch Text.",
   "error.backend.taskOwnChatOnly":
     "Starte eine Aufgabe nur aus deinem eigenen Chat. Ein Kanal, eine Messaging-Unterhaltung oder eine andere Aufgabe kann keine starten.",
+  "error.backend.projectThreadUnconfined":
+    "{provider} kann git push aus einer Projektaufgabe nicht blockieren, daher führt BrewBot sie hier nicht aus. Claude und Codex können das.",
+  "error.backend.projectThreadFolderBlocked":
+    "Der Ordner dieser Projektaufgabe überschneidet sich mit einem Ordner, in den BrewBot nicht schreiben darf. Deshalb startet BrewBot sie nicht.",
+  "error.backend.projectThreadToolRefused":
+    "Eine Projektaufgabe kann dieses Werkzeug nicht nutzen. Arbeite nur in ihrem Ordner und bitte die Person, dafür deinen eigenen Chat zu nutzen.",
+  "error.backend.projectThreadModelUnserved":
+    "Das Modell für diese Projektaufgabe ist beim Anbieter dieses Agenten nicht verfügbar.",
   "error.backend.taskUnfinishedLimit":
     "Dieser Agent hat bereits {count} unfertige Aufgaben. Starte eine weitere Aufgabe, wenn eine davon endet.",
   "error.backend.taskOpenLimitReached":

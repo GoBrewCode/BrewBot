@@ -6,6 +6,8 @@ export const messages = {
   "openfactory.page.title": "智慧體工廠",
   "openfactory.run.button": "檢查資料夾",
   "openfactory.run.running": "正在檢查…",
+  "openfactory.run.again": "再次檢查",
+  "openfactory.next.createTask": "建立任務",
   "openfactory.run.failed": "OpenFactory 檢查失敗。",
   "openfactory.empty.title": "還沒有執行過檢查。",
   "openfactory.empty.hint": "選擇一個專案資料夾，檢視它對智慧體工廠標準九項準則的達成情況。",

@@ -88,6 +88,7 @@ export const messages = {
   "error.backend.channelUnconfirmedStart": "ช่องนี้มีการเริ่มงานที่มอบหมายซึ่งยังไม่ได้ยืนยัน ตรวจสอบผลลัพธ์ก่อนลบ",
   "error.backend.channelNotFound": "ไม่พบช่อง",
   "error.backend.channelMemberUnavailable": "สมาชิกช่องรายหนึ่งไม่พร้อมใช้งาน",
+  "error.backend.channelInstructionsProject": "ช่องนี้เป็นโปรเจกต์ คนที่ตั้งกฎคือผู้ใช้ในส่วนกฎ ขอให้เขาแก้ไขกฎที่นั่น",
   "error.backend.channelInstructionsTooLong": "ย่อคำสั่งให้เหลือไม่เกิน 2,000 อักขระ คำสั่งที่ยาวกว่านี้จะไม่ถูกบันทึก",
   "error.backend.channelWaitBeforeNewConversation": "รอจนกว่างานในช่องนี้จะหยุด แล้วเริ่มบทสนทนาใหม่",
   "error.backend.channelWaitBeforeCompact": "รอจนกว่างานในช่องนี้จะหยุด แล้วบีบอัด",
@@ -564,6 +565,12 @@ export const messages = {
   "error.backend.taskToolInvalid": "ตั้งชื่องานไม่เกิน 120 อักขระ และใส่คำอธิบายสั้น ๆ ว่าต้องทำอะไร",
   "error.backend.taskControlInvalid": "ระบุ taskId ของงานที่คุณเริ่ม ข้อความต้องมีเนื้อหาด้วย",
   "error.backend.taskOwnChatOnly": "เริ่มงานได้จากแชทของคุณเองเท่านั้น ช่อง บทสนทนาในแอปส่งข้อความ หรืองานอื่นเริ่มงานไม่ได้",
+  "error.backend.projectThreadUnconfined":
+    "{provider} บล็อก git push จากงานของโปรเจกต์ไม่ได้ BrewBot จึงไม่รันงานนี้ที่นี่ Claude และ Codex ทำได้",
+  "error.backend.projectThreadFolderBlocked": "โฟลเดอร์ของงานในโปรเจกต์นี้ทับซ้อนกับโฟลเดอร์ที่ BrewBot ห้ามเขียน จึงไม่ได้รันงานนี้",
+  "error.backend.projectThreadToolRefused":
+    "งานในโปรเจกต์ใช้เครื่องมือนี้ไม่ได้ ให้ทำงานเฉพาะในโฟลเดอร์ของงาน และขอให้ผู้ใช้ใช้แชตของคุณเองสำหรับเรื่องนี้",
+  "error.backend.projectThreadModelUnserved": "โมเดลของงานในโปรเจกต์นี้ใช้ไม่ได้กับผู้ให้บริการของเอเจนต์นี้",
   "error.backend.taskUnfinishedLimit": "เอเจนต์นี้มีงานที่ยังไม่เสร็จ {count} งานแล้ว เริ่มงานอื่นเมื่องานใดงานหนึ่งสิ้นสุด",
   "error.backend.taskOpenLimitReached": "เอเจนต์นี้มีงานที่เปิดอยู่ {count} งาน ปิดงานหนึ่ง แล้วเริ่มหรือเปิดงานอื่น",
   "error.backend.taskRemoteUnsupported": "งานใช้ได้เฉพาะกับเอเจนต์บนคอมพิวเตอร์เครื่องนี้",

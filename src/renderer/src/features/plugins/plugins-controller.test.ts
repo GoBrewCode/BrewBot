@@ -23,7 +23,18 @@ const PREVIEW: PluginPreview = {
   version: "1.2.0",
   description: "Demo skills.",
   sourcePath: "/Demo/writing",
-  skills: [{ path: "/Demo/writing/draft", slug: "draft", name: "demo-draft", description: "", problem: null }],
+  unsupported: [],
+  skills: [
+    {
+      path: "/Demo/writing/draft",
+      slug: "draft",
+      name: "demo-draft",
+      description: "",
+      problem: null,
+      files: [],
+      scripts: [],
+    },
+  ],
 };
 
 function fakeHost(overrides: Partial<PluginsHost> = {}): PluginsHost {
@@ -31,6 +42,9 @@ function fakeHost(overrides: Partial<PluginsHost> = {}): PluginsHost {
     list: vi.fn(async () => [PLUGIN]),
     preview: vi.fn(async () => PREVIEW),
     add: vi.fn(async () => PLUGIN),
+    updatePreview: vi.fn(async () => {
+      throw new Error("unused");
+    }),
     update: vi.fn(async () => PLUGIN),
     remove: vi.fn(async () => undefined),
     groupsUsing: vi.fn(async () => []),

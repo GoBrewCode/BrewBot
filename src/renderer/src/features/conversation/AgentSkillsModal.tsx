@@ -41,11 +41,20 @@ import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPo
 import { useChannels } from "../channels/channels-context";
 import { AgentPluginsPanel } from "../plugins/AgentPluginsPanel";
 import { desktopPluginsHost } from "../plugins/plugins-port";
+import { useWindowPage } from "../window/window-page-context";
 import { LocalSkillsLibrary } from "./LocalSkillsLibrary";
 
 function mountedChannels() {
   try {
     return useChannels();
+  } catch {
+    return null;
+  }
+}
+
+function mountedWindowPage() {
+  try {
+    return useWindowPage();
   } catch {
     return null;
   }
@@ -473,6 +482,21 @@ export function AgentSkillsModal(props: AgentSkillsModalProps) {
                   >
                     <Store />
                   </IconButton>
+                </Show>
+                <Show when={mountedWindowPage()}>
+                  {(windowPage) => (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={(event) => {
+                        windowPage().openSkills(event.currentTarget, props.agentId);
+                        props.onOpenChange(false);
+                      }}
+                    >
+                      {t("skills.manageAll")}
+                    </Button>
+                  )}
                 </Show>
                 <IconButton label={t("skill.close")} variant="ghost" onClick={() => props.onOpenChange(false)}>
                   <X />

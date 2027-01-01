@@ -1,4 +1,4 @@
-import type { AddPluginInput, PluginPreview, PluginSummary } from "@brewbot/contracts/ipc";
+import type { AddPluginInput, PluginPreview, PluginSummary, PluginUpdatePreview } from "@brewbot/contracts/ipc";
 import type { PluginGroupUsage } from "@brewbot/ui/features/plugins/plugin-model";
 import { createSignal, onCleanup } from "solid-js";
 import type { PluginsHost } from "./plugins-port";
@@ -18,6 +18,7 @@ export function createPluginsController(
   const [groupsStatus, setGroupsStatus] = createSignal<PluginsStatus>("ready");
   const [groupsError, setGroupsError] = createSignal<string | null>(null);
   const [draft, setDraft] = createSignal<PluginPreview | null>(null);
+  const [updatePreview, setUpdatePreview] = createSignal<PluginUpdatePreview | null>(null);
   const [busy, setBusy] = createSignal<string | null>(null);
   const [actionError, setActionError] = createSignal<string | null>(null);
   let disposed = false;
@@ -128,6 +129,26 @@ export function createPluginsController(
     );
   }
 
+  async function openUpdate(pluginId: string): Promise<void> {
+    setActionError(null);
+    try {
+      const preview = await port.updatePreview(pluginId);
+      if (!disposed) setUpdatePreview(preview);
+    } catch (caught) {
+      if (!disposed) setActionError(message(caught));
+    }
+  }
+
+  async function confirmUpdate(): Promise<void> {
+    const draftId = updatePreview()?.draftId;
+    if (!draftId) return;
+    await run(
+      `update:${draftId}`,
+      () => port.update(draftId).then(() => undefined),
+      () => setUpdatePreview(null),
+    );
+  }
+
   void reload();
   onCleanup(() => {
     disposed = true;
@@ -150,7 +171,10 @@ export function createPluginsController(
     cancelAdd: () => setDraft(null),
     openAdd,
     confirmAdd,
-    update: (pluginId: string) => run(`update:${pluginId}`, () => port.update(pluginId).then(() => undefined)),
+    updatePreview,
+    openUpdate,
+    confirmUpdate,
+    cancelUpdate: () => setUpdatePreview(null),
     remove: (pluginId: string) =>
       run(
         `remove:${pluginId}`,

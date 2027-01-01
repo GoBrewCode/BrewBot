@@ -333,7 +333,7 @@ describe("R-SB-13 slpc board rail button", () => {
 });
 
 describe("R-SB-13 slpc board rail default", () => {
-  it("R-SB-13 slpcBoard is pinned on the rail by default", () => {
-    expect(railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, {})).toContain("slpcBoard");
+  it("R-SB-13 Agent factory is pinned on the rail by default", () => {
+    expect(railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, {})).toContain("openFactory");
   });
 });

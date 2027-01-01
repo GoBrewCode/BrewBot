@@ -2037,6 +2037,82 @@ describe("auto accept of a channel", () => {
   const turnOn = (board: SlpcBoardHandle) =>
     Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
 
+  const openProjectBoard = async (routed: string[], planned: string[] = []) => {
+    const board = await Effect.runPromise(
+      createSlpcBoard({
+        database: { connection: db },
+        changed: () => {},
+        now: () => new Date(Date.UTC(2026, 11, 23, 12, 0, tick++)),
+        group: groups,
+        projects: {
+          owns: (channelId) => channelId === GROUP,
+          planned: () => new Set(planned),
+          route: (_channelId, itemId) => {
+            routed.push(itemId);
+          },
+          stopItem: async () => {},
+        },
+        onError: (error) => {
+          throw error;
+        },
+      }),
+    );
+    boards.push(board);
+    await Effect.runPromise(board.setSettings({ enabled: true }));
+    await withRoles(board);
+    return board;
+  };
+  it("in a project channel, a task a bot creates is not approved with the switch on", async () => {
+    const routed: string[] = [];
+    const board = await openProjectBoard(routed);
+    await turnOn(board);
+
+    const { itemId } = await create(board, "Bot task", bot("bot-lead"));
+
+    expect((await itemOf(board, itemId ?? 0)).approvedAt).toBeNull();
+    expect(routed).toEqual([]);
+  });
+
+  it("in a project channel, switching on approves only the planned tasks, not the older backlog", async () => {
+    const planned: string[] = [];
+    const board = await openProjectBoard([], planned);
+    const backlog = await create(board, "Old backlog", bot("bot-lead"));
+    const plan = await create(board, "Planned task", bot("bot-lead"));
+    planned.push(String(plan.itemId));
+
+    await turnOn(board);
+
+    expect((await itemOf(board, backlog.itemId ?? 0)).approvedAt).toBeNull();
+    expect((await itemOf(board, plan.itemId ?? 0)).approvedAt).not.toBeNull();
+  });
+
+  it("in a project channel, an edit does not approve work that an attach cleared", async () => {
+    const routed: string[] = [];
+    const board = await openProjectBoard(routed);
+    await turnOn(board);
+    const { itemId } = await create(board, "Old task", bot("bot-lead"));
+    db.prepare(
+      "UPDATE slpc_work_items SET approved_at = '2026-12-23T12:00:00.000Z', approved_by = 'you' WHERE channel_id = ? AND id = ?",
+    ).run(GROUP, itemId ?? 0);
+    db.prepare("UPDATE slpc_work_items SET approved_at = NULL, approved_by = NULL WHERE channel_id = ?").run(GROUP);
+
+    await Effect.runPromise(board.apply({ kind: "update", itemId: itemId ?? 0, title: "Old task, edited" }, "you"));
+
+    expect((await itemOf(board, itemId ?? 0)).approvedAt).toBeNull();
+    expect(routed).toEqual([]);
+  });
+
+  it("in a project channel, a planned task is not approved while the switch is off", async () => {
+    const routed: string[] = [];
+    const board = await openProjectBoard(routed);
+    const { itemId } = await create(board, "Planned task", bot("bot-lead"));
+
+    await Effect.runPromise(board.acceptCreated([itemId ?? 0]));
+
+    expect((await itemOf(board, itemId ?? 0)).approvedAt).toBeNull();
+    expect(routed).toEqual([]);
+  });
+
   it("waits for a person while it is off, and starts the waiting work when it is turned on", async () => {
     const board = await openBoard();
     await withRoles(board);

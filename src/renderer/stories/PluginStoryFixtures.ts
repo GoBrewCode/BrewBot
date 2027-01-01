@@ -86,6 +86,7 @@ export const PLUGIN_PREVIEW_DEMO: PluginPreview = {
   version: "1.2.0",
   description: "Demo skills for drafting text.",
   sourcePath: "/Demo/plugins/writing-pack",
+  unsupported: [],
   skills: [
     {
       path: "/Demo/plugins/writing-pack/demo-draft",
@@ -93,6 +94,8 @@ export const PLUGIN_PREVIEW_DEMO: PluginPreview = {
       name: "demo-draft",
       description: "Draft a demo text.",
       problem: null,
+      files: [],
+      scripts: [],
     },
     {
       path: "/Demo/plugins/writing-pack/demo-outline",
@@ -100,6 +103,8 @@ export const PLUGIN_PREVIEW_DEMO: PluginPreview = {
       name: "demo-outline",
       description: "Outline a demo text.",
       problem: null,
+      files: [],
+      scripts: [],
     },
     {
       path: "/Demo/plugins/writing-pack/demo-broken",
@@ -107,6 +112,8 @@ export const PLUGIN_PREVIEW_DEMO: PluginPreview = {
       name: "demo-broken",
       description: "",
       problem: "The SKILL.md file has no name.",
+      files: [],
+      scripts: [],
     },
   ],
 };

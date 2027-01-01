@@ -6,6 +6,7 @@ export const messages = {
   "dialog.chooseComputerFolder": "选择要共享的文件夹",
   "dialog.chooseAgentFolder": "为 {agent} 选择文件夹",
   "dialog.chooseOpenFactoryFolder": "为 OpenFactory 检查选择项目文件夹",
+  "dialog.chooseProjectFolder": "选择项目文件夹",
   "dialog.chooseChannelFolder": "为 {channel} 选择文件夹",
   "dialog.chooseAgentExclusion": "选择 {agent} 不得更改的文件夹",
   "dialog.chooseSkill": "请选择技能文件夹或 ZIP 文件",

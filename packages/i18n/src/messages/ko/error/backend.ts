@@ -98,6 +98,8 @@ export const messages = {
     "채널에 시작을 확인하지 못한 배정이 있어요. 삭제하기 전에 결과를 확인하세요.",
   "error.backend.channelNotFound": "채널을 찾을 수 없어요.",
   "error.backend.channelMemberUnavailable": "채널 멤버를 사용할 수 없어요.",
+  "error.backend.channelInstructionsProject":
+    "이 채널은 프로젝트입니다. 규칙은 사용자가 '규칙'에서 설정합니다. 거기에서 수정해 달라고 요청하세요.",
   "error.backend.channelInstructionsTooLong": "지침을 2,000자 이내로 줄이세요. 더 긴 지침은 저장되지 않아요.",
   "error.backend.channelWaitBeforeNewConversation": "이 채널의 작업이 끝날 때까지 기다린 다음 새 대화를 시작하세요.",
   "error.backend.channelWaitBeforeCompact": "이 채널의 작업이 끝날 때까지 기다린 다음 압축하세요.",
@@ -592,6 +594,13 @@ export const messages = {
   "error.backend.taskControlInvalid": "시작한 작업의 taskId를 지정하세요. 메시지에는 텍스트도 필요해요.",
   "error.backend.taskOwnChatOnly":
     "작업은 자신의 채팅에서만 시작할 수 있어요. 채널, 메시징 대화, 다른 작업에서는 시작할 수 없어요.",
+  "error.backend.projectThreadUnconfined":
+    "{provider}은(는) 프로젝트 작업에서의 git push를 막을 수 없어 BrewBot이 여기서 실행하지 않습니다. Claude와 Codex는 할 수 있습니다.",
+  "error.backend.projectThreadFolderBlocked":
+    "이 프로젝트 작업의 폴더가 BrewBot이 쓰면 안 되는 폴더와 겹쳐서, BrewBot은 이 작업을 실행하지 않습니다.",
+  "error.backend.projectThreadToolRefused":
+    "프로젝트 작업은 이 도구를 사용할 수 없습니다. 작업 폴더 안에서만 일하고, 이 일은 사용자의 개인 채팅으로 처리하도록 요청하세요.",
+  "error.backend.projectThreadModelUnserved": "이 프로젝트 작업의 모델은 이 에이전트의 제공자에서 사용할 수 없습니다.",
   "error.backend.taskUnfinishedLimit":
     "이 에이전트에는 이미 끝나지 않은 작업이 {count}개 있어요. 그중 하나가 끝나면 다른 작업을 시작하세요.",
   "error.backend.taskOpenLimitReached":

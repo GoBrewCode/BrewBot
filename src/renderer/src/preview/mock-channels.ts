@@ -56,6 +56,7 @@ export function createMockChannels(
   emit: (event: AgentEvent) => void,
   agentName: (agentId: string) => string,
   seeds: readonly MockChannelSeed[] = [],
+  failSave = false,
 ) {
   const channels = new Map<string, Channel>(seeds.map((seed) => [seed.channel.id, structuredClone(seed.channel)]));
   const messages = new Map<string, ChannelMessage[]>(
@@ -99,6 +100,7 @@ export function createMockChannels(
     channelCommand: async (input: ChannelCommand): Promise<Channel> => {
       const receipt = receipts.get(input.operationId);
       if (receipt) return structuredClone(receipt);
+      if (failSave && input.type === "save") throw new Error("The channel could not be saved.");
       let channel: Channel =
         input.type === "save"
           ? {
