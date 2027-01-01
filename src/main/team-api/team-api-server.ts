@@ -453,7 +453,7 @@ import {
   SIDEBAR_PINS_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import { withSkillSuggestionNames } from "@brewbot/contracts/team-protocol/skill-learning-v1";
-import { SLPC_BOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
+import { SLPC_BOARD_CAPABILITY, SLPC_FACTORY_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import {
   noticeTurnsForPeer,
   STOPPED_NOTICE_TURN_CAPABILITY,
@@ -4317,6 +4317,7 @@ export class TeamApiServer {
         if (capability === CRM_CAPABILITY) return this.#options.crm !== undefined;
         if (capability === TEAM_MEMBER_NAME_CAPABILITY) return this.#options.renamesMembers?.() === true;
         if (capability === SLPC_BOARD_CAPABILITY) return this.#options.slpcBoard !== undefined;
+        if (capability === SLPC_FACTORY_CAPABILITY) return this.#options.slpcBoard !== undefined;
         if (
           capability === EMAIL_CAPABILITY ||
           capability === EMAIL_MULTI_ACCOUNT_CAPABILITY ||

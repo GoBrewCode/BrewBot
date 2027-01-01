@@ -496,6 +496,41 @@ export class SlpcStore {
     ).map(itemFromRow);
   }
 
+  factoryItems(channelId: string): SlpcWorkItem[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND state <> 'Removed' ORDER BY id ASC`,
+        )
+        .all(channelId),
+    ).map(itemFromRow);
+  }
+
+  factoryHistory(channelId: string): SlpcActivity[] {
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT ${ACTIVITY_COLUMNS} FROM slpc_work_item_activity
+           WHERE work_item_id IN (SELECT id FROM slpc_work_items WHERE channel_id = ?)
+           ORDER BY id ASC`,
+        )
+        .all(channelId),
+    ).map(activityFromRow);
+  }
+
+  factoryActivity(channelId: string, limit: number, actor?: string): SlpcActivity[] {
+    const byActor = actor === undefined ? "" : "AND actor = ?";
+    return databaseRows(
+      this.#db
+        .prepare(
+          `SELECT ${ACTIVITY_COLUMNS} FROM slpc_work_item_activity
+           WHERE work_item_id IN (SELECT id FROM slpc_work_items WHERE channel_id = ? AND state <> 'Removed') ${byActor}
+           ORDER BY id DESC LIMIT ?`,
+        )
+        .all(...(actor === undefined ? [channelId, limit] : [channelId, actor, limit])),
+    ).map(activityFromRow);
+  }
+
   groupChannelIds(): string[] {
     return databaseRows(
       this.#db

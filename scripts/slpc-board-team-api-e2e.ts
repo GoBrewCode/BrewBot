@@ -9,6 +9,9 @@ import {
   isSlpcApplyResult,
   isSlpcBoardSettings,
   isSlpcChannelRoles,
+  isSlpcFactoryRunPage,
+  isSlpcFactorySeries,
+  isSlpcFactorySummary,
   isSlpcItemDetail,
   isSlpcItemPage,
   isSlpcOverview,
@@ -27,6 +30,8 @@ import {
   SLPC_BOARD_CAPABILITY,
   SLPC_BOARD_CODECS,
   SLPC_BOARD_ROUTES,
+  SLPC_FACTORY_CAPABILITY,
+  SLPC_FACTORY_ROUTES,
   slpcBoardEvent,
 } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import { TEAM_PROTOCOL_V9 } from "@brewbot/contracts/team-protocol/v9";
@@ -418,6 +423,41 @@ try {
     const invalid = await call("POST", SLPC_BOARD_ROUTES.item, { token: adminToken, body: { itemId: "one" } });
     assert.equal(invalid.status, 400, JSON.stringify(invalid.body));
     return { member: 403, withoutCapability: old.status, invalid: invalid.status };
+  });
+
+  await step("R-BKD-04 factory routes: a member gets 403, an admin reads summary, series and runs", async () => {
+    for (const path of Object.values(SLPC_FACTORY_ROUTES)) {
+      const refused = await call("POST", path, { token: memberToken, body: {} });
+      assert.equal(refused.status, 403, `${path}: ${JSON.stringify(refused.body)}`);
+    }
+    const from = "2026-12-22T00:00:00.000Z";
+    const to = "2026-12-23T00:00:00.000Z";
+    const summary = await ok(SLPC_FACTORY_ROUTES.factory, adminToken, { channelId: "e2e-factory" }, (value) => {
+      assert.ok(isSlpcFactorySummary(value), "factory summary has the contract shape");
+      return value;
+    });
+    assert.equal(summary.concurrency.limit, null);
+    await ok(
+      SLPC_FACTORY_ROUTES.factorySeries,
+      adminToken,
+      { channelId: "e2e-factory", from, to, bucket: "hour" },
+      (value) => {
+        assert.ok(isSlpcFactorySeries(value), "factory series has the contract shape");
+        return value;
+      },
+    );
+    await ok(SLPC_FACTORY_ROUTES.factoryRuns, adminToken, { channelId: "e2e-factory", page: 1 }, (value) => {
+      assert.ok(isSlpcFactoryRunPage(value), "factory run page has the contract shape");
+      return value;
+    });
+    const old = await wire(
+      SLPC_FACTORY_ROUTES.factory,
+      adminToken,
+      { channelId: "e2e-factory" },
+      teamCapabilitiesForProtocol(TEAM_PROTOCOL_V10).filter((capability) => capability !== SLPC_FACTORY_CAPABILITY),
+    );
+    assert.equal(old.status, 400, JSON.stringify(old.body));
+    return { member: 403, summary: summary.agentCount, withoutCapability: old.status };
   });
 
   await step("items: an admin makes and changes an item, and the names tell the two people apart", async () => {

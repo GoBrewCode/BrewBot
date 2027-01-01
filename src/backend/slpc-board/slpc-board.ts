@@ -14,6 +14,7 @@ import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
 import { attempt, boardError } from "./slpc-attempt";
 import type { SlpcAgentCaller, SlpcBoardError, SlpcBoardOperations, SlpcBoardSettingsStore } from "./slpc-board-handle";
+import { SlpcFactoryReader } from "./slpc-factory";
 import { createSlpcFlow, type SlpcFlow, type SlpcWriter } from "./slpc-flow";
 import type { SlpcGroupPort } from "./slpc-group-port";
 import { type SlpcCloseGate, slpcBotRefusal } from "./slpc-permissions";
@@ -71,6 +72,12 @@ class SlpcBoard extends Context.Service<
           onError: dependencies.onError ?? (() => {}),
         });
         const changed = Effect.sync(() => dependencies.changed());
+        const factory = new SlpcFactoryReader({
+          store,
+          now,
+          group: dependencies.group ?? null,
+          usage: dependencies.usage ?? null,
+        });
         const edit = (change: SlpcChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
           Effect.gen(function* () {
             const before = yield* attempt(() => beforeEdit(store, change));
@@ -186,6 +193,15 @@ class SlpcBoard extends Context.Service<
           }),
           askForChanges: Effect.fn("SlpcBoard.askForChanges")(function* (input, actor, sender) {
             return yield* flow.askForChanges(input, actor, sender);
+          }),
+          factory: Effect.fn("SlpcBoard.factory")(function* (input) {
+            return yield* attempt(() => factory.summary(input));
+          }),
+          factorySeries: Effect.fn("SlpcBoard.factorySeries")(function* (input) {
+            return yield* attempt(() => factory.series(input));
+          }),
+          factoryRuns: Effect.fn("SlpcBoard.factoryRuns")(function* (input) {
+            return yield* attempt(() => factory.runs(input));
           }),
         });
       }),

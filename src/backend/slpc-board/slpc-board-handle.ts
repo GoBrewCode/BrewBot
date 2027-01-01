@@ -6,6 +6,12 @@ import type {
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelRole,
+  SlpcFactoryInput,
+  SlpcFactoryRunPage,
+  SlpcFactoryRunsInput,
+  SlpcFactorySeries,
+  SlpcFactorySeriesInput,
+  SlpcFactorySummary,
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
@@ -66,6 +72,9 @@ export interface SlpcBoardOperations {
     actor: string,
     sender?: { id: string; name: string },
   ): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
+  factory(input: SlpcFactoryInput): Effect.Effect<SlpcFactorySummary, SlpcBoardError>;
+  factorySeries(input: SlpcFactorySeriesInput): Effect.Effect<SlpcFactorySeries, SlpcBoardError>;
+  factoryRuns(input: SlpcFactoryRunsInput): Effect.Effect<SlpcFactoryRunPage, SlpcBoardError>;
 }
 
 export interface SlpcBoardSettingsStore {

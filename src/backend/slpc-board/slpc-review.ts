@@ -139,14 +139,17 @@ function stageOf(item: SlpcWorkItem, verdict: SlpcVerdict | null): SlpcStage {
 }
 
 export function reviewOf(detail: SlpcItemDetail): SlpcReview | undefined {
-  const item = detail.item;
+  return reviewOfItem(detail.item, detail.activity);
+}
+
+export function reviewOfItem(item: SlpcWorkItem, activity: readonly SlpcActivity[]): SlpcReview | undefined {
   if (item.channelId === null || item.goal) return undefined;
-  const verdict = currentVerdict(detail.activity)?.result ?? null;
+  const verdict = currentVerdict(activity)?.result ?? null;
   return {
     stage: stageOf(item, verdict),
-    round: roundOf(detail.activity),
+    round: roundOf(activity),
     maxRounds: SLPC_MAX_ROUNDS,
     verdict,
-    requirements: requirementsOf(item.acceptanceCriteria, latestAnswer(detail.activity)),
+    requirements: requirementsOf(item.acceptanceCriteria, latestAnswer(activity)),
   };
 }
