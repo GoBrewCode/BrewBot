@@ -56,6 +56,29 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md#security-sensitive-changes) when a change
 boundary or a security test, and [architecture change rules](docs/architecture/change-rules.md#change-rules) when
 adding a module or moving ownership between workspaces.
 
+## Product
+
+BrewBot is a personal AI workspace for everyday people on their own computer: agents, chats,
+channels, routines, a browser, widgets. Non-technical people set it up and use it, so plain words
+win over jargon, and a feature that needs a manual is a bug. Local-first: the user's machine holds
+the data, joined servers extend it, the phone mirrors it.
+
+## Design
+
+Reuse before adding: existing dependencies, existing `@brewbot/ui` components, existing platform
+features. Boring over clever; the smallest working change wins. Effect 4 on the main process, typed
+contracts in `packages/contracts`, no second linter or UI kit. Every user-facing string goes through
+`@brewbot/i18n` (18 locales). Each change ships with its release note and the narrowest test that
+holds it.
+
+## Security
+
+User data never leaves the machine except through its documented paths: providers, visited pages,
+and plugins the user chose, plus the signed-in phone's encrypted copy. Keep the renderer-to-main
+trust boundary, sender validation, and secret redaction on every log, export, and send path intact.
+Never put user content, credentials, or private paths in code, commits, PRs, or issues. Risky agent
+actions (delete, publish, pay, push) stop and ask the person first.
+
 ## Product constraints
 
 - Workspaces, conversations, attachments, browser data, and team data stay on the computer that
@@ -476,6 +499,9 @@ Read [check design notes](docs/development-checks.md#lint-and-ui-rules) when cha
 They describe the enforced syntax, fixture behavior, and reasons for removed rules.
 
 ## Pull requests
+
+- A second agent, in a fresh session, reviews every change. CI runs that review on every push; a
+  blocker finding stops the merge until it is fixed or withdrawn with evidence.
 
 - Open a PR only when asked.
 - Text that you post with `gh` (PR and issue comments, review replies) shows under the developer's
