@@ -1361,6 +1361,63 @@
   color: var(--brewbot-text-muted);
   font-size: var(--brewbot-text-sm);
 }
+.slpc-org-progress-line {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--brewbot-space-2);
+}
+.slpc-org-stats {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--brewbot-space-1);
+}
+.slpc-org-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  align-items: center;
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
+  border: 1px solid var(--brewbot-border-subtle);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-surface);
+}
+.slpc-org-stat[data-urgent] {
+  border-color: var(--brewbot-warning);
+  color: var(--brewbot-warning);
+}
+.slpc-org-stat[data-stuck] {
+  border-color: var(--brewbot-danger);
+  color: var(--brewbot-danger);
+}
+.slpc-org-stat-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.slpc-org-stat-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--brewbot-text-xs);
+}
+.slpc-org-working {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+}
+.slpc-org-working > li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .slpc-org-progress > progress,
 .slpc-item-children > progress {
   flex: 1 1 80px;

@@ -215,8 +215,30 @@ describe("R-SW-09 roles of a group", () => {
 
     expect(waiting.state).toBe("New");
     expect((await Effect.runPromise(board.overview())).departments).toEqual([
-      { channelId: "group-a", total: 3, done: 1, blocked: 1, pendingApproval: 1 },
-      { channelId: "group-b", total: 1, done: 0, blocked: 0, pendingApproval: 1 },
+      {
+        channelId: "group-a",
+        total: 3,
+        done: 1,
+        blocked: 1,
+        pendingApproval: 1,
+        active: 0,
+        needsYou: 2,
+        doneToday: 0,
+        busyBots: 0,
+        working: [],
+      },
+      {
+        channelId: "group-b",
+        total: 1,
+        done: 0,
+        blocked: 0,
+        pendingApproval: 1,
+        active: 0,
+        needsYou: 1,
+        doneToday: 0,
+        busyBots: 0,
+        working: [],
+      },
     ]);
   });
 
