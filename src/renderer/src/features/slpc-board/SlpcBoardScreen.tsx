@@ -1,5 +1,5 @@
 import {
-  type AgentTask,
+  type AgentTasksSnapshot,
   type ChannelDraft,
   missingSlpcRoles,
   type SlpcCompanyRole,
@@ -98,13 +98,13 @@ async function readyGroups(host: SlpcBoardHost, groups: readonly SlpcGroupChoice
   return roles.filter((group): group is SlpcGroupChoice => group !== null);
 }
 
-/** Reads one bot's live tasks; the AgentTasks provider is above every page that renders this. */
+/** Reads each bot's live task snapshot; the AgentTasks provider is above every page that renders this. */
 function SlpcMetricsWithTasks(props: { items: readonly SlpcListItem[]; agents: readonly SlpcBoardAgent[] }) {
   const agentTasks = useAgentTasks();
   return createMemo(() => {
-    const tasks: Record<string, readonly AgentTask[]> = {};
-    for (const agent of props.agents) tasks[agent.id] = agentTasks.snapshot(agent.id)?.tasks ?? [];
-    return <SlpcFactoryMetrics items={props.items} agents={props.agents} botTasks={tasks} />;
+    const snapshots: Record<string, AgentTasksSnapshot | undefined> = {};
+    for (const agent of props.agents) snapshots[agent.id] = agentTasks.snapshot(agent.id);
+    return <SlpcFactoryMetrics items={props.items} agents={props.agents} botSnapshots={snapshots} />;
   })();
 }
 

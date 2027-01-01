@@ -1955,3 +1955,9 @@
   font-size: var(--brewbot-text-sm);
   font-weight: var(--brewbot-weight-semibold);
 }
+
+.slpc-metrics-limit {
+  margin: 0;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
+}

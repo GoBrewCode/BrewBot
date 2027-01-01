@@ -276,6 +276,7 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.factory.preview.stopped": "Stopped",
   "slpcBoard.metrics.concurrent.label": "Bots working right now",
   "slpcBoard.metrics.concurrent.of": " of {total} bots",
+  "slpcBoard.metrics.concurrent.limit": "Up to {limit} threads can run at the same time",
   "slpcBoard.metrics.chart.label": "Created / finished per day, last {days} days",
   "slpcBoard.metrics.chart.description": "Items created and finished per day",
   "slpcBoard.metrics.chart.created": "Created",

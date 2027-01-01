@@ -16803,6 +16803,24 @@
     "tr",
     "zh"
   ],
+  "slpcBoard.metrics.concurrent.limit": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "slpcBoard.metrics.chart.label": [
     "ar",
     "de",

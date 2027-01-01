@@ -65,7 +65,7 @@ function props(patch: Partial<SlpcFactoryMetricsProps> = {}): SlpcFactoryMetrics
       item({ id: 2, state: "Closed", assigneeAgentId: "agent-3" }),
     ],
     agents: AGENTS,
-    botTasks: {},
+    botSnapshots: {},
     ...patch,
   };
 }
@@ -107,5 +107,21 @@ describe("R-MET-03 runs table", () => {
     const scope = within(container);
     expect(scope.queryByText("Task 1")).toBeNull();
     expect(scope.getByText("Task 2")).not.toBeNull();
+  });
+});
+
+describe("R-MET-05 concurrent run limit", () => {
+  it("shows how many threads the factory's bots can run at the same time", () => {
+    const botSnapshots = {
+      "agent-2": { agentId: "agent-2", limit: 3, tasks: [] },
+      "agent-3": { agentId: "agent-3", limit: 2, tasks: [] },
+    };
+    const { container } = render(() => createComponent(SlpcFactoryMetrics, { ...props({ botSnapshots }) }));
+    expect(within(container).getByText("Up to 5 threads can run at the same time")).not.toBeNull();
+  });
+
+  it("hides the limit line while no bot has limit data", () => {
+    const { container } = render(() => createComponent(SlpcFactoryMetrics, { ...props() }));
+    expect(within(container).queryByText(/at the same time/)).toBeNull();
   });
 });
