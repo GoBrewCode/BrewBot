@@ -6,6 +6,12 @@ import type {
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelRole,
+  SlpcFactoryInput,
+  SlpcFactoryRunPage,
+  SlpcFactoryRunsInput,
+  SlpcFactorySeries,
+  SlpcFactorySeriesInput,
+  SlpcFactorySummary,
   SlpcItemDetail,
   SlpcItemPage,
   SlpcItemsInput,
@@ -28,6 +34,9 @@ export interface SlpcBoardHost {
   dropItem(itemId: number): Promise<SlpcApplyResult>;
   deleteItem(itemId: number): Promise<SlpcApplyResult>;
   askForChanges(input: SlpcAskInput): Promise<SlpcApplyResult>;
+  factory(input: SlpcFactoryInput): Promise<SlpcFactorySummary>;
+  factorySeries(input: SlpcFactorySeriesInput): Promise<SlpcFactorySeries>;
+  factoryRuns(input: SlpcFactoryRunsInput): Promise<SlpcFactoryRunPage>;
   onChanged(listener: () => void): () => void;
 }
 
@@ -55,6 +64,9 @@ function createDesktopHost(serverId: string): SlpcBoardHost {
     dropItem: (itemId) => api().dropItem({ itemId }, serverId),
     deleteItem: (itemId) => api().deleteItem({ itemId }, serverId),
     askForChanges: (input) => api().askForChanges(input, serverId),
+    factory: (input) => api().factory(input, serverId),
+    factorySeries: (input) => api().factorySeries(input, serverId),
+    factoryRuns: (input) => api().factoryRuns(input, serverId),
     onChanged(listener) {
       const events = window.brewbot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "slpc-board-changed") listener();

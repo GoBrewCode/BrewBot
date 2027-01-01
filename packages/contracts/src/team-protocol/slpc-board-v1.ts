@@ -15,12 +15,21 @@ import {
   isSlpcOverview,
   isSlpcSetRoleInput,
 } from "../ipc-slpc-board";
+import {
+  isSlpcFactoryInput,
+  isSlpcFactoryRunPage,
+  isSlpcFactoryRunsInput,
+  isSlpcFactorySeries,
+  isSlpcFactorySeriesInput,
+  isSlpcFactorySummary,
+} from "../ipc-slpc-factory";
 import { copyJsonValue } from "../json-value";
 import { isDynamicRecord } from "../runtime-values";
 import { type AdminDecoder, adminRoute, empty, type OptionalRouteCodec } from "./admin-wire";
 import { decodeTeamProtocolV2Json } from "./webrtc-framing";
 
 export const SLPC_BOARD_CAPABILITY = "slpc-board-v1";
+export const SLPC_FACTORY_CAPABILITY = "slpc-factory-v1";
 
 export const SLPC_BOARD_ROUTES = {
   overview: "/v1/slpc-board/overview",
@@ -36,6 +45,12 @@ export const SLPC_BOARD_ROUTES = {
   dropItem: "/v1/slpc-board/drop-item",
   deleteItem: "/v1/slpc-board/delete-item",
   askForChanges: "/v1/slpc-board/ask-for-changes",
+} as const;
+
+export const SLPC_FACTORY_ROUTES = {
+  factory: "/v1/slpc-board/factory",
+  factorySeries: "/v1/slpc-board/factory-series",
+  factoryRuns: "/v1/slpc-board/factory-runs",
 } as const;
 
 export type SlpcBoardEvent = { type: "slpc-board-changed" };
@@ -71,4 +86,7 @@ export const SLPC_BOARD_CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Ma
   [SLPC_BOARD_ROUTES.dropItem, adminRoute(item, applied)],
   [SLPC_BOARD_ROUTES.deleteItem, adminRoute(item, applied)],
   [SLPC_BOARD_ROUTES.askForChanges, adminRoute(checked(isSlpcAskInput), applied)],
+  [SLPC_FACTORY_ROUTES.factory, adminRoute(checked(isSlpcFactoryInput), checked(isSlpcFactorySummary))],
+  [SLPC_FACTORY_ROUTES.factorySeries, adminRoute(checked(isSlpcFactorySeriesInput), checked(isSlpcFactorySeries))],
+  [SLPC_FACTORY_ROUTES.factoryRuns, adminRoute(checked(isSlpcFactoryRunsInput), checked(isSlpcFactoryRunPage))],
 ]);

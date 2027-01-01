@@ -4,6 +4,9 @@ import {
   isSlpcBoardSettings,
   isSlpcChange,
   isSlpcChannelInput,
+  isSlpcFactoryInput,
+  isSlpcFactoryRunsInput,
+  isSlpcFactorySeriesInput,
   isSlpcItemInput,
   isSlpcItemsInput,
   isSlpcNewGoalInput,
@@ -13,6 +16,9 @@ import {
   type SlpcBoardSettings,
   type SlpcChange,
   type SlpcChannelInput,
+  type SlpcFactoryInput,
+  type SlpcFactoryRunsInput,
+  type SlpcFactorySeriesInput,
   type SlpcItemInput,
   type SlpcItemsInput,
   type SlpcNewGoalInput,
@@ -73,5 +79,20 @@ export function parseSlpcApprove(value: unknown): SlpcApproveInput {
 
 export function parseSlpcAsk(value: unknown): SlpcAskInput {
   if (!isSlpcAskInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcFactory(value: unknown): SlpcFactoryInput {
+  if (!isSlpcFactoryInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcFactorySeries(value: unknown): SlpcFactorySeriesInput {
+  if (!isSlpcFactorySeriesInput(value)) invalid();
+  return value;
+}
+
+export function parseSlpcFactoryRuns(value: unknown): SlpcFactoryRunsInput {
+  if (!isSlpcFactoryRunsInput(value)) invalid();
   return value;
 }
