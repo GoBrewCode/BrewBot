@@ -488,7 +488,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
                   setOrgLayout(positions);
                 }}
                 onNewDepartment={props.onNewDepartment}
-                onOpen={props.onOpenGroup}
+                onOpen={props.onOpenProject}
                 workflows={links.workflows()}
                 onConnect={
                   props.workflowHost === undefined
