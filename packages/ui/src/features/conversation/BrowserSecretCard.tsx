@@ -43,7 +43,7 @@ export function BrowserSecretCard(props: {
   const [preview, setPreview] = createSignal<BrowserPreview | null>(null);
   const [previewStatus, setPreviewStatus] = createSignal<"loading" | "ready" | "failed">("loading");
   const [previewHidden, setPreviewHidden] = createSignal(false);
-  const [value, setValue] = createSignal("");
+  const [value, setValue] = createSignal("", { ownedWrite: true });
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal("");
   const [failureCode, setFailureCode] = createSignal<string | null>(null);

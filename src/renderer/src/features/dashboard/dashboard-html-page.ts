@@ -17,7 +17,10 @@ export function createDashboardHtmlPageSource(
     if (previous !== null && previous !== held) htmlPages?.release(previous);
     setShown(next);
   };
-  onCleanup(() => hold(null));
+  onCleanup(() => {
+    if (held !== null) htmlPages?.release(held);
+    held = null;
+  });
   if (htmlPages) {
     createEffect(html, (current) => {
       if (current === undefined) {
