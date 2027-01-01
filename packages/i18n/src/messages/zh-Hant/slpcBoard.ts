@@ -2,4 +2,9 @@
 import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/slpcBoard";
 
-export const messages = {} as const satisfies PartialTranslation<typeof source>;
+export const messages = {
+  "slpcBoard.queue.title": "排隊中 ({count})",
+  "slpcBoard.queue.limit": "{limit} 個機器人中有 {running} 個在執行",
+  "slpcBoard.queue.noLimit": "該工廠沒有執行上限",
+  "slpcBoard.queue.reason.runningLimit": "等待中：工廠已達上限（{running}/{limit} 個在執行）",
+} as const satisfies PartialTranslation<typeof source>;

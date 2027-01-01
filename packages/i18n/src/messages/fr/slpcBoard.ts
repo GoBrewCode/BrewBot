@@ -1,4 +1,9 @@
 import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/slpcBoard";
 
-export const messages = {} as const satisfies PartialTranslation<typeof source>;
+export const messages = {
+  "slpcBoard.queue.title": "En file d'attente ({count})",
+  "slpcBoard.queue.limit": "{running} bots sur {limit} en cours",
+  "slpcBoard.queue.noLimit": "Cette usine n'a pas de limite d'exécution",
+  "slpcBoard.queue.reason.runningLimit": "En attente : l'usine a atteint sa limite ({running} sur {limit} en cours)",
+} as const satisfies PartialTranslation<typeof source>;
