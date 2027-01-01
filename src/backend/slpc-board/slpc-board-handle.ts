@@ -6,6 +6,7 @@ import type {
   SlpcBoardSettings,
   SlpcChange,
   SlpcChannelRole,
+  SlpcConcurrency,
   SlpcFactoryInput,
   SlpcFactoryRunPage,
   SlpcFactoryRunsInput,
@@ -59,6 +60,7 @@ export interface SlpcBoardOperations {
   apply(change: SlpcChange, actor: string): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   applyAsAgent(change: SlpcChange, caller: SlpcAgentCaller): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   roles(channelId: string): Effect.Effect<SlpcChannelRole[], SlpcBoardError>;
+  concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
   setRole(input: SlpcSetRoleInput): Effect.Effect<SlpcChannelRole[], SlpcBoardError>;
   settings(): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;
   setSettings(settings: SlpcBoardSettings): Effect.Effect<SlpcBoardSettings, SlpcBoardError>;

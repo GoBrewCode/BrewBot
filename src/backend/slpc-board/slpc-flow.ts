@@ -101,6 +101,8 @@ export interface SlpcFlow {
   acceptWaiting(itemId: number | null): Effect.Effect<void>;
   /** The running work items of the channel, its limit, and the approved items that wait for a free place. */
   concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
+  /** The same read as concurrency(), synchronous, for the factory summary. */
+  concurrencySnapshot(channelId: string): SlpcConcurrency;
   reconcile(channelId: string): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
 }
@@ -1303,6 +1305,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     afterWrite,
     acceptWaiting,
     concurrency: (channelId) => attempt(() => concurrencyOf(channelId)),
+    concurrencySnapshot: (channelId) => concurrencyOf(channelId),
     reconcile,
     reconcileAll,
   };

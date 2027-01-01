@@ -81,6 +81,7 @@ class SlpcBoard extends Context.Service<
           now,
           group: dependencies.group ?? null,
           usage: dependencies.usage ?? null,
+          concurrency: (channelId) => flow.concurrencySnapshot(channelId),
         });
         const edit = (change: SlpcChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
           Effect.gen(function* () {

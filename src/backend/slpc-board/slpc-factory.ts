@@ -1,8 +1,10 @@
 import {
   SLPC_FACTORY_LIMITS,
+  type SlpcConcurrency,
   type SlpcFactoryActivity,
   type SlpcFactoryAgent,
   type SlpcFactoryColumn,
+  type SlpcFactoryConcurrency,
   type SlpcFactoryInput,
   type SlpcFactoryPoint,
   type SlpcFactoryRun,
@@ -37,6 +39,8 @@ export interface SlpcFactoryReaderOptions {
   readonly now: () => string;
   readonly group: FactoryGroup | null;
   readonly usage: SlpcTurnUsage | null;
+  /** The live running count, limit and queue of a channel; null when the board cannot answer. */
+  readonly concurrency?: ((channelId: string) => SlpcConcurrency) | null;
 }
 
 interface ItemTimes {
@@ -108,7 +112,7 @@ export class SlpcFactoryReader {
       doneToday,
       usage: this.#usage(channelId, items),
       runtimeMs,
-      concurrency: { running: this.#running(channelId, active), limit: null },
+      concurrency: this.#concurrency(channelId, active),
       activity: store
         .factoryActivity(channelId, SLPC_FACTORY_LIMITS.activity)
         .map((entry) => factoryActivity(entry, titles)),
@@ -178,6 +182,12 @@ export class SlpcFactoryReader {
     if (!group || channelId === null || rootTaskId === null || state === "Closed") return item;
     const taskId = group.interruptedTask(channelId, rootTaskId);
     return taskId === null ? item : { ...item, interruptedTaskId: taskId };
+  }
+
+  #concurrency(channelId: string, active: readonly SlpcWorkItem[]): SlpcFactoryConcurrency {
+    const live = this.#options.concurrency?.(channelId);
+    if (live) return { running: live.running, limit: live.limit, queue: live.queue };
+    return { running: this.#running(channelId, active), limit: null };
   }
 
   #running(channelId: string, active: readonly SlpcWorkItem[]): number {
