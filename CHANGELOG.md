@@ -6,6 +6,49 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.109.0] - 2027-01-01
+
+### Added
+
+- The factory view can read one group's summary from the board: agent count, the five column counts,
+  tokens and cost used, run time, and the latest activity lines. It also reads created and done counts
+  per hour or per day, and a paged list of runs filtered by state and agent. These reads change no
+  item. A joined server needs the new `slpc-factory-v1` capability.
+- Factory view on the SLPC board: five columns (to do, doing, checking, needs you, done),
+  cards with the owning bot and a child progress bar, one "Approve all" button that walks the
+  app's own approval flow, a left rail with the goal, channel rules and each bot's current
+  work and status, and an activity feed of each bot's latest step. Cards show the current
+  step, running time, review round and token use when the item detail is loaded.
+- Metrics view on the SLPC board: how many bots are working right now, a
+  created/finished-per-day chart over the last 14 days, and a runs table with
+  filters for bot, state and time. Under the working-bots number it shows how
+  many threads the factory can run at the same time (the sum of each bot's own
+  limit).
+- A factory can have a running limit: at most that many of its items run at the same time, and
+  other approved items wait in a queue in the order they were approved. The board shows the queue
+  and why each item waits.
+
+### Changed
+
+- The team chart card of each department now also shows how many bots it has, how many are
+  working, how many are idle, how many items wait on the user, how many are stuck, what the bots
+  work on right now, and how many items closed today.
+- A department card gets a button that opens the factory screen of that department.
+- The card warns when a bot has no role, when the team has no lead, and when the lead just
+  changed.
+- Hosts that do not send the new numbers keep the old card.
+
+### Fixed
+
+- A message you send in a group without choosing a member now creates a task owned by the channel
+  lead, so someone always picks it up. Before, such a task could sit without an owner and nobody
+  answered.
+- A group task that stops without an owner now posts a note in the channel that says who can
+  continue it. Before, it stopped silently.
+- Harness board: a result that does not name the requirement codes comes back for form only, without
+  using a rework round, and the review panel shows how often it happened. After three form returns in
+  a row the item stops for a person instead of looping forever.
+
 ## [0.108.0] - 2026-12-31
 
 ### Added
