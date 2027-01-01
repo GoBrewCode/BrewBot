@@ -319,10 +319,37 @@ export interface SlpcApplyResult {
   item: SlpcWorkItem | null;
 }
 
-/** `autoAcceptChannels`: channels where new work starts without the approval of a person. Left out keeps the list. */
+/**
+ * `autoAcceptChannels`: channels where new work starts without the approval of a person. Left out keeps the list.
+ * `runningLimits`: the most work items that run at the same time in a channel. A channel that is not in the
+ * record has no limit. Left out keeps the record.
+ */
 export interface SlpcBoardSettings {
   enabled: boolean;
   autoAcceptChannels?: readonly string[];
+  runningLimits?: Readonly<Record<string, number>>;
+}
+
+/** The highest running limit that a channel can have. */
+export const SLPC_RUNNING_LIMIT_MAX = 50;
+
+/** Why a work item waits in the queue of its channel. */
+export const SLPC_QUEUE_REASONS = ["runningLimit"] as const;
+export type SlpcQueueReason = (typeof SLPC_QUEUE_REASONS)[number];
+
+/** One approved work item that waits for a free place. `position` starts at 1. */
+export interface SlpcQueueEntry {
+  itemId: number;
+  position: number;
+  queuedAt: string;
+  reason: SlpcQueueReason;
+}
+
+/** How many work items of a channel run now, its limit (null: no limit), and the queue in start order. */
+export interface SlpcConcurrency {
+  running: number;
+  limit: number | null;
+  queue: SlpcQueueEntry[];
 }
 
 export const DEFAULT_SLPC_BOARD_SETTINGS: SlpcBoardSettings = { enabled: true };
@@ -541,12 +568,22 @@ export function isSlpcChange(value: unknown): value is SlpcChange {
 export function isSlpcBoardSettings(value: unknown): value is SlpcBoardSettings {
   return (
     isDynamicRecord(value) &&
-    hasOnly(value, ["enabled", "autoAcceptChannels"]) &&
+    hasOnly(value, ["enabled", "autoAcceptChannels", "runningLimits"]) &&
     isBoolean(value.enabled) &&
     isOptional(
       value.autoAcceptChannels,
       (list): list is string[] => Array.isArray(list) && list.length <= 1_000 && list.every(isChannelId),
-    )
+    ) &&
+    isOptional(value.runningLimits, isRunningLimits)
+  );
+}
+
+function isRunningLimits(value: unknown): value is Record<string, number> {
+  if (!isDynamicRecord(value)) return false;
+  const entries = Object.entries(value);
+  return (
+    entries.length <= 1_000 &&
+    entries.every(([channelId, limit]) => isChannelId(channelId) && integerInRange(limit, 1, SLPC_RUNNING_LIMIT_MAX))
   );
 }
 
@@ -682,6 +719,23 @@ export function isSlpcChannelRoles(value: unknown): value is SlpcChannelRole[] {
     value.every(
       (entry: unknown) =>
         isDynamicRecord(entry) && typeof entry.agentId === "string" && isOneOf(SLPC_ROLES, entry.role),
+    )
+  );
+}
+
+export function isSlpcConcurrency(value: unknown): value is SlpcConcurrency {
+  return (
+    isDynamicRecord(value) &&
+    typeof value.running === "number" &&
+    (value.limit === null || typeof value.limit === "number") &&
+    Array.isArray(value.queue) &&
+    value.queue.every(
+      (entry: unknown) =>
+        isDynamicRecord(entry) &&
+        typeof entry.itemId === "number" &&
+        typeof entry.position === "number" &&
+        typeof entry.queuedAt === "string" &&
+        isOneOf(SLPC_QUEUE_REASONS, entry.reason),
     )
   );
 }

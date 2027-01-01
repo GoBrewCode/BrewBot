@@ -3,6 +3,7 @@ import {
   type ChannelDraft,
   missingSlpcRoles,
   type SlpcCompanyRole,
+  type SlpcConcurrency,
   type SlpcListItem,
   type SlpcNewGoalInput,
   type SlpcState,
@@ -19,6 +20,7 @@ import { type SlpcCompanyGoal, SlpcNewGoalDialog } from "@brewbot/ui/features/sl
 import { SlpcOrgChart, slpcCompanyHolder } from "@brewbot/ui/features/slpc-board/SlpcOrgChart";
 import { SlpcOrgConnectDialog, type SlpcSeatChoice } from "@brewbot/ui/features/slpc-board/SlpcOrgConnectDialog";
 import { SlpcProjectCards } from "@brewbot/ui/features/slpc-board/SlpcProjectCards";
+import { SlpcQueuePanel, type SlpcQueueRow } from "@brewbot/ui/features/slpc-board/SlpcQueuePanel";
 import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import {
   approveEntries,
@@ -35,7 +37,7 @@ import type { FactoryBotStatuses } from "@brewbot/ui/features/slpc-board/slpc-fa
 import type { SlpcOrgSpot } from "@brewbot/ui/features/slpc-board/slpc-org-drag";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
-import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { setToonStageOpen, useToonStageOpen } from "../../toon-stage-preference";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { toggleChannelMember } from "../channels/channels-draft";
@@ -128,6 +130,31 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     ),
   );
   const [intakeOpen, setIntakeOpen] = createSignal(false);
+  const [queueRevision, setQueueRevision] = createSignal(0);
+  const [queue, setQueue] = createSignal<SlpcConcurrency | null>(null);
+  let queueLoad = 0;
+  createEffect(
+    () => ({ channelId: props.channelId, revision: queueRevision() }),
+    ({ channelId }) => {
+      const load = ++queueLoad;
+      if (!channelId) {
+        setQueue(null);
+        return;
+      }
+      void props.host.concurrency(channelId).then(
+        (value) => load === queueLoad && setQueue(value),
+        () => load === queueLoad && setQueue(null),
+      );
+    },
+  );
+  onCleanup(props.host.onChanged(() => setQueueRevision((revision) => revision + 1)));
+  const queueRows = (entries: readonly { itemId: number; position: number; reason: SlpcQueueRow["reason"] }[]) =>
+    entries.map((entry) => ({
+      itemId: entry.itemId,
+      title: board.items().find((item) => item.id === entry.itemId)?.title ?? `#${entry.itemId}`,
+      position: entry.position,
+      reason: entry.reason,
+    }));
   const [goalGroups, setGoalGroups] = createSignal<SlpcGroupChoice[] | null>(null);
   const [goalChief, setGoalChief] = createSignal<string | null>(null);
   const [goalBusy, setGoalBusy] = createSignal(false);
@@ -583,6 +610,15 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         }
         notice={
           <>
+            <Show when={queue()}>
+              {(concurrency) => (
+                <SlpcQueuePanel
+                  running={concurrency().running}
+                  limit={concurrency().limit}
+                  rows={queueRows(concurrency().queue)}
+                />
+              )}
+            </Show>
             <Show when={goalStatus()}>
               {(status) => (
                 <p class="slpc-notice" role="status">

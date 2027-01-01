@@ -3,6 +3,7 @@ import {
   isSlpcApproveResult,
   isSlpcBoardSettings,
   isSlpcChannelRoles,
+  isSlpcConcurrency,
   isSlpcFactoryRunPage,
   isSlpcFactorySeries,
   isSlpcFactorySummary,
@@ -22,3 +23,4 @@ export const decodeSlpcChannelRoles = guardedDecoder(isSlpcChannelRoles, "SLPC b
 export const decodeSlpcFactorySummary = guardedDecoder(isSlpcFactorySummary, "SLPC factory summary response");
 export const decodeSlpcFactorySeries = guardedDecoder(isSlpcFactorySeries, "SLPC factory series response");
 export const decodeSlpcFactoryRunPage = guardedDecoder(isSlpcFactoryRunPage, "SLPC factory runs response");
+export const decodeSlpcConcurrency = guardedDecoder(isSlpcConcurrency, "SLPC board concurrency response");

@@ -4,4 +4,8 @@ import type { messages as source } from "../en/slpcBoard";
 
 export const messages = {
   "slpcBoard.review.formalReturns": "僅因格式退回：{count} 次（不消耗輪次）",
+  "slpcBoard.queue.title": "排隊中 ({count})",
+  "slpcBoard.queue.limit": "{limit} 個機器人中有 {running} 個在執行",
+  "slpcBoard.queue.noLimit": "該工廠沒有執行上限",
+  "slpcBoard.queue.reason.runningLimit": "等待中：工廠已達上限（{running}/{limit} 個在執行）",
 } as const satisfies PartialTranslation<typeof source>;

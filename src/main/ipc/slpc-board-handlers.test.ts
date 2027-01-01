@@ -33,6 +33,7 @@ function register(shared = true) {
       applyAsAgent: refuse,
       newGoalAsAgent: refuse,
       roles: refuse,
+      concurrency: refuse,
       setRole: refuse,
       settings: refuse,
       setSettings: refuse,

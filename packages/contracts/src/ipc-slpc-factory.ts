@@ -1,4 +1,5 @@
 import { integerInRange, isBoundedString } from "./ipc-bounded-values";
+import type { SlpcQueueEntry } from "./ipc-slpc-board";
 import {
   SLPC_ACTIVITY_EVENTS,
   SLPC_LIMITS,
@@ -92,6 +93,8 @@ export interface SlpcFactoryAgent {
 export interface SlpcFactoryConcurrency {
   running: number;
   limit: number | null;
+  /** The approved items that wait for a free place, in order. Absent on older summaries. */
+  queue?: SlpcQueueEntry[];
 }
 
 export interface SlpcFactoryUsage {
@@ -266,6 +269,7 @@ export function isSlpcFactorySummary(value: unknown): value is SlpcFactorySummar
     isDynamicRecord(concurrency) &&
     typeof concurrency.running === "number" &&
     (concurrency.limit === null || typeof concurrency.limit === "number") &&
+    (concurrency.queue === undefined || Array.isArray(concurrency.queue)) &&
     Array.isArray(value.activity) &&
     value.activity.every(isActivity)
   );

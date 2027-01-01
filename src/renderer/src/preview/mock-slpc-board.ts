@@ -303,6 +303,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       return { items: runs, total: runs.length, page: input.page ?? 1 };
     },
     roles: async () => roles,
+    concurrency: async () => ({ running: 0, limit: null, queue: [] }),
     setRole: async (input: SlpcSetRoleInput) => {
       roles = roles.filter(
         (entry) => entry.agentId !== input.agentId && (input.role !== "lead" || entry.role !== "lead"),

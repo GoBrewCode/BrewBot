@@ -6,6 +6,7 @@ import {
   type SlpcBoardSettings,
   type SlpcChange,
   type SlpcChannelRole,
+  type SlpcConcurrency,
   type SlpcItemDetail,
   type SlpcItemUsage,
   type SlpcNewGoalInput,
@@ -36,6 +37,8 @@ export type SlpcBoardHandle = SlpcBoardOperations & {
   enabled(): boolean;
   reconcile(channelId: string): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
+  /** The running work items of a channel, its running limit, and its queue. Read only. */
+  concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
   close(): Effect.Effect<void>;
 };
 
@@ -53,7 +56,7 @@ function memorySettings(): SlpcBoardSettingsStore {
 
 class SlpcBoard extends Context.Service<
   SlpcBoard,
-  SlpcBoardOperations & Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll">
+  SlpcBoardOperations & Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll" | "concurrency">
 >()("openbot/backend/SlpcBoard") {
   static layer(dependencies: SlpcBoardDependencies) {
     return Layer.effect(
@@ -68,6 +71,7 @@ class SlpcBoard extends Context.Service<
           port: dependencies.group ?? null,
           enabled: () => settings.get().enabled,
           autoAccept: (channelId) => settings.get().autoAcceptChannels?.includes(channelId) === true,
+          runningLimit: (channelId) => settings.get().runningLimits?.[channelId] ?? null,
           changed: () => dependencies.changed(),
           onError: dependencies.onError ?? (() => {}),
         });
@@ -77,6 +81,7 @@ class SlpcBoard extends Context.Service<
           now,
           group: dependencies.group ?? null,
           usage: dependencies.usage ?? null,
+          concurrency: (channelId) => flow.concurrencySnapshot(channelId),
         });
         const edit = (change: SlpcChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError> =>
           Effect.gen(function* () {
@@ -94,6 +99,7 @@ class SlpcBoard extends Context.Service<
           enabled: () => settings.get().enabled,
           reconcile: (channelId) => flow.reconcile(channelId),
           reconcileAll: () => flow.reconcileAll(),
+          concurrency: (channelId) => flow.concurrency(channelId),
           overview: Effect.fn("SlpcBoard.overview")(function* () {
             return yield* attempt(() => ({
               stateCounts: store.stateCounts(),
@@ -159,8 +165,11 @@ class SlpcBoard extends Context.Service<
             const before = settings.get();
             const next = yield* settings.set({ ...before, ...input });
             const accepting = (next.autoAcceptChannels ?? []).filter((id) => !before.autoAcceptChannels?.includes(id));
+            const widened = Object.keys(before.runningLimits ?? {}).filter(
+              (id) => (next.runningLimits?.[id] ?? Number.POSITIVE_INFINITY) > (before.runningLimits?.[id] ?? 0),
+            );
             if (!before.enabled && next.enabled) yield* flow.reconcileAll();
-            else for (const channelId of accepting) yield* flow.reconcile(channelId);
+            else for (const channelId of new Set([...accepting, ...widened])) yield* flow.reconcile(channelId);
             yield* changed;
             return next;
           }),

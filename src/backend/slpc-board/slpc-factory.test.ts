@@ -204,3 +204,25 @@ describe("R-BKD-05 backend tests", () => {
     );
   });
 });
+
+describe("R-MLT-02 the factory summary shows the live limit and queue", () => {
+  it("R-MLT-02 reports the running count, the limit and the queued items of the channel", () => {
+    const queue = [{ itemId: 7, position: 1, queuedAt: at(5), reason: "runningLimit" as const }];
+    const live = new SlpcFactoryReader({
+      store,
+      now: () => NOW,
+      group: groupStub(),
+      usage: null,
+      concurrency: () => ({ running: 2, limit: 2, queue }),
+    });
+    const summary = live.summary({ channelId: CHANNEL });
+    expect(isSlpcFactorySummary(summary)).toBe(true);
+    expect(summary.concurrency).toEqual({ running: 2, limit: 2, queue });
+  });
+
+  it("R-MLT-02 keeps the old shape with no limit and no queue when no live read is given", () => {
+    const summary = reader.summary({ channelId: CHANNEL });
+    expect(summary.concurrency.limit).toBeNull();
+    expect(summary.concurrency.queue).toBeUndefined();
+  });
+});
