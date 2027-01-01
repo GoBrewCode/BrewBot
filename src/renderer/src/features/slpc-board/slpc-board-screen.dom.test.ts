@@ -32,6 +32,7 @@ function fakeHost() {
     settings: vi.fn(async () => ({ enabled: true })),
     setSettings: vi.fn(async (input) => input),
     roles: vi.fn(async () => []),
+    concurrency: vi.fn(async () => ({ running: 0, limit: null, queue: [] })),
     setRole: vi.fn(async () => []),
     newGoal: vi.fn(async () => ({ itemId: null, item: null })),
     approve: vi.fn(async () => ({ items: [] })),
@@ -172,6 +173,7 @@ function groupedHost() {
     settings: vi.fn(async () => ({ enabled: true })),
     setSettings: vi.fn(async (input) => input),
     roles: vi.fn(async () => []),
+    concurrency: vi.fn(async () => ({ running: 0, limit: null, queue: [] })),
     setRole: vi.fn(async () => []),
     newGoal: vi.fn(async () => ({ itemId: null, item: null })),
     approve,
@@ -286,5 +288,18 @@ describe("R-RB-33 Work of one project", () => {
     const calls = vi.mocked(host.items).mock.calls;
     expect(calls.length).toBeGreaterThan(1);
     for (const [input] of calls) expect(input.filter?.channelId).toBe("group-2");
+  });
+
+  it("R-MLT-01 switching factory asks the limit and queue of that factory only", async () => {
+    const { host } = groupedHost();
+    const { unmount } = render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-1" }));
+    await waitFor(() => expect(vi.mocked(host.concurrency)).toHaveBeenCalledWith("group-1"));
+    unmount();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-2" }));
+    await waitFor(() => expect(vi.mocked(host.concurrency)).toHaveBeenCalledWith("group-2"));
+    const ids = vi.mocked(host.concurrency).mock.calls.map(([id]) => id);
+    expect(ids).toContain("group-1");
+    expect(ids).toContain("group-2");
+    expect(ids.every((id) => id === "group-1" || id === "group-2")).toBe(true);
   });
 });
