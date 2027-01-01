@@ -170,6 +170,8 @@ export interface SlpcDepartmentCounts {
   doneToday?: number;
   /** Titles of the items bots work on right now; absent from older hosts. */
   working?: readonly string[];
+  /** Bots that own at least one active item; absent from older hosts. */
+  busyBots?: number;
 }
 
 export interface SlpcLeader {

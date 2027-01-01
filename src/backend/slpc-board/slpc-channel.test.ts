@@ -224,6 +224,7 @@ describe("R-SW-09 roles of a group", () => {
         active: 0,
         needsYou: 2,
         doneToday: 0,
+        busyBots: 0,
         working: [],
       },
       {
@@ -235,6 +236,7 @@ describe("R-SW-09 roles of a group", () => {
         active: 0,
         needsYou: 1,
         doneToday: 0,
+        busyBots: 0,
         working: [],
       },
     ]);

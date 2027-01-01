@@ -17,6 +17,8 @@ export interface SlpcDepartment {
   roles: readonly SlpcChannelRole[];
   openItems?: Readonly<Record<string, number>>;
   counts?: SlpcDepartmentCounts | undefined;
+  /** The lead bot changed since the previous read; the chart shows a warning badge. */
+  leadChanged?: boolean | undefined;
 }
 
 export interface SlpcOrgChartProps {
@@ -327,12 +329,22 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
       </div>
     );
   };
-  const stat = (label: string, value: number, variant?: "urgent") => (
-    <span class="slpc-org-stat" data-urgent={variant === "urgent" && value > 0 ? "" : undefined}>
+  const stat = (label: string, value: number, variant?: "urgent" | "stuck") => (
+    <span
+      class="slpc-org-stat"
+      data-urgent={variant === "urgent" && value > 0 ? "" : undefined}
+      data-stuck={variant === "stuck" && value > 0 ? "" : undefined}
+    >
       <span class="slpc-org-stat-value">{format.number(value)}</span>
       <span class="slpc-org-stat-label">{label}</span>
     </span>
   );
+  const idleOf = (counts: SlpcDepartmentCounts) =>
+    Math.max(
+      0,
+      (props.departments.find((department) => department.id === counts.channelId)?.memberIds.length ?? 0) -
+        (counts.busyBots ?? counts.active ?? 0),
+    );
   const progress = (counts: SlpcDepartmentCounts) => {
     const label = () =>
       t("slpcBoard.org.done", { done: format.number(counts.done), total: format.number(counts.total) });
@@ -351,7 +363,7 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
             </Badge>
           </Show>
         </div>
-        {/* Factory card: bots, working, needs you, current work, done today (R-ORG-01). Older hosts show the old badges. */}
+        {/* Factory card: bots, working, idle, needs you, stuck, done today, current work (R-ORG-01). Older hosts show the old badges. */}
         <Show when={counts.needsYou !== undefined}>
           <div class="slpc-org-stats">
             {stat(
@@ -359,7 +371,9 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
               props.departments.find((department) => department.id === counts.channelId)?.memberIds.length ?? 0,
             )}
             {stat(t("slpcBoard.org.stat.active"), counts.active ?? 0)}
+            {stat(t("slpcBoard.org.stat.idle"), idleOf(counts))}
             {stat(t("slpcBoard.org.stat.needsYou"), counts.needsYou ?? 0, "urgent")}
+            {stat(t("slpcBoard.org.stat.blocked"), counts.blocked, "stuck")}
             {stat(t("slpcBoard.org.stat.doneToday"), counts.doneToday ?? 0)}
           </div>
           <Show when={working().length > 0}>
@@ -400,6 +414,11 @@ export function SlpcOrgChart(props: SlpcOrgChartProps) {
           <Button variant="ghost" size="sm" onClick={() => setSelection({ channelId: department().id, agentId: null })}>
             {department().name}
           </Button>
+          <Show when={department().leadChanged}>
+            <Badge variant="destructive" title={t("slpcBoard.org.leadChanged")}>
+              {t("slpcBoard.org.leadChanged")}
+            </Badge>
+          </Show>
           {/* ponytail: no onOpen prop means no factory screen exists; card hides the button, add when #59 ships */}
           <Show when={props.onOpen !== undefined}>
             <IconButton
