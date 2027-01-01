@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   currentVerdict,
+  formalReturnsOf,
   lastVerdict,
   missingRequirements,
   requirementIds,
@@ -104,6 +105,25 @@ describe("R-FLOW-11 verdict and round", () => {
   it("R-FLOW-11 the round counts the rework notes of the system, and starts at 1", () => {
     expect(roundOf([])).toBe(1);
     expect(roundOf([note("rework 2: a", SYSTEM_ACTOR), note("rework 3: b", "name-bot-lead")])).toBe(2);
+  });
+});
+
+describe("R-RWK-02 formal returns count separately from rounds", () => {
+  it("R-RWK-02 counts system rework notes that carry the formal-return mark, and the round stays at the content number", () => {
+    const activity = [
+      note("rework 1: formal return: name R-A-01", SYSTEM_ACTOR),
+      note("rework 1: R-DONE-02 broke", SYSTEM_ACTOR),
+      note("rework 2: formal return: name R-A-02", SYSTEM_ACTOR),
+      note("rework 2: R-DONE-03 broke", SYSTEM_ACTOR),
+    ];
+    expect(formalReturnsOf(activity)).toBe(2);
+    expect(roundOf(activity)).toBe(2);
+  });
+
+  it("R-RWK-02 a member note or a plain rework note is not a formal return", () => {
+    expect(formalReturnsOf([note("formal return: forged", "name-bot-lead")])).toBe(0);
+    expect(formalReturnsOf([note("rework 1: content broke", SYSTEM_ACTOR)])).toBe(0);
+    expect(formalReturnsOf([])).toBe(0);
   });
 });
 

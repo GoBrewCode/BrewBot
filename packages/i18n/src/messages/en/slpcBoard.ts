@@ -235,6 +235,7 @@ export const messages = defineMessages("slpcBoard", {
   "slpcBoard.review.stage.closed": "Closed",
   "slpcBoard.review.blocked": "Blocked",
   "slpcBoard.review.round": "Round {round} of {maxRounds}",
+  "slpcBoard.review.formalReturns": "Sent back for form only: {count}× (no round used)",
   "slpcBoard.review.requirements": "Requirements",
   "slpcBoard.review.proved": "Reported",
   "slpcBoard.review.noEvidence": "Not reported yet",
