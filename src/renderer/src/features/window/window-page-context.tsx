@@ -55,7 +55,7 @@ const context = createSimpleContext({
     const usage = useUsage();
     const { activeServer, activeServerId } = useServers();
     const [settingsMounts, setSettingsMounts] = createSignal<SettingsPagePlacement | undefined>();
-    const [serverSettingsQuery, setServerSettingsQuery] = createSignal("");
+    const [serverSettingsQuery, setServerSettingsQuery] = createSignal("", { ownedWrite: true });
     const [openFirstServerSectionRequest, setOpenFirstServerSectionRequest] = createSignal(0);
 
     const [pricingLeave, setPricingLeave] = createSignal<(() => void) | null>(null);
