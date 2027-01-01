@@ -1381,7 +1381,7 @@
   min-width: 0;
   align-items: center;
   padding: var(--brewbot-space-1) var(--brewbot-space-2);
-  border: 1px solid var(--brewbot-border-subtle);
+  border: 1px solid var(--brewbot-border);
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-bg-surface);
 }
