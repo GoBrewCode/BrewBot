@@ -27,6 +27,8 @@ before anything lands on the main branch. The page shows only on the local serve
    project, with a chip that shows the filter; its × clears the filter.
 7. **Diagram** shows the team as an organisation chart. Drag a bot from the panel to move it. Press Esc
    during a drag to cancel it. Removing a bot from the chart asks first.
+8. **Auto accept** in **Settings** skips your approval of a plan: the tasks of a plan start by themselves.
+   Other tasks still wait for you, and every landing needs **Approve**.
 
 ## Threads and worktrees
 
@@ -56,8 +58,8 @@ Approving a task lands it in four steps:
    with "The main folder has changes or an unfinished merge, so BrewBot did not update it. Clean it up and try again."
 
 Nothing lands without a person pressing **Approve**, and only the reviewed commit can land: a later commit
-in the task runs the tests and the review again. Git hooks of the repository do not run during landing,
-because a bot can change them. Put a check that must run before a push in the project's test command.
+in the task runs the tests and the review again. Git hooks of the repository do not run during landing
+or when a worktree is made, because a bot can change them. Put a check that must run before a push in the project's test command.
 
 ## Where things live
 

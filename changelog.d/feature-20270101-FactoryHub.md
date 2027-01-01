@@ -2,6 +2,7 @@
 
 - Agent factory now runs your projects on this computer. Each task gets its own git copy of the project, a bot works in it, and you review the result before anything reaches the main branch. Approve lands the task on main; Send back with a reason returns it to the bot. A remote receives the change as a normal push, never a forced one.
 - Team, Work, Plan, Checks, Rules, History and Settings sections for each project, with the Cards, Diagram and Schedule views on the page.
+- **Auto accept** in a project's Settings starts the tasks of a plan without your approval. Landing still needs you.
 - **Skills** page in the left rail: every skill with the bots that have it, and each bot with its skills. Add a skill from the library, GitHub or a folder, or write one.
 - The left rail can be made wider to show the names of the pages.
 
