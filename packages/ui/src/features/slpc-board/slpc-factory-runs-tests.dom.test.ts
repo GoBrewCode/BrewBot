@@ -136,6 +136,31 @@ describe("R-TST-03 R-MET runs table filters", () => {
     expect(shownIds()).toEqual([1, 2, 4, 5]);
   });
 
+  it("R-MET-04 keeps a run started on the first day of the window and drops one started just before it", async () => {
+    // NOW is 2027-01-10, so "From 7 days" starts at 2027-01-04. The run that starts exactly on that
+    // day string must stay; a strict comparison (>) would drop it.
+    vi.useFakeTimers({ now: new Date(NOW), toFake: ["Date"] });
+    render(() =>
+      createComponent(
+        SlpcFactoryMetrics,
+        props({
+          items: [
+            item({ id: 6, state: "Active", assigneeAgentId: "agent-2", approvedAt: "2027-01-04", createdAt: OLD }),
+            item({
+              id: 7,
+              state: "Active",
+              assigneeAgentId: "agent-2",
+              approvedAt: "2027-01-03T23:59:59.999Z",
+              createdAt: OLD,
+            }),
+          ],
+        }),
+      ),
+    );
+    await pick("From", "7");
+    expect(shownIds()).toEqual([6]);
+  });
+
   it("R-MET-04 combines bot and state and shows the empty message when nothing matches", async () => {
     render(() => createComponent(SlpcFactoryMetrics, props()));
     await pick("Bot", "agent-2");
