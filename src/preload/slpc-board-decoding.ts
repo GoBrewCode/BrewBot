@@ -3,6 +3,9 @@ import {
   isSlpcApproveResult,
   isSlpcBoardSettings,
   isSlpcChannelRoles,
+  isSlpcFactoryRunPage,
+  isSlpcFactorySeries,
+  isSlpcFactorySummary,
   isSlpcItemDetailOrNull,
   isSlpcItemPage,
   isSlpcOverview,
@@ -16,3 +19,6 @@ export const decodeSlpcApplyResult = guardedDecoder(isSlpcApplyResult, "SLPC boa
 export const decodeSlpcBoardSettings = guardedDecoder(isSlpcBoardSettings, "SLPC board settings response");
 export const decodeSlpcApproveResult = guardedDecoder(isSlpcApproveResult, "SLPC board approve response");
 export const decodeSlpcChannelRoles = guardedDecoder(isSlpcChannelRoles, "SLPC board roles response");
+export const decodeSlpcFactorySummary = guardedDecoder(isSlpcFactorySummary, "SLPC factory summary response");
+export const decodeSlpcFactorySeries = guardedDecoder(isSlpcFactorySeries, "SLPC factory series response");
+export const decodeSlpcFactoryRunPage = guardedDecoder(isSlpcFactoryRunPage, "SLPC factory runs response");

@@ -38,6 +38,15 @@ function fakeHost() {
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
     deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    factory: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factorySeries: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factoryRuns: vi.fn(async () => {
+      throw new Error("not used");
+    }),
     onChanged: vi.fn(() => () => {}),
   };
   return { host, overview, items };
@@ -169,6 +178,15 @@ function groupedHost() {
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
     deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    factory: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factorySeries: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factoryRuns: vi.fn(async () => {
+      throw new Error("not used");
+    }),
     onChanged: vi.fn((next: () => void) => {
       listeners.add(next);
       return () => listeners.delete(next);
@@ -272,5 +290,20 @@ describe("R-RB-33 Work of one project", () => {
     const calls = vi.mocked(host.items).mock.calls;
     expect(calls.length).toBeGreaterThan(1);
     for (const [input] of calls) expect(input.filter?.channelId).toBe("group-2");
+  });
+});
+
+describe("R-FAC-06 factory view from the org chart", () => {
+  afterEach(() => {
+    window.localStorage.removeItem("openbot:slpc-board-view");
+  });
+
+  it("R-FAC-06 a project opened from the org chart shows the five-column factory even in list view", async () => {
+    window.localStorage.setItem("openbot:slpc-board-view", "list");
+    const { host } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-2" }));
+    for (const label of ["To do", "Doing", "Checking", "Needs you", "Done"]) {
+      await waitFor(() => expect(screen.getAllByText(label).length).toBeGreaterThan(0));
+    }
   });
 });

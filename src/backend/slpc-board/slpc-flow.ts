@@ -15,6 +15,7 @@ import type { SlpcGroupPort, SlpcGroupTask } from "./slpc-group-port";
 import {
   COMPLETED,
   currentVerdict,
+  FORMAL_RETURN,
   lastVerdict,
   missingRequirements,
   QC_DEFECT,
@@ -22,6 +23,7 @@ import {
   QC_NO_VERDICT,
   QC_PASS,
   REWORK,
+  REWORK_NUMBER,
   recordedAnswer,
   reworkNoteOf,
   roundOf,
@@ -457,18 +459,61 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     block(itemId);
   };
 
-  const reworkOrEscalate = (itemId: number, reason: string): boolean => {
+  // A result that names no requirement ID comes back for form only: the rework note repeats the
+  // current round number, so it burns none of the SLPC_MAX_ROUNDS content rounds (R-RWK-01). To
+  // stop a bot that forgets the IDs forever, three returns in a row escalate to Blocked. Only a
+  // system event starts the count over: a result with every ID (Resolved), a content rework round,
+  // or a person reopening the item (a same-round rework note). Notes, corrections and moves that a
+  // member writes do not, so a bot cannot reset the limit by writing on the item (R-RWK-01).
+  const FORMAL_RETURN_LIMIT = 3;
+  const formalReturnsInARow = (itemId: number) => {
+    const activity = store.getItem(itemId)?.activity ?? [];
+    let count = 0;
+    for (let index = activity.length - 1; index >= 0; index -= 1) {
+      const entry = activity[index];
+      if (entry === undefined) break;
+      if (entry.actor !== SYSTEM_ACTOR) continue; // a member's note or move: the count goes on
+      if (entry.detail.replace(REWORK_NUMBER, "").startsWith(FORMAL_RETURN)) {
+        count += 1;
+        continue;
+      }
+      if (entry.detail.startsWith(REWORK)) break; // a content round or a reopening: the count starts over
+      if (entry.newState !== null && entry.newState !== "Active" && entry.newState !== "Blocked") break;
+    }
+    return count;
+  };
+  // The last stop was a form stop (only a stop can follow the limit): reopening it keeps the round
+  // (R-RWK-01). A person's move back to Active is not a system event, so the count still shows it.
+  const formStopped = (itemId: number): boolean => formalReturnsInARow(itemId) >= FORMAL_RETURN_LIMIT;
+  const continueAfterFormStop = (itemId: number, reason: string): void => {
+    const round = roundOf(store.getItem(itemId)?.activity ?? []);
+    store.setDispatch(itemId, null, null);
+    store.setQcTask(itemId, null);
+    store.note(itemId, SYSTEM_ACTOR, "updated", `${REWORK}${round}: ${reason}`);
+  };
+  const noteFormalReturn = (itemId: number, missing: readonly string[]): boolean => {
     const current = read(itemId);
     if (current === null) return false;
+    if (formalReturnsInARow(itemId) >= FORMAL_RETURN_LIMIT) {
+      escalate(
+        itemId,
+        `Stopped after ${FORMAL_RETURN_LIMIT} results in a row without the requirement codes ${missing.join(", ")}. This is a form stop, not a content failure: no rework round was used. Name the codes in the result and send it again.`,
+      );
+      return false; // the item waits for a person: no rework task opens
+    }
     const round = roundOf(store.getItem(itemId)?.activity ?? []);
     const steps = pathTo(current.type, current.state, "Active");
-    if (round < SLPC_MAX_ROUNDS && steps !== null) {
-      for (const step of steps) store.transition(itemId, step, SYSTEM_ACTOR);
-      startRework(itemId, reason, true);
-      return true;
-    }
-    escalate(itemId, truncate(`Round ${round} of ${SLPC_MAX_ROUNDS} stopped: ${reason} A person must decide.`));
-    return false;
+    if (steps === null) return false;
+    for (const step of steps) store.transition(itemId, step, SYSTEM_ACTOR);
+    store.setDispatch(itemId, null, null);
+    store.setQcTask(itemId, null);
+    store.note(
+      itemId,
+      SYSTEM_ACTOR,
+      "updated",
+      `${REWORK}${round}: ${FORMAL_RETURN}name ${missing.join(", ")} in the result and send it again.`,
+    );
+    return true;
   };
 
   const moveIfAllowed = (id: number, to: SlpcState): void => {
@@ -512,7 +557,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         return false;
       }
       const missing = missingRequirements(item.acceptanceCriteria, answer ?? "");
-      if (missing.length > 0) return reworkOrEscalate(item.id, `The result does not name ${missing.join(", ")}.`);
+      if (missing.length > 0) return noteFormalReturn(item.id, missing);
       moveIfAllowed(item.id, "Resolved");
       return false;
     }
@@ -574,8 +619,10 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
         if (missingRequirements(item.acceptanceCriteria, result.text).length > 0) continue;
         yield* attempt(() =>
           withTransaction(deps.db, () => {
+            const afterFormStop = formStopped(item.id);
             moveIfAllowed(item.id, "Active");
-            startRework(item.id, "A person answered in the chat.", false);
+            if (afterFormStop) continueAfterFormStop(item.id, "A person answered in the chat.");
+            else startRework(item.id, "A person answered in the chat.", false);
             store.setDispatch(item.id, result.taskId, "completed");
             store.note(item.id, SYSTEM_ACTOR, "updated", recordedAnswer(result.text));
             moveIfAllowed(item.id, "Resolved");
@@ -1207,17 +1254,14 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           yield* dispatch(after.id);
         }
       }
-      if (
-        before.state === "Blocked" &&
-        after.state === "Active" &&
-        !writer.bot &&
-        after.taskOutcome !== null &&
-        approvedLive
-      ) {
+      if (before.state === "Blocked" && after.state === "Active" && !writer.bot && approvedLive) {
         yield* attempt(() =>
-          withTransaction(deps.db, () =>
-            startRework(after.id, `Continued by ${writer.name}.${verdictText(after.id)}`, false),
-          ),
+          withTransaction(deps.db, () => {
+            const reason = `Continued by ${writer.name}.${verdictText(after.id)}`;
+            // After a form stop the person only wants the work to run again: the round stays (R-RWK-01).
+            if (formStopped(after.id)) continueAfterFormStop(after.id, reason);
+            else if (after.taskOutcome !== null) startRework(after.id, reason, false);
+          }),
         );
         yield* dispatch(after.id);
       }

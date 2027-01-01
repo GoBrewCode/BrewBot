@@ -2,11 +2,13 @@ import type {
   BrewBotDesktopApi,
   SlpcApplyResult,
   SlpcChannelRole,
+  SlpcFactoryColumn,
+  SlpcFactoryRun,
   SlpcSetRoleInput,
   SlpcState,
   SlpcWorkItem,
 } from "@brewbot/contracts/ipc";
-import { DEFAULT_SLPC_BOARD_SETTINGS } from "@brewbot/contracts/ipc";
+import { DEFAULT_SLPC_BOARD_SETTINGS, slpcFactoryColumnOf, slpcFactoryRunStateOf } from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { SLPC_BOARD_STATES } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 
@@ -229,6 +231,77 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
       return changed({ itemId: null, item: null });
     },
     askForChanges: async () => changed({ itemId: null, item: null }),
+    factory: async (input) => {
+      const mine = items.filter((entry) => entry.channelId === input.channelId && entry.state !== "Removed");
+      const columns: Record<SlpcFactoryColumn, number> = { todo: 0, doing: 0, checking: 0, needsYou: 0, done: 0 };
+      for (const entry of mine) {
+        const column = slpcFactoryColumnOf(entry);
+        if (column !== null) columns[column] += 1;
+      }
+      const active = mine.filter((entry) => entry.state === "Active" && !entry.goal);
+      const agentIds = [...new Set(mine.flatMap((entry) => (entry.assigneeAgentId ? [entry.assigneeAgentId] : [])))];
+      return {
+        channelId: input.channelId,
+        generatedAt: STAMP,
+        agentCount: agentIds.length,
+        agents: agentIds.map((agentId) => {
+          const working = active.filter((entry) => entry.assigneeAgentId === agentId);
+          return {
+            agentId,
+            name: agentId,
+            role: roles.find((entry) => entry.agentId === agentId)?.role ?? null,
+            lead: roles.some((entry) => entry.agentId === agentId && entry.role === "lead"),
+            activeItemIds: working.map((entry) => entry.id),
+            currentItemId: working[0]?.id ?? null,
+            activeSince: working[0] ? STAMP : null,
+            lastActivity: null,
+          };
+        }),
+        columns,
+        doneToday: mine.filter((entry) => entry.state === "Closed").length,
+        usage: { tokens: 128400, costUsd: 0.42 },
+        runtimeMs: active.length * 1_800_000,
+        concurrency: { running: active.length, limit: null },
+        activity: [],
+      };
+    },
+    factorySeries: async (input) => {
+      const size = input.bucket === "hour" ? 3_600_000 : 86_400_000;
+      const from = Date.parse(input.from);
+      const count = Math.max(0, Math.min(744, Math.ceil((Date.parse(input.to) - from) / size)));
+      return {
+        bucket: input.bucket,
+        points: Array.from({ length: count }, (_, index) => ({
+          start: new Date(from + index * size).toISOString(),
+          created: index % 3,
+          done: index % 2,
+        })),
+      };
+    },
+    factoryRuns: async (input) => {
+      const runs = items
+        .filter((entry) => entry.channelId === input.channelId && entry.state !== "Removed" && !entry.goal)
+        .map(
+          (entry): SlpcFactoryRun => ({
+            itemId: entry.id,
+            title: entry.title,
+            type: entry.type,
+            agentId: entry.assigneeAgentId,
+            state: slpcFactoryRunStateOf(entry),
+            itemState: entry.state,
+            startedAt: entry.approvedAt ?? entry.createdAt,
+            finishedAt: entry.state === "Closed" ? entry.updatedAt : null,
+            runtimeMs: 1_800_000,
+            review: entry.channelId === null ? null : { stage: entry.state === "Closed" ? "done" : "work", round: 1 },
+          }),
+        )
+        .filter(
+          (run) =>
+            (input.state === undefined || run.state === input.state) &&
+            (input.agentId === undefined || run.agentId === input.agentId),
+        );
+      return { items: runs, total: runs.length, page: input.page ?? 1 };
+    },
     roles: async () => roles,
     setRole: async (input: SlpcSetRoleInput) => {
       roles = roles.filter(

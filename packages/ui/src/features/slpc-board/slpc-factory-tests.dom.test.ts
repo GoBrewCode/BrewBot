@@ -60,6 +60,7 @@ function props(patch: Partial<SlpcFactoryProps> = {}): SlpcFactoryProps {
     items: [item({ id: 1, state: "New", approvedAt: null }), item({ id: 2, state: "Active" })],
     agents: AGENTS,
     roles: ROLES,
+    now: Date.parse("2027-01-01T00:00:00Z"),
     onSelectItem: vi.fn(),
     onApproveAll: vi.fn(),
     onOpenBot: vi.fn(),

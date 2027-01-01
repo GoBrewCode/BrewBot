@@ -1,5 +1,10 @@
 import type { SlpcItemDetail, SlpcWorkItem } from "@brewbot/contracts/ipc";
-import { SLPC_BOARD_CAPABILITY, SLPC_BOARD_ROUTES } from "@brewbot/contracts/team-protocol/slpc-board-v1";
+import {
+  SLPC_BOARD_CAPABILITY,
+  SLPC_BOARD_ROUTES,
+  SLPC_FACTORY_CAPABILITY,
+  SLPC_FACTORY_ROUTES,
+} from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { SlpcBoardError } from "../../backend/slpc-board/slpc-board-handle";
@@ -10,6 +15,9 @@ import {
   parseSlpcBoardSettings,
   parseSlpcChange,
   parseSlpcChannel,
+  parseSlpcFactory,
+  parseSlpcFactoryRuns,
+  parseSlpcFactorySeries,
   parseSlpcItem,
   parseSlpcItems,
   parseSlpcNewGoal,
@@ -22,6 +30,7 @@ import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { readJson, requireAdmin } from "./request-helpers";
 
 const PATHS: ReadonlySet<string> = new Set(Object.values(SLPC_BOARD_ROUTES));
+const FACTORY_PATHS: ReadonlySet<string> = new Set(Object.values(SLPC_FACTORY_ROUTES));
 const ACTOR_NAME_LIMIT = 200;
 
 function parse<A>(decode: (value: unknown) => A, body: unknown): A {
@@ -62,6 +71,7 @@ export async function routeSlpcBoard(
 ): Promise<RouteOutcome> {
   const { method, url, capabilities, member, request, json } = context;
   const path = url.pathname;
+  if (method === "POST" && FACTORY_PATHS.has(path)) return routeSlpcFactory(context, board);
   if (method !== "POST" || !PATHS.has(path)) return "unmatched";
   if (!board || !capabilities.has(SLPC_BOARD_CAPABILITY))
     throw new HttpError(400, sourceText("error.slpc.serverTooOld"));
@@ -104,5 +114,24 @@ export async function routeSlpcBoard(
         200,
         await run(board.askForChanges(parse(parseSlpcAsk, body), actor, { id: member.id, name: actor })),
       );
+  }
+}
+
+async function routeSlpcFactory(
+  context: TeamApiRequestContext,
+  board: TeamApiSlpcBoard | undefined,
+): Promise<RouteOutcome> {
+  const { url, capabilities, member, request, json } = context;
+  if (!board || !capabilities.has(SLPC_FACTORY_CAPABILITY))
+    throw new HttpError(400, sourceText("error.slpc.serverTooOld"));
+  requireAdmin(member);
+  const body = await readJson(request);
+  switch (url.pathname) {
+    case SLPC_FACTORY_ROUTES.factory:
+      return json(200, await run(board.factory(parse(parseSlpcFactory, body))));
+    case SLPC_FACTORY_ROUTES.factorySeries:
+      return json(200, await run(board.factorySeries(parse(parseSlpcFactorySeries, body))));
+    default:
+      return json(200, await run(board.factoryRuns(parse(parseSlpcFactoryRuns, body))));
   }
 }

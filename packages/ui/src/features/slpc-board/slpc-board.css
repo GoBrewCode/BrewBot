@@ -1381,7 +1381,7 @@
   min-width: 0;
   align-items: center;
   padding: var(--brewbot-space-1) var(--brewbot-space-2);
-  border: 1px solid var(--brewbot-border-subtle);
+  border: 1px solid var(--brewbot-border);
   border-radius: var(--brewbot-radius-md);
   background: var(--brewbot-bg-surface);
 }
@@ -1718,10 +1718,17 @@
 .slpc-factory-bot {
   display: flex;
   min-width: 0;
+  flex-direction: column;
+  gap: var(--brewbot-space-1);
+  padding: var(--brewbot-space-1) 0;
+}
+
+.slpc-factory-bot-head {
+  display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--brewbot-space-1-5);
-  padding: var(--brewbot-space-1) 0;
 }
 
 .slpc-factory-bot-name {
@@ -1731,9 +1738,17 @@
   white-space: nowrap;
 }
 
+.slpc-factory-side-group .slpc-factory-bot-items {
+  gap: 0;
+  list-style: none;
+}
+
+.slpc-factory-side-group .slpc-factory-bot-items li {
+  margin-inline-start: 0;
+}
+
 .slpc-factory-bot-work {
   min-width: 0;
-  flex: 1;
   overflow: hidden;
   color: var(--brewbot-text-muted);
   font-size: var(--brewbot-text-sm);
@@ -1843,18 +1858,17 @@
   font-size: var(--brewbot-text-sm);
 }
 
-.slpc-factory-progress {
-  display: block;
-  height: var(--brewbot-space-1);
-  border-radius: var(--brewbot-radius-pill);
-  background: var(--brewbot-bg-control-active);
+.slpc-factory-card-facts {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--brewbot-space-1) var(--brewbot-space-2);
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-sm);
 }
 
-.slpc-factory-progress > span {
-  display: block;
-  height: 100%;
-  border-radius: var(--brewbot-radius-pill);
-  background: var(--brewbot-success);
+.slpc-factory-progress {
+  width: 100%;
 }
 
 .slpc-factory-progress-text {
@@ -1862,60 +1876,97 @@
   font-size: var(--brewbot-text-sm);
 }
 
-.slpc-factory-previews {
+.slpc-factory-activity {
   display: flex;
   min-width: 0;
   grid-column: 2;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--brewbot-space-2);
+  flex-direction: column;
+  gap: var(--brewbot-space-1-5);
 }
 
-.slpc-factory-previews-title {
+.slpc-factory-activity-title {
   margin: 0;
-  flex-basis: 100%;
   color: var(--brewbot-text-muted);
   font-size: var(--brewbot-text-sm);
   font-weight: var(--brewbot-weight-semibold);
 }
 
-.slpc-factory-preview {
+.slpc-factory-activity-list {
   display: flex;
   min-width: 0;
-  max-width: 100%;
+  max-height: 160px;
   flex-direction: column;
   gap: var(--brewbot-space-1);
-  padding: var(--brewbot-space-2);
-  border: 1px solid var(--brewbot-border);
-  border-radius: var(--brewbot-radius-md);
-  background: var(--brewbot-bg-surface);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.slpc-factory-activity-line {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--brewbot-space-1) var(--brewbot-space-2);
+  padding: var(--brewbot-space-1) var(--brewbot-space-2);
   color: inherit;
-  cursor: pointer;
   font: inherit;
   text-align: start;
 }
 
-.slpc-factory-preview-title {
-  display: -webkit-box;
-  min-width: 0;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.slpc-factory-activity-who {
+  font-weight: var(--brewbot-weight-semibold);
 }
 
-.slpc-factory-preview-state {
+.slpc-factory-activity-what,
+.slpc-factory-activity-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.slpc-factory-activity-text,
+.slpc-factory-activity-time {
   color: var(--brewbot-text-muted);
   font-size: var(--brewbot-text-sm);
 }
 
-.slpc-factory-preview-state[data-state="running"] {
-  color: var(--brewbot-success);
+@container slpc-board (max-width: 720px) {
+  .slpc-factory {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    overflow-y: auto;
+  }
+
+  .slpc-factory-side,
+  .slpc-factory-board,
+  .slpc-factory-activity {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .slpc-factory-board {
+    overflow: visible;
+  }
+
+  .slpc-factory-columns {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .slpc-factory-column {
+    flex: 0 0 auto;
+  }
+
+  .slpc-factory-cards {
+    overflow-y: visible;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .slpc-factory-card-main,
-  .slpc-factory-preview {
+  .slpc-factory-activity-line {
     transition: none;
   }
 }
