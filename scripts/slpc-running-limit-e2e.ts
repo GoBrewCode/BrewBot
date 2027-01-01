@@ -196,7 +196,7 @@ async function approvedTask(channelId: string, title: string): Promise<number> {
 }
 
 /** Counts, without the board, the items of a factory that are Active with an open task. */
-async function openTasks(channelId: string, ids: readonly number[]): Promise<number> {
+async function openTasks(channelId: string, ids: readonly number[]) {
   let count = 0;
   for (const id of ids) {
     const entry = await item(id);
