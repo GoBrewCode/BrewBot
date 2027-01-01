@@ -29,6 +29,7 @@ import {
   type SlpcViewMode,
   visibleBoardColumns,
 } from "@brewbot/ui/features/slpc-board/slpc-board-model";
+import type { FactoryBotStatuses } from "@brewbot/ui/features/slpc-board/slpc-factory";
 import type { SlpcOrgSpot } from "@brewbot/ui/features/slpc-board/slpc-org-drag";
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
@@ -42,6 +43,7 @@ import type { SlpcBoardHost } from "./slpc-board-port";
 import { readSlpcBoardView, writeSlpcBoardView } from "./slpc-board-view";
 import { createSlpcChannelRoles } from "./slpc-channel-roles";
 import { defaultChief, slpcCompanyGoalMessage } from "./slpc-company";
+import { createFactoryClock, createSlpcFactoryDetails } from "./slpc-factory-details";
 import { createSlpcOrgChart } from "./slpc-org-chart";
 import { readOrgLayout, writeOrgLayout } from "./slpc-org-layout";
 import { createSlpcOrgLinks, type SlpcOrgWorkflowHost } from "./slpc-org-links";
@@ -65,6 +67,7 @@ export interface SlpcBoardScreenProps {
   office?: boolean;
   workflowHost?: SlpcOrgWorkflowHost;
   onOpenWorkflow?: (workflowId: string) => void;
+  botStatuses?: () => FactoryBotStatuses;
 }
 
 async function countSubItems(host: SlpcBoardHost, itemId: number) {
@@ -296,20 +299,36 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
     }
   }
 
-  /** The factory's one approve-all button: it walks the app's own approve flow (R-FAC-03). */
-  /** The factory screen for one channel: goal, rules, five columns, bots, previews. */
-  const factory = createMemo(() => {
+  const factoryChannel = createMemo(() => {
     const channelId = board.filter().channelId;
-    if (channelId === null || !team.loaded()) return undefined;
-    const group = groups().find((candidate) => candidate.id === channelId);
+    return channelId !== null && team.loaded() ? channelId : null;
+  });
+  const factoryItems = createMemo(() => {
+    const channelId = factoryChannel();
+    return channelId === null ? null : board.items().filter((item) => item.channelId === channelId);
+  });
+  const factoryDetails = createSlpcFactoryDetails(() => props.host, factoryItems);
+  const clock = createFactoryClock();
+  const factory = createMemo(() => {
+    const channelId = factoryChannel();
+    if (channelId === null) return undefined;
+    const group = () => groups().find((candidate) => candidate.id === channelId);
     return (
       <SlpcFactory
         title={groupName(channelId)}
-        goal={group?.title ?? null}
-        rules={group?.instructions?.split("\n").filter((rule) => rule.trim() !== "") ?? []}
-        items={board.items().filter((item) => item.channelId === channelId)}
+        goal={group()?.title ?? null}
+        rules={
+          group()
+            ?.instructions?.split("\n")
+            .filter((rule) => rule.trim() !== "") ?? []
+        }
+        items={factoryItems() ?? []}
+        details={factoryDetails()}
         agents={props.agents}
         roles={team.roles()}
+        memberIds={group()?.memberIds}
+        botStatuses={props.botStatuses?.()}
+        now={clock()}
         busy={board.busy()}
         onSelectItem={(id) => board.select(id)}
         onApproveAll={() => void approveAllShown()}

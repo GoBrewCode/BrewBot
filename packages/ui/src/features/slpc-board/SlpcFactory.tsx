@@ -1,23 +1,33 @@
-import type { SlpcChannelRole, SlpcListItem } from "@brewbot/contracts/ipc";
-import { Badge, Button } from "@brewbot/ui";
+import type { SlpcChannelRole, SlpcItemDetail, SlpcListItem } from "@brewbot/contracts/ipc";
+import { Badge, Button, Progress } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { useText } from "@brewbot/ui/text";
 import { For, Show } from "solid-js";
+import { useDuration } from "../conversation/RunGroup";
+import { relativeTime } from "../dashboard/dashboard-time";
 import { TONE_VARIANT } from "./SlpcItemList";
 import { type SlpcBoardAgent, TYPE_KEY } from "./slpc-board-model";
 import {
-  botPreview,
+  ACTIVITY_EVENT_KEY,
+  BOT_STATUS_KEY,
   botRoleKey,
   canApproveAny,
   FACTORY_COLUMN_KEY,
+  type FactoryActivityLine,
   type FactoryBot,
+  type FactoryBotStatus,
+  type FactoryBotStatuses,
   type FactoryColumn,
   type FactoryColumnView,
+  factoryActivity,
   factoryBots,
+  factoryCardFacts,
   factoryColumns,
   itemPercent,
   needsThePerson,
   pendingCount,
+  runningMs,
+  STAGE_KEY,
 } from "./slpc-factory";
 
 export interface SlpcFactoryProps {
@@ -25,32 +35,39 @@ export interface SlpcFactoryProps {
   goal: string | null;
   rules: readonly string[];
   items: readonly SlpcListItem[];
+  details?: ReadonlyMap<number, SlpcItemDetail> | undefined;
   agents: readonly SlpcBoardAgent[];
   roles: readonly SlpcChannelRole[];
+  memberIds?: readonly string[] | undefined;
+  botStatuses?: FactoryBotStatuses | undefined;
+  now: number;
   busy?: boolean | undefined;
   onSelectItem: (id: number) => void;
   onApproveAll: () => void;
   onOpenBot: (agentId: string) => void;
 }
 
-/** One factory's main screen: left rail, five columns, approve-all, bot previews. */
+const NO_DETAILS: ReadonlyMap<number, SlpcItemDetail> = new Map();
+
 export function SlpcFactory(props: SlpcFactoryProps) {
   const { t, format } = useText();
-  const columns = (): readonly FactoryColumnView[] => factoryColumns(props.items);
-  const bots = (): readonly FactoryBot[] => factoryBots(props.roles, props.items);
+  const duration = useDuration();
+  const details = () => props.details ?? NO_DETAILS;
+  const statuses = () => props.botStatuses ?? {};
+  const columns = (): readonly FactoryColumnView[] => factoryColumns(props.items, statuses());
+  const bots = (): readonly FactoryBot[] => factoryBots(props.roles, props.items, props.memberIds, statuses());
+  const activity = (): readonly FactoryActivityLine[] => factoryActivity(bots(), props.items, details());
   const pending = (): number => pendingCount(props.items);
-  const previews = (): { bot: FactoryBot; line: { title: string; state: "running" | "stopped" } | null }[] =>
-    bots().map((bot) => ({
-      bot,
-      line: bot.workingOn[0] ? botPreview(bot.workingOn[0]) : null,
-    }));
 
   const agentOf = (agentId: string | null) =>
     agentId === null ? undefined : props.agents.find((agent) => agent.id === agentId);
 
   const card = (item: SlpcListItem) => {
-    const percent = itemPercent(item);
+    const facts = () => factoryCardFacts(item, details().get(item.id));
+    const percent = () => itemPercent(item, facts());
+    const running = () => runningMs(item, facts(), props.now);
     const owner = agentOf(item.assigneeAgentId);
+    const stage = () => facts().stage;
     return (
       <li class="slpc-factory-card">
         <Button variant="ghost" class="slpc-factory-card-main" onClick={() => props.onSelectItem(item.id)}>
@@ -63,14 +80,28 @@ export function SlpcFactory(props: SlpcFactoryProps) {
             {(found) => (
               <span class="slpc-factory-card-bot">
                 <AgentAvatar agent={found()} class="slpc-avatar" motion="hover" />
-                <span>{found().name}</span>
+                <span class="slpc-factory-bot-name">{found().name}</span>
               </span>
             )}
           </Show>
-          <Show when={percent !== null}>
-            <span class="slpc-factory-progress" aria-hidden="true">
-              <span style={{ width: `${percent}%` }} />
-            </span>
+          <span class="slpc-factory-card-facts">
+            <Show when={stage()} keyed>
+              {(current) => <span>{t("slpcBoard.factory.card.step", { step: t(STAGE_KEY[current]) })}</span>}
+            </Show>
+            <Show when={running()} keyed>
+              {(ms) => <span>{t("slpcBoard.factory.card.running", { time: duration(ms) })}</span>}
+            </Show>
+            <span>{t("slpcBoard.review.round", { round: facts().round, maxRounds: facts().maxRounds })}</span>
+            <Show when={facts().tokens} keyed>
+              {(tokens) => <span>{t("slpcBoard.factory.card.tokens", { tokens: format.compact(tokens) })}</span>}
+            </Show>
+          </span>
+          <Progress
+            class="slpc-factory-progress"
+            value={percent()}
+            aria-label={t("slpcBoard.factory.card.progress", { percent: format.number(percent()) })}
+          />
+          <Show when={item.childTotal > 0}>
             <span class="slpc-factory-progress-text">
               {t("slpcBoard.children.done", {
                 done: format.number(item.childDone),
@@ -78,7 +109,7 @@ export function SlpcFactory(props: SlpcFactoryProps) {
               })}
             </span>
           </Show>
-          <Show when={item.interruptedTaskId != null || needsThePerson(item)}>
+          <Show when={needsThePerson(item, statuses())}>
             <Badge variant="warning-light">{t("slpcBoard.factory.card.waiting")}</Badge>
           </Show>
         </Button>
@@ -109,22 +140,38 @@ export function SlpcFactory(props: SlpcFactoryProps) {
                 const agent = agentOf(bot().agentId);
                 return (
                   <li class="slpc-factory-bot">
-                    <Show when={agent} keyed fallback={<span>{bot().agentId}</span>}>
-                      {(found) => (
-                        <>
-                          <AgentAvatar agent={found} class="slpc-avatar" motion="hover" />
-                          <span class="slpc-factory-bot-name">{found.name}</span>
-                        </>
-                      )}
-                    </Show>
-                    <Show when={botRoleKey(bot().role)} keyed>
-                      {(key) => <Badge variant="secondary">{t(key)}</Badge>}
-                    </Show>
-                    <span class="slpc-factory-bot-work" data-busy={bot().workingOn.length > 0 ? "" : undefined}>
-                      {bot().workingOn.length > 0
-                        ? t("slpcBoard.factory.bot.working", { count: bot().workingOn.length })
-                        : t("slpcBoard.factory.bot.idle")}
+                    <span class="slpc-factory-bot-head">
+                      <Show when={agent} keyed fallback={<span class="slpc-factory-bot-name">{bot().agentId}</span>}>
+                        {(found) => (
+                          <>
+                            <AgentAvatar agent={found} class="slpc-avatar" motion="hover" />
+                            <span class="slpc-factory-bot-name">{found.name}</span>
+                          </>
+                        )}
+                      </Show>
+                      <Show
+                        when={botRoleKey(bot().role)}
+                        keyed
+                        fallback={<Badge variant="warning-light">{t("slpcBoard.factory.bot.noRole")}</Badge>}
+                      >
+                        {(key) => <Badge variant="secondary">{t(key)}</Badge>}
+                      </Show>
+                      <Badge variant={STATUS_TONE[bot().status]}>{t(BOT_STATUS_KEY[bot().status])}</Badge>
                     </span>
+                    <Show
+                      when={bot().workingOn.length > 0}
+                      fallback={<span class="slpc-factory-bot-work">{t("slpcBoard.factory.bot.idle")}</span>}
+                    >
+                      <ul class="slpc-factory-bot-items">
+                        <For each={bot().workingOn}>
+                          {(item) => (
+                            <li class="slpc-factory-bot-work" data-busy="">
+                              {t("slpcBoard.factory.bot.item", { id: format.number(item.id), title: item.title })}
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
                     <Show when={bot().waitingForPerson}>
                       <Badge variant="warning-light">{t("slpcBoard.factory.bot.needsYou")}</Badge>
                     </Show>
@@ -166,25 +213,39 @@ export function SlpcFactory(props: SlpcFactoryProps) {
           </For>
         </div>
       </div>
-      <footer class="slpc-factory-previews">
-        <h3 class="slpc-factory-previews-title">{t("slpcBoard.factory.previews.label")}</h3>
-        <For each={previews()}>
-          {(entry) => (
-            <Show when={entry.line} keyed fallback={null}>
+      <section class="slpc-factory-activity" aria-label={t("slpcBoard.factory.activity.label")}>
+        <h3 class="slpc-factory-activity-title">{t("slpcBoard.factory.activity.label")}</h3>
+        <Show when={activity().length > 0} fallback={<p class="slpc-muted">{t("slpcBoard.factory.activity.none")}</p>}>
+          <ul class="slpc-factory-activity-list">
+            <For each={activity()} keyed={(line) => line.agentId}>
               {(line) => (
-                <Button variant="ghost" class="slpc-factory-preview" onClick={() => props.onOpenBot(entry.bot.agentId)}>
-                  <span class="slpc-factory-preview-state" data-state={line.state}>
-                    {line.state === "running"
-                      ? t("slpcBoard.factory.preview.running")
-                      : t("slpcBoard.factory.preview.stopped")}
-                  </span>
-                  <span class="slpc-factory-preview-title">{line.title}</span>
-                </Button>
+                <li>
+                  <Button
+                    variant="ghost"
+                    class="slpc-factory-activity-line"
+                    onClick={() => props.onOpenBot(line().agentId)}
+                  >
+                    <span class="slpc-factory-activity-who">{agentOf(line().agentId)?.name ?? line().agentId}</span>
+                    <span class="slpc-factory-activity-what">
+                      {t("slpcBoard.factory.activity.line", {
+                        event: t(ACTIVITY_EVENT_KEY[line().event]),
+                        id: format.number(line().itemId),
+                        title: line().itemTitle,
+                      })}
+                    </span>
+                    <Show when={line().text !== ""}>
+                      <span class="slpc-factory-activity-text">{line().text}</span>
+                    </Show>
+                    <span class="slpc-factory-activity-time">
+                      {relativeTime(line().at, props.now, format.locale) ?? ""}
+                    </span>
+                  </Button>
+                </li>
               )}
-            </Show>
-          )}
-        </For>
-      </footer>
+            </For>
+          </ul>
+        </Show>
+      </section>
     </div>
   );
 }
@@ -195,4 +256,11 @@ const FACTORY_TONE: Record<FactoryColumn, (typeof TONE_VARIANT)[keyof typeof TON
   checking: TONE_VARIANT.primary,
   needsYou: TONE_VARIANT.warning,
   done: TONE_VARIANT.success,
+};
+
+const STATUS_TONE: Record<FactoryBotStatus, (typeof TONE_VARIANT)[keyof typeof TONE_VARIANT]> = {
+  working: TONE_VARIANT.info,
+  idle: TONE_VARIANT.neutral,
+  waiting: TONE_VARIANT.warning,
+  limited: TONE_VARIANT.danger,
 };
