@@ -9,9 +9,9 @@ import { railHiddenItems, railPinFlags, railPinnedPages, railPinsAfterChange } f
 const PAGES = PAGE_RAIL_PINNABLE_PAGES;
 
 describe("R-FH-23 one Agent factory slot on the rail", () => {
-  it("R-FH-23 pins Agent factory, Dashboard and Schedule by default, with no Harness or Office entry", () => {
+  it("R-FH-23 pins Agent factory, Dashboard and Schedule by default, with no Harness entry", () => {
     expect(railPinnedPages(PAGES, {})).toEqual(["openFactory", "dashboard", "schedule"]);
-    expect(PAGES).toEqual(["openFactory", "dashboard", "schedule", "workflows", "crm"]);
+    expect(PAGES).toEqual(["openFactory", "office", "dashboard", "schedule", "workflows", "crm"]);
   });
 
   it("R-FH-23 a person who pinned Harness with the earlier default gets Agent factory in the same place", () => {
@@ -22,10 +22,16 @@ describe("R-FH-23 one Agent factory slot on the rail", () => {
     ]);
   });
 
-  it("R-FH-23 a person who pinned Office only keeps one Agent factory pin", () => {
-    expect(railPinnedPages(PAGES, { office: true, slpcBoard: false })).toEqual(["openFactory", "dashboard", "crm"]);
+  it("R-FH-23 a person who pinned Office only gets Agent factory, and keeps Office for a server without the factory", () => {
+    expect(railPinnedPages(PAGES, { office: true, slpcBoard: false })).toEqual([
+      "openFactory",
+      "office",
+      "dashboard",
+      "crm",
+    ]);
     expect(railPinnedPages(PAGES, { office: true, slpcBoard: false, schedule: false })).toEqual([
       "openFactory",
+      "office",
       "dashboard",
       "crm",
     ]);

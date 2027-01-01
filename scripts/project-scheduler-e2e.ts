@@ -1643,6 +1643,7 @@ scenarios.push([
   "36 deleting a project channel during a running task stops its threads; nothing starts after and a late test result does nothing",
   async () => {
     const channel = "chan-deleted-running";
+    let aborted = false;
     project(channel, ["bot"], { testCommand: "slow" });
     board.byChannel.set(channel, [item(3900, "Deleted mid task", {})]);
     store.setPlan(channel, "3900", "light", [], []);
@@ -1656,9 +1657,10 @@ scenarios.push([
       store,
       git: {
         ...core,
-        testTask: () =>
+        testTask: (_task, _command, _confine, signal) =>
           Effect.promise(async () => {
             startedTest = true;
+            signal?.addEventListener("abort", () => (aborted = true));
             await gate;
             return { status: "passed" as const };
           }),
@@ -1677,6 +1679,7 @@ scenarios.push([
     const workThread = runOf(channel, "3900").threadTaskId ?? "";
     await scheduler.stopChannel(channel);
     assert.ok(agent.stopped.includes(workThread), "the work thread is stopped by the delete");
+    assert.equal(aborted, true, "the running test is aborted by the delete");
     agent.archived.add(channel);
     await scheduler.tick(channel);
     assert.equal(
@@ -1730,6 +1733,106 @@ scenarios.push([
         .every((entry) => entry.approvedAt === null),
     );
     quiet.dispose();
+  },
+]);
+
+scenarios.push([
+  "38 stop aborts the running test; a test still held by a stop does not start a review after resume",
+  async () => {
+    const channel = "chan-stop-abort";
+    project(channel, ["bot"], { testCommand: "slow" });
+    board.byChannel.set(channel, [item(4200, "Slow test abort", {})]);
+    store.setPlan(channel, "4200", "light", [], []);
+    let started = false;
+    let aborted = false;
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: (_task, _command, _confine, signal) =>
+          Effect.promise(async () => {
+            started = true;
+            signal?.addEventListener("abort", () => {
+              aborted = true;
+            });
+            await gate;
+            return { status: "passed" as const };
+          }),
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+      isArchived: (channelId) => agent.archived.has(channelId),
+    });
+    await scheduler.tick(channel);
+    await until(() => started, "the test is running");
+    const run = runOf(channel, "4200");
+    await scheduler.stop(run.runId);
+    assert.equal(aborted, true, "stop aborts the running test");
+
+    agent.holdTitles.add("Slow test abort");
+    await scheduler.resume(runOf(channel, "4200"), "again");
+    await until(() => stateOf(channel, "4200") === "running", "the worker works again");
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const reviews = agent.opened.filter((thread) => thread.itemId === "4200" && thread.title.startsWith("Review:"));
+    assert.equal(reviews.length, 0, "a late result of the stopped test starts no review");
+    agent.release();
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "39 a repeated turn end while the tests run does not discard the test result",
+  async () => {
+    const channel = "chan-dup-turn-end";
+    project(channel, ["bot"], { testCommand: "slow" });
+    board.byChannel.set(channel, [item(4300, "Duplicate end", {})]);
+    store.setPlan(channel, "4300", "light", [], []);
+    let started = false;
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: () =>
+          Effect.promise(async () => {
+            started = true;
+            await gate;
+            return { status: "passed" as const };
+          }),
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+      isArchived: (channelId) => agent.archived.has(channelId),
+    });
+    await scheduler.tick(channel);
+    await until(() => started, "the test is running");
+    const run = runOf(channel, "4300");
+    for (const listener of agent.listeners)
+      listener({ agentId: run.agentId, taskId: run.threadTaskId ?? "", turnId: "duplicate-end", outcome: "completed" });
+    release();
+    await until(() => stateOf(channel, "4300") === "waiting", "the run waits after the test");
+    assert.equal(runOf(channel, "4300").testStatus, "passed", "the result survives the repeated end");
+    scheduler.dispose();
   },
 ]);
 

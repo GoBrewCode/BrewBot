@@ -332,6 +332,7 @@ await scenario(
         group: null,
         projects: {
           owns: (channelId) => channelId === projectChannel,
+          planned: () => new Set<string>(),
           route: (channelId, itemId) => routed.push({ channelId, itemId }),
           stopItem: async (channelId, itemId) => {
             stopped.push({ channelId, itemId });

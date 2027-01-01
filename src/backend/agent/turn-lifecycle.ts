@@ -641,6 +641,7 @@ export class TurnLifecycle {
   readonly #quietRepeats = new Set<string>();
   readonly #reportedFailures = new Map<string, string>();
   readonly #endedTurns = new Set<string>();
+  readonly #projectReportedTurns = new Set<string>();
   readonly #channelResultNotes = new Map<string, Set<string>>();
   readonly #completingTurns = new Set<string>();
   readonly #lastEventAt = new Map<string, number>();
@@ -4031,7 +4032,7 @@ export class TurnLifecycle {
         break;
       }
       const outcome = requeued || compactionContinuation ? "interrupted" : status;
-      this.#hooks.projectTurnEnded(agentId, snapshot.threadId, turnId, outcome);
+      this.#reportProjectTurn(agentId, snapshot.threadId, turnId, outcome);
       const ownLane = !taskTurn && this.#conversation.channelForThread(snapshot.threadId) === null;
       if (ownLane && outcome === "failed") this.#failedTurns.set(agentId, turnId);
       else if (ownLane) this.#failedTurns.delete(agentId);
@@ -4592,7 +4593,7 @@ export class TurnLifecycle {
     this.#quietEmptyAnswers.delete(turnId);
     this.#clearQuietEnd(turnId);
     this.#markEnded(turnId);
-    this.#hooks.projectTurnEnded(agentId, runningThreadId, turnId, terminal);
+    this.#reportProjectTurn(agentId, runningThreadId, turnId, terminal);
     this.#instructions.dropTurn(agentId, turnId);
     const trace = this.#finishTrace(
       agentId,
@@ -4738,6 +4739,16 @@ export class TurnLifecycle {
     });
     yield* this.#hooks.dropRefusedSession(agentId, threadId, images);
   });
+
+  #reportProjectTurn(agentId: string, threadId: string | null, turnId: string, outcome: string): void {
+    if (this.#projectReportedTurns.has(turnId)) return;
+    this.#projectReportedTurns.add(turnId);
+    if (this.#projectReportedTurns.size > ENDED_TURN_LIMIT) {
+      const [oldest] = this.#projectReportedTurns;
+      if (oldest !== undefined) this.#projectReportedTurns.delete(oldest);
+    }
+    this.#hooks.projectTurnEnded(agentId, threadId, turnId, outcome);
+  }
 
   #markEnded(turnId: string): void {
     this.#endedTurns.add(turnId);

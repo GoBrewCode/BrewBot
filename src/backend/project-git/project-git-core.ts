@@ -286,7 +286,8 @@ export async function ownedTaskPath(dataRoot: string, path: string): Promise<boo
 export type TestOutcome =
   | { readonly status: "passed" }
   | { readonly status: "failed"; readonly output: string }
-  | { readonly status: "timeout" };
+  | { readonly status: "timeout" }
+  | { readonly status: "aborted" };
 
 const OUTPUT_KEPT_CHARS = 1_000_000;
 
@@ -295,6 +296,7 @@ export function runTestCommand(
   target: CommandTarget,
   timeoutMs: number,
   env: Readonly<Record<string, string | undefined>> = process.env,
+  signal?: AbortSignal,
 ): Promise<TestOutcome> {
   return new Promise((done) => {
     const windows = process.platform === "win32";
@@ -329,6 +331,13 @@ export function runTestCommand(
       timedOut = true;
       killTree();
     }, timeoutMs);
+    const abort = () => {
+      clearTimeout(timer);
+      killTree();
+      finish({ status: "aborted" });
+    };
+    if (signal?.aborted) abort();
+    else signal?.addEventListener("abort", abort, { once: true });
     child.stdout.on("data", keep);
     child.stderr.on("data", keep);
     child.once("error", (error) => {

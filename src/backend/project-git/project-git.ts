@@ -73,6 +73,7 @@ export type TestTaskResult =
   | { readonly status: "passed" }
   | { readonly status: "failed"; readonly log: string }
   | { readonly status: "timeout" }
+  | { readonly status: "aborted" }
   | { readonly status: "unavailable" };
 
 export interface LandResult {
@@ -340,7 +341,7 @@ export function projectGit({
         const leftover = yield* findTaskBranch(input.root, input.itemId);
         if (leftover !== null) {
           const baseSha = yield* baseOf(input.root, leftover, input.mainBranch);
-          yield* git(input.root, ["worktree", "add", path, leftover], { code: "worktreeFailed" });
+          yield* hookless(input.root, ["worktree", "add", path, leftover], { code: "worktreeFailed" });
           return { root, path, branch: leftover, baseSha, offline: false };
         }
 
@@ -370,7 +371,7 @@ export function projectGit({
         if (baseSha === null) return yield* Effect.fail(projectGitError("branchMissing"));
         const branch = `${prefix}${slugify(input.title)}`;
         yield* git(input.root, ["config", `branch.${branch}.brewbotbase`, baseSha]);
-        yield* git(input.root, ["worktree", "add", "-b", branch, path, baseSha], { code: "worktreeFailed" });
+        yield* hookless(input.root, ["worktree", "add", "-b", branch, path, baseSha], { code: "worktreeFailed" });
         return { root, path, branch, baseSha, offline };
       }),
     );
@@ -456,6 +457,7 @@ export function projectGit({
       const outcome = yield* Effect.promise(() => runTestCommand(cwd, target, testTimeoutMs, testEnvironment()));
       if (outcome.status === "passed") return;
       if (outcome.status === "timeout") return yield* Effect.fail(projectGitError("timeout"));
+      if (outcome.status === "aborted") return yield* Effect.fail(projectGitError("timeout"));
       return yield* Effect.fail(projectGitError("testFailed", [], outcome.output));
     });
 
@@ -799,12 +801,15 @@ export function projectGit({
       return yield* commitWith(task, author, message);
     });
 
-  const testTask = (task: ProjectGitTask, command: string, launchConfined: ConfineTest) =>
+  const testTask = (task: ProjectGitTask, command: string, launchConfined: ConfineTest, signal?: AbortSignal) =>
     Effect.gen(function* () {
       const before = yield* headOf(task);
       const target: CommandTarget | null = launchConfined(shellTarget(command), task.path);
       if (target === null) return { status: "unavailable" } satisfies TestTaskResult;
-      const outcome = yield* Effect.promise(() => runTestCommand(task.path, target, testTimeoutMs, testEnvironment()));
+      const outcome = yield* Effect.promise(() =>
+        runTestCommand(task.path, target, testTimeoutMs, testEnvironment(), signal),
+      );
+      if (outcome.status === "aborted") return { status: "aborted" } satisfies TestTaskResult;
       if ((yield* headOf(task)) !== before)
         return { status: "failed", log: "The test changed the task commit." } satisfies TestTaskResult;
       if (outcome.status === "passed") return { status: "passed" } satisfies TestTaskResult;

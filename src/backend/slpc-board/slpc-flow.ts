@@ -66,6 +66,7 @@ function finished(state: string): state is SlpcTaskOutcome {
 
 export interface SlpcProjectRoute {
   owns(channelId: string): boolean;
+  planned(channelId: string): ReadonlySet<string>;
   route(channelId: string, itemId: string): void;
   stopItem(channelId: string, itemId: string): Promise<void>;
 }
@@ -905,7 +906,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     Effect.gen(function* () {
       if (!deps.enabled() || port === null || port.group(channelId) === null) return;
       if (deps.autoAccept(channelId)) {
-        for (const item of yield* attempt(() => store.groupItems(channelId))) yield* acceptWaiting(item.id, switchedOn);
+        const owned = deps.projects?.owns(channelId) === true;
+        const planned = owned ? (deps.projects?.planned(channelId) ?? new Set<string>()) : null;
+        for (const item of yield* attempt(() => store.groupItems(channelId))) {
+          if (planned !== null && switchedOn && !planned.has(String(item.id))) continue;
+          yield* acceptWaiting(item.id, switchedOn);
+        }
       }
       const items = yield* attempt(() => store.groupItems(channelId));
       for (const item of items) {

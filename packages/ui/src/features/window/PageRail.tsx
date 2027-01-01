@@ -139,9 +139,9 @@ function RailButton(props: {
   );
 }
 
-function railSlotOf(page: PageRailPage | null): string | null {
+function railSlotOf(page: PageRailPage | null, ownOffice: boolean): string | null {
   const entry = railEntryOf(page);
-  return entry === "slpcBoard" || page === "office" ? "openFactory" : entry;
+  return entry === "slpcBoard" || (page === "office" && !ownOffice) ? "openFactory" : entry;
 }
 
 const START_RING_PLACES = 5;
@@ -358,7 +358,14 @@ function RailMoreMenu(props: {
   };
   const pinned = (page: PageRailPinnablePage) => props.pinned.includes(page);
   const currentInMenu = () =>
-    props.pages.some((page) => page.id === railSlotOf(props.current) && !props.shown.includes(page.id));
+    props.pages.some(
+      (page) =>
+        page.id ===
+          railSlotOf(
+            props.current,
+            props.pages.some((entry) => entry.id === "office"),
+          ) && !props.shown.includes(page.id),
+    );
   return (
     <DropdownMenu.Root
       placement="right-start"
@@ -627,7 +634,7 @@ export function PageRail(props: PageRailProps) {
             {(page) => (
               <RailButton
                 label={page().label}
-                current={railSlotOf(props.current) === page().id}
+                current={railSlotOf(props.current, !!props.onOffice) === page().id}
                 suppressTooltip={moreOpen()}
                 menu={[
                   ...(page().menu ?? []),

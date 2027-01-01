@@ -660,6 +660,13 @@ export class ChannelService {
             return this.mailbox.getDelivery(assignment.deliveryId)?.delivery.status === "starting";
           });
           if (uncertain) return yield* channelFailure(new Error(sourceText("error.backend.channelUnconfirmedStart")));
+          yield* (this.hooks.removeProjectWorktrees?.(channelId) ?? Effect.void).pipe(
+            Effect.catchCause((cause) =>
+              Effect.sync(() => {
+                this.hooks.error(cause);
+              }),
+            ),
+          );
           yield* this.interruptTasks(
             channelId,
             (yield* channelSync(() => this.store.tasks(channelId))).filter((task) => !terminal(task)),
@@ -667,7 +674,6 @@ export class ChannelService {
           const threadIds = yield* channelSync(() => this.store.contextThreads(channelId));
           yield* this.mailbox.deleteChannelData(channelId, threadIds).pipe(Effect.mapError(channelFailure));
           for (const threadId of threadIds) yield* this.hooks.forgetThread?.(threadId) ?? Effect.void;
-          yield* this.hooks.removeProjectWorktrees?.(channelId) ?? Effect.void;
           yield* channelSync(() => this.store.delete(channelId));
           yield* this.hooks.removeFromSidebar?.(channelId) ?? Effect.void;
           yield* this.images.removeAll(channelId);

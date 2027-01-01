@@ -154,7 +154,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, { name: caller.name, bot: true });
             }
-            yield* flow.acceptWaiting(result.itemId, before === null);
+            yield* flow.acceptWaiting(result.itemId, false);
             yield* changed;
             return result;
           }),

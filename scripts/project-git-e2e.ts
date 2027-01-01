@@ -966,6 +966,19 @@ async function main() {
       return "commit made; repo hooks, hooksPath and fsmonitor did not run; empty change returns null";
     });
 
+    await caseRun("open-task-worktree-ignores-repo-hooks", base, async (make) => {
+      const f = make({ remote: false, rootBranch: MAIN, dirty: false });
+      const marker = join(f.base, "checkout-ran.txt");
+      const evil = join(f.base, "checkout-hooks");
+      write(join(evil, "post-checkout"), `#!/bin/sh\necho ran >> "${marker}"\nexit 0\n`);
+      chmodSync(join(evil, "post-checkout"), 0o755);
+      git(f.root, ["config", "core.hooksPath", evil]);
+      const task = await run(f.git.openTask(openInput(f, "310", "Checkout hooks")));
+      assert.ok(task.path);
+      assert.equal(existsSync(marker), false, "adding a task worktree ran a repo hook");
+      return "task worktree added without running repo hooks";
+    });
+
     await caseRun("commit-task-refuses-redirected-git-link", base, async (make) => {
       const f = make({ remote: false, rootBranch: MAIN, dirty: false });
       const one = await run(f.git.openTask(openInput(f, "301", "Link one")));

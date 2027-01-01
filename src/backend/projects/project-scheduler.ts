@@ -149,6 +149,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
   const blocked = new Map<string, string>();
   const keyOf = (channelId: string, itemId: string): string => `${channelId}:${itemId}`;
   let disposed = false;
+  const testRuns = new Map<string, AbortController>();
 
   function enqueue<T>(channelId: string, job: () => Promise<T>): Promise<T> {
     const result = (queues.get(channelId) ?? Promise.resolve()).then(job);
@@ -354,12 +355,25 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     await startReview(run, items, row.rootPath);
   }
 
+  function cancelTests(runId: string): void {
+    const running = testRuns.get(runId);
+    if (!running) return;
+    testRuns.delete(runId);
+    running.abort();
+  }
+
   function startTests(run: ProjectRunRow, command: string, head: string): void {
     const task = taskOf(run, store.get(run.channelId)?.rootPath ?? "");
-    void git(deps.git.testTask(task, command, confine))
+    cancelTests(run.runId);
+    const controller = new AbortController();
+    testRuns.set(run.runId, controller);
+    const current = () => !controller.signal.aborted && testRuns.get(run.runId) === controller;
+    void git(deps.git.testTask(task, command, confine, controller.signal))
       .then(
         (result) =>
           enqueue(run.channelId, async () => {
+            if (!current() || result.status === "aborted") return;
+            testRuns.delete(run.runId);
             const fresh = store.runById(run.runId);
             if (fresh?.state !== "running" || fresh.headSha !== head) return;
             const row = store.get(run.channelId);
@@ -387,6 +401,8 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
           }),
         (error: unknown) =>
           enqueue(run.channelId, async () => {
+            if (!current()) return;
+            testRuns.delete(run.runId);
             const fresh = store.runById(run.runId);
             if (fresh?.state === "running" && fresh.headSha === head) waitWith(fresh, describe(error));
           }),
@@ -395,6 +411,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
   }
 
   async function dropRun(run: ProjectRunRow, reason: string): Promise<void> {
+    cancelTests(run.runId);
     run.state = "dropped";
     run.error = cut(reason);
     run.endedAt = now();
@@ -589,7 +606,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
 
   async function onWorkTurn(taskId: string, outcome: string): Promise<void> {
     const run = store.runByThread(taskId);
-    if (run?.state !== "running") return;
+    if (run?.state !== "running" || testRuns.has(run.runId)) return;
     if (outcome === "interrupted") {
       if (!disposed) waitWith(run, sourceText("error.projects.runStopped"));
       return;
@@ -809,6 +826,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     },
 
     resume(run: ProjectRunRow, reason: string): Promise<void> {
+      cancelTests(run.runId);
       return enqueue(run.channelId, async () => {
         const fresh = store.runById(run.runId);
         if (fresh?.state !== "waiting" && fresh?.state !== "running")
@@ -860,6 +878,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     },
 
     stop(runId: string): Promise<void> {
+      cancelTests(runId);
       const run = store.runById(runId);
       if (!run) return Promise.resolve();
       return enqueue(run.channelId, async () => {
@@ -964,6 +983,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     },
     dispose(): void {
       disposed = true;
+      for (const runId of [...testRuns.keys()]) cancelTests(runId);
       unsubscribe();
     },
   };

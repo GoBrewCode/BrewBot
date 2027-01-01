@@ -3773,6 +3773,7 @@ export async function createApplicationServices({
   };
   const projectRoutes = {
     owns: (channelId: string) => projectStore.get(channelId) !== null,
+    planned: (channelId: string) => new Set(projectStore.planOf(channelId).keys()),
     route: (channelId: string, itemId: string) => projectScheduler.route(channelId, itemId),
     stopItem: (channelId: string, itemId: string) =>
       projectScheduler.stopItem(channelId, itemId).catch(() => undefined),
