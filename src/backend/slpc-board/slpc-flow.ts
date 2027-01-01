@@ -107,12 +107,12 @@ export interface SlpcFlow {
   verdict(change: VerdictChange, writer: SlpcWriter): Effect.Effect<SlpcApplyResult, SlpcBoardError>;
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
   /** Approves the item without a person when its channel has auto accept on. */
-  acceptWaiting(itemId: number | null): Effect.Effect<void>;
+  acceptWaiting(itemId: number | null, explicit?: boolean): Effect.Effect<void>;
   /** The running work items of the channel, its limit, and the approved items that wait for a free place. */
   concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
   /** The same read as concurrency(), synchronous, for the factory summary. */
   concurrencySnapshot(channelId: string): SlpcConcurrency;
-  reconcile(channelId: string): Effect.Effect<void>;
+  reconcile(channelId: string, switchedOn?: boolean): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
 }
 
@@ -901,11 +901,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     return true;
   };
 
-  const reconcile = (channelId: string): Effect.Effect<void> =>
+  const reconcile = (channelId: string, switchedOn = false): Effect.Effect<void> =>
     Effect.gen(function* () {
       if (!deps.enabled() || port === null || port.group(channelId) === null) return;
       if (deps.autoAccept(channelId)) {
-        for (const item of yield* attempt(() => store.groupItems(channelId))) yield* acceptWaiting(item.id);
+        for (const item of yield* attempt(() => store.groupItems(channelId))) yield* acceptWaiting(item.id, switchedOn);
       }
       const items = yield* attempt(() => store.groupItems(channelId));
       for (const item of items) {
@@ -973,12 +973,12 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     return false;
   };
 
-  const acceptWaiting: SlpcFlow["acceptWaiting"] = (itemId) =>
+  const acceptWaiting: SlpcFlow["acceptWaiting"] = (itemId, explicit = false) =>
     Effect.gen(function* () {
       const item = itemId === null ? null : yield* attempt(() => read(itemId));
       if (item === null || item.channelId === null || item.goal || item.approvedAt !== null) return;
       if (!deps.enabled() || port === null || !deps.autoAccept(item.channelId)) return;
-      if (deps.projects?.owns(item.channelId) === true) return;
+      if (deps.projects?.owns(item.channelId) === true && !explicit) return;
       if (item.state === "Blocked" || !PENDING_STATES.includes(item.state)) return;
       if (port.group(item.channelId)?.archived !== false || (yield* attempt(() => splitStillRuns(item)))) return;
       const refusal = yield* attempt(() =>

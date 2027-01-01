@@ -7,9 +7,9 @@
   min-height: 0;
   height: 100%;
   border: 1px solid var(--brewbot-border);
-  border-radius: 20px;
+  border-radius: var(--brewbot-radius-xl);
   background: var(--brewbot-bg-surface);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 18px 40px var(--brewbot-shadow-dialog);
   color: var(--brewbot-text-primary);
   font-size: var(--brewbot-text-sm);
   overflow: hidden;

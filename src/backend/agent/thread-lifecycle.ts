@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { projectTasksAllowed } from "@brewbot/contracts/agent-providers";
 import {
   AGENT_INSTRUCTION_FILE_NAMES,
   type AgentInstructionFileName,
@@ -865,6 +866,12 @@ export class ThreadLifecycle {
     publicThreadId: string,
   ) {
     const { agent, scope } = this.effectiveAgent(owner, publicThreadId);
+    if (scope && !projectTasksAllowed(client.provider))
+      return yield* new ThreadOperationFailed({
+        cause: new Error(
+          sourceText("error.backend.projectThreadUnconfined", { provider: providerLabel(client.provider) }),
+        ),
+      });
     yield* checkAgentFolders(agent);
     const mcpServers = this.#agentMcpServers(agent, publicThreadId);
     const toolRuntimes = this.#toolRuntimes();

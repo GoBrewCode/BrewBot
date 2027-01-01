@@ -54,6 +54,7 @@ export const messages = defineMessages("error.projects", {
   "error.projects.runTestUnavailable": "The test cannot run with writes blocked, so nothing was checked.",
   "error.projects.runNoRounds": "No rounds are left after {rounds}. {reason}",
   "error.projects.runReviewEnded": "The review ended with {outcome}.",
+  "error.projects.reviewBySameBot": "Reviewed by the same bot that wrote the change. No other bot is in this project.",
   "error.projects.runReady": "Ready for review and approval.",
   "error.projects.runStopped": "Stopped by the person. The work copy is kept.",
   "error.projects.runItemRemoved": "The task was removed. The work copy is kept.",

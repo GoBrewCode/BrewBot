@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "รันการตรวจ",
   "factoryProject.header.newGoal": "เป้าหมายใหม่",
   "factoryProject.header.moreAdd": "วิธีเพิ่มงานอื่น ๆ",
+  "factoryProject.autoAccept.hint": "ข้ามเฉพาะการอนุมัติแผนเท่านั้น การ push แต่ละครั้งยังคงรอการอนุมัติจากคุณ",
   "factoryProject.header.schedule": "ตารางเวลา",
   "factoryProject.header.threads": "เธรด {value}",
   "factoryProject.menu.label": "ส่วนของโปรเจกต์",

@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "점검 실행",
   "factoryProject.header.newGoal": "새 목표",
   "factoryProject.header.moreAdd": "작업을 추가하는 다른 방법",
+  "factoryProject.autoAccept.hint": "계획 승인만 건너뜁니다. 각 푸시는 여전히 사용자의 승인을 기다립니다.",
   "factoryProject.header.schedule": "일정",
   "factoryProject.header.threads": "스레드 {value}",
   "factoryProject.menu.label": "프로젝트 섹션",

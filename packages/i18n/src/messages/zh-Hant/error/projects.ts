@@ -53,6 +53,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "寫入被阻止時無法執行測試，因此沒有進行任何檢查。",
   "error.projects.runNoRounds": "{rounds} 之後沒有剩餘輪次。{reason}",
   "error.projects.runReviewEnded": "審閱以 {outcome} 結束。",
+  "error.projects.reviewBySameBot": "由編寫該更改的同一個機器人審閱。此專案中沒有其他機器人。",
   "error.projects.runReady": "已準備好審閱和批准。",
   "error.projects.runStopped": "已被本人停止。工作副本仍會保留。",
   "error.projects.runItemRemoved": "任務已被刪除。工作副本仍會保留。",

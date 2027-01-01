@@ -60,6 +60,8 @@ export const messages = {
     "La prueba no puede ejecutarse con las escrituras bloqueadas, así que no se comprobó nada.",
   "error.projects.runNoRounds": "No quedan rondas después de {rounds}. {reason}",
   "error.projects.runReviewEnded": "La revisión terminó con {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Revisado por el mismo bot que escribió el cambio. No hay otro bot en este proyecto.",
   "error.projects.runReady": "Lista para revisar y aprobar.",
   "error.projects.runStopped": "Detenida por la persona. La copia de trabajo se conserva.",
   "error.projects.runItemRemoved": "La tarea se eliminó. La copia de trabajo se conserva.",

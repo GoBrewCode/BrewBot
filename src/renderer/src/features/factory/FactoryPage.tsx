@@ -101,13 +101,20 @@ export function FactoryPage(props: FactoryPageProps) {
     return view.kind === "unassigned" ? view : null;
   });
   const [unassignedWork, setUnassignedWork] = createSignal<UnassignedWork[]>([]);
+  const [unassignedError, setUnassignedError] = createSignal<string | undefined>();
   async function loadUnassigned(): Promise<void> {
     try {
       setUnassignedWork(await host.unassignedWork());
-    } catch {
-      return;
+      setUnassignedError(undefined);
+    } catch (cause) {
+      setUnassignedError(errorMessage(cause, t("factoryProjects.list.error")));
     }
   }
+  const loadError = () => factory.overviewError() ?? unassignedError();
+  const retryLoad = () => {
+    void factory.refreshOverview();
+    void loadUnassigned();
+  };
   const onUnassignedFocus = () => void loadUnassigned();
   onSettled(() => void loadUnassigned());
   window.addEventListener("focus", onUnassignedFocus);
@@ -177,16 +184,17 @@ export function FactoryPage(props: FactoryPageProps) {
   const org = createSlpcOrgChart({
     host: desktopSlpcBoardHost(props.serverId),
     groups: () =>
-      factory.projects().map((project) => ({ id: project.channelId, name: project.name, mode: project.mode })),
+      factory.projects().map((project) => ({
+        id: project.channelId,
+        name: project.name,
+        mode: project.mode,
+        memberIds: factory.overviewOf(project.channelId)?.agentIds,
+      })),
     agents: () => agentsOf(),
     active: () => view() === "diagram" && screen().kind === "list",
     join: async (channelId, agentId, member = true) => {
-      try {
-        await setMember(agentId, channelId, member);
-        return true;
-      } catch {
-        return false;
-      }
+      await saveMember(agentId, channelId, member);
+      return true;
     },
     createBot: (role) => desktopPluginsHost(props.serverId).createCompanyBot(role),
   });
@@ -223,6 +231,7 @@ export function FactoryPage(props: FactoryPageProps) {
         setLayout(positions);
       }}
       busy={org.busy() || moveBusy()}
+      error={org.error() === undefined ? moveError() : errorMessage(org.error(), t("factoryReview.error.action"))}
       onSetRole={(channelId, agentId, role) => void org.setRole(channelId, agentId, role)}
       onSetCompany={(role, agentId) => void org.setCompany(role, agentId)}
       onSetMember={(channelId, agentId, member) => void org.setMember(channelId, agentId, member)}
@@ -231,49 +240,58 @@ export function FactoryPage(props: FactoryPageProps) {
       onOpenSkills={(agentId) => windowPage.openSkills(null, agentId)}
     />
   );
-  createEffect(query, (text) => {
-    const needle = text.trim();
-    if (needle === "") {
-      setTaskHits(null);
-      return;
-    }
-    void desktopSlpcBoardHost(props.serverId)
-      .items({ filter: { text: needle }, page: 1 })
-      .then(async (page) => {
-        const names = new Map(factory.projects().map((project) => [project.channelId, project.name] as const));
-        const found = page.items.flatMap((item) => {
-          const projectName = item.channelId === null ? undefined : names.get(item.channelId);
-          if (item.goal || item.channelId === null || projectName === undefined) return [];
-          return [{ item, channelId: item.channelId, projectName }];
-        });
-        const channels = [...new Set(found.map((hit) => hit.channelId))];
-        const activities = new Map(
-          await Promise.all(
-            channels.map((channelId) =>
-              host.activity({ channelId }).then(
-                (activity) => [channelId, activity] as const,
-                () => [channelId, null] as const,
+  const [searchError, setSearchError] = createSignal<string | undefined>();
+  const [searchTry, setSearchTry] = createSignal(0);
+  createEffect(
+    () => [query(), searchTry()] as const,
+    ([text]) => {
+      const needle = text.trim();
+      setSearchError(undefined);
+      if (needle === "") {
+        setTaskHits(null);
+        return;
+      }
+      void desktopSlpcBoardHost(props.serverId)
+        .items({ filter: { text: needle }, page: 1 })
+        .then(async (page) => {
+          const names = new Map(factory.projects().map((project) => [project.channelId, project.name] as const));
+          const found = page.items.flatMap((item) => {
+            const projectName = item.channelId === null ? undefined : names.get(item.channelId);
+            if (item.goal || item.channelId === null || projectName === undefined) return [];
+            return [{ item, channelId: item.channelId, projectName }];
+          });
+          const channels = [...new Set(found.map((hit) => hit.channelId))];
+          const activities = new Map(
+            await Promise.all(
+              channels.map((channelId) =>
+                host.activity({ channelId }).then(
+                  (activity) => [channelId, activity] as const,
+                  () => [channelId, null] as const,
+                ),
               ),
             ),
-          ),
-        );
-        if (query().trim() !== needle) return;
-        setTaskHits(
-          found.slice(0, 20).map(({ item, channelId, projectName }) => {
-            const activity = activities.get(channelId) ?? null;
-            const progress = activity?.tasks.find((entry) => entry.itemId === item.id);
-            return {
-              channelId,
-              id: item.id,
-              title: item.title,
-              projectName,
-              column: activity === null ? null : columnOf(item, progress),
-            };
-          }),
-        );
-      })
-      .catch(() => setTaskHits([]));
-  });
+          );
+          if (query().trim() !== needle) return;
+          setTaskHits(
+            found.slice(0, 20).map(({ item, channelId, projectName }) => {
+              const activity = activities.get(channelId) ?? null;
+              const progress = activity?.tasks.find((entry) => entry.itemId === item.id);
+              return {
+                channelId,
+                id: item.id,
+                title: item.title,
+                projectName,
+                column: activity === null ? null : columnOf(item, progress),
+              };
+            }),
+          );
+        })
+        .catch((cause) => {
+          setTaskHits(null);
+          setSearchError(errorMessage(cause, t("factoryProjects.list.error")));
+        });
+    },
+  );
   createEffect(pendingFactoryEntry, (entry) => {
     if (!entry) return;
     takeFactoryEntry();
@@ -293,6 +311,7 @@ export function FactoryPage(props: FactoryPageProps) {
     return agentsOf().filter((agent) => !placed.has(agent.id));
   });
   let moving = false;
+  let dialogOpener: HTMLElement | null = null;
   const moveTo = (next: FactoryScreen, leaving?: FactoryScreen) => {
     moving = true;
     if (leaving) setForward(leaving);
@@ -376,8 +395,13 @@ export function FactoryPage(props: FactoryPageProps) {
   );
 
   function closeDialog() {
+    const opener = dialogOpener;
+    dialogOpener = null;
     setDialog(null);
     setFolder(null);
+    requestAnimationFrame(() => {
+      if (opener?.isConnected) opener.focus();
+    });
   }
 
   function openFolder(next: FactoryDialog, picked: ProjectFolderChoice) {
@@ -396,11 +420,12 @@ export function FactoryPage(props: FactoryPageProps) {
 
   async function pickFolder(next: FactoryDialog): Promise<void> {
     setNotice(undefined);
+    dialogOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     try {
       const picked = await host.chooseFolder();
       if (picked) openFolder(next, picked);
     } catch (cause) {
-      setNotice(errorMessage(cause, t("factoryProjects.list.error")));
+      setNotice(errorMessage(cause, t("factoryReview.error.action")));
     }
   }
 
@@ -410,7 +435,7 @@ export function FactoryPage(props: FactoryPageProps) {
     try {
       await action();
     } catch (cause) {
-      setDialogError(errorMessage(cause, t("factoryProjects.list.error")));
+      setDialogError(errorMessage(cause, t("factoryReview.error.action")));
     } finally {
       setBusy(false);
     }
@@ -495,18 +520,22 @@ export function FactoryPage(props: FactoryPageProps) {
     setCheckSuggest({ channelId, note: t("factoryProjects.check.done", { count: problems }) });
   }
 
-  async function setMember(agentId: string, channelId: string, present: boolean): Promise<void> {
+  async function saveMember(agentId: string, channelId: string, present: boolean): Promise<void> {
     const channel = channels.state.channels.find((candidate) => candidate.id === channelId);
-    if (!channel) return;
+    if (!channel) throw new Error(t("factoryReview.error.action"));
+    const draft = channelDraftOf(channel);
+    toggleChannelMember(draft, agentId, present);
+    await channels.command({ type: "save", operationId: crypto.randomUUID(), channelId, draft, update: true });
+    await factory.refreshOverview();
+  }
+
+  async function setMember(agentId: string, channelId: string, present: boolean): Promise<void> {
     setMoveBusy(true);
     setMoveError(undefined);
     try {
-      const draft = channelDraftOf(channel);
-      toggleChannelMember(draft, agentId, present);
-      await channels.command({ type: "save", operationId: crypto.randomUUID(), channelId, draft, update: true });
-      await factory.refreshOverview();
+      await saveMember(agentId, channelId, present);
     } catch (cause) {
-      setMoveError(errorMessage(cause, t("factoryProjects.list.error")));
+      setMoveError(errorMessage(cause, t("factoryReview.error.action")));
     } finally {
       setMoveBusy(false);
     }
@@ -521,7 +550,7 @@ export function FactoryPage(props: FactoryPageProps) {
       await factory.reload();
       void factory.refreshOverview();
     } catch (cause) {
-      setNotice(errorMessage(cause, t("factoryProjects.list.error")));
+      setNotice(errorMessage(cause, t("factoryReview.error.action")));
     } finally {
       setRemoving(null);
     }
@@ -535,6 +564,10 @@ export function FactoryPage(props: FactoryPageProps) {
             projects={factory.projects()}
             status={factory.status()}
             error={factory.error()}
+            loadError={loadError()}
+            onRetryLoad={retryLoad}
+            searchError={searchError()}
+            onRetrySearch={() => setSearchTry((count) => count + 1)}
             notice={notice()}
             query={query()}
             onQuery={setQuery}
@@ -596,6 +629,7 @@ export function FactoryPage(props: FactoryPageProps) {
               }
               rerunCheck={(channelId) => void runSuggestedCheck(channelId)}
               suggestion={suggestionFor(channelId())}
+              notice={notice()}
               onBack={() => setScreen({ kind: "list" })}
               onOpenSchedule={(channel) => openSchedule(channel, { screen: screen(), view: view() })}
               onOpenSkills={(agentId) => windowPage.openSkills(null, agentId)}

@@ -179,6 +179,8 @@ export function createProjectService(deps: ProjectServiceDependencies) {
     async prepareFolder(picked: string): Promise<ProjectFolderChoice> {
       const path = await deps.realFolder(picked);
       if (!(await deps.isDirectory(path))) fail(sourceText("error.openfactory.folderMissing"));
+      if (path === deps.homeFolder || (await deps.protectedFolder(path)))
+        fail(sourceText("error.projects.protectedFolder"));
       const token = randomUUID();
       pending.set(token, { path, expires: Date.now() + TOKEN_TTL_MS });
       return { token, path, suggestedName: basename(path), git: await git.inspect(path) };

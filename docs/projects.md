@@ -38,13 +38,16 @@ before anything lands on the main branch. The page shows only on the local serve
 - A run that is sent back keeps its worktree, and its round goes up (**Round 2 of 3**).
 - A worktree can be removed only when its run is not running. Removing it deletes the task's copy
   with its uncommitted changes. The project folder is not touched.
+- Deleting the project's channel stops its bots and removes the task worktrees that have no uncommitted
+  changes. Every branch stays.
 
 ## Review and push
 
 Approving a task lands it in four steps:
 
 1. BrewBot merges the task branch into a temporary detached worktree on top of the current main branch.
-2. The project's test command runs there. If the tests change the merged commit, nothing is pushed.
+2. The project's test command runs there, in the sandbox and without the app's environment variables. If
+   the tests change the merged commit, or the computer has no sandbox, nothing is pushed.
 3. With a remote, BrewBot pushes the new commit to the main branch as a fast-forward. It never
    force-pushes. A refused push shows the remote's reason, for example that the remote protects the
    main branch.
@@ -52,7 +55,9 @@ Approving a task lands it in four steps:
    folder forward with `merge --ff-only`, but only when the folder has no changes. Otherwise it refuses
    with "The main folder has changes or an unfinished merge, so BrewBot did not update it. Clean it up and try again."
 
-Nothing lands without a person pressing **Approve**.
+Nothing lands without a person pressing **Approve**, and only the reviewed commit can land: a later commit
+in the task runs the tests and the review again. Git hooks of the repository do not run during landing,
+because a bot can change them. Put a check that must run before a push in the project's test command.
 
 ## Where things live
 
@@ -71,6 +76,10 @@ Nothing lands without a person pressing **Approve**.
   and those pages are unchanged.
 - A provider that answers only one turn at a time makes the chat wait while a project run uses it.
 - The planner gives the main bot's tasks to the first other bot in the team.
+- Only bots on Claude and Codex can work on project tasks, because BrewBot can block `git push` there. A
+  task of another bot waits with the reason.
+- The sandbox for tests exists on macOS only. On Windows and Linux a project with a test command cannot land.
+- Landing in a repository with Git LFS uploads the objects first. This path is not tried yet.
 - Not tried with real provider command-line tools or on Windows.
 - A worktree removal discards the uncommitted changes in that worktree.
 

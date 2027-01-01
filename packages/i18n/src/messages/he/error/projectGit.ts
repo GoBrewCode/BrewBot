@@ -26,6 +26,8 @@ export const messages = {
   "error.projectGit.worktreeLink": "תיקיית המשימה לא מקושרת למאגר שלה, לכן BrewBot לא הריץ בה git.",
   "error.projectGit.mergeInProgress": "למשימה יש מיזוג לא גמור של הענף הראשי. פתרו את ההתנגשויות ובצעו commit קודם.",
   "error.projectGit.conflictMarkers": "בחלק מהקבצים שיש בהם התנגשות עדיין יש סמני התנגשות. פתרו אותם ובצעו commit שוב.",
+  "error.projectGit.testUnconfined":
+    "הנחיתה לא יכולה להריץ את פקודת הבדיקה של הפרויקט במחשב הזה, כי אי אפשר לבודד את הבדיקה כאן. שום דבר לא מוזג ולא נדחף.",
   "error.projectGit.gitTooOld":
     "גרסת git זו לא יכולה למזג את הענף הראשי בבטחה, כי המאגר הזה משתמש במסנני git או במנהלי מיזוג. התקינו גרסת git חדשה יותר ונסו שוב.",
   "error.projectGit.remoteAmbiguous": "למאגר הזה יש יותר ממאגר מרוחק אחד, ולא נבחר אף אחד לענף הראשי. בחרו אחד קודם.",

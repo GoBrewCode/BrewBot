@@ -48,6 +48,26 @@ function expectHealthy(db: DatabaseSync): void {
   expect(db.prepare("PRAGMA integrity_check").get()).toEqual({ integrity_check: "ok" });
 }
 
+function projectTables(db: DatabaseSync): string[] {
+  return db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
+    .all()
+    .map((row) => String(row.name))
+    .filter((name) => name === "projects" || name.startsWith("project_"));
+}
+
+const PROJECT_TABLES = [
+  "project_commits",
+  "project_plan_failures",
+  "project_plan_threads",
+  "project_runs",
+  "project_task_edges",
+  "project_task_files",
+  "project_task_holds",
+  "project_task_plan",
+  "projects",
+];
+
 describe("R-FH-71 projects migration", () => {
   it("adds the project tables on an upgrade from 94 and keeps the channel rows", () => {
     const db = databaseAt(94);
@@ -93,5 +113,24 @@ describe("R-FH-71 projects migration", () => {
     expect(db.prepare("SELECT COUNT(*) AS n FROM projects").get()).toEqual({ n: 0 });
     expect(db.prepare("SELECT COUNT(*) AS n FROM project_runs").get()).toEqual({ n: 0 });
     expectHealthy(db);
+  });
+
+  it("creates the nine project tables", () => {
+    const db = databaseAt(94);
+    migrateBrewBotDatabase(db);
+    expect(projectTables(db)).toEqual(PROJECT_TABLES);
+    expectHealthy(db);
+  });
+
+  it("leaves no project table and keeps version 94 when the migration fails", () => {
+    const db = databaseAt(94);
+    seedChannel(db, "ops");
+    db.exec(`CREATE TEMP TRIGGER stop_at_95 BEFORE INSERT ON schema_migrations WHEN new.version = 95
+      BEGIN SELECT RAISE(ABORT, 'fixture stop'); END;`);
+    expect(() => migrateBrewBotDatabase(db)).toThrow("migration to version 95 failed");
+    expect(projectTables(db)).toEqual([]);
+    expect(db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get()).toEqual({ version: 94 });
+    expect(db.prepare("SELECT channel_id FROM projection_channels").all()).toEqual([{ channel_id: "ops" }]);
+    expect(db.prepare("PRAGMA integrity_check").get()).toEqual({ integrity_check: "ok" });
   });
 });

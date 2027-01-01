@@ -200,9 +200,14 @@ export function HistorySection(props: HistorySectionProps) {
                           </time>
                           <span class="fh-badge">{t(KIND_KEY[entry.kind])}</span>
                           <span class="fh-event-actor">{name(entry.actor)}</span>
-                          <button type="button" class="fh-link" onClick={() => props.onOpenTask(entry.itemId)}>
+                          <Button
+                            variant="link"
+                            size="sm"
+                            class="fh-link"
+                            onClick={() => props.onOpenTask(entry.itemId)}
+                          >
                             #{entry.itemId} {entry.itemTitle}
-                          </button>
+                          </Button>
                           <Show when={stageOf(entry)}>
                             {(stage) => (
                               <span>

@@ -52,6 +52,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "הבדיקה לא יכולה לרוץ כשהכתיבה חסומה, לכן לא נבדק דבר.",
   "error.projects.runNoRounds": "לא נשארו סבבים אחרי {rounds}. {reason}",
   "error.projects.runReviewEnded": "הבדיקה הסתיימה עם {outcome}.",
+  "error.projects.reviewBySameBot": "נבדק על ידי אותו בוט שכתב את השינוי. אין בוט אחר בפרויקט הזה.",
   "error.projects.runReady": "מוכנה לבדיקה ולאישור.",
   "error.projects.runStopped": "נעצר על ידי האדם. עותק העבודה נשמר.",
   "error.projects.runItemRemoved": "המשימה הוסרה. עותק העבודה נשמר.",

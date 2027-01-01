@@ -29,6 +29,8 @@ export const messages = {
     "A tarefa tem uma mesclagem do branch principal não concluída. Resolva os conflitos e faça o commit primeiro.",
   "error.projectGit.conflictMarkers":
     "Alguns arquivos em conflito ainda têm marcadores de conflito. Resolva-os e faça o commit novamente.",
+  "error.projectGit.testUnconfined":
+    "A integração não consegue executar o comando de teste do projeto neste computador, porque o teste não pode ser isolado aqui. Nada foi mesclado nem enviado.",
   "error.projectGit.gitTooOld":
     "Esta versão do git não consegue mesclar o branch principal com segurança, porque este repositório usa filtros ou drivers de mesclagem do git. Instale uma versão mais nova do git e tente novamente.",
   "error.projectGit.remoteAmbiguous":

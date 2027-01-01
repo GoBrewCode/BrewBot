@@ -643,7 +643,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Start een taak alleen vanuit je eigen chat. Een kanaal, een berichtengesprek of een andere taak kan er geen starten.",
   "error.backend.projectThreadUnconfined":
-    "Deze provider kan een projecttaak op deze computer niet binnen zijn werkkopie houden, daarom voert BrewBot de taak niet uit. Gebruik voor projecttaken Claude of Codex.",
+    "{provider} kan git push vanuit een projecttaak niet blokkeren, dus BrewBot voert die hier niet uit. Claude en Codex kunnen dit.",
   "error.backend.projectThreadFolderBlocked":
     "De map van deze projecttaak overlapt met een map waarin BrewBot niet mag schrijven, daarom voert BrewBot de taak niet uit.",
   "error.backend.projectThreadToolRefused":

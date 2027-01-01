@@ -37,6 +37,7 @@ export interface SlpcBoardDependencies {
 export type SlpcBoardHandle = SlpcBoardOperations & {
   enabled(): boolean;
   reconcile(channelId: string): Effect.Effect<void>;
+  acceptCreated(itemIds: number[]): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
   /** The running work items of a channel, its running limit, and its queue. Read only. */
   concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
@@ -57,7 +58,8 @@ function memorySettings(): SlpcBoardSettingsStore {
 
 class SlpcBoard extends Context.Service<
   SlpcBoard,
-  SlpcBoardOperations & Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll" | "concurrency">
+  SlpcBoardOperations &
+    Pick<SlpcBoardHandle, "enabled" | "reconcile" | "reconcileAll" | "concurrency" | "acceptCreated">
 >()("openbot/backend/SlpcBoard") {
   static layer(dependencies: SlpcBoardDependencies) {
     return Layer.effect(
@@ -93,7 +95,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, writer);
             }
-            yield* flow.acceptWaiting(result.itemId);
+            yield* flow.acceptWaiting(result.itemId, before === null);
             yield* changed;
             return result;
           });
@@ -101,6 +103,8 @@ class SlpcBoard extends Context.Service<
           enabled: () => settings.get().enabled,
           reconcile: (channelId) => flow.reconcile(channelId),
           reconcileAll: () => flow.reconcileAll(),
+          acceptCreated: (itemIds) =>
+            Effect.forEach(itemIds, (itemId) => flow.acceptWaiting(itemId, true), { discard: true }),
           concurrency: (channelId) => flow.concurrency(channelId),
           overview: Effect.fn("SlpcBoard.overview")(function* () {
             return yield* attempt(() => ({
@@ -150,7 +154,7 @@ class SlpcBoard extends Context.Service<
               const after = yield* attempt(() => store.getItem(before.id)?.item ?? null);
               if (after !== null) yield* flow.afterWrite(before, after, { name: caller.name, bot: true });
             }
-            yield* flow.acceptWaiting(result.itemId);
+            yield* flow.acceptWaiting(result.itemId, before === null);
             yield* changed;
             return result;
           }),
@@ -171,7 +175,9 @@ class SlpcBoard extends Context.Service<
               (id) => (next.runningLimits?.[id] ?? Number.POSITIVE_INFINITY) > (before.runningLimits?.[id] ?? 0),
             );
             if (!before.enabled && next.enabled) yield* flow.reconcileAll();
-            else for (const channelId of new Set([...accepting, ...widened])) yield* flow.reconcile(channelId);
+            else
+              for (const channelId of new Set([...accepting, ...widened]))
+                yield* flow.reconcile(channelId, accepting.includes(channelId));
             yield* changed;
             return next;
           }),

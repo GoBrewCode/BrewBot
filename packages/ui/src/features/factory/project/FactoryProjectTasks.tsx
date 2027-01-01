@@ -237,14 +237,15 @@ export function FactoryProjectTasks(props: FactoryProjectTasksProps) {
         </Button>
         <Show when={progress()?.reason}>
           {(reason) => (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="xs"
               class="fp-card-reason"
               aria-expanded={expanded().has(item.id) ? "true" : "false"}
               onClick={() => setExpanded((set) => toggle(set, item.id))}
             >
               {reason()}
-            </button>
+            </Button>
           )}
         </Show>
         <Show when={progress()}>
@@ -370,12 +371,22 @@ export function FactoryProjectTasks(props: FactoryProjectTasksProps) {
         <span class="fp-grow" />
         <fieldset class="fp-segment">
           <legend class="fp-sr-only">{t("factoryProject.tasks.view")}</legend>
-          <button type="button" aria-pressed={mode() === "board" ? "true" : "false"} onClick={() => setMode("board")}>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-pressed={mode() === "board" ? "true" : "false"}
+            onClick={() => setMode("board")}
+          >
             {t("factoryProject.tasks.board")}
-          </button>
-          <button type="button" aria-pressed={mode() === "list" ? "true" : "false"} onClick={() => setMode("list")}>
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-pressed={mode() === "list" ? "true" : "false"}
+            onClick={() => setMode("list")}
+          >
             {t("factoryProject.tasks.list")}
-          </button>
+          </Button>
         </fieldset>
         <SlpcFilters
           filter={filter()}

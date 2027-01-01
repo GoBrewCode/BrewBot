@@ -146,7 +146,7 @@ function makeFixture(base: string, options: { remote: boolean; rootBranch: strin
     write(join(root, "staged.txt"), "staged\n");
     git(root, ["add", "staged.txt"]);
   }
-  return { base, bare, root, other, data, git: projectGit({ launch, dataRoot: data }) };
+  return { base, bare, root, other, data, git: projectGit({ launch, dataRoot: data, confine: confineTestTarget }) };
 }
 
 function advanceMain(f: Fixture, remote: boolean, files: Record<string, string>, message: string) {
@@ -337,7 +337,7 @@ async function main() {
 
     await caseRun("test-timeout-stops-process-tree", base, async (make) => {
       const f = make({ remote: true, rootBranch: MAIN });
-      const short = projectGit({ launch, dataRoot: f.data, testTimeoutMs: 1000 });
+      const short = projectGit({ launch, dataRoot: f.data, testTimeoutMs: 1000, confine: confineTestTarget });
       const task = await run(short.openTask(openInput(f, "31", "Slow test")));
       const headSha = addCommit(task.path, "s.txt", "s\n", "Slow");
       const pidFile = join(f.base, "grandchild.pid");
@@ -409,6 +409,113 @@ async function main() {
         "nothingToLand",
       );
       return "task without commits refused with nothingToLand";
+    });
+
+    await caseRun("land-test-sees-no-process-secret", base, async (make) => {
+      const f = make({ remote: true, rootBranch: MAIN });
+      const task = await run(f.git.openTask(openInput(f, "90", "Secret")));
+      const headSha = addCommit(task.path, "secret.txt", "s\n", "Secret change");
+      process.env.BREWBOT_E2E_SECRET = "landing-secret";
+      try {
+        const landed = await run(
+          f.git.land({
+            root: f.root,
+            mainBranch: MAIN,
+            task,
+            approvedSha: headSha,
+            testCommand: 'test -z "$BREWBOT_E2E_SECRET"',
+            push: true,
+          }),
+        );
+        assert.equal(landed.status, "pushed");
+      } finally {
+        delete process.env.BREWBOT_E2E_SECRET;
+      }
+      assert.equal(git(f.bare, ["show", `${MAIN}:secret.txt`]), "s");
+      return "the test command did not see the process secret and landing still pushed";
+    });
+
+    await caseRun("land-test-cannot-write-outside-merge-folder", base, async (make) => {
+      const f = make({ remote: true, rootBranch: MAIN });
+      const task = await run(f.git.openTask(openInput(f, "91", "Escape")));
+      const headSha = addCommit(task.path, "escape.txt", "e\n", "Escape change");
+      const remoteBefore = git(f.bare, ["rev-parse", MAIN]);
+      const outside = join(homedir(), `.brewbot-land-e2e-${process.pid}.txt`);
+      rmSync(outside, { force: true });
+      try {
+        await expectCode(
+          f.git.land({
+            root: f.root,
+            mainBranch: MAIN,
+            task,
+            approvedSha: headSha,
+            testCommand: `echo escaped > "${outside}"`,
+            push: true,
+          }),
+          "testFailed",
+        );
+        assert.equal(existsSync(outside), false, "write outside the merge folder was not blocked");
+      } finally {
+        rmSync(outside, { force: true });
+      }
+      assert.equal(git(f.bare, ["rev-parse", MAIN]), remoteBefore);
+      return "a write outside the merge folder is refused and nothing was pushed";
+    });
+
+    await caseRun("land-refuses-without-confinement", base, async (make) => {
+      const f = make({ remote: true, rootBranch: MAIN });
+      const task = await run(f.git.openTask(openInput(f, "92", "Unconfined")));
+      const headSha = addCommit(task.path, "unconfined.txt", "u\n", "Unconfined change");
+      const remoteBefore = git(f.bare, ["rev-parse", MAIN]);
+      const unconfined = projectGit({ launch, dataRoot: f.data });
+      await expectCode(
+        unconfined.land({
+          root: f.root,
+          mainBranch: MAIN,
+          task,
+          approvedSha: headSha,
+          testCommand: "true",
+          push: true,
+        }),
+        "testUnconfined",
+      );
+      assert.equal(git(f.bare, ["rev-parse", MAIN]), remoteBefore);
+      return "without confinement a landing with a test command stops and pushes nothing";
+    });
+
+    await caseRun("land-runs-no-repo-hooks", base, async (make) => {
+      const f = make({ remote: true, rootBranch: MAIN });
+      const task = await run(f.git.openTask(openInput(f, "93", "Hooks")));
+      const headSha = addCommit(task.path, "hooks.txt", "h\n", "Hooks change");
+      const pushMarker = join(f.base, "pre-push-ran");
+      const mergeMarker = join(f.base, "post-merge-ran");
+      write(join(f.root, ".git", "hooks", "pre-push"), `#!/bin/sh\ntouch "${pushMarker}"\n`);
+      write(join(f.root, ".git", "hooks", "post-merge"), `#!/bin/sh\ntouch "${mergeMarker}"\n`);
+      chmodSync(join(f.root, ".git", "hooks", "pre-push"), 0o755);
+      chmodSync(join(f.root, ".git", "hooks", "post-merge"), 0o755);
+      const landed = await run(
+        f.git.land({ root: f.root, mainBranch: MAIN, task, approvedSha: headSha, testCommand: null, push: true }),
+      );
+      assert.equal(landed.status, "pushed");
+      assert.equal(existsSync(pushMarker), false, "pre-push hook ran during landing");
+      assert.equal(existsSync(mergeMarker), false, "post-merge hook ran during landing");
+      return "repo hooks of the person's folder did not run during landing";
+    });
+
+    await caseRun("close-keep-branch-removes-clean-worktree-only", base, async (make) => {
+      const f = make({ remote: false, rootBranch: MAIN, dirty: false });
+      const task = await run(f.git.openTask(openInput(f, "94", "Keep branch")));
+      addCommit(task.path, "kept.txt", "k\n", "Unmerged work");
+      const dirtyTask = await run(f.git.openTask(openInput(f, "95", "Dirty keep")));
+      write(join(dirtyTask.path, "pending.txt"), "not committed\n");
+      await expectCode(f.git.closeTask(dirtyTask, { root: f.root, mainBranch: MAIN, keepBranch: true }), "dirty");
+      assert.equal(existsSync(dirtyTask.path), true);
+      assert.deepEqual(await run(f.git.closeTask(task, { root: f.root, mainBranch: MAIN, keepBranch: true })), {
+        removed: true,
+      });
+      assert.equal(existsSync(task.path), false);
+      assert.equal(git(f.root, ["show-ref", "--verify", "--quiet", `refs/heads/${task.branch}`]), "");
+      return "clean unmerged worktree removed, its branch kept; dirty worktree refused and kept";
     });
 
     await caseRun("remote-ahead-retry", base, async (make) => {

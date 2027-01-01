@@ -57,6 +57,8 @@ export const messages = {
   "error.projects.runTestUnavailable": "Test nie może działać przy zablokowanym zapisie, więc niczego nie sprawdzono.",
   "error.projects.runNoRounds": "Po {rounds} nie zostały żadne rundy. {reason}",
   "error.projects.runReviewEnded": "Recenzja zakończyła się wynikiem: {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Sprawdzone przez ten sam bot, który napisał zmianę. W tym projekcie nie ma innego bota.",
   "error.projects.runReady": "Gotowe do recenzji i zatwierdzenia.",
   "error.projects.runStopped": "Zatrzymane przez osobę. Kopia robocza zostaje zachowana.",
   "error.projects.runItemRemoved": "Zadanie zostało usunięte. Kopia robocza zostaje zachowana.",

@@ -579,7 +579,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "יש להתחיל משימה רק מהצ'אט שלך. ערוץ, שיחת הודעות או משימה אחרת אינם יכולים להתחיל משימה.",
   "error.backend.projectThreadUnconfined":
-    "הספק הזה לא יכול להחזיק משימת פרויקט בתוך עותק העבודה שלה במחשב הזה, לכן BrewBot לא מריץ אותה. השתמשו ב-Claude או ב-Codex למשימות פרויקט.",
+    "{provider} לא יכול לחסום git push ממשימת פרויקט, לכן BrewBot לא מריץ אותה כאן. Claude ו-Codex יכולים לעשות זאת.",
   "error.backend.projectThreadFolderBlocked":
     "התיקייה של משימת הפרויקט הזו חופפת לתיקייה ש-BrewBot לא רשאי לכתוב אליה, לכן BrewBot לא מריץ אותה.",
   "error.backend.projectThreadToolRefused":

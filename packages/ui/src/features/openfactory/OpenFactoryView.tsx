@@ -8,6 +8,7 @@ import {
   CircleX,
   Gauge,
   Heading,
+  Minus,
   Spinner,
   Text,
 } from "@brewbot/ui";
@@ -40,7 +41,8 @@ const LEVEL_LABEL: Record<OpenFactoryFinding["level"], AppTextKey> = {
 
 function StateIcon(props: { state: OpenFactoryRow["state"] }) {
   const icon = () => {
-    if (props.state === "pass" || props.state === "skip") return <CircleCheck />;
+    if (props.state === "pass") return <CircleCheck />;
+    if (props.state === "skip") return <Minus />;
     if (props.state === "ask") return <CircleQuestionMark />;
     return <CircleX />;
   };

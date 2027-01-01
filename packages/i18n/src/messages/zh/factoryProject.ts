@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "运行检查",
   "factoryProject.header.newGoal": "新目标",
   "factoryProject.header.moreAdd": "更多添加工作的方式",
+  "factoryProject.autoAccept.hint": "只跳过计划审批，每次推送仍需要你审批。",
   "factoryProject.header.schedule": "计划",
   "factoryProject.header.threads": "话题 {value}",
   "factoryProject.menu.label": "项目分区",

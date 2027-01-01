@@ -539,7 +539,7 @@ export const messages = {
   "error.backend.taskControlInvalid": "请提供你启动的任务的 taskId。消息还需要文本。",
   "error.backend.taskOwnChatOnly": "只能在你自己的对话中开始任务。频道、消息连接对话或其他任务都不能开始任务。",
   "error.backend.projectThreadUnconfined":
-    "此提供方无法把项目任务限制在本机的工作副本内，因此 BrewBot 不会运行它。项目任务请使用 Claude 或 Codex。",
+    "{provider} 无法阻止项目任务中的 git push，因此 BrewBot 不在这里运行它。Claude 和 Codex 可以做到。",
   "error.backend.projectThreadFolderBlocked":
     "此项目任务的文件夹与 BrewBot 不得写入的文件夹重叠，因此 BrewBot 不会运行它。",
   "error.backend.projectThreadToolRefused":

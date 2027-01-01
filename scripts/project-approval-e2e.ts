@@ -243,25 +243,38 @@ try {
     assert.equal(existsSync(task.path), false);
   });
 
-  await scenario("commit added after review is refused; the reviewed commit is approved later", async () => {
-    const project = makeProject("stale", { remote: true });
-    const task = await startTask(project, "Add notes", { "notes.txt": "a\n" });
-    writeFileSync(join(task.path, "notes.txt"), "a\nb\n");
-    git(task.path, ["commit", "-q", "-am", "More notes"]);
-    const before = snapshot(project);
-    await rejects(
-      approval.approve(projectOf(project), {
+  await scenario(
+    "commit added after review is refused; approval waits for the scheduler to review the new commit",
+    async () => {
+      const project = makeProject("stale", { remote: true });
+      const task = await startTask(project, "Add notes", { "notes.txt": "a\n" });
+      writeFileSync(join(task.path, "notes.txt"), "a\nb\n");
+      git(task.path, ["commit", "-q", "-am", "More notes"]);
+      const before = snapshot(project);
+      await rejects(
+        approval.approve(projectOf(project), {
+          channelId: project.channelId,
+          itemId: task.itemId,
+          headSha: task.headSha,
+        }),
+      );
+      assert.deepEqual(snapshot(project), before);
+      assert.equal(runOf(task.itemId).state, "waiting");
+      const newHead = git(task.path, ["rev-parse", "HEAD"]);
+      await rejects(
+        approval.approve(projectOf(project), { channelId: project.channelId, itemId: task.itemId, headSha: newHead }),
+      );
+      assert.equal(runOf(task.itemId).state, "waiting");
+      const reviewed = runOf(task.itemId);
+      store.updateRun({ ...reviewed, headSha: newHead });
+      await approval.approve(projectOf(project), {
         channelId: project.channelId,
         itemId: task.itemId,
-        headSha: task.headSha,
-      }),
-    );
-    assert.deepEqual(snapshot(project), before);
-    assert.equal(runOf(task.itemId).state, "waiting");
-    const newHead = git(task.path, ["rev-parse", "HEAD"]);
-    await approval.approve(projectOf(project), { channelId: project.channelId, itemId: task.itemId, headSha: newHead });
-    assert.equal(runOf(task.itemId).state, "landed");
-  });
+        headSha: newHead,
+      });
+      assert.equal(runOf(task.itemId).state, "landed");
+    },
+  );
 
   await scenario("work copy with uncommitted changes is refused", async () => {
     const project = makeProject("dirty-task", { remote: true });

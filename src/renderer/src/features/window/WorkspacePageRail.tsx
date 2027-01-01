@@ -208,6 +208,11 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
       onCrm={crmRailAction()}
       onCrmConnectors={crmConnectorsAction()}
       onSlpcBoard={openFactoryRailAction() ? undefined : groupRailAction("slpcBoard")}
+      onOffice={
+        openFactoryRailAction() || !windowPage.pageAvailable("slpcBoard")
+          ? undefined
+          : (button) => windowPage.openSlpcBoard(button, undefined, { channelId: null, office: true })
+      }
       onSkills={(button) => windowPage.openSkills(button)}
       wide={layout.railWide()}
       onWideChange={layout.setRailWide}

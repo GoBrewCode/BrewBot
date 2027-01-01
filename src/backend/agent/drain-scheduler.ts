@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { projectTasksAllowed } from "@brewbot/contracts/agent-providers";
 import {
   AGENT_EXCHANGE_ITEM_TYPE,
   AGENT_PROVIDERS,
@@ -27,7 +28,6 @@ import {
   type ReminderReference,
 } from "../mailbox/mailbox-store";
 import type { MessagingThreads } from "../messaging/messaging-threads";
-import { workspaceOnlyUnavailable } from "../processes/process-confinement";
 import { decodeTurnResponse } from "../protocol";
 import {
   type AgentProvider,
@@ -135,6 +135,7 @@ interface SessionRetry {
 
 export interface DrainHooks {
   apiReference: typeof automaticApiReference;
+  projectTurnEnded(agentId: string, threadId: string, turnId: string, outcome: string): void;
   emitError(code: string, error: unknown, agentId?: string): void;
   isStopping(): boolean;
   isDeleting(agentId: string): boolean;
@@ -1367,17 +1368,26 @@ export class DrainScheduler {
             this.#conversation.publicThreadId(agent.id, providerThreadId),
           );
           if (scope) {
-            if (workspaceOnlyUnavailable(client.provider))
-              return yield* new DeliveryStartFailed({
-                cause: new Error(sourceText("error.backend.projectThreadUnconfined")),
-              });
+            const fail = (cause: Error) => {
+              this.#hooks.projectTurnEnded(
+                agent.id,
+                this.#conversation.publicThreadId(agent.id, providerThreadId),
+                "",
+                "failed",
+              );
+              return new DeliveryStartFailed({ cause });
+            };
+            if (!projectTasksAllowed(client.provider))
+              return yield* fail(
+                new Error(
+                  sourceText("error.backend.projectThreadUnconfined", { provider: providerLabel(client.provider) }),
+                ),
+              );
             if (
               turnAgent.workspacePath &&
               scope.blocked.some((folder) => overlapsPath(folder, turnAgent.workspacePath))
             )
-              return yield* new DeliveryStartFailed({
-                cause: new Error(sourceText("error.backend.projectThreadFolderBlocked")),
-              });
+              return yield* fail(new Error(sourceText("error.backend.projectThreadFolderBlocked")));
             if (
               !this.#hooks.servesModel(
                 turnAgent.model,
@@ -1385,9 +1395,7 @@ export class DrainScheduler {
                 this.#providers.configRevision(client),
               )
             )
-              return yield* new DeliveryStartFailed({
-                cause: new Error(sourceText("error.backend.projectThreadModelUnserved")),
-              });
+              return yield* fail(new Error(sourceText("error.backend.projectThreadModelUnserved")));
           }
           const writeAreas = this.#threads.writeAreasFor(turnAgent, scope);
           const { cwd, runtimeWorkspaceRoots } = yield* providerWorkspace(

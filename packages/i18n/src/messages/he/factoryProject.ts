@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "הרצת בדיקה",
   "factoryProject.header.newGoal": "מטרה חדשה",
   "factoryProject.header.moreAdd": "דרכים נוספות להוסיף עבודה",
+  "factoryProject.autoAccept.hint": "מדלג רק על אישור התוכנית. כל דחיפה (push) עדיין ממתינה לאישורך.",
   "factoryProject.header.schedule": "לוח זמנים",
   "factoryProject.header.threads": "שרשורים {value}",
   "factoryProject.menu.label": "מקטעי הפרויקט",

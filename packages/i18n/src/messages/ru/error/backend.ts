@@ -620,7 +620,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Задачу можно начать только из своего чата. Канал, диалог в мессенджере или другая задача не может её начать.",
   "error.backend.projectThreadUnconfined":
-    "Этот провайдер не может удерживать задачу проекта внутри её рабочей копии на этом компьютере, поэтому BrewBot её не запускает. Для задач проекта используйте Claude или Codex.",
+    "{provider} не может заблокировать git push из задачи проекта, поэтому BrewBot её здесь не запускает. Claude и Codex могут это сделать.",
   "error.backend.projectThreadFolderBlocked":
     "Папка этой задачи проекта пересекается с папкой, в которую BrewBot не может писать, поэтому BrewBot её не запускает.",
   "error.backend.projectThreadToolRefused":

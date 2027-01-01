@@ -12,7 +12,7 @@ import { createProjectApproval } from "../src/backend/projects/project-approval"
 import { isBranchNameSyntaxValid } from "../src/backend/projects/project-branch";
 import { projectReviewGit } from "../src/backend/projects/project-review";
 import { createProjectService, type ProjectChannelPort } from "../src/backend/projects/project-service";
-import { ProjectStore } from "../src/backend/projects/project-store";
+import { type ProjectRunRow, ProjectStore } from "../src/backend/projects/project-store";
 import { projectGitInspector } from "../src/main/projects/project-git-inspector";
 
 // Drives the real project service with real git folders and a real database. The channel port is the
@@ -79,6 +79,7 @@ const port: ProjectChannelPort = {
 };
 
 let nextChannel = 0;
+const protectedPaths = new Set<string>();
 const approval = createProjectApproval({
   database: db,
   store,
@@ -95,7 +96,8 @@ const service = createProjectService({
           throw new Error("disk full");
         };
       }
-      const value: unknown = Reflect.get(target, key);
+      if (!hasKey(target, key)) return undefined;
+      const value = target[key];
       return typeof value === "function" ? value.bind(target) : value;
     },
   }),
@@ -106,7 +108,7 @@ const service = createProjectService({
   channels: port,
   realFolder: async (path) => realpathSync(path),
   isDirectory: async (path) => existsSync(path),
-  protectedFolder: async () => false,
+  protectedFolder: async (path) => protectedPaths.has(path),
   homeFolder: join(base, "home"),
   now: () => now,
   newChannelId: () => `channel-${++nextChannel}`,
@@ -137,6 +139,10 @@ const create = (token: string, overrides: Partial<Parameters<typeof service.crea
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasKey<T extends object, K extends PropertyKey>(target: T, key: K): key is K & keyof T {
+  return key in target;
 }
 
 async function rejects(work: Promise<unknown>, pattern: RegExp): Promise<void> {
@@ -188,13 +194,21 @@ await scenario("adding the same folder twice returns the existing project", asyn
   assert.equal(store.list().filter((row) => row.rootPath === realpathSync(folder)).length, 1);
 });
 
+await scenario("a protected folder is refused before git init", async () => {
+  const plain = join(base, "protected-plain");
+  mkdirSync(plain, { recursive: true });
+  protectedPaths.add(realpathSync(plain));
+  try {
+    await rejects(service.prepareFolder(plain), new RegExp(escapeRegExp(sourceText("error.projects.protectedFolder"))));
+    assert.equal(existsSync(join(plain, ".git")), false, "git init ran in a protected folder");
+  } finally {
+    protectedPaths.delete(realpathSync(plain));
+  }
+});
+
 await scenario("the home folder is refused", async () => {
   const home = repo("home");
-  const choice = await service.prepareFolder(home);
-  await rejects(
-    service.create(create(choice.token)),
-    new RegExp(escapeRegExp(sourceText("error.projects.protectedFolder"))),
-  );
+  await rejects(service.prepareFolder(home), new RegExp(escapeRegExp(sourceText("error.projects.protectedFolder"))));
   assert.equal(store.byRoot(realpathSync(home)), null);
 });
 
@@ -231,7 +245,7 @@ await scenario("thread limits outside 1 to 64 are refused; inside they are saved
 await scenario("a folder that belongs to another project is refused when attached", async () => {
   const shared = repo("shared");
   const owner = await service.create(create((await service.prepareFolder(shared)).token));
-  const other = { channelId: "other", name: "Other", archived: false, folders: [] as string[] };
+  const other = { channelId: "other", name: "Other", archived: false, folders: [] satisfies string[] };
   channels.set("other", other);
   db.prepare("INSERT INTO projection_channels(channel_id, channel_json) VALUES ('other', '{}')").run();
   await rejects(
@@ -471,7 +485,7 @@ await scenario(
       createdAt: now,
       updatedAt: now,
     });
-    const runOf = (overrides: Record<string, unknown>) => ({
+    const runOf = (overrides: Partial<ProjectRunRow>): ProjectRunRow => ({
       runId: "run-1",
       channelId: runChannel,
       itemId: "item-1",

@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "تشغيل الفحص",
   "factoryProject.header.newGoal": "هدف جديد",
   "factoryProject.header.moreAdd": "طرق أخرى لإضافة عمل",
+  "factoryProject.autoAccept.hint": "يتخطى موافقة الخطة فقط. كل دفع (push) ما زال ينتظر موافقتك.",
   "factoryProject.header.schedule": "الجدول",
   "factoryProject.header.threads": "السلاسل {value}",
   "factoryProject.menu.label": "أقسام المشروع",

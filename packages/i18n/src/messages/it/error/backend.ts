@@ -637,7 +637,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Avvia un'attività solo dalla tua chat. Un canale, una conversazione di messaggistica o un'altra attività non possono avviarne una.",
   "error.backend.projectThreadUnconfined":
-    "Questo provider non può tenere un'attività di progetto dentro la sua copia di lavoro su questo computer, quindi BrewBot non la esegue. Per le attività di progetto usa Claude o Codex.",
+    "{provider} non può bloccare git push da un'attività di progetto, quindi BrewBot non la esegue qui. Claude e Codex possono farlo.",
   "error.backend.projectThreadFolderBlocked":
     "La cartella di questa attività di progetto si sovrappone a una cartella in cui BrewBot non può scrivere, quindi BrewBot non la esegue.",
   "error.backend.projectThreadToolRefused":

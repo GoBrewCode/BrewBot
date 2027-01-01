@@ -635,7 +635,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "タスクは自分のチャットからのみ開始してください。チャンネル、メッセージングの会話、別のタスクからは開始できません。",
   "error.backend.projectThreadUnconfined":
-    "このプロバイダーは、このコンピューター上でプロジェクトタスクを作業コピー内に閉じ込めておけないため、BrewBot は実行しません。プロジェクトタスクには Claude か Codex を使ってください。",
+    "{provider} はプロジェクトタスクからの git push をブロックできないため、BrewBot はここでこのタスクを実行しません。Claude と Codex なら可能です。",
   "error.backend.projectThreadFolderBlocked":
     "このプロジェクトタスクのフォルダーは、BrewBot が書き込んではいけないフォルダーと重なっているため、BrewBot は実行しません。",
   "error.backend.projectThreadToolRefused":

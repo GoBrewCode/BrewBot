@@ -29,6 +29,8 @@ export const messages = {
     "L'attività ha un'unione del branch principale non completata. Risolvi i conflitti e committa prima.",
   "error.projectGit.conflictMarkers":
     "Alcuni file in conflitto contengono ancora i marcatori di conflitto. Risolvili, poi fai di nuovo il commit.",
+  "error.projectGit.testUnconfined":
+    "L'integrazione non può eseguire il comando di test del progetto su questo computer, perché qui il test non può essere isolato. Non è stato unito né inviato nulla.",
   "error.projectGit.gitTooOld":
     "Questa versione di git non può unire il branch principale in sicurezza, perché questo repository usa filtri o merge driver di git. Installa una versione più recente di git e riprova.",
   "error.projectGit.remoteAmbiguous":

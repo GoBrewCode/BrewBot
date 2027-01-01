@@ -24,6 +24,7 @@ export const messages = {
   "error.projectGit.worktreeLink": "此任务文件夹未链接到它自己的仓库，因此 BrewBot 没有在其中运行 Git。",
   "error.projectGit.mergeInProgress": "此任务中有未完成的主分支合并。请先解决冲突并提交。",
   "error.projectGit.conflictMarkers": "部分冲突文件仍含有冲突标记。请先解决，再重新提交。",
+  "error.projectGit.testUnconfined": "由于此电脑无法隔离测试进程，合并无法运行项目的测试命令。未合并或推送任何内容。",
   "error.projectGit.gitTooOld":
     "由于此仓库使用了 Git 过滤器或合并驱动程序，当前的 Git 版本无法安全地合并主分支。请安装较新的 Git 后重试。",
   "error.projectGit.remoteAmbiguous": "此仓库有多个远程仓库，且没有为主分支选定其中一个。请先选择。",

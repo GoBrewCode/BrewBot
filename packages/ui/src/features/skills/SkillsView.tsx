@@ -45,19 +45,21 @@ function BotRail(props: { model: SkillsModel; botId: string | null; onPick: (bot
   const total = () => props.model.agents().reduce((sum, agent) => sum + count(agent), 0);
   return (
     <nav class="skills-rail" aria-label={t("skills.rail.label")}>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="sm"
         class="skills-rail-item"
         aria-current={props.botId === null ? "page" : undefined}
         onClick={() => props.onPick(null)}
       >
         <span class="skills-rail-name">{t("skills.rail.all")}</span>
         <span class="skills-rail-count">{format.number(total())}</span>
-      </button>
+      </Button>
       <For each={props.model.agents()} keyed={(agent) => agent.id}>
         {(agent) => (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
             class="skills-rail-item"
             aria-current={props.botId === agent().id ? "page" : undefined}
             onClick={() => props.onPick(agent().id)}
@@ -67,7 +69,7 @@ function BotRail(props: { model: SkillsModel; botId: string | null; onPick: (bot
             </span>
             <span class="skills-rail-name">{agent().name || "--"}</span>
             <span class="skills-rail-count">{format.number(count(agent()))}</span>
-          </button>
+          </Button>
         )}
       </For>
     </nav>

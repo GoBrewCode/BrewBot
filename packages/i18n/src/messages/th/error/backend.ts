@@ -566,7 +566,7 @@ export const messages = {
   "error.backend.taskControlInvalid": "ระบุ taskId ของงานที่คุณเริ่ม ข้อความต้องมีเนื้อหาด้วย",
   "error.backend.taskOwnChatOnly": "เริ่มงานได้จากแชทของคุณเองเท่านั้น ช่อง บทสนทนาในแอปส่งข้อความ หรืองานอื่นเริ่มงานไม่ได้",
   "error.backend.projectThreadUnconfined":
-    "ผู้ให้บริการนี้ไม่สามารถจำกัดงานในโปรเจกต์ให้อยู่ในสำเนางานบนเครื่องนี้ได้ จึงไม่ได้รันงานนี้ ให้ใช้ Claude หรือ Codex สำหรับงานในโปรเจกต์",
+    "{provider} บล็อก git push จากงานของโปรเจกต์ไม่ได้ BrewBot จึงไม่รันงานนี้ที่นี่ Claude และ Codex ทำได้",
   "error.backend.projectThreadFolderBlocked": "โฟลเดอร์ของงานในโปรเจกต์นี้ทับซ้อนกับโฟลเดอร์ที่ BrewBot ห้ามเขียน จึงไม่ได้รันงานนี้",
   "error.backend.projectThreadToolRefused":
     "งานในโปรเจกต์ใช้เครื่องมือนี้ไม่ได้ ให้ทำงานเฉพาะในโฟลเดอร์ของงาน และขอให้ผู้ใช้ใช้แชตของคุณเองสำหรับเรื่องนี้",

@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "Kontrolü çalıştır",
   "factoryProject.header.newGoal": "Yeni hedef",
   "factoryProject.header.moreAdd": "İş eklemenin diğer yolları",
+  "factoryProject.autoAccept.hint": "Yalnızca plan onayını atlar. Her push yine sizin onayınızı bekler.",
   "factoryProject.header.schedule": "Zamanlama",
   "factoryProject.header.threads": "Mesaj dizileri {value}",
   "factoryProject.menu.label": "Proje bölümleri",

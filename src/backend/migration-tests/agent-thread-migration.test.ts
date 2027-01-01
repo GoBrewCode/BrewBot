@@ -3,6 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { LATEST_SCHEMA_VERSION, migrateBrewBotDatabase } from "../brewbot-database-schema";
 import { THREAD_EVENT_COMPACTION_TABLES_AFTER_MIGRATION } from "../migrations/0065-thread-event-compaction";
+import { LATER_EMPTY_PROJECT_TABLES } from "./migration-harness";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
@@ -192,6 +193,7 @@ describe("agent thread migration", () => {
         project_commits: [],
         project_task_edges: [],
         project_task_files: [],
+        ...LATER_EMPTY_PROJECT_TABLES,
         agent_plugins: [],
         slpc_channel_roles: [],
         slpc_intakes: [],

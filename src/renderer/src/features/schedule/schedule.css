@@ -16,10 +16,10 @@
   align-items: center;
   gap: var(--brewbot-space-1);
   padding: 2px var(--brewbot-space-2);
-  border-radius: 999px;
+  border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-surface-hover);
   color: var(--brewbot-text-secondary);
-  font-size: 12px;
+  font-size: var(--brewbot-text-xs);
 }
 
 .schedule-filter-clear {
@@ -27,7 +27,7 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--brewbot-text-md);
   line-height: 1;
   padding: 0 2px;
 }

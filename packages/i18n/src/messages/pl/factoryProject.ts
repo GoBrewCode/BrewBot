@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "Uruchom kontrolę",
   "factoryProject.header.newGoal": "Nowy cel",
   "factoryProject.header.moreAdd": "Więcej sposobów dodawania pracy",
+  "factoryProject.autoAccept.hint": "Pomija tylko zatwierdzenie planu. Każdy push nadal czeka na twoje zatwierdzenie.",
   "factoryProject.header.schedule": "Harmonogram",
   "factoryProject.header.threads": "Wątki {value}",
   "factoryProject.menu.label": "Sekcje projektu",

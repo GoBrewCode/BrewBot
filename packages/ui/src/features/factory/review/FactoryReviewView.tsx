@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { Button } from "../../../button";
 import { ConfirmDialog } from "../../../confirm-dialog";
+import { Textarea } from "../../../form";
 import { Spinner } from "../../../surface";
 import { useText } from "../../../text";
 import { ReviewDiffPane } from "./ReviewDiffPane";
@@ -306,8 +307,9 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
                 <For each={props.review.files}>
                   {(file) => (
                     <li>
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="sm"
                         class="factory-review-file"
                         aria-current={selectedFile()?.path === file.path ? "true" : undefined}
                         onClick={() => setSelectedPath(file.path)}
@@ -319,7 +321,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
                         <Show when={file.removed > 0}>
                           <span class="factory-review-removed">−{file.removed}</span>
                         </Show>
-                      </button>
+                      </Button>
                     </li>
                   )}
                 </For>
@@ -505,7 +507,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
       >
         <label class="factory-review-reason">
           <span class="factory-review-label">{t("factoryReview.sendBack.reason")}</span>
-          <textarea
+          <Textarea
             rows={4}
             value={reason()}
             aria-invalid={reasonMissing() ? "true" : undefined}

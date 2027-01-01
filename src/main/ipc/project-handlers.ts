@@ -5,6 +5,7 @@ import type { ProjectService } from "../../backend/projects/project-service";
 import { pickFolder } from "../files/folder-dialog";
 import { handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
 import {
+  openProjectFile,
   parseProjectActivityInput,
   parseProjectApproveInput,
   parseProjectArchiveInput,
@@ -12,9 +13,9 @@ import {
   parseProjectCreateInput,
   parseProjectFileInput,
   parseProjectInitInput,
+  parseProjectReplanInput,
   parseProjectReviewInput,
   parseProjectRunCheckInput,
-  parseProjectReplanInput,
   parseProjectSendBackInput,
   parseProjectUpdateInput,
 } from "./project-inputs";
@@ -59,10 +60,9 @@ export function projectIpcHandlers({
       resumeTask: payloadHandler(parseProjectReviewInput, (input) => service.resumeTask(input)),
       worktreeSize: payloadHandler(parseProjectReviewInput, (input) => service.worktreeSize(input)),
       removeWorktree: payloadHandler(parseProjectReviewInput, (input) => service.removeWorktree(input)),
-      openFile: payloadHandler(parseProjectFileInput, async (input) => {
-        const error = await shell.openPath(await service.worktreeFile(input));
-        if (error !== "") throw new Error(error);
-      }),
+      openFile: payloadHandler(parseProjectFileInput, async (input) =>
+        openProjectFile(await service.worktreeFile(input), shell),
+      ),
     },
   };
 }

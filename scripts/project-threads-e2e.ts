@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, defaultProviderModel } from "@brewbot/contracts/ipc";
+import { AGENT_PROVIDERS, type AgentProviderId, defaultProviderModel } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -214,8 +214,12 @@ const TOOL_CALLS: readonly ToolCall[] = [
   { marker: "CALL-BROWSER", namespace: "openbot_browser", tool: "run_script", arguments: { script: "return 1" } },
 ];
 
+let claudeAsGrok = false;
+
 class ClaudeStandIn extends EventEmitter<ClientEvents> implements AgentClient {
-  readonly provider = "claude";
+  get provider(): AgentProviderId {
+    return claudeAsGrok ? "grok" : "claude";
+  }
   readonly contextCompaction = "native";
   readonly #real: InstanceType<typeof ClaudeAgentClient>;
   readonly readHistory: ReadProviderHistory;
@@ -1451,6 +1455,101 @@ try {
   assert.equal(reloaded?.projectChannelId, scoped.projectChannelId, "The project channel survives a reopen.");
   reopened.close();
   step("thread scope: refusals and the reopen round trip");
+
+  {
+    const { projectTasksAllowed } = await import("@brewbot/contracts/agent-providers");
+    assert.equal(projectTasksAllowed("claude"), true, "Claude may run a project task.");
+    assert.equal(projectTasksAllowed("codex"), true, "Codex may run a project task.");
+    assert.equal(projectTasksAllowed("grok"), false, "A provider without a proven push guard is refused.");
+    const remote = join(root, "push-remote.git");
+    const work = join(root, "push-work");
+    const git = (cwd: string, args: string[], env: NodeJS.ProcessEnv = process.env) =>
+      spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", ...args], {
+        cwd,
+        env,
+        encoding: "utf8",
+      });
+    assert.equal(git(root, ["init", "--bare", remote]).status, 0, "bare remote");
+    assert.equal(git(root, ["init", work]).status, 0, "work copy");
+    writeFileSync(join(work, "f.txt"), "one\n");
+    git(work, ["add", "-A"]);
+    assert.equal(git(work, ["commit", "-m", "One"]).status, 0, "commit");
+    git(work, ["remote", "add", "origin", remote]);
+    for (const klass of ["claude", "codex"]) {
+      const guard = prepareProjectGitGuard(join(root, `hooks-${klass}`), process.env);
+      const blocked = git(work, ["push", "origin", `HEAD:refs/heads/blocked-${klass}`], { ...process.env, ...guard });
+      assert.notEqual(blocked.status, 0, `${klass}: the guarded push is refused`);
+      assert.equal(
+        git(remote, ["branch", "--list", `blocked-${klass}`]).stdout.trim(),
+        "",
+        `${klass}: nothing reached the remote`,
+      );
+      const open = git(work, ["push", "origin", `HEAD:refs/heads/open-${klass}`]);
+      assert.equal(open.status, 0, `${klass}: without the guard the same remote accepts the push (control)`);
+    }
+    step("project git guard: a real push to a bare remote is refused under the claude and codex guard");
+  }
+
+  {
+    const gated = await runCauseEffect(
+      host.agents.createAgent({
+        name: "Gate bot",
+        description: "Changes provider while a project task is open.",
+        avatarSeed: "project-threads-gate",
+        avatarHue: null,
+        initialMessage: "Hello.",
+        provider: "claude",
+        model: CLAUDE_MODEL,
+      }),
+    );
+    await waitFor("the gate bot's first turn", () =>
+      host.agents.listQueue(gated.id).deliveries.every((d) => d.status === "completed"),
+    );
+    const gateWorktree = join(root, "gate-worktree");
+    mkdirSync(gateWorktree, { recursive: true });
+    const gateTask = await runCauseEffect(
+      host.agents.openProjectThread({
+        agentId: gated.id,
+        itemId: "item-gate",
+        projectChannelId: PROJECT_CHANNEL,
+        title: "Task item-gate",
+        text: "GATE start.",
+        workspacePath: gateWorktree,
+        blockedFolders: [projectRoot],
+        model: CLAUDE_MODEL,
+        effort: null,
+      }),
+    );
+    await waitFor("the gate start turn", () => turnTexts().some((t) => t.includes("GATE start.")));
+    const projectEnds: Array<{ taskId: string; outcome: string }> = [];
+    const stopProjectEnds = host.agents.onProjectTurnEnd((event) =>
+      projectEnds.push({ taskId: event.taskId, outcome: event.outcome }),
+    );
+    const failures: unknown[] = [];
+    const onFailure = (failure: unknown) => failures.push(failure);
+    host.agents.on("failure", onFailure);
+    claudeAsGrok = true;
+    await runCauseEffect(
+      host.agents.sendProjectThreadMessage({
+        agentId: gated.id,
+        taskId: gateTask.id,
+        itemId: "item-gate",
+        text: "GATE after the switch.",
+      }),
+    );
+    await waitFor("the refusal is reported", () =>
+      failures.some((f) => JSON.stringify(f).includes('"code":"delivery_start_failed"')) ? true : undefined,
+    );
+    claudeAsGrok = false;
+    host.agents.off("failure", onFailure);
+    stopProjectEnds();
+    assert.ok(!turnTexts().some((t) => t.includes("GATE after the switch.")), "the turn never reaches the stand-in");
+    assert.ok(
+      projectEnds.some((e) => e.taskId === gateTask.id && e.outcome === "failed"),
+      "the project hears a failed turn end",
+    );
+    step("a scoped turn on a provider without a push guard is refused before any turn starts");
+  }
 
   report.passed = true;
 } catch (error) {

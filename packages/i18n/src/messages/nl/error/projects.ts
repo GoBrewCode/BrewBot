@@ -57,6 +57,8 @@ export const messages = {
     "De test kan niet draaien met geblokkeerd schrijven, dus er is niets gecontroleerd.",
   "error.projects.runNoRounds": "Er zijn geen rondes meer na {rounds}. {reason}",
   "error.projects.runReviewEnded": "De beoordeling eindigde met {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Beoordeeld door dezelfde bot die de wijziging schreef. Er is geen andere bot in dit project.",
   "error.projects.runReady": "Klaar voor beoordeling en goedkeuring.",
   "error.projects.runStopped": "Gestopt door de persoon. De werkkopie blijft bewaard.",
   "error.projects.runItemRemoved": "De taak is verwijderd. De werkkopie blijft bewaard.",

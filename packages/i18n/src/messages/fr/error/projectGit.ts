@@ -29,6 +29,8 @@ export const messages = {
     "La tâche contient une fusion de la branche principale non terminée. Résolvez les conflits et validez d’abord.",
   "error.projectGit.conflictMarkers":
     "Certains fichiers en conflit contiennent encore des marqueurs de conflit. Résolvez-les, puis validez à nouveau.",
+  "error.projectGit.testUnconfined":
+    "L'intégration ne peut pas exécuter la commande de test du projet sur cet ordinateur, car le test ne peut pas être confiné ici. Rien n'a été fusionné ni envoyé.",
   "error.projectGit.gitTooOld":
     "Cette version de Git ne peut pas fusionner la branche principale en toute sécurité, car ce dépôt utilise des filtres ou des pilotes de fusion Git. Installez une version plus récente de Git et réessayez.",
   "error.projectGit.remoteAmbiguous":

@@ -5,6 +5,7 @@ export const messages = defineMessages("factoryProject", {
   "factoryProject.header.runCheck": "Run check",
   "factoryProject.header.newGoal": "New goal",
   "factoryProject.header.moreAdd": "More ways to add work",
+  "factoryProject.autoAccept.hint": "Skips the plan approval only. Each push still waits for your approval.",
   "factoryProject.header.schedule": "Schedule",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Project sections",

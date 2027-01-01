@@ -56,6 +56,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "Yazma engelliyken test çalıştırılamaz, bu yüzden hiçbir şey kontrol edilmedi.",
   "error.projects.runNoRounds": "{rounds} sonrasında kalan tur yok. {reason}",
   "error.projects.runReviewEnded": "İnceleme {outcome} sonucuyla bitti.",
+  "error.projects.reviewBySameBot": "Değişikliği yazan aynı bot tarafından incelendi. Bu projede başka bot yok.",
   "error.projects.runReady": "İnceleme ve onay için hazır.",
   "error.projects.runStopped": "Kişi tarafından durduruldu. Çalışma kopyası korunuyor.",
   "error.projects.runItemRemoved": "Görev kaldırıldı. Çalışma kopyası korunuyor.",

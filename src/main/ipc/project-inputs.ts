@@ -1,3 +1,4 @@
+import { isOpenableAttachmentName } from "@brewbot/contracts/attachment-files";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type {
   ProjectActivityInput,
@@ -168,4 +169,13 @@ export function parseProjectUpdateInput(value: unknown): ProjectUpdateInput {
   const models = optionalModels(input.models);
   if (models) update.models = models;
   return update;
+}
+
+export async function openProjectFile(
+  path: string,
+  shell: { openPath(path: string): Promise<string>; showItemInFolder(path: string): void },
+): Promise<void> {
+  if (!isOpenableAttachmentName(path)) return shell.showItemInFolder(path);
+  const error = await shell.openPath(path);
+  if (error !== "") throw new Error(error);
 }

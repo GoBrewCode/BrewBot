@@ -60,6 +60,8 @@ export const messages = {
     "Der Test kann mit gesperrtem Schreiben nicht laufen, deshalb wurde nichts geprüft.",
   "error.projects.runNoRounds": "Nach {rounds} sind keine Runden mehr übrig. {reason}",
   "error.projects.runReviewEnded": "Die Prüfung endete mit {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Geprüft vom selben Bot, der die Änderung geschrieben hat. Kein anderer Bot ist in diesem Projekt.",
   "error.projects.runReady": "Bereit für Prüfung und Freigabe.",
   "error.projects.runStopped": "Von der Person gestoppt. Die Arbeitskopie bleibt erhalten.",
   "error.projects.runItemRemoved": "Die Aufgabe wurde entfernt. Die Arbeitskopie bleibt erhalten.",

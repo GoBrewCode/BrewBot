@@ -30,6 +30,8 @@ export const messages = {
     "このタスクにはメインブランチの未完了のマージがあります。先に競合を解決してコミットしてください。",
   "error.projectGit.conflictMarkers":
     "競合しているファイルの一部にまだ競合マーカーが残っています。解決してから再度コミットしてください。",
+  "error.projectGit.testUnconfined":
+    "このコンピューターではプロジェクトのテストコマンドを隔離して実行できないため、反映できません。何もマージもプッシュもされていません。",
   "error.projectGit.gitTooOld":
     "このリポジトリは Git フィルターまたはマージドライバーを使っているため、この Git のバージョンではメインブランチを安全にマージできません。新しい Git をインストールして再試行してください。",
   "error.projectGit.remoteAmbiguous":

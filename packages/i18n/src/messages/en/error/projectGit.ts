@@ -28,6 +28,8 @@ export const messages = defineMessages("error.projectGit", {
     "The task has an unfinished merge of the main branch. Resolve the conflicts and commit first.",
   "error.projectGit.conflictMarkers":
     "Some conflicted files still contain conflict markers. Resolve them, then commit again.",
+  "error.projectGit.testUnconfined":
+    "Landing cannot run the project's test command on this computer, because the test cannot be confined here. Nothing was merged or pushed.",
   "error.projectGit.gitTooOld":
     "This git version cannot merge the main branch safely while this repository runs git filters or merge drivers. Install a newer git and try again.",
   "error.projectGit.remoteAmbiguous":

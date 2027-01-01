@@ -38,14 +38,15 @@ export function ProjectPickerDialog(props: ProjectPickerDialogProps) {
               <Show when={props.projects.length > 0} fallback={<p>{t("factoryProjects.picker.empty")}</p>}>
                 <For each={props.projects}>
                   {(project) => (
-                    <button
-                      type="button"
+                    <Button
+                      variant="outline"
+                      size="sm"
                       class="factory-picker-option"
                       disabled={props.busy}
                       onClick={() => props.onPick(project.channelId)}
                     >
                       {project.name}
-                    </button>
+                    </Button>
                   )}
                 </For>
               </Show>

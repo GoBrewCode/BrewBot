@@ -660,7 +660,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Starte eine Aufgabe nur aus deinem eigenen Chat. Ein Kanal, eine Messaging-Unterhaltung oder eine andere Aufgabe kann keine starten.",
   "error.backend.projectThreadUnconfined":
-    "Dieser Anbieter kann eine Projektaufgabe auf diesem Computer nicht in ihrer Arbeitskopie halten. Deshalb startet BrewBot sie nicht. Nutze für Projektaufgaben Claude oder Codex.",
+    "{provider} kann git push aus einer Projektaufgabe nicht blockieren, daher führt BrewBot sie hier nicht aus. Claude und Codex können das.",
   "error.backend.projectThreadFolderBlocked":
     "Der Ordner dieser Projektaufgabe überschneidet sich mit einem Ordner, in den BrewBot nicht schreiben darf. Deshalb startet BrewBot sie nicht.",
   "error.backend.projectThreadToolRefused":

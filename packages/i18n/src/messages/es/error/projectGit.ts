@@ -29,6 +29,8 @@ export const messages = {
     "La tarea tiene una fusión inacabada de la rama principal. Resuelve los conflictos y confirma primero.",
   "error.projectGit.conflictMarkers":
     "Algunos archivos en conflicto todavía tienen marcas de conflicto. Resuélvelos y vuelve a confirmar.",
+  "error.projectGit.testUnconfined":
+    "Al integrar no se puede ejecutar el comando de prueba del proyecto en este equipo, porque aquí la prueba no se puede aislar. No se fusionó ni se subió nada.",
   "error.projectGit.gitTooOld":
     "Esta versión de git no puede fusionar la rama principal de forma segura, porque este repositorio usa filtros o controladores de fusión de git. Instala una versión más nueva de git e inténtalo de nuevo.",
   "error.projectGit.remoteAmbiguous":

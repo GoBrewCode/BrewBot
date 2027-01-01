@@ -29,6 +29,8 @@ export const messages = {
     "Zadanie ma nieukończone scalenie gałęzi głównej. Najpierw rozwiąż konflikty i zatwierdź.",
   "error.projectGit.conflictMarkers":
     "Niektóre pliki z konfliktami nadal zawierają znaczniki konfliktu. Rozwiąż je i zatwierdź ponownie.",
+  "error.projectGit.testUnconfined":
+    "Scalanie nie może uruchomić polecenia testowego projektu na tym komputerze, bo tu nie da się odizolować testu. Nic nie zostało scalone ani wysłane.",
   "error.projectGit.gitTooOld":
     "Ta wersja Gita nie może bezpiecznie scalić gałęzi głównej, bo to repozytorium używa filtrów lub sterowników scalania Gita. Zainstaluj nowszego Gita i spróbuj ponownie.",
   "error.projectGit.remoteAmbiguous":

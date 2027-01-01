@@ -111,7 +111,7 @@ export function createProjectApproval(deps: ProjectApprovalDependencies) {
     const task = taskOf(project, run);
     const status = await perform(deps.git.status(task));
     if (status.dirty) fail(sourceText("error.projects.reviewDirty"));
-    if (status.headSha !== headSha) fail(sourceText("error.projects.approveStale"));
+    if (status.headSha !== headSha || headSha !== run.headSha) fail(sourceText("error.projects.approveStale"));
     if (status.headSha === run.baseSha) {
       await finish(project, run, task, headSha, null);
       return;

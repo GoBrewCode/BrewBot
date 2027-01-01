@@ -55,6 +55,11 @@ export function foreignProvider(provider: AgentProviderRef): ForeignProviderId |
   return isKnownAgentProvider(provider) ? undefined : provider;
 }
 
+// Default deny: only providers whose project git push guard is proven may run a project task.
+export function projectTasksAllowed(provider: AgentProviderRef): boolean {
+  return provider === "claude" || provider === "codex";
+}
+
 export function providerDisplayName(provider: AgentProviderRef, hostLabel?: string): string {
   if (isAgentProvider(provider)) return agentProviderName(provider);
   return hostLabel?.trim() || provider;

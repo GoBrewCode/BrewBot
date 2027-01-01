@@ -8,6 +8,8 @@ import {
   agentSteersTurns,
   customAgentIdOfModel,
   isKnownAgentProvider,
+  projectTasksAllowed,
+  providerDisplayName,
 } from "@brewbot/contracts/agent-providers";
 import { sortConversationMessages } from "@brewbot/contracts/conversation-order";
 import { CREDIT_MEDIA_PREFERRED_MODELS } from "@brewbot/contracts/credit-media";
@@ -697,6 +699,7 @@ export interface AgentServiceOptions {
   channelPersonAgentLevel?: (personId: string, agentId: string) => AgentAccessLevel;
   channelRemotePerson?: (personId: string) => boolean;
   channelOwnsProject?: (channelId: string) => boolean;
+  channelProjectDeleted?: (channelId: string) => Promise<void>;
   deleteWithRevokedApproval?: (
     agentId: string,
     remove: () => Effect.Effect<void, AgentRemovalFailed>,
@@ -2311,6 +2314,12 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       ...(options.channelPersonAgentLevel ? { personAgentLevel: options.channelPersonAgentLevel } : {}),
       ...(options.channelRemotePerson ? { remotePerson: options.channelRemotePerson } : {}),
       ...(options.channelOwnsProject ? { ownsProject: options.channelOwnsProject } : {}),
+      ...(options.channelProjectDeleted
+        ? {
+            removeProjectWorktrees: (channelId: string) =>
+              Effect.promise(() => options.channelProjectDeleted?.(channelId) ?? Promise.resolve()),
+          }
+        : {}),
       routines: {
         list: (channelId) => this.#channelRoutines.list(channelId),
         create: (input) => this.#channelRoutines.create(input),
@@ -2503,6 +2512,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         servesModel: (model, provider, configRevision) => this.#endpoints.servesClient(model, provider, configRevision),
         requeueChannelDelivery: (deliveryId, continueWork) => this.channels.requeueForLimit(deliveryId, continueWork),
         mayFailOver: (agentId) => this.#mayFailOver(agentId),
+        projectTurnEnded: (agentId, threadId, turnId, outcome) =>
+          this.#projectTurnEnded(agentId, threadId, turnId, outcome),
         turnEndState: (turnId) =>
           this.#turn.isCompleting(turnId) ? "completing" : this.#turn.hasEnded(turnId) ? "ended" : null,
         turnRunning: (turnId) => this.#turn.turnStartedAt(turnId) !== null,
@@ -8634,10 +8645,12 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         cause: new Error(sourceText("error.backend.threadNotFound")),
       });
     const provider = providerForAgent(agent);
-    if (workspaceOnlyUnavailable(provider))
+    if (!projectTasksAllowed(provider))
       return yield* new AgentLifecycleFailed({
         operation: "open project thread",
-        cause: new Error(sourceText("error.backend.projectThreadUnconfined")),
+        cause: new Error(
+          sourceText("error.backend.projectThreadUnconfined", { provider: providerDisplayName(provider) }),
+        ),
       });
     if (input.model !== null && !this.#endpoints.servesClient(input.model, provider, null))
       return yield* new AgentLifecycleFailed({

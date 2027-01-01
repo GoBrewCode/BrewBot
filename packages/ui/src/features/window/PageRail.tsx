@@ -279,6 +279,7 @@ export type PageRailPage =
 
 export const PAGE_RAIL_PINNABLE_PAGES = [
   "openFactory",
+  "office",
   "dashboard",
   "schedule",
   "workflows",
@@ -307,6 +308,7 @@ export interface PageRailProps {
   onPreloadWorkflows?: (() => void) | undefined;
   onSchedule?: ((button: HTMLElement) => void) | undefined;
   onOpenFactory?: ((button: HTMLElement) => void) | undefined;
+  onOffice?: ((button: HTMLElement) => void) | undefined;
   onPreloadOpenFactory?: (() => void) | undefined;
   onWorkflows?: ((button: HTMLElement) => void) | undefined;
   onUsage: (button: HTMLElement) => void;
@@ -374,6 +376,7 @@ function RailMoreMenu(props: {
           aria-current={currentInMenu() ? "page" : undefined}
         >
           <RailIcon name="more" />
+          <span class="window-rail-label">{t("app.rail.more")}</span>
         </DropdownMenu.Trigger>
       </MotionTooltip>
       <DropdownMenu.Portal>
@@ -543,6 +546,8 @@ export function PageRail(props: PageRailProps) {
     } else if (onSlpcBoard) {
       list.push({ id: "openFactory", label: t("app.rail.slpcBoard"), icon: "slpcBoard", open: onSlpcBoard });
     }
+    const onOffice = props.onOffice;
+    if (onOffice) list.push({ id: "office", label: t("app.rail.office"), open: onOffice });
     const onDashboard = props.onDashboard;
     if (onDashboard) {
       const onDashboardWindow = props.onDashboardWindow;

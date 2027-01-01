@@ -52,6 +52,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "لا يمكن تشغيل الاختبار مع حظر الكتابة، لذلك لم يُتحقق من شيء.",
   "error.projects.runNoRounds": "لم يبقَ أي دور بعد {rounds}. {reason}",
   "error.projects.runReviewEnded": "انتهت المراجعة بالنتيجة {outcome}.",
+  "error.projects.reviewBySameBot": "راجع البوت نفسه الذي كتب التغيير. لا يوجد بوت آخر في هذا المشروع.",
   "error.projects.runReady": "جاهزة للمراجعة والموافقة.",
   "error.projects.runStopped": "أوقفها الشخص. نسخة العمل محفوظة.",
   "error.projects.runItemRemoved": "حُذفت المهمة. نسخة العمل محفوظة.",

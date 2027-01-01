@@ -1,6 +1,6 @@
 .skills-page {
   pointer-events: auto;
-  --skills-purple: #8f7ae5;
+  --skills-purple: var(--brewbot-factory-purple);
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -9,7 +9,7 @@
   overflow: hidden;
   background: color-mix(in srgb, var(--skills-purple) 14%, var(--brewbot-bg-canvas));
   color: var(--brewbot-text-primary);
-  font-size: 13px;
+  font-size: var(--brewbot-text-sm);
   box-sizing: border-box;
 }
 
@@ -23,7 +23,7 @@
 
 .skills-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--brewbot-text-lg);
   font-weight: var(--brewbot-weight-semibold);
 }
 
@@ -35,7 +35,7 @@
   min-width: 200px;
   padding-inline: var(--brewbot-space-2);
   border: 1px solid var(--brewbot-border);
-  border-radius: 999px;
+  border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-bg-surface);
 }
 
@@ -91,7 +91,7 @@
   min-height: 40px;
   padding: 4px var(--brewbot-space-2);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--brewbot-radius-md);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -180,7 +180,7 @@
   align-items: center;
   gap: var(--brewbot-space-3);
   padding: var(--brewbot-space-2) var(--brewbot-space-3);
-  border-radius: 16px;
+  border-radius: var(--brewbot-radius-lg);
   background: color-mix(in srgb, var(--skills-purple) 7%, var(--brewbot-bg-surface));
 }
 
@@ -211,10 +211,10 @@
 
 .skills-row-tag {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-bg-control);
   color: var(--brewbot-text-secondary);
-  font-size: 11px;
+  font-size: var(--brewbot-text-xs);
 }
 
 .skills-row-all {
@@ -242,9 +242,9 @@
   align-items: center;
   gap: 4px;
   padding: 2px 8px 2px 4px;
-  border-radius: 999px;
+  border-radius: var(--brewbot-radius-pill);
   background: var(--brewbot-bg-control);
-  font-size: 12px;
+  font-size: var(--brewbot-text-xs);
 }
 
 .skills-holder-avatar {
@@ -312,4 +312,42 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--brewbot-space-2);
+}
+
+@media (max-width: 639px) {
+  .skills-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .skills-rail {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .skills-panel {
+    flex: none;
+    overflow-y: visible;
+  }
+
+  .skills-row {
+    flex-wrap: wrap;
+  }
+
+  .skills-row-copy {
+    flex: 1 1 0;
+  }
+
+  .skills-row-line {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .skills-holders {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
 }

@@ -102,6 +102,15 @@
   --brewbot-border-focus: var(--brewbot-text-muted);
   --brewbot-text-primary: #ffffff;
   --brewbot-text-on-light: #141414;
+  --brewbot-factory-purple: #8f7ae5;
+  --brewbot-factory-floor: #e8dbc0;
+  --brewbot-factory-on-floor: #2b1f4d;
+  --brewbot-factory-plate: #251d2f;
+  --brewbot-factory-plate-hover: #302640;
+  --brewbot-factory-plate-text: #ffffff;
+  --brewbot-factory-plate-running: #9ee6a7;
+  --brewbot-factory-plate-needs: #ffb4a6;
+  --brewbot-factory-shadow: rgb(40 30 60 / 0.25);
   --brewbot-surface-light: #f0f0f0;
 
   --brewbot-action: #f0f0f0;

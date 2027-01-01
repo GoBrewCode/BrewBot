@@ -5,7 +5,7 @@ import type {
   ProjectUpdateInput,
   SlpcNewGoalInput,
 } from "@brewbot/contracts/ipc";
-import { Button } from "@brewbot/ui";
+import { Button, SwitchField } from "@brewbot/ui";
 import type { AgentProfile } from "@brewbot/ui/data";
 import {
   FactoryProjectView,
@@ -22,6 +22,7 @@ import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { useNavigation } from "../../navigation";
 import { useChannels } from "../channels/channels-context";
+import { createSlpcAutoAccept } from "../slpc-board/slpc-auto-accept";
 import { createSlpcBoardController } from "../slpc-board/slpc-board-controller";
 import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
 import { openGroupTask } from "../slpc-board/slpc-open-task";
@@ -33,11 +34,14 @@ import { RulesSectionHost } from "./harness/RulesSectionHost";
 import { TeamSectionHost } from "./harness/TeamSectionHost";
 import { projectCheck } from "./project-check";
 
+const OPEN_LAYERS = ["dialog", "alertdialog", "menu"].map((role) => `[role=${role}]`).join(", ");
+
 export interface FactoryProjectScreenProps {
   serverId: string;
   host: FactoryHost;
   channelId: string;
   suggestion?: { note: string | null; onRun: () => void; onDismiss: () => void } | null;
+  notice?: string | undefined;
   rerunCheck: (channelId: string) => void;
   openTask?: number | undefined;
   project: ProjectSummary | undefined;
@@ -58,6 +62,7 @@ export interface FactoryProjectScreenProps {
 export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
   const { errorMessage, t } = currentText();
   const channelId = props.channelId;
+  const autoAccept = createSlpcAutoAccept(desktopSlpcBoardHost(props.serverId), () => props.channelId);
   const board = createSlpcBoardController(
     desktopSlpcBoardHost(props.serverId),
     { ...EMPTY_SLPC_FILTER, channelId },
@@ -71,6 +76,17 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
   const { focusChannelMessage } = useNavigation();
   const [intakeOpen, setIntakeOpen] = createSignal(false);
   const [goalOpen, setGoalOpen] = createSignal(false);
+  let goalOpener: HTMLElement | null = null;
+  function openGoal(): void {
+    goalOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setGoalOpen(true);
+  }
+  function closeGoal(): void {
+    setGoalOpen(false);
+    queueMicrotask(() => {
+      if (goalOpener?.isConnected) goalOpener.focus();
+    });
+  }
   const [goalBusy, setGoalBusy] = createSignal(false);
   const [goalError, setGoalError] = createSignal<unknown>();
   const [settingsBusy, setSettingsBusy] = createSignal(false);
@@ -122,9 +138,9 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
     setTaskError(undefined);
     try {
       await props.host[action]({ channelId, itemId });
-      board.reload();
+      void board.reload();
     } catch (cause) {
-      setTaskError(errorMessage(cause, t("factoryProjects.list.error")));
+      setTaskError(errorMessage(cause, t("factoryReview.error.action")));
     }
   }
 
@@ -142,7 +158,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
     setGoalError(undefined);
     try {
       await slpcHost.newGoal(input);
-      setGoalOpen(false);
+      closeGoal();
       void board.reload();
     } catch (cause) {
       setGoalError(cause);
@@ -158,7 +174,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
       await props.host.update(patch);
       props.onUpdated();
     } catch (cause) {
-      setSettingsError(errorMessage(cause, t("factoryProjects.list.error")));
+      setSettingsError(errorMessage(cause, t("factoryReview.error.action")));
     } finally {
       setSettingsBusy(false);
     }
@@ -181,7 +197,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
           onOpenTask={(itemId) => board.select(itemId)}
           onNewGoal={() => {
             setGoalError(undefined);
-            setGoalOpen(true);
+            openGoal();
           }}
         />
       ),
@@ -201,13 +217,35 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
       ),
       checks: props.criteriaReport(channelId, project.rootPath),
       settings: (
-        <ProjectSettingsForm
-          project={project}
-          busy={settingsBusy()}
-          error={settingsError()}
-          onSave={(patch) => void saveSettings(patch)}
-          onRemove={() => props.onRemove()}
-        />
+        <>
+          <Show when={autoAccept()}>
+            {(setting) => (
+              <div class="fp-auto-accept">
+                <SwitchField
+                  checked={setting().on}
+                  disabled={setting().busy}
+                  onChange={setting().onChange}
+                  label={t("slpcBoard.autoAccept.label")}
+                  description={t("factoryProject.autoAccept.hint")}
+                />
+                <Show when={setting().error}>
+                  {(error) => (
+                    <p class="slpc-sheet-error" role="alert">
+                      {errorMessage(error(), t("slpcBoard.autoAccept.failed"))}
+                    </p>
+                  )}
+                </Show>
+              </div>
+            )}
+          </Show>
+          <ProjectSettingsForm
+            project={project}
+            busy={settingsBusy()}
+            error={settingsError()}
+            onSave={(patch) => void saveSettings(patch)}
+            onRemove={() => props.onRemove()}
+          />
+        </>
       ),
     };
   });
@@ -224,10 +262,12 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
   }
 
   const escapeClosesSheet = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && !event.defaultPrevented && board.detail()) closeSheet();
+    if (event.key !== "Escape" || event.defaultPrevented || !board.detail()) return;
+    if (document.querySelector(OPEN_LAYERS) !== null) return;
+    closeSheet();
   };
-  window.addEventListener("keydown", escapeClosesSheet);
-  onCleanup(() => window.removeEventListener("keydown", escapeClosesSheet));
+  window.addEventListener("keydown", escapeClosesSheet, true);
+  onCleanup(() => window.removeEventListener("keydown", escapeClosesSheet, true));
 
   return (
     <>
@@ -247,16 +287,29 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
             sections={sections()}
             checkRunning={projectCheck(channelId).busy()}
             notice={
-              props.suggestion ? (
-                <div class="factory-check-suggestion" role="status">
-                  <span>{props.suggestion.note ?? t("factoryProjects.check.suggest")}</span>
-                  <Button size="xs" onClick={props.suggestion.onRun}>
-                    {t("factoryProjects.check.run")}
-                  </Button>
-                  <Button variant="ghost" size="xs" onClick={props.suggestion.onDismiss}>
-                    {t("factoryProjects.check.dismiss")}
-                  </Button>
-                </div>
+              props.notice !== undefined || props.suggestion ? (
+                <>
+                  <Show when={props.notice}>
+                    {(message) => (
+                      <p class="factory-notice" role="alert">
+                        {message()}
+                      </p>
+                    )}
+                  </Show>
+                  <Show when={props.suggestion}>
+                    {(suggestion) => (
+                      <div class="factory-check-suggestion" role="status">
+                        <span>{suggestion().note ?? t("factoryProjects.check.suggest")}</span>
+                        <Button size="xs" onClick={suggestion().onRun}>
+                          {t("factoryProjects.check.run")}
+                        </Button>
+                        <Button variant="ghost" size="xs" onClick={suggestion().onDismiss}>
+                          {t("factoryProjects.check.dismiss")}
+                        </Button>
+                      </div>
+                    )}
+                  </Show>
+                </>
               ) : undefined
             }
             onBack={props.onBack}
@@ -281,7 +334,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
             }}
             onNewGoal={() => {
               setGoalError(undefined);
-              setGoalOpen(true);
+              openGoal();
             }}
           />
         </div>
@@ -335,7 +388,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
           initialChannelId={channelId}
           busy={goalBusy()}
           error={goalError()}
-          onClose={() => setGoalOpen(false)}
+          onClose={() => closeGoal()}
           onSubmit={submitGoal}
         />
       </Show>

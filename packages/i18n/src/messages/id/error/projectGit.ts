@@ -29,6 +29,8 @@ export const messages = {
     "Tugas ini punya penggabungan cabang utama yang belum selesai. Selesaikan konflik lalu commit dulu.",
   "error.projectGit.conflictMarkers":
     "Beberapa file yang bertabrakan masih berisi penanda konflik. Selesaikan dulu, lalu commit lagi.",
+  "error.projectGit.testUnconfined":
+    "Landing tidak bisa menjalankan perintah tes proyek di komputer ini, karena tes tidak bisa dibatasi di sini. Tidak ada yang digabung atau didorong.",
   "error.projectGit.gitTooOld":
     "Versi git ini tidak bisa menggabungkan cabang utama dengan aman karena repositori ini memakai filter atau merge driver git. Pasang git yang lebih baru lalu coba lagi.",
   "error.projectGit.remoteAmbiguous":

@@ -265,11 +265,9 @@ try {
   const sha2 = await run(gitCore.commitTask(task, { message: "Second step", author: "builder" }));
   assert.ok(sha2 && sha2 !== sha, "second commit");
   const moved = await service.review({ channelId: "ops", itemId: 1 });
-  assert.equal(moved.blocked, null);
-  assert.equal(moved.headSha, sha2, "headSha is the live HEAD, not the run row");
-  assert.equal(moved.commits.length, 2);
-  assert.equal(moved.files.length, 2);
-  results.push("review: commit added after the run row was saved: headSha is the live HEAD, both commits shown");
+  assert.ok(moved.blocked?.includes("Review again"), `a commit after the review blocks it: ${moved.blocked}`);
+  assert.equal(moved.headSha, sha, "headSha stays the reviewed commit, not the live HEAD");
+  results.push("review: commit added after the review blocks it; the reviewed commit is still shown");
 
   writeFileSync(join(task.path, "scratch.txt"), "not committed\n");
   const dirty = await service.review({ channelId: "ops", itemId: 1 });
@@ -277,8 +275,11 @@ try {
   assert.equal(dirty.files.length, 0);
   rmSync(join(task.path, "scratch.txt"));
   const clean = await service.review({ channelId: "ops", itemId: 1 });
-  assert.equal(clean.blocked, null);
-  results.push("review: dirty worktree is blocked with a reason; clean again it is reviewable");
+  assert.ok(
+    clean.blocked?.includes("Review again"),
+    "clean again it is still blocked until the scheduler reviews the new commit",
+  );
+  results.push("review: dirty worktree is blocked with a reason; clean it is still blocked until reviewed again");
 
   const insertExtra = db.prepare(
     `INSERT INTO slpc_work_items(id, type, title, state, channel_id, approved_at, goal, task_outcome, root_task_id,

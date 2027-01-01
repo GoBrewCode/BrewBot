@@ -95,6 +95,8 @@ class FakeAgent implements SchedulerAgent {
   readonly opened: FakeThread[] = [];
   readonly sent: Array<{ taskId: string; text: string }> = [];
   readonly stopped: string[] = [];
+  readonly failStop = new Set<string>();
+  readonly archived = new Set<string>();
   readonly oneTurn = new Set<string>();
   readonly holdTitles = new Set<string>();
   readonly refuse = new Set<string>();
@@ -190,6 +192,7 @@ class FakeAgent implements SchedulerAgent {
   }
 
   async stop(_agentId: string, taskId: string): Promise<void> {
+    if (this.failStop.has(taskId)) throw new Error("The provider did not answer the stop request.");
     this.stopped.push(taskId);
     for (let index = this.pending.length - 1; index >= 0; index -= 1)
       if (this.pending[index]?.thread.id === taskId) this.pending.splice(index, 1);
@@ -210,6 +213,15 @@ class FakeBoard implements SchedulerBoard {
   readonly notes: Array<{ itemId: string; detail: string }> = [];
   readonly activated: Array<{ channelId: string; itemId: string }> = [];
   failCreateTitle: string | null = null;
+  readonly autoAccept = new Set<string>();
+  readonly plannedCalls: Array<{ channelId: string; itemIds: string[] }> = [];
+  private approvals = 0;
+
+  planned(channelId: string, itemIds: string[]): void {
+    this.plannedCalls.push({ channelId, itemIds });
+    if (!this.autoAccept.has(channelId)) return;
+    for (const itemId of itemIds) this.approve(channelId, Number(itemId), ++this.approvals);
+  }
 
   items(channelId: string): SchedulerItem[] {
     return this.byChannel.get(channelId) ?? [];
@@ -373,6 +385,7 @@ const rulesByChannel = new Map<string, string>();
 function makeScheduler(fakeAgent: FakeAgent = agent, fakeStore: ProjectStore = store, fakeBoard: FakeBoard = board) {
   return createProjectScheduler({
     store: fakeStore,
+    isArchived: (channelId) => fakeAgent.archived.has(channelId),
     git: projectGit({ launch, dataRoot: join(root, "project-tasks") }),
     agent: fakeAgent,
     board: fakeBoard,
@@ -1380,6 +1393,343 @@ scenarios.push([
     assert.equal(modelOf("3102"), null, "heavy uses the bot's own model");
     agent.release();
     scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "29 a run whose thread cannot be stopped is still dropped, the other runs keep going, and the failure is reported",
+  async () => {
+    const channel = "chan-drop-fails";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(3200, "Drop A", {}), item(3201, "Keep B", {})]);
+    store.setPlan(channel, "3200", "light", [], []);
+    store.setPlan(channel, "3201", "light", [], []);
+    agent.holdTitles.add("Drop A").add("Keep B");
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(() => runsOf(channel, ["running"]).length === 2, "both running");
+    const threadA = runOf(channel, "3200").threadTaskId ?? "";
+    agent.failStop.add(threadA);
+    board.byChannel.set(channel, [item(3200, "Drop A", { state: "Removed" }), item(3201, "Keep B", {})]);
+    await scheduler.tick(channel);
+    assert.equal(stateOf(channel, "3200"), "dropped", "the dropped state is saved even though the stop failed");
+    assert.equal(stateOf(channel, "3201"), "running", "the other run keeps going");
+    assert.ok(
+      errors.some((text) => text === "The provider did not answer the stop request."),
+      "the failure is reported",
+    );
+    errors.length = 0;
+    agent.failStop.clear();
+    agent.release();
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "30 an archived channel starts no task; unarchived it starts again",
+  async () => {
+    const channel = "chan-archived";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(3300, "Archived task", {})]);
+    store.setPlan(channel, "3300", "light", [], []);
+    agent.archived.add(channel);
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    assert.equal(runsOf(channel, ["opening", "running", "review", "waiting"]).length, 0, "no run while archived");
+    agent.archived.delete(channel);
+    await scheduler.tick(channel);
+    await until(() => runsOf(channel, ["running", "waiting"]).length === 1, "starts after unarchive");
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "31 a commit after the review sends the run back to review; approval with the reviewed commit is refused",
+  async () => {
+    const channel = "chan-moved-head";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(3400, "Moved head", {})]);
+    store.setPlan(channel, "3400", "light", [], []);
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(() => stateOf(channel, "3400") === "waiting" && runOf(channel, "3400").headSha !== null, "ready");
+    const ready = runOf(channel, "3400");
+    const reviewedHead = ready.headSha ?? "";
+    const worktree = ready.worktreePath;
+    writeFileSync(join(worktree, "later.txt"), "after the review\n");
+    git(worktree, ["add", "-A"]);
+    git(worktree, ["commit", "-m", "Later change"]);
+    const newHead = git(worktree, ["rev-parse", "HEAD"]).trim();
+    await scheduler.tick(channel);
+    await until(
+      () => runOf(channel, "3400").headSha === newHead && stateOf(channel, "3400") === "waiting",
+      "reviewed again",
+    );
+    assert.notEqual(newHead, reviewedHead);
+    const approval = createProjectApproval({
+      database: db,
+      store,
+      git: core,
+      bot: scheduler,
+      changed: () => undefined,
+    });
+    const row = store.get(channel);
+    assert.ok(row, "project row");
+    await assert.rejects(approval.approve(row, { channelId: channel, itemId: 3400, headSha: reviewedHead }));
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "32 a project with one bot reviews with that bot and says so; the review is not blocked",
+  async () => {
+    const channel = "chan-one-bot";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(3500, "Solo review", {})]);
+    store.setPlan(channel, "3500", "light", [], []);
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(() => stateOf(channel, "3500") === "waiting" && runOf(channel, "3500").headSha !== null, "ready");
+    assert.equal(runOf(channel, "3500").reviewAgentId, "bot", "the same bot reviews");
+    assert.equal(stateOf(channel, "3500"), "waiting");
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "33 stop does not wait for a running test; a test result that arrives after the stop is ignored",
+  async () => {
+    const channel = "chan-slow-test";
+    project(channel, ["bot"], { testCommand: "slow" });
+    board.byChannel.set(channel, [item(3700, "Slow test", {})]);
+    store.setPlan(channel, "3700", "light", [], []);
+    let startedTest = false;
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: () =>
+          Effect.promise(async () => {
+            startedTest = true;
+            await gate;
+            return { status: "passed" as const };
+          }),
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+    });
+    await scheduler.tick(channel);
+    await until(() => startedTest, "the test is running");
+    const runId = runOf(channel, "3700").runId;
+    const stopped = scheduler.stop(runId);
+    const timedOut = await Promise.race([
+      stopped.then(() => false),
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(true), 3000)),
+    ]);
+    assert.equal(timedOut, false, "stop returns while the test is still running");
+    assert.equal(stateOf(channel, "3700"), "waiting");
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    assert.equal(stateOf(channel, "3700"), "waiting", "a late test result does not change a stopped run");
+    assert.equal(runOf(channel, "3700").error, "Stopped by the person. The work copy is kept.");
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "34 a chat commit that breaks the test sends the waiting run back through the test; the broken head is never ready",
+  async () => {
+    const channel = "chan-chat-break";
+    project(channel, ["bot"], { testCommand: "test -f ok.txt" });
+    board.byChannel.set(channel, [item(3600, "Chat break", {})]);
+    store.setPlan(channel, "3600", "light", [], []);
+    const prior = agent.behave;
+    agent.behave = (thread, text) => {
+      if (thread.itemId === "3600" && !thread.title.startsWith("Review:")) {
+        if (!existsSync(join(thread.workspacePath, "ok.txt")))
+          writeFileSync(join(thread.workspacePath, "ok.txt"), "ok\n");
+        return { answer: "Done." };
+      }
+      return prior(thread, text);
+    };
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(
+      () => stateOf(channel, "3600") === "waiting" && runOf(channel, "3600").testStatus === "passed",
+      "ready with a passed test",
+    );
+    const worktree = runOf(channel, "3600").worktreePath;
+    git(worktree, ["rm", "-q", "ok.txt"]);
+    git(worktree, ["commit", "-m", "Chat removes the test file"]);
+    const brokenHead = git(worktree, ["rev-parse", "HEAD"]).trim();
+    await scheduler.tick(channel);
+    await until(
+      () => runOf(channel, "3600").headSha === brokenHead && runOf(channel, "3600").testStatus === "failed",
+      "the new head is tested and fails",
+    );
+    const after = runOf(channel, "3600");
+    assert.notEqual(after.testStatus, "passed", "the old pass is not shown for the broken head");
+    assert.ok(after.state !== "waiting" || after.error !== null, "the broken head does not become ready");
+    agent.behave = prior;
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "35 the app closes while a test runs; after restart the test runs again on the same commit",
+  async () => {
+    const channel = "chan-restart-test";
+    project(channel, ["bot"], { testCommand: "true" });
+    board.byChannel.set(channel, [item(3800, "Restart during test", {})]);
+    store.setPlan(channel, "3800", "light", [], []);
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const hanging = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: () => Effect.promise(() => new Promise<never>(() => undefined)),
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+    });
+    await hanging.tick(channel);
+    await until(() => runOf(channel, "3800").headSha !== null, "the test is waiting on the commit");
+    hanging.dispose();
+    const headBeforeRestart = runOf(channel, "3800").headSha;
+    const reran: string[] = [];
+    const restarted = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: (task, command, confine) => {
+          reran.push(command);
+          return core.testTask(task, command, confine);
+        },
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+    });
+    await restarted.recover();
+    await until(() => stateOf(channel, "3800") !== "running", "the run leaves running after restart");
+    assert.equal(reran.filter((command) => command === "true").length, 1, "the interrupted test runs again once");
+    assert.equal(runOf(channel, "3800").headSha, headBeforeRestart, "the commit did not change");
+    assert.equal(runOf(channel, "3800").testStatus, "passed");
+    restarted.dispose();
+  },
+]);
+
+scenarios.push([
+  "36 deleting a project channel during a running task stops its threads; nothing starts after and a late test result does nothing",
+  async () => {
+    const channel = "chan-deleted-running";
+    project(channel, ["bot"], { testCommand: "slow" });
+    board.byChannel.set(channel, [item(3900, "Deleted mid task", {})]);
+    store.setPlan(channel, "3900", "light", [], []);
+    let startedTest = false;
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = createProjectScheduler({
+      store,
+      git: {
+        ...core,
+        testTask: () =>
+          Effect.promise(async () => {
+            startedTest = true;
+            await gate;
+            return { status: "passed" as const };
+          }),
+      },
+      agent,
+      board,
+      confine: confineTestTarget,
+      scratchFolder: (channelId) => join(root, "plan", channelId),
+      channelRules: () => "",
+      report: (error) => errors.push(error instanceof Error ? error.message : String(error)),
+      newId: () => randomUUID(),
+      isArchived: (channelId) => agent.archived.has(channelId),
+    });
+    await scheduler.tick(channel);
+    await until(() => startedTest, "the test is running");
+    const workThread = runOf(channel, "3900").threadTaskId ?? "";
+    await scheduler.stopChannel(channel);
+    assert.ok(agent.stopped.includes(workThread), "the work thread is stopped by the delete");
+    agent.archived.add(channel);
+    await scheduler.tick(channel);
+    assert.equal(
+      runsOf(channel, ["opening", "running", "review", "waiting"]).length,
+      0,
+      "nothing starts after the delete",
+    );
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    assert.equal(runOf(channel, "3900").state, "dropped");
+    assert.equal(runOf(channel, "3900").testStatus, null, "a late test result is not recorded");
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
+  "37 auto accept on: a plan's tasks start in order with no click and stop at waiting; off: nothing starts",
+  async () => {
+    const on = "chan-auto-on";
+    project(on, ["lead", "bot2"]);
+    board.byChannel.set(on, [item(4000, "Auto goal", { goal: true })]);
+    board.autoAccept.add(on);
+    const scheduler = makeScheduler();
+    scheduler.route(on, "4000");
+    await until(() => board.plannedCalls.some((call) => call.channelId === on), "the plan is saved");
+    await until(() => stateOf(on, "4001") === "waiting", "the first planned task waits for review");
+    assert.equal(runsOf(on, ["landed"]).length, 0, "auto accept does not land anything");
+    assert.equal(
+      runsOf(on, ["opening", "running", "review", "waiting"]).length,
+      1,
+      "the second task waits for the first",
+    );
+    assert.ok(board.lastNote("4002")?.startsWith("Waits for task 4001"), "the second task names the first");
+    scheduler.dispose();
+
+    const off = "chan-auto-off";
+    project(off, ["lead", "bot2"]);
+    board.byChannel.set(off, [item(4100, "Manual goal", { goal: true })]);
+    const quiet = makeScheduler();
+    quiet.route(off, "4100");
+    await until(
+      () => board.plannedCalls.some((call) => call.channelId === off),
+      "the plan is saved for the off channel",
+    );
+    await quiet.tick(off);
+    assert.equal(runsOf(off, ["opening", "running", "review", "waiting"]).length, 0, "off: nothing starts");
+    assert.ok(
+      board
+        .items(off)
+        .filter((entry) => !entry.goal)
+        .every((entry) => entry.approvedAt === null),
+    );
+    quiet.dispose();
   },
 ]);
 

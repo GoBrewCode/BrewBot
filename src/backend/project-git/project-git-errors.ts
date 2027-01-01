@@ -27,6 +27,7 @@ export const PROJECT_GIT_CODES = [
   "mergeInProgress",
   "conflictMarkers",
   "gitTooOld",
+  "testUnconfined",
 ] as const;
 
 export type ProjectGitCode = (typeof PROJECT_GIT_CODES)[number];
@@ -56,6 +57,7 @@ const ERROR_KEYS = {
   mergeInProgress: "error.projectGit.mergeInProgress",
   conflictMarkers: "error.projectGit.conflictMarkers",
   gitTooOld: "error.projectGit.gitTooOld",
+  testUnconfined: "error.projectGit.testUnconfined",
 } as const satisfies Record<ProjectGitCode, keyof SourceMessages>;
 
 export class ProjectGitError extends Schema.TaggedError<ProjectGitError>()("ProjectGitError", {

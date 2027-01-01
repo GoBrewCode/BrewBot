@@ -52,6 +52,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "ไม่สามารถรันการทดสอบขณะที่ปิดการเขียนได้ จึงไม่ได้ตรวจอะไร",
   "error.projects.runNoRounds": "ไม่เหลือรอบหลัง {rounds} {reason}",
   "error.projects.runReviewEnded": "การตรวจจบด้วย {outcome}",
+  "error.projects.reviewBySameBot": "ตรวจโดยบอตเดียวกับที่เขียนการเปลี่ยนแปลง ไม่มีบอตอื่นในโปรเจกต์นี้",
   "error.projects.runReady": "พร้อมสำหรับการตรวจและอนุมัติ",
   "error.projects.runStopped": "ผู้ใช้หยุดแล้ว สำเนาการทำงานถูกเก็บไว้",
   "error.projects.runItemRemoved": "งานถูกลบแล้ว สำเนาการทำงานถูกเก็บไว้",

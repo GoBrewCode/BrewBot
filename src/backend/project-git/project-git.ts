@@ -119,11 +119,13 @@ export function projectGit({
   dataRoot,
   testTimeoutMs = TEST_TIMEOUT_MS,
   attrSource: attrSource_,
+  confine,
 }: {
   readonly launch: ProcessLaunch;
   readonly dataRoot: string;
   readonly testTimeoutMs?: number;
   readonly attrSource?: boolean;
+  readonly confine?: ConfineTest;
 }) {
   const attrSource = attrSource_ ?? installedAttrSource();
   const gitRaw = (cwd: string, args: readonly string[], options: GitOptions = {}) =>
@@ -143,6 +145,7 @@ export function projectGit({
     );
 
   const noHooks = join(dataRoot, "no-hooks");
+  const hooksOff = ["-c", `core.hooksPath=${noHooks}`, "-c", "core.fsmonitor=false"];
 
   const commonDirOf = (root: string) =>
     Effect.flatMap(tryGit(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]), (common) =>
@@ -154,8 +157,13 @@ export function projectGit({
       const common = yield* commonDirOf(task.root);
       if (!(yield* Effect.promise(() => linkedGitDir(task.path, common))))
         return yield* Effect.fail(projectGitError("worktreeLink"));
+      return yield* hookless(task.path, args, options);
+    });
+
+  const hookless = (cwd: string, args: readonly string[], options: GitOptions = {}) =>
+    Effect.gen(function* () {
       yield* Effect.promise(() => mkdir(noHooks, { recursive: true }).catch(() => undefined));
-      return yield* git(task.path, ["-c", `core.hooksPath=${noHooks}`, "-c", "core.fsmonitor=false", ...args], options);
+      return yield* git(cwd, [...hooksOff, ...args], options);
     });
 
   const tryGit = (cwd: string, args: readonly string[]) =>
@@ -443,7 +451,9 @@ export function projectGit({
 
   const runTest = (cwd: string, command: string) =>
     Effect.gen(function* () {
-      const outcome = yield* Effect.promise(() => runTestCommand(cwd, shellTarget(command), testTimeoutMs));
+      const target = confine?.(shellTarget(command), cwd) ?? null;
+      if (target === null) return yield* Effect.fail(projectGitError("testUnconfined"));
+      const outcome = yield* Effect.promise(() => runTestCommand(cwd, target, testTimeoutMs, testEnvironment()));
       if (outcome.status === "passed") return;
       if (outcome.status === "timeout") return yield* Effect.fail(projectGitError("timeout"));
       return yield* Effect.fail(projectGitError("testFailed", [], outcome.output));
@@ -470,7 +480,7 @@ export function projectGit({
 
   const rootClean = (root: string, mainBranch: string, expectedHead: string) =>
     Effect.gen(function* () {
-      if ((yield* git(root, ["status", "--porcelain"])).trim() !== "") return false;
+      if ((yield* hookless(root, ["status", "--porcelain"])).trim() !== "") return false;
       if ((yield* tryGit(root, ["rev-parse", "HEAD"])) !== expectedHead) return false;
       if ((yield* tryGit(root, ["symbolic-ref", "-q", "HEAD"])) !== `refs/heads/${mainBranch}`) return false;
       for (const name of ["MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply"]) {
@@ -524,13 +534,15 @@ export function projectGit({
         Effect.gen(function* () {
           yield* removeMerge(root, mergePath);
           yield* Effect.promise(() => mkdir(dirname(mergePath), { recursive: true }));
-          yield* git(root, ["worktree", "add", "--detach", mergePath, targetSha], { code: "worktreeFailed" });
+          yield* hookless(root, ["worktree", "add", "--detach", mergePath, targetSha], { code: "worktreeFailed" });
         }),
       );
 
       const identity = yield* identityArgs(mergePath);
+      const attributeArgs = yield* mergeAttributeArgs({ ...input.task, path: mergePath });
       const merged = yield* Effect.result(
-        git(mergePath, [
+        hookless(mergePath, [
+          ...attributeArgs,
           ...identity,
           "merge",
           "--no-ff",
@@ -544,7 +556,7 @@ export function projectGit({
         const unmerged = yield* Effect.result(git(mergePath, ["diff", "--name-only", "--diff-filter=U"]));
         const files = Result.isSuccess(unmerged) ? splitLines(unmerged.success) : [];
         if (files.length === 0) return yield* Effect.fail(merged.failure);
-        yield* Effect.result(git(mergePath, ["merge", "--abort"]));
+        yield* Effect.result(hookless(mergePath, ["merge", "--abort"]));
         return yield* Effect.fail(projectGitError("conflict", files));
       }
 
@@ -560,18 +572,20 @@ export function projectGit({
       if (remote === null && holder === "root") {
         if (!(yield* rootClean(root, input.mainBranch, targetSha)))
           return yield* Effect.fail(projectGitError("rootDirty"));
-        const merged = yield* Effect.result(git(root, ["merge", "--ff-only", newSha]));
+        const merged = yield* Effect.result(hookless(root, ["merge", "--ff-only", newSha]));
         const head = yield* tryGit(root, ["rev-parse", "HEAD"]);
         if (head === newSha) return { status: "updated" as const, sha: newSha };
         if (Result.isFailure(merged)) return yield* Effect.fail(merged.failure);
         return yield* Effect.fail(projectGitError("failed"));
       }
       if (remote === null) {
-        yield* git(root, ["update-ref", `refs/heads/${input.mainBranch}`, newSha, targetSha]);
+        yield* hookless(root, ["update-ref", `refs/heads/${input.mainBranch}`, newSha, targetSha]);
         return { status: "updated" as const, sha: newSha };
       }
+      if (Result.isSuccess(yield* Effect.result(gitRaw(mergePath, ["lfs", "version"]))))
+        yield* git(mergePath, [...hooksOff, "lfs", "push", remote, newSha], { timeoutMs: NETWORK_TIMEOUT_MS });
       const pushed = yield* Effect.result(
-        gitRaw(mergePath, ["push", "--quiet", remote, `${newSha}:refs/heads/${input.mainBranch}`], {
+        gitRaw(mergePath, [...hooksOff, "push", "--quiet", remote, `${newSha}:refs/heads/${input.mainBranch}`], {
           timeoutMs: NETWORK_TIMEOUT_MS,
         }),
       );
@@ -605,7 +619,12 @@ export function projectGit({
 
   const closeTask = (
     task: ProjectGitTask,
-    options: { readonly root: string; readonly mainBranch: string; readonly force?: boolean },
+    options: {
+      readonly root: string;
+      readonly mainBranch: string;
+      readonly force?: boolean;
+      readonly keepBranch?: boolean;
+    },
   ) =>
     withRepo(
       options.root,
@@ -629,13 +648,17 @@ export function projectGit({
         for (const ref of mainRefs) {
           if (yield* holds(options.root, ["merge-base", "--is-ancestor", task.branch, ref])) merged = true;
         }
-        if (!merged && options.force !== true) return yield* Effect.fail(projectGitError("unmerged"));
+        if (!merged && options.force !== true && options.keepBranch !== true)
+          return yield* Effect.fail(projectGitError("unmerged"));
         if (exists) {
           yield* Effect.result(git(options.root, ["worktree", "remove", "--force", task.path]));
           yield* Effect.promise(() => rm(task.path, { recursive: true, force: true }));
         }
         yield* Effect.result(git(options.root, ["worktree", "prune"]));
-        if (yield* holds(options.root, ["show-ref", "--verify", "--quiet", `refs/heads/${task.branch}`]))
+        if (
+          options.keepBranch !== true &&
+          (yield* holds(options.root, ["show-ref", "--verify", "--quiet", `refs/heads/${task.branch}`]))
+        )
           yield* git(options.root, ["branch", "-D", task.branch]);
         return { removed: true as const };
       }),

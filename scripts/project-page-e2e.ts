@@ -374,6 +374,27 @@ async function run(): Promise<void> {
         return "Esc cancelled a real drag and Research stayed; removing asks first and Cancel keeps Research";
       },
     );
+
+    await scenario(
+      browser,
+      "diagram: the chief stands above the projects, and a failed role change shows its error",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page.getByRole("button", { name: "Agent factory" }).first().click();
+        await page.getByRole("button", { name: "Diagram" }).click();
+        const chart = page.getByRole("region", { name: "Team chart" });
+        await chart.waitFor();
+        await chart.getByText("Choose a chief of staff").waitFor({ state: "detached" });
+        await chart.getByRole("button", { name: /^Research Needs you/ }).click();
+        await page.evaluate(
+          "window.brewbot.slpcBoard.setRole = async () => { throw new Error('The role was refused.'); }",
+        );
+        await chart.locator(".slpc-role-select").selectOption("chief");
+        await page.getByRole("alert").filter({ hasText: "The role was refused." }).waitFor();
+        await shot("role-refused");
+        return "the chief is shown, and the refused role change stays on the page as an alert";
+      },
+    );
   } finally {
     await browser.close();
     const ok = results.every((result) => result.ok);

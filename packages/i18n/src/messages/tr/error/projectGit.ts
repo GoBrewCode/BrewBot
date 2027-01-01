@@ -29,6 +29,8 @@ export const messages = {
     "Görevde ana dalın tamamlanmamış bir birleştirmesi var. Önce çakışmaları çözüp commit edin.",
   "error.projectGit.conflictMarkers":
     "Çakışan dosyaların bazılarında hâlâ çakışma işaretleri var. Bunları çözüp yeniden commit edin.",
+  "error.projectGit.testUnconfined":
+    "Bu bilgisayarda test kısıtlanamadığı için birleştirme projenin test komutunu çalıştıramaz. Hiçbir şey birleştirilmedi veya gönderilmedi.",
   "error.projectGit.gitTooOld":
     "Bu depo git filtreleri veya birleştirme sürücüleri kullandığı için bu git sürümü ana dalı güvenli biçimde birleştiremiyor. Daha yeni bir git kurup yeniden deneyin.",
   "error.projectGit.remoteAmbiguous":

@@ -29,6 +29,8 @@ export const messages = {
     "이 작업에 메인 브랜치 병합이 끝나지 않았습니다. 충돌을 해결하고 먼저 커밋하세요.",
   "error.projectGit.conflictMarkers":
     "충돌한 파일 중 일부에 아직 충돌 표시가 남아 있습니다. 해결한 뒤 다시 커밋하세요.",
+  "error.projectGit.testUnconfined":
+    "이 컴퓨터에서는 테스트를 격리할 수 없어 프로젝트의 테스트 명령을 실행할 수 없으므로 반영할 수 없습니다. 아무것도 병합되거나 푸시되지 않았습니다.",
   "error.projectGit.gitTooOld":
     "이 저장소는 Git 필터나 병합 드라이버를 사용하는데, 이 Git 버전으로는 메인 브랜치를 안전하게 병합할 수 없습니다. 최신 Git을 설치하고 다시 시도하세요.",
   "error.projectGit.remoteAmbiguous":

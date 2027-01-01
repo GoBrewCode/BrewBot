@@ -59,6 +59,8 @@ export const messages = {
   "error.projects.runTestUnavailable": "書き込みが禁止された状態ではテストを実行できないため、何も確認していません。",
   "error.projects.runNoRounds": "{rounds} の後に残っているラウンドはありません。{reason}",
   "error.projects.runReviewEnded": "レビューは {outcome} で終了しました。",
+  "error.projects.reviewBySameBot":
+    "変更を書いた同じボットがレビューしました。このプロジェクトには他のボットがいません。",
   "error.projects.runReady": "確認と承認の準備ができています。",
   "error.projects.runStopped": "人が停止しました。作業コピーは残ります。",
   "error.projects.runItemRemoved": "タスクは削除されました。作業コピーは残ります。",

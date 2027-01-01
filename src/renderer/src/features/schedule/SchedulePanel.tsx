@@ -3,6 +3,7 @@ import type {
   RoutineCalendarRunStatus,
   RoutineCalendarWorkflow,
 } from "@brewbot/contracts/ipc";
+import { IconButton, X } from "@brewbot/ui";
 import {
   RoutineCalendar,
   type RoutineCalendarAgent,
@@ -346,14 +347,15 @@ export function ScheduleView(props: ScheduleViewProps) {
           <div class="schedule-filter">
             <span class="schedule-filter-chip">
               {t("factoryProjects.schedule.filter", { name: channel().name })}
-              <button
-                type="button"
+              <IconButton
+                variant="ghost"
+                size="icon-xs"
                 class="schedule-filter-clear"
-                aria-label={t("factoryProjects.schedule.clear")}
+                label={t("factoryProjects.schedule.clear")}
                 onClick={() => channel().onClear()}
               >
-                ×
-              </button>
+                <X aria-hidden="true" />
+              </IconButton>
             </span>
           </div>
         )}

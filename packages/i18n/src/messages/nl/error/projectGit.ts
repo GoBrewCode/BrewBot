@@ -29,6 +29,8 @@ export const messages = {
     "De taak heeft een onafgemaakte samenvoeging van de hoofdbranch. Los de conflicten op en commit eerst.",
   "error.projectGit.conflictMarkers":
     "Sommige bestanden met conflicten bevatten nog conflictmarkeringen. Los ze op en commit opnieuw.",
+  "error.projectGit.testUnconfined":
+    "Samenvoegen kan het testcommando van het project op deze computer niet uitvoeren, omdat de test hier niet afgeschermd kan worden. Er is niets samengevoegd of gepusht.",
   "error.projectGit.gitTooOld":
     "Deze git-versie kan de hoofdbranch niet veilig samenvoegen, omdat deze repository git-filters of merge-drivers gebruikt. Installeer een nieuwere git en probeer het opnieuw.",
   "error.projectGit.remoteAmbiguous":

@@ -13,6 +13,7 @@ export function createFactoryProjects(host: FactoryHost, boardChanged: BoardChan
   const [status, setStatus] = createSignal<FactoryLoadStatus>("loading");
   const [error, setError] = createSignal<string | undefined>();
   const [overviews, setOverviews] = createSignal<ReadonlyMap<string, ProjectOverview>>(new Map());
+  const [overviewError, setOverviewError] = createSignal<string | undefined>();
   let overviewRequest = 0;
 
   async function reload(): Promise<void> {
@@ -31,9 +32,11 @@ export function createFactoryProjects(host: FactoryHost, boardChanged: BoardChan
     const request = ++overviewRequest;
     try {
       const rows = await host.overview();
-      if (request === overviewRequest) setOverviews(new Map(rows.map((row) => [row.channelId, row])));
-    } catch {
-      if (request === overviewRequest) setOverviews(new Map());
+      if (request !== overviewRequest) return;
+      setOverviews(new Map(rows.map((row) => [row.channelId, row])));
+      setOverviewError(undefined);
+    } catch (cause) {
+      if (request === overviewRequest) setOverviewError(errorMessage(cause, t("factoryProjects.list.error")));
     }
   }
 
@@ -53,7 +56,7 @@ export function createFactoryProjects(host: FactoryHost, boardChanged: BoardChan
     stopBoard();
   });
 
-  return { projects, status, error, reload, overviewOf, refreshOverview };
+  return { projects, status, error, overviewError, reload, overviewOf, refreshOverview };
 }
 
 export type FactoryProjects = ReturnType<typeof createFactoryProjects>;

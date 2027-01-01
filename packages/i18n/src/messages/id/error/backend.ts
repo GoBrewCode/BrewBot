@@ -652,7 +652,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Mulai tugas hanya dari obrolan Anda sendiri. Saluran, percakapan di aplikasi perpesanan, atau tugas lain tidak dapat memulai tugas.",
   "error.backend.projectThreadUnconfined":
-    "Penyedia ini tidak bisa menjaga tugas proyek tetap di salinan kerjanya di komputer ini, jadi BrewBot tidak menjalankannya. Gunakan Claude atau Codex untuk tugas proyek.",
+    "{provider} tidak bisa memblokir git push dari tugas proyek, jadi BrewBot tidak menjalankannya di sini. Claude dan Codex bisa melakukannya.",
   "error.backend.projectThreadFolderBlocked":
     "Folder tugas proyek ini tumpang tindih dengan folder yang tidak boleh ditulis BrewBot, jadi BrewBot tidak menjalankannya.",
   "error.backend.projectThreadToolRefused":

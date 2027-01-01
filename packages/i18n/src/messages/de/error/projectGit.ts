@@ -31,6 +31,8 @@ export const messages = {
     "Die Aufgabe hat eine unvollständige Zusammenführung des Hauptbranchs. Löse zuerst die Konflikte und committe.",
   "error.projectGit.conflictMarkers":
     "Einige Dateien mit Konflikten enthalten noch Konfliktmarkierungen. Löse sie und committe erneut.",
+  "error.projectGit.testUnconfined":
+    "Das Landen kann den Testbefehl des Projekts auf diesem Computer nicht ausführen, weil der Test hier nicht eingeschränkt werden kann. Nichts wurde zusammengeführt oder hochgeladen.",
   "error.projectGit.gitTooOld":
     "Diese Git-Version kann den Hauptbranch nicht sicher zusammenführen, weil dieses Repository Git-Filter oder Merge-Treiber nutzt. Installiere eine neuere Git-Version und versuche es erneut.",
   "error.projectGit.remoteAmbiguous":

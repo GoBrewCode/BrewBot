@@ -6,6 +6,8 @@ export const messages = {
   "factoryProject.header.runCheck": "Controle uitvoeren",
   "factoryProject.header.newGoal": "Nieuw doel",
   "factoryProject.header.moreAdd": "Meer manieren om werk toe te voegen",
+  "factoryProject.autoAccept.hint":
+    "Slaat alleen de goedkeuring van het plan over. Elke push wacht nog steeds op jouw goedkeuring.",
   "factoryProject.header.schedule": "Planning",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Projectsecties",

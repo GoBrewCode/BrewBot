@@ -152,11 +152,16 @@ export function TeamSection(props: TeamSectionProps) {
                     <For each={openTasks(bot).slice(0, TEAM_TASK_LIMIT)}>
                       {(task) => (
                         <li class="fh-row">
-                          <button type="button" class="fh-link" onClick={() => props.onOpenTask(task.itemId)}>
+                          <Button
+                            variant="link"
+                            size="sm"
+                            class="fh-link"
+                            onClick={() => props.onOpenTask(task.itemId)}
+                          >
                             <span class="fh-ellipsis">
                               #{task.itemId} {task.title}
                             </span>
-                          </button>
+                          </Button>
                         </li>
                       )}
                     </For>
@@ -174,13 +179,14 @@ export function TeamSection(props: TeamSectionProps) {
                     <For each={bot.threads}>
                       {(thread) => (
                         <li class="fh-thread">
-                          <button
-                            type="button"
+                          <Button
+                            variant="link"
+                            size="sm"
                             class="fh-link fh-ellipsis fh-thread-title"
                             onClick={() => props.onOpenTask(thread.itemId)}
                           >
                             #{thread.itemId} {thread.title}
-                          </button>
+                          </Button>
                           <div class="fh-thread-foot">
                             <span class="fh-badge">{t(STEP_KEY[thread.step])}</span>
                             <Show when={STOPPABLE.includes(thread.step)}>

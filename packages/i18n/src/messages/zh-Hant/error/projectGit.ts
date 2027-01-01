@@ -25,6 +25,7 @@ export const messages = {
   "error.projectGit.worktreeLink": "此任務資料夾未連結到它自己的儲存庫，因此 BrewBot 沒有在其中執行 Git。",
   "error.projectGit.mergeInProgress": "此任務中有未完成的主分支合併。請先解決衝突並提交。",
   "error.projectGit.conflictMarkers": "部分衝突檔案仍含有衝突標記。請先解決，再重新提交。",
+  "error.projectGit.testUnconfined": "由於此電腦無法隔離測試程序，合併無法執行專案的測試命令。未合併或推送任何內容。",
   "error.projectGit.gitTooOld":
     "由於此儲存庫使用了 Git 過濾器或合併驅動程式，目前的 Git 版本無法安全地合併主分支。請安裝較新的 Git 後重試。",
   "error.projectGit.remoteAmbiguous": "此儲存庫有多個遠端儲存庫，且沒有為主分支選定其中一個。請先選擇。",

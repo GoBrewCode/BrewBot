@@ -595,7 +595,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "작업은 자신의 채팅에서만 시작할 수 있어요. 채널, 메시징 대화, 다른 작업에서는 시작할 수 없어요.",
   "error.backend.projectThreadUnconfined":
-    "이 제공자는 이 컴퓨터에서 프로젝트 작업을 작업 복사본 안에 가둘 수 없어서, BrewBot은 이 작업을 실행하지 않습니다. 프로젝트 작업에는 Claude 또는 Codex를 사용하세요.",
+    "{provider}은(는) 프로젝트 작업에서의 git push를 막을 수 없어 BrewBot이 여기서 실행하지 않습니다. Claude와 Codex는 할 수 있습니다.",
   "error.backend.projectThreadFolderBlocked":
     "이 프로젝트 작업의 폴더가 BrewBot이 쓰면 안 되는 폴더와 겹쳐서, BrewBot은 이 작업을 실행하지 않습니다.",
   "error.backend.projectThreadToolRefused":

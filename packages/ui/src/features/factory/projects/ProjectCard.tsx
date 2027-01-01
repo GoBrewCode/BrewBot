@@ -1,6 +1,6 @@
 import type { ProjectOverview, ProjectSummary } from "@brewbot/contracts/ipc";
 import { For, Show } from "solid-js";
-import { Button } from "../../../button";
+import { Button, IconButton } from "../../../button";
 import type { AgentProfile } from "../../../data";
 import { CalendarDays, RefreshCw } from "../../../icons";
 import { useText } from "../../../text";
@@ -30,26 +30,28 @@ export function ProjectCard(props: ProjectCardProps) {
   return (
     <article class="factory-card">
       <div class="factory-card-head">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           class="factory-card-open"
           aria-label={t("factoryProjects.card.open", { name: props.project.name })}
           onClick={() => props.onOpen(props.project.channelId)}
         >
           {props.project.name}
-        </button>
+        </Button>
         <div class="factory-card-actions">
           <span class="factory-card-score">{score()}</span>
           <Show when={props.onSchedule}>
             {(onSchedule) => (
-              <button
-                type="button"
+              <IconButton
+                variant="ghost"
+                size="icon-sm"
                 class="factory-card-schedule"
-                aria-label={t("factoryProjects.card.schedule", { name: props.project.name })}
+                label={t("factoryProjects.card.schedule", { name: props.project.name })}
                 onClick={() => onSchedule()(props.project.channelId)}
               >
                 <CalendarDays />
-              </button>
+              </IconButton>
             )}
           </Show>
         </div>

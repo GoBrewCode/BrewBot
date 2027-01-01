@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { Button } from "../../../button";
 import type { AgentProfile } from "../../../data";
+import { Input } from "../../../form";
 import { Plus, Search } from "../../../icons";
 import { Spinner } from "../../../surface";
 import { useText } from "../../../text";
@@ -19,6 +20,10 @@ export interface ProjectsViewProps {
   status: ProjectsStatus;
   error?: string | undefined;
   notice?: string | undefined;
+  loadError?: string | undefined;
+  onRetryLoad?: () => void;
+  searchError?: string | undefined;
+  onRetrySearch?: () => void;
   query: string;
   onQuery: (query: string) => void;
   needsOnly: boolean;
@@ -94,8 +99,9 @@ export function ProjectsView(props: ProjectsViewProps) {
           <div class="factory-view-switch">
             <For each={views()}>
               {(option) => (
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="sm"
                   class="factory-view-option"
                   aria-pressed={
                     props.view === option.id || (option.id === "cards" && props.view === undefined) ? "true" : "false"
@@ -103,7 +109,7 @@ export function ProjectsView(props: ProjectsViewProps) {
                   onClick={() => props.onView?.(option.id)}
                 >
                   {option.label}
-                </button>
+                </Button>
               )}
             </For>
           </div>
@@ -112,7 +118,7 @@ export function ProjectsView(props: ProjectsViewProps) {
           <label class="factory-search">
             <span class="factory-sr-only">{t("factoryProjects.search.label")}</span>
             <Search aria-hidden="true" />
-            <input
+            <Input
               type="search"
               placeholder={t("factoryProjects.search.placeholder")}
               value={props.query}
@@ -133,15 +139,16 @@ export function ProjectsView(props: ProjectsViewProps) {
               projects: hasOverview() ? t("factoryProjects.needs.projects", { count: needProjects() }) : "--",
             })}
           </span>
-          <button
-            type="button"
+          <Button
+            variant="link"
+            size="sm"
             class="factory-link"
             disabled={!hasOverview()}
             aria-pressed={props.needsOnly ? "true" : "false"}
             onClick={() => props.onNeedsOnly(!props.needsOnly)}
           >
             {props.needsOnly ? t("factoryProjects.needs.showAll") : t("factoryProjects.needs.showOnly")}
-          </button>
+          </Button>
         </div>
       </Show>
       <Show when={props.notice}>
@@ -149,6 +156,26 @@ export function ProjectsView(props: ProjectsViewProps) {
           <p class="factory-notice" role="alert">
             {message()}
           </p>
+        )}
+      </Show>
+      <Show when={props.loadError}>
+        {(message) => (
+          <div class="factory-notice factory-notice-retry" role="alert">
+            <span>{message()}</span>
+            <Button variant="outline" size="sm" onClick={() => props.onRetryLoad?.()}>
+              {t("factoryProjects.retry")}
+            </Button>
+          </div>
+        )}
+      </Show>
+      <Show when={props.searchError}>
+        {(message) => (
+          <div class="factory-notice factory-notice-retry" role="alert">
+            <span>{message()}</span>
+            <Button variant="outline" size="sm" onClick={() => props.onRetrySearch?.()}>
+              {t("factoryProjects.retry")}
+            </Button>
+          </div>
         )}
       </Show>
       <Show
@@ -183,7 +210,7 @@ export function ProjectsView(props: ProjectsViewProps) {
               <Show
                 when={visible().length > 0}
                 fallback={
-                  (props.taskHits?.length ?? 0) > 0 ? undefined : (
+                  (props.taskHits?.length ?? 0) > 0 || props.searchError ? undefined : (
                     <div class="factory-state">{t("factoryProjects.list.noMatch", { query: props.query.trim() })}</div>
                   )
                 }
@@ -227,9 +254,14 @@ export function ProjectsView(props: ProjectsViewProps) {
                       state: hit.column === null ? "--" : t(COLUMN_KEY[hit.column]),
                     })}
                   </span>
-                  <button type="button" class="factory-link" onClick={() => props.onOpenTask?.(hit.channelId, hit.id)}>
+                  <Button
+                    variant="link"
+                    size="sm"
+                    class="factory-link"
+                    onClick={() => props.onOpenTask?.(hit.channelId, hit.id)}
+                  >
                     {t("common.open")}
-                  </button>
+                  </Button>
                 </li>
               )}
             </For>
@@ -247,12 +279,17 @@ export function ProjectsView(props: ProjectsViewProps) {
                   <span class="factory-unassigned-work-count">
                     {t("factoryProjects.unassignedWork.tasks", { count: work.taskCount })}
                   </span>
-                  <button type="button" class="factory-link" onClick={() => props.onOpenUnassigned?.(work)}>
+                  <Button variant="link" size="sm" class="factory-link" onClick={() => props.onOpenUnassigned?.(work)}>
                     {t("factoryProjects.open")}
-                  </button>
-                  <button type="button" class="factory-link" onClick={() => props.onAttachUnassigned?.(work)}>
+                  </Button>
+                  <Button
+                    variant="link"
+                    size="sm"
+                    class="factory-link"
+                    onClick={() => props.onAttachUnassigned?.(work)}
+                  >
                     {t("factoryProjects.unassignedWork.attach")}
-                  </button>
+                  </Button>
                 </li>
               )}
             </For>
@@ -269,9 +306,9 @@ export function ProjectsView(props: ProjectsViewProps) {
                 <li>
                   <AgentAvatar agent={agent} motion="idle" class="factory-face" />
                   <span>{agent.name}</span>
-                  <button type="button" class="factory-link" onClick={() => setPickingFor(agent)}>
+                  <Button variant="link" size="sm" class="factory-link" onClick={() => setPickingFor(agent)}>
                     {t("factoryProjects.unassigned.move")}
-                  </button>
+                  </Button>
                 </li>
               )}
             </For>

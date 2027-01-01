@@ -57,6 +57,8 @@ export const messages = {
     "Tes tidak bisa dijalankan saat penulisan diblokir, jadi tidak ada yang diperiksa.",
   "error.projects.runNoRounds": "Tidak ada putaran tersisa setelah {rounds}. {reason}",
   "error.projects.runReviewEnded": "Tinjauan berakhir dengan {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Ditinjau oleh bot yang sama yang menulis perubahan. Tidak ada bot lain di proyek ini.",
   "error.projects.runReady": "Siap untuk ditinjau dan disetujui.",
   "error.projects.runStopped": "Dihentikan oleh orang tersebut. Salinan kerja tetap disimpan.",
   "error.projects.runItemRemoved": "Tugas dihapus. Salinan kerja tetap disimpan.",

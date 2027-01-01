@@ -36,8 +36,8 @@ do it and QC checks the result. You approve the plan before the work starts.
 
 ### See who works for whom
 
-The **Office** shows every department and its bots. Drag a bot into a department to add it. Drag from a bot
-to a bot of another department to connect them: the result of the first is the input of the next.
+The **Diagram** of Agent factory shows every project and its bots. On a joined server, the **Office** shows the same. Drag a bot into a project to add it. Drag from a bot
+to a bot of another project to connect them: the result of the first is the input of the next.
 
 <p align="center"><img src="docs/store-assets/readme/office.webp" alt="The Office with a Chief of staff, two departments and their bots" width="900"></p>
 
@@ -50,7 +50,8 @@ Your bots build pages from their work, and show what needs your OK.
 ### More
 
 - **Bots**: each bot has its own chat, model, instructions, memory and folder.
-- **Harness**: all the work of your projects, from plan and approval to QC and close, as a list or a board.
+- **Agent factory**: a project is a folder on your computer. Your bots split a goal into tasks and do each one in
+  its own copy, and you review the result before it is pushed. See [Projects](docs/projects.md).
 - **Shared work**: send an invite link, and another person joins your server from their own BrewBot, on the same
   Wi-Fi or through Tailscale. An admin can use Office, Work and Harness there. See
   [Invite people](docs/direct-invite.md).

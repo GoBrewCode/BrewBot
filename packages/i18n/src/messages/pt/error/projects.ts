@@ -57,6 +57,7 @@ export const messages = {
   "error.projects.runTestUnavailable": "O teste não pode rodar com gravações bloqueadas, então nada foi verificado.",
   "error.projects.runNoRounds": "Não restam rodadas depois de {rounds}. {reason}",
   "error.projects.runReviewEnded": "A revisão terminou com {outcome}.",
+  "error.projects.reviewBySameBot": "Revisado pelo mesmo bot que escreveu a mudança. Não há outro bot neste projeto.",
   "error.projects.runReady": "Pronta para revisão e aprovação.",
   "error.projects.runStopped": "Interrompida pela pessoa. A cópia de trabalho é mantida.",
   "error.projects.runItemRemoved": "A tarefa foi removida. A cópia de trabalho é mantida.",

@@ -53,6 +53,7 @@ export interface SchedulerBoard {
   note(channelId: string, itemId: string, detail: string): void;
   createTask(channelId: string, goalId: string, task: PlannedTask): string;
   activate(channelId: string, itemId: string): void;
+  planned(channelId: string, itemIds: string[]): void;
 }
 
 export interface SchedulerTurnEnd {
@@ -94,6 +95,7 @@ export interface ProjectSchedulerDeps {
   channelRules(channelId: string): string;
   journal?: ProjectJournal | undefined;
   report?: (error: unknown) => void;
+  isArchived?: (channelId: string) => boolean;
   now?: () => string;
   newId?: () => string;
 }
@@ -313,7 +315,6 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     run: ProjectRunRow,
     items: Map<string, SchedulerItem>,
     row: { rootPath: string; testCommand: string | null; models: ProjectModels },
-    planOf: PlanLookup,
   ): Promise<void> {
     const item = items.get(run.itemId);
     const task = taskOf(run, row.rootPath);
@@ -344,55 +345,106 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         },
       ]);
     if (row.testCommand !== null) {
-      const result = await git(deps.git.testTask(task, row.testCommand, confine));
-      run.testStatus = result.status;
-      run.testLog = result.status === "failed" ? cut(result.log) || "The test failed without output." : null;
-      if (result.status === "unavailable") {
-        save(run);
-        waitWith(run, sourceText("error.projects.runTestUnavailable"));
-        return;
-      }
-      if (result.status === "failed" || result.status === "timeout") {
-        save(run);
-        await reworkOrWait(
-          run,
-          `Test ${result.status}.\n${run.testLog ?? ""}`,
-          items,
-          row.rootPath,
-          row.models,
-          planOf,
-        );
-        return;
-      }
+      run.testStatus = null;
+      run.testLog = null;
+      save(run);
+      startTests(run, row.testCommand, head);
+      return;
     }
     await startReview(run, items, row.rootPath);
   }
 
+  function startTests(run: ProjectRunRow, command: string, head: string): void {
+    const task = taskOf(run, store.get(run.channelId)?.rootPath ?? "");
+    void git(deps.git.testTask(task, command, confine))
+      .then(
+        (result) =>
+          enqueue(run.channelId, async () => {
+            const fresh = store.runById(run.runId);
+            if (fresh?.state !== "running" || fresh.headSha !== head) return;
+            const row = store.get(run.channelId);
+            if (!row) return;
+            fresh.testStatus = result.status;
+            fresh.testLog = result.status === "failed" ? cut(result.log) || "The test failed without output." : null;
+            if (result.status === "unavailable") {
+              save(fresh);
+              waitWith(fresh, sourceText("error.projects.runTestUnavailable"));
+              return;
+            }
+            if (result.status === "failed" || result.status === "timeout") {
+              save(fresh);
+              await reworkOrWait(
+                fresh,
+                `Test ${result.status}.\n${fresh.testLog ?? ""}`,
+                itemsOf(run.channelId),
+                row.rootPath,
+                row.models,
+                store.planOf(run.channelId),
+              );
+              return;
+            }
+            await startReview(fresh, itemsOf(run.channelId), row.rootPath);
+          }),
+        (error: unknown) =>
+          enqueue(run.channelId, async () => {
+            const fresh = store.runById(run.runId);
+            if (fresh?.state === "running" && fresh.headSha === head) waitWith(fresh, describe(error));
+          }),
+      )
+      .catch(report);
+  }
+
   async function dropRun(run: ProjectRunRow, reason: string): Promise<void> {
-    if (run.threadTaskId !== null) await agent.stop(run.agentId, run.threadTaskId);
-    if (typeof run.reviewThreadId === "string" && typeof run.reviewAgentId === "string")
-      await agent.stop(run.reviewAgentId, run.reviewThreadId);
     run.state = "dropped";
     run.error = cut(reason);
     run.endedAt = now();
     save(run);
     note(run.channelId, run.itemId, reason);
+    reviewAttempts.delete(run.reviewThreadId ?? "");
+    await stopThreads(run);
+  }
+
+  function forget(run: ProjectRunRow): void {
+    notes.delete(keyOf(run.channelId, run.itemId));
+    blocked.delete(keyOf(run.channelId, run.itemId));
+    reviewAttempts.delete(run.reviewThreadId ?? "");
   }
 
   async function tickNow(channelId: string): Promise<void> {
     const row = store.get(channelId);
-    if (!row) return;
+    if (!row || deps.isArchived?.(channelId)) return;
+    for (const run of store.latestRunsOf(channelId)) if (run.state === "landed" || run.state === "dropped") forget(run);
     const items = itemsOf(channelId);
     const facts = store.channelFacts().get(channelId);
     const members = new Set(facts?.agentIds ?? []);
     for (const run of store.runsInState(channelId, ALL_STATES)) {
       if (!isHoldState(run.state)) continue;
-      const item = items.get(run.itemId);
-      if (item === undefined || item.state === "Removed") {
-        await dropRun(run, sourceText("error.projects.runItemRemoved"));
-        continue;
+      try {
+        const item = items.get(run.itemId);
+        if (item === undefined || item.state === "Removed") {
+          await dropRun(run, sourceText("error.projects.runItemRemoved"));
+          continue;
+        }
+        if (!members.has(run.agentId)) await dropRun(run, sourceText("error.projects.runBotLeft"));
+      } catch (error) {
+        report(error);
       }
-      if (!members.has(run.agentId)) await dropRun(run, sourceText("error.projects.runBotLeft"));
+    }
+    for (const run of store.runsInState(channelId, ["waiting"])) {
+      if (run.headSha === null || run.error !== null) continue;
+      try {
+        const live = await git(deps.git.status(taskOf(run, row.rootPath)));
+        if (live.headSha === run.headSha || live.dirty) continue;
+        run.headSha = live.headSha;
+        run.testStatus = null;
+        run.testLog = null;
+        run.state = "running";
+        save(run);
+        if (row.testCommand !== null) startTests(run, row.testCommand, live.headSha);
+        else await startReview(run, itemsOf(channelId), row.rootPath);
+      } catch (error) {
+        report(error);
+      }
     }
     const planOf = store.planOf(channelId);
     const runs = store.runsInState(channelId, ALL_STATES);
@@ -448,7 +500,11 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     for (const candidate of plan.start) {
       const item = items.get(candidate.itemId);
       if (!item) continue;
-      await startRun(channelId, item, row, planOf, items);
+      try {
+        await startRun(channelId, item, row, planOf, items);
+      } catch (error) {
+        report(error);
+      }
     }
     const holds = [
       ...plan.holds,
@@ -544,7 +600,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
       waitWith(run, sourceText("error.projects.runTurnEnded", { outcome }));
       return;
     }
-    await finishWork(run, itemsOf(run.channelId), row, store.planOf(run.channelId));
+    await finishWork(run, itemsOf(run.channelId), row);
   }
 
   async function onReviewTurn(run: ProjectRunRow, taskId: string, outcome: string): Promise<void> {
@@ -624,10 +680,10 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
       failPlan(thread.channelId, thread.goalId, sourceText("error.projects.planNotSaved", { reason: message }));
       return;
     }
+    const ids = new Map<string, string>();
     try {
       store.transaction(() => {
         store.deletePlanThread(thread.channelId, thread.goalId);
-        const ids = new Map<string, string>();
         for (const task of tasks) ids.set(task.id, board.createTask(thread.channelId, thread.goalId, task));
         for (const task of tasks)
           store.setPlan(
@@ -645,6 +701,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     }
     store.clearPlanFailure(thread.channelId, thread.goalId);
     note(thread.channelId, thread.goalId, sourceText("error.projects.planSaved", { count: tasks.length }));
+    board.planned(thread.channelId, [...ids.values()]);
   }
 
   function onTurnEnd(event: SchedulerTurnEnd): void {
@@ -670,12 +727,19 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
 
   const unsubscribe = agent.onTurnEnd(onTurnEnd);
 
-  function stopThreads(run: ProjectRunRow): Promise<void> {
-    return (async () => {
-      if (typeof run.reviewThreadId === "string" && typeof run.reviewAgentId === "string")
-        await agent.stop(run.reviewAgentId, run.reviewThreadId);
-      if (run.threadTaskId !== null) await agent.stop(run.agentId, run.threadTaskId);
-    })();
+  async function stopThreads(run: ProjectRunRow): Promise<void> {
+    const threads: Array<[string | null | undefined, string | null | undefined]> = [
+      [run.agentId, run.threadTaskId],
+      [run.reviewAgentId, run.reviewThreadId],
+    ];
+    for (const [agentId, taskId] of threads) {
+      if (typeof taskId !== "string" || typeof agentId !== "string" || !agent.threadExists(agentId, taskId)) continue;
+      try {
+        await agent.stop(agentId, taskId);
+      } catch (error) {
+        report(error);
+      }
+    }
   }
 
   function route(channelId: string, itemId: string): void {
@@ -844,6 +908,13 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
               else await startReview(fresh, items, row.rootPath);
               return;
             }
+            if (fresh.headSha !== null && fresh.testStatus === null && row.testCommand !== null) {
+              const live = await git(deps.git.status(taskOf(fresh, row.rootPath)));
+              if (!live.dirty && live.headSha === fresh.headSha) {
+                startTests(fresh, row.testCommand, fresh.headSha);
+                return;
+              }
+            }
             if (fresh.threadTaskId === null || !agent.threadExists(fresh.agentId, fresh.threadTaskId)) {
               await openWork(fresh, items, row.rootPath, row.models, planOf, null);
               return;
@@ -877,6 +948,19 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         return Promise.reject(new Error(sourceText("error.projects.runResumeRefused")));
       if (latest.state !== "waiting") return Promise.reject(new Error(sourceText("error.projects.runNotResumable")));
       return scheduler.resume(latest, "");
+    },
+    stopChannel(channelId: string): Promise<void> {
+      return enqueue(channelId, async () => {
+        for (const run of store.runsInState(channelId, ALL_STATES)) {
+          const fresh = store.runById(run.runId);
+          if (!fresh || !isOpenState(fresh.state)) continue;
+          try {
+            await dropRun(fresh, sourceText("error.projects.runStopped"));
+          } catch (error) {
+            report(error);
+          }
+        }
+      });
     },
     dispose(): void {
       disposed = true;

@@ -19,12 +19,6 @@
   gap: var(--brewbot-space-2);
 }
 
-.fh-section-title {
-  margin: 0;
-  font-size: var(--brewbot-text-lg);
-  font-weight: var(--brewbot-weight-semibold);
-}
-
 .fh-day-title {
   margin: 0 0 var(--brewbot-space-1);
   font-size: var(--brewbot-text-sm);

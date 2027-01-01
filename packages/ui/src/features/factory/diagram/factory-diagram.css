@@ -32,15 +32,15 @@
   padding: 3px 4px;
   border: 0;
   border-radius: var(--brewbot-radius-md);
-  background: var(--factory-plate-bg);
-  color: var(--factory-plate-fg);
+  background: var(--brewbot-factory-plate);
+  color: var(--brewbot-factory-plate-text);
   font-size: var(--factory-text);
   line-height: 1.2;
   white-space: normal;
 }
 
 .slpc-org-factory .slpc-org-card.ui-button:hover {
-  background: var(--factory-plate-bg-hover);
+  background: var(--brewbot-factory-plate-hover);
 }
 
 .slpc-org-factory .slpc-org-card .slpc-org-name {
@@ -79,7 +79,7 @@
 .slpc-org-stand::after {
   bottom: 8px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--brewbot-radius-xs);
   background: color-mix(in srgb, var(--brewbot-warning) 75%, var(--brewbot-bg-surface));
 }
 
@@ -144,24 +144,6 @@
   transform: translate(var(--camera-x, 0), var(--camera-y, 0)) scale(var(--factory-scale, 1));
 }
 
-.slpc-org-factory {
-  --factory-plate-bg: #251d2f;
-  --factory-plate-bg-hover: #302640;
-  --factory-plate-fg: #ffffff;
-  --factory-plate-running: #9ee6a7;
-  --factory-plate-needs: #ffb4a6;
-  --factory-floor: #e8dbc0;
-}
-
-:root[data-brewbot-color-scheme="light"] .slpc-org-factory {
-  --factory-plate-bg: #ece4fb;
-  --factory-plate-bg-hover: #dfd3f7;
-  --factory-plate-fg: #2b1f4d;
-  --factory-plate-running: #0b7a3a;
-  --factory-plate-needs: #b3261e;
-  --factory-floor: #f4ead3;
-}
-
 .slpc-org-factory .slpc-org-notes > :not(.slpc-org-open) {
   order: 1;
   flex: 0 0 100%;
@@ -177,12 +159,12 @@
 }
 
 .factory-diagram-wall-back {
-  fill: color-mix(in srgb, #8f7ae5 34%, var(--brewbot-bg-surface));
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 34%, var(--brewbot-bg-surface));
 }
 
 .factory-diagram-wall-left,
 .factory-diagram-wall-right {
-  fill: color-mix(in srgb, #8f7ae5 52%, var(--brewbot-bg-surface));
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 52%, var(--brewbot-bg-surface));
 }
 
 .factory-diagram-empty {
@@ -192,17 +174,17 @@
   margin: auto 0 var(--brewbot-space-4);
   padding: var(--brewbot-space-1) var(--brewbot-space-3);
   border-radius: var(--brewbot-radius-pill);
-  background: var(--factory-floor);
-  color: #2b1f4d;
+  background: var(--brewbot-factory-floor);
+  color: var(--brewbot-factory-on-floor);
   font-size: var(--factory-text);
 }
 
 .factory-diagram-floor {
-  fill: var(--factory-floor);
+  fill: var(--brewbot-factory-floor);
 }
 
 .factory-diagram-lip {
-  fill: color-mix(in srgb, #8f7ae5 70%, var(--brewbot-text-primary));
+  fill: color-mix(in srgb, var(--brewbot-factory-purple) 70%, var(--brewbot-text-primary));
 }
 
 .slpc-org-factory .slpc-team-missing {
@@ -216,7 +198,7 @@
 }
 
 .slpc-org-factory .slpc-org-stand {
-  filter: drop-shadow(0 5px 4px rgb(40 30 60 / 0.25));
+  filter: drop-shadow(0 5px 4px var(--brewbot-factory-shadow));
 }
 
 .slpc-org-factory .slpc-org-area > :not(.factory-diagram-backdrop):not(.factory-diagram-room-head) {
@@ -322,7 +304,7 @@
 
 .slpc-org-factory .factory-diagram-status {
   display: block;
-  color: var(--factory-plate-fg);
+  color: var(--brewbot-factory-plate-text);
   font-size: var(--factory-text);
   opacity: 0.8;
   overflow-wrap: anywhere;
@@ -330,12 +312,12 @@
 }
 
 .slpc-org-factory .factory-diagram-status[data-kind="running"] {
-  color: var(--factory-plate-running);
+  color: var(--brewbot-factory-plate-running);
   opacity: 1;
 }
 
 .slpc-org-factory .factory-diagram-status[data-kind="needs"] {
-  color: var(--factory-plate-needs);
+  color: var(--brewbot-factory-plate-needs);
   opacity: 1;
 }
 

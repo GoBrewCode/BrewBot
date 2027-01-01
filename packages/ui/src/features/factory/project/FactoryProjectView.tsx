@@ -226,8 +226,9 @@ export function FactoryProjectView(props: FactoryProjectViewProps) {
             <For each={PROJECT_SECTIONS}>
               {(name) => (
                 <li>
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     data-section={name}
                     class="fp-menu-item"
                     aria-current={section() === name ? "page" : undefined}
@@ -235,7 +236,7 @@ export function FactoryProjectView(props: FactoryProjectViewProps) {
                   >
                     <span>{t(SECTION_KEY[name])}</span>
                     <Show when={badge(name)}>{(value) => <span class="fp-menu-count">{value()}</span>}</Show>
-                  </button>
+                  </Button>
                 </li>
               )}
             </For>
@@ -301,24 +302,26 @@ export function FactoryProjectView(props: FactoryProjectViewProps) {
               >
                 <fieldset class="fp-switch">
                   <legend class="fp-sr-only">{t("factoryProject.switch.label")}</legend>
-                  <button
-                    type="button"
+                  <Button
+                    variant="outline"
+                    size="sm"
                     aria-pressed={pane() === "commit" ? "true" : "false"}
                     onClick={() => {
                       setPane("commit");
                     }}
                   >
                     {t("factoryProject.switch.commits")}
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     aria-pressed={pane() === "task" ? "true" : "false"}
                     onClick={() => {
                       setPane("task");
                     }}
                   >
                     {t("factoryProject.switch.tasks")}
-                  </button>
+                  </Button>
                 </fieldset>
                 <div class="fp-body" ref={body} style={{ "--fp-split": `${split()}%` }}>
                   <section class="fp-pane" data-pane="commit" data-active={pane() === "commit" ? "" : undefined}>

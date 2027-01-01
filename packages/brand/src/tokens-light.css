@@ -47,6 +47,12 @@
 
   --brewbot-surface-light: #1c1c1e;
   --brewbot-text-on-light: #ffffff;
+  --brewbot-factory-floor: #f4ead3;
+  --brewbot-factory-plate: #ece4fb;
+  --brewbot-factory-plate-hover: #dfd3f7;
+  --brewbot-factory-plate-text: #2b1f4d;
+  --brewbot-factory-plate-running: #0b7a3a;
+  --brewbot-factory-plate-needs: #b3261e;
   --brewbot-text-muted-on-light: rgba(255, 255, 255, 0.64);
   --brewbot-text-dim-on-light: rgba(255, 255, 255, 0.4);
   --brewbot-border-on-light: rgba(255, 255, 255, 0.16);

@@ -609,7 +609,7 @@ export const messages = {
   "error.backend.taskOwnChatOnly":
     "Görevi yalnızca kendi sohbetinizden başlatın. Bir kanal, bir mesajlaşma konuşması veya başka bir görev yeni bir görev başlatamaz.",
   "error.backend.projectThreadUnconfined":
-    "Bu sağlayıcı, bu bilgisayarda bir proje görevini çalışma kopyasının içinde tutamıyor, bu yüzden BrewBot görevi çalıştırmıyor. Proje görevleri için Claude veya Codex kullanın.",
+    "{provider} bir proje görevinden git push işlemini engelleyemez, bu yüzden BrewBot görevi burada çalıştırmaz. Claude ve Codex bunu yapabilir.",
   "error.backend.projectThreadFolderBlocked":
     "Bu proje görevinin klasörü, BrewBot'un yazmaması gereken bir klasörle çakışıyor, bu yüzden BrewBot görevi çalıştırmıyor.",
   "error.backend.projectThreadToolRefused":

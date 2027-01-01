@@ -57,6 +57,8 @@ export const messages = {
     "Тест не может выполняться при заблокированной записи, поэтому ничего не проверено.",
   "error.projects.runNoRounds": "После {rounds} не осталось раундов. {reason}",
   "error.projects.runReviewEnded": "Проверка завершилась со статусом: {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Проверено тем же ботом, который написал изменение. Другого бота в этом проекте нет.",
   "error.projects.runReady": "Готово к проверке и одобрению.",
   "error.projects.runStopped": "Остановлено пользователем. Рабочая копия сохранена.",
   "error.projects.runItemRemoved": "Задача удалена. Рабочая копия сохранена.",

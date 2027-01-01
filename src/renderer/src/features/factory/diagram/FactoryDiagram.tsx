@@ -35,6 +35,8 @@ export interface FactoryDiagramProps {
   positions?: Readonly<Record<string, SlpcOrgPoint>> | undefined;
   onPositions?: SlpcOrgChartProps["onPositions"];
   busy?: boolean;
+  /** Failed role or member change; stays until dismissed or replaced by the next one. */
+  error?: string | undefined;
   /** Remote servers do not report plugins, so the plugin count is hidden. */
   remote?: boolean | undefined;
   /** Counts the skills a bot has assigned; defaults to the skills port the dialog reads. */
@@ -71,6 +73,7 @@ function departmentsOf(props: FactoryDiagramProps): SlpcDepartment[] {
 export function FactoryDiagram(props: FactoryDiagramProps) {
   const { t, format, errorMessage } = useText();
   const [counts, setCounts] = createSignal<Readonly<Record<string, number>>>({});
+  const [dismissed, setDismissed] = createSignal<string | undefined>();
   const [managing, setManaging] = createSignal<string | null>(null);
   let manageButton: HTMLElement | undefined;
   const known = (value: number | undefined) => (value === undefined ? "--" : format.number(value));
@@ -246,7 +249,7 @@ export function FactoryDiagram(props: FactoryDiagramProps) {
           </div>
         </Show>
         <Show when={state() === "ready"}>
-          <p data-testid="skill-count">
+          <p>
             {shownSkills() === 0 || shownSkills() === null
               ? t("factoryDiagram.skills.none")
               : t("factoryDiagram.skills.count", { count: shownSkills() ?? 0 })}
@@ -279,6 +282,14 @@ export function FactoryDiagram(props: FactoryDiagramProps) {
   return (
     <>
       <div class="factory-diagram">
+        <Show when={props.error !== undefined && props.error !== dismissed()}>
+          <div class="factory-diagram-message" role="alert">
+            <p>{props.error}</p>
+            <Button variant="outline" size="sm" onClick={() => setDismissed(props.error)}>
+              {t("common.close")}
+            </Button>
+          </div>
+        </Show>
         <Switch>
           <Match when={props.state === "loading"}>
             <p class="factory-diagram-message" role="status">

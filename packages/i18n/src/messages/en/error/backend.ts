@@ -632,7 +632,7 @@ export const messages = defineMessages("error.backend", {
   "error.backend.taskOwnChatOnly":
     "Start a task only from your own chat. A channel, a messaging conversation or another task cannot start one.",
   "error.backend.projectThreadUnconfined":
-    "This provider cannot keep a project task inside its work copy on this computer, so BrewBot does not run it. Use Claude or Codex for project tasks.",
+    "{provider} cannot block git push from a project task, so BrewBot does not run it here. Claude and Codex can do it.",
   "error.backend.projectThreadFolderBlocked":
     "This project task's folder overlaps a folder BrewBot must not write, so BrewBot does not run it.",
   "error.backend.projectThreadToolRefused":

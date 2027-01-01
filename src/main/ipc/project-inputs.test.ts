@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  openProjectFile,
   parseProjectApproveInput,
   parseProjectArchiveInput,
   parseProjectAttachInput,
@@ -163,5 +164,35 @@ describe("project approval is only reachable from the window", () => {
     ]) {
       expect(handlers).toContain(`${name}: payloadHandler(`);
     }
+  });
+});
+
+describe("project file opening", () => {
+  it("opens known documents and reveals everything else instead of running it", async () => {
+    const opened: string[] = [];
+    const revealed: string[] = [];
+    const shell = {
+      openPath: async (path: string) => {
+        opened.push(path);
+        return "";
+      },
+      showItemInFolder: (path: string) => {
+        revealed.push(path);
+      },
+    };
+    const documents = ["/w/report.pdf", "/w/notes.md", "/w/shot.png", "/w/data.csv"];
+    const runnable = [
+      "/w/run.command",
+      "/w/App.app",
+      "/w/setup.sh",
+      "/w/tool.exe",
+      "/w/pkg.pkg",
+      "/w/x.bat",
+      "/w/x.scpt",
+      "/w/tool",
+    ];
+    for (const path of [...documents, ...runnable]) await openProjectFile(path, shell);
+    expect(opened).toEqual(documents);
+    expect(revealed).toEqual(runnable);
   });
 });

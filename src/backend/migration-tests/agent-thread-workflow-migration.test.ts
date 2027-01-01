@@ -153,6 +153,10 @@ describe("agent thread workflow migration", () => {
       "project_commits",
       "project_task_edges",
       "project_task_files",
+      "project_task_holds",
+      "project_task_plan",
+      "project_plan_threads",
+      "project_plan_failures",
     ];
     expect(Object.keys(after).filter((table) => !addedTables.includes(table))).toEqual(Object.keys(before));
     for (const table of addedTables) expect(after[table], table).toEqual([]);

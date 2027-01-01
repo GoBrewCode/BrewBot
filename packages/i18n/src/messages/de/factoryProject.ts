@@ -6,6 +6,8 @@ export const messages = {
   "factoryProject.header.runCheck": "Prüfung starten",
   "factoryProject.header.newGoal": "Neues Ziel",
   "factoryProject.header.moreAdd": "Weitere Wege, Arbeit hinzuzufügen",
+  "factoryProject.autoAccept.hint":
+    "Überspringt nur die Plan-Freigabe. Jeder Push wartet weiterhin auf deine Freigabe.",
   "factoryProject.header.schedule": "Zeitplan",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Projektbereiche",

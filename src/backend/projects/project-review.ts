@@ -138,7 +138,10 @@ export async function projectReview(
     conflictFiles: conflictFilesOf(run?.error ?? null),
     tests: testsOf(run),
     reviewerAgentId: reviews.at(-1)?.actor ?? null,
-    comments: reviews.slice(-COMMENT_LIMIT).map((entry) => entry.detail),
+    comments: [
+      ...(run !== null && run.reviewAgentId === run.agentId ? [sourceText("error.projects.reviewBySameBot")] : []),
+      ...reviews.slice(-COMMENT_LIMIT).map((entry) => entry.detail),
+    ],
     criteria: work.acceptanceCriteria
       .split("\n")
       .map((line) => line.trim())
@@ -165,5 +168,7 @@ export async function projectReview(
   if (snapshot === null) return blocked(sourceText("error.projects.reviewWorktreeMissing"));
   if (snapshot.headMoved) return blocked(sourceText("error.projects.reviewMoved"));
   if (snapshot.dirty) return blocked(sourceText("error.projects.reviewDirty"));
-  return { ...base, headSha: snapshot.headSha, files: snapshot.files, commits: snapshot.commits };
+  if (run.headSha !== null && snapshot.headSha !== run.headSha)
+    return blocked(sourceText("error.projects.reviewMoved"));
+  return { ...base, headSha: run.headSha ?? snapshot.headSha, files: snapshot.files, commits: snapshot.commits };
 }

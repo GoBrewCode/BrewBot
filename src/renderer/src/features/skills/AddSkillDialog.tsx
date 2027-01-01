@@ -3,7 +3,7 @@ import { Button, Checkbox, Dialog, IconButton, X } from "@brewbot/ui";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import type { SkillsModel } from "@brewbot/ui/features/skills/skills-view-model";
 import { useText } from "@brewbot/ui/text";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { PluginAddFlow } from "../plugins/PluginAddFlow";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 
@@ -11,12 +11,17 @@ export interface AddSkillDialogProps {
   model: SkillsModel;
   serverId: string | undefined;
   initialBotId: string | null;
+  onWriteSkill?: ((botId: string) => void) | undefined;
   onDone: () => void;
   onCancel: () => void;
 }
 
 export function AddSkillDialog(props: AddSkillDialogProps) {
   const { t, errorMessage } = useText();
+  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  onCleanup(() => {
+    if (opener?.isConnected) opener.focus();
+  });
   const [picked, setPicked] = createSignal<string[]>(props.initialBotId ? [props.initialBotId] : []);
   const [fromLibrary, setFromLibrary] = createSignal(false);
   const [fromSource, setFromSource] = createSignal(false);
@@ -123,13 +128,14 @@ export function AddSkillDialog(props: AddSkillDialogProps) {
                 >
                   {t("skills.add.fromSource")}
                 </Button>
-                <Show when={props.model.createSkill && picked().length > 0}>
+                <Show when={props.onWriteSkill}>
                   <Button
                     type="button"
                     variant="outline"
+                    disabled={picked().length === 0}
                     onClick={() => {
                       const first = picked()[0];
-                      if (first) props.model.createSkill?.(first);
+                      if (first) props.onWriteSkill?.(first);
                       props.onDone();
                     }}
                   >

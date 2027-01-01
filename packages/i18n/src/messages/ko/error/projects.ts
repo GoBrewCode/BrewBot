@@ -56,6 +56,7 @@ export const messages = {
     "쓰기가 차단된 상태에서는 테스트를 실행할 수 없어서 아무것도 확인하지 않았습니다.",
   "error.projects.runNoRounds": "{rounds} 이후 남은 라운드가 없습니다. {reason}",
   "error.projects.runReviewEnded": "검토가 {outcome}(으)로 끝났습니다.",
+  "error.projects.reviewBySameBot": "변경을 작성한 같은 봇이 검토했습니다. 이 프로젝트에는 다른 봇이 없습니다.",
   "error.projects.runReady": "검토와 승인을 기다립니다.",
   "error.projects.runStopped": "사용자가 중지했습니다. 작업 복사본은 유지됩니다.",
   "error.projects.runItemRemoved": "작업이 삭제되었습니다. 작업 복사본은 유지됩니다.",

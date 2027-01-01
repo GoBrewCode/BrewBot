@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "チェックを実行",
   "factoryProject.header.newGoal": "新しい目標",
   "factoryProject.header.moreAdd": "作業を追加するその他の方法",
+  "factoryProject.autoAccept.hint": "計画の承認だけを省略します。各プッシュは引き続きあなたの承認を待ちます。",
   "factoryProject.header.schedule": "スケジュール",
   "factoryProject.header.threads": "スレッド {value}",
   "factoryProject.menu.label": "プロジェクトのセクション",

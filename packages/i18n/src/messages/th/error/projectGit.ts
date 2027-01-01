@@ -24,6 +24,8 @@ export const messages = {
   "error.projectGit.worktreeLink": "โฟลเดอร์ของงานไม่ได้เชื่อมกับที่เก็บของตัวเอง BrewBot จึงไม่ได้รัน git ในนั้น",
   "error.projectGit.mergeInProgress": "งานนี้มีการรวม main branch ที่ยังไม่เสร็จ ให้แก้ความขัดแย้งและคอมมิตก่อน",
   "error.projectGit.conflictMarkers": "ไฟล์ที่ขัดแย้งบางไฟล์ยังมีเครื่องหมายความขัดแย้งอยู่ ให้แก้ก่อนแล้วคอมมิตอีกครั้ง",
+  "error.projectGit.testUnconfined":
+    "การรวมไม่สามารถรันคำสั่งทดสอบของโปรเจกต์บนเครื่องนี้ได้ เพราะการทดสอบไม่สามารถจำกัดขอบเขตได้ที่นี่ ไม่มีการรวมหรือส่งอะไรเลย",
   "error.projectGit.gitTooOld":
     "เวอร์ชัน git นี้ไม่สามารถรวม main branch อย่างปลอดภัย เพราะที่เก็บนี้ใช้ git filter หรือ merge driver ให้ติดตั้ง git ที่ใหม่กว่าแล้วลองอีกครั้ง",
   "error.projectGit.remoteAmbiguous": "ที่เก็บนี้มี remote มากกว่าหนึ่งตัว และยังไม่ได้เลือกตัวสำหรับ main branch ให้เลือกก่อน",

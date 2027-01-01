@@ -154,6 +154,7 @@ import { setWindowsProcessTreeLauncher } from "../backend/processes/windows-proc
 import { projectGit } from "../backend/project-git/project-git";
 import { confineTestTarget } from "../backend/project-git/project-git-confine";
 import { createProjectApproval } from "../backend/projects/project-approval";
+import { removeChannelWorktrees } from "../backend/projects/project-channel-worktrees";
 import { runProjectCheck } from "../backend/projects/project-check";
 import { createProjectJournal } from "../backend/projects/project-journal";
 import { projectReviewGit } from "../backend/projects/project-review";
@@ -3135,6 +3136,16 @@ export async function createApplicationServices({
     channelPersonAgentLevel: (personId, agentId) => host.channelPersonAgentLevel(personId, agentId),
     channelRemotePerson: (personId) => host.channelPersonIsRemote(personId),
     channelOwnsProject: (channelId) => projectStore.get(channelId) !== null,
+    channelProjectDeleted: async (channelId) => {
+      await projectScheduler.stopChannel(channelId).catch(() => undefined);
+      await removeChannelWorktrees(projectStore, projectGitService, channelId, ({ branch, error }) =>
+        logger.warn("BrewBot could not remove a task worktree of a deleted project channel.", {
+          channelId,
+          branch,
+          error,
+        }),
+      );
+    },
     deleteWithRevokedApproval: (agentId, remove) =>
       Effect.suspend(() => {
         const workflowIds = workflowStore.workflowsOfAgent(agentId);
@@ -3620,6 +3631,7 @@ export async function createApplicationServices({
   const projectGitService = projectGit({
     launch: processLauncher ? processLauncher.launch : directProcessLaunch,
     dataRoot: join(app.getPath("userData"), "project-tasks"),
+    confine: confineTestTarget,
   });
   const projectStore = new ProjectStore(store.database.connection);
   const projectBoard = new SlpcStore(store.database.connection, () => new Date().toISOString());
@@ -3700,6 +3712,7 @@ export async function createApplicationServices({
       projectBoard.note(Number(itemId), "BrewBot", "updated", detail);
       service.notifySlpcBoardChanged();
     },
+    planned: (_channelId, itemIds) => approvePlannedTasks(itemIds.map(Number)),
     activate: (_channelId, itemId) => {
       projectBoard.transition(Number(itemId), "Active", "BrewBot");
       service.notifySlpcBoardChanged();
@@ -3721,6 +3734,7 @@ export async function createApplicationServices({
     },
   };
   let startProjectTasks = (): void => undefined;
+  let approvePlannedTasks: (itemIds: number[]) => void = () => undefined;
   const projectJournal = createProjectJournal(
     store.database.connection,
     () => new Date().toISOString(),
@@ -3741,6 +3755,7 @@ export async function createApplicationServices({
     channelRules: (channelId) =>
       service.channels.store.exists(channelId) ? service.channels.store.get(channelId).instructions : "",
     report: (error) => logger.warn("BrewBot could not run a project task.", toLogValue(error)),
+    isArchived: (channelId) => service.channels.store.archivedIds().has(channelId),
   });
   const projectApproval = createProjectApproval({
     database: store.database.connection,
@@ -3773,6 +3788,11 @@ export async function createApplicationServices({
       onError: (error) => logger.error("The SLPC board flow failed:", toLogValue(error)),
     }),
   );
+  approvePlannedTasks = (itemIds) => {
+    void Effect.runPromise(slpcBoard.acceptCreated(itemIds)).catch((error: unknown) =>
+      logger.warn("BrewBot could not approve the planned tasks.", toLogValue(error)),
+    );
+  };
   service.setSlpcResultsListener((channelId) => {
     void Effect.runPromise(slpcBoard.reconcile(channelId));
   });

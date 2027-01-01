@@ -6,6 +6,7 @@ export const messages = {
   "factoryProject.header.runCheck": "Jalankan pemeriksaan",
   "factoryProject.header.newGoal": "Tujuan baru",
   "factoryProject.header.moreAdd": "Cara lain menambah pekerjaan",
+  "factoryProject.autoAccept.hint": "Hanya melewati persetujuan rencana. Setiap push tetap menunggu persetujuanmu.",
   "factoryProject.header.schedule": "Jadwal",
   "factoryProject.header.threads": "Utas {value}",
   "factoryProject.menu.label": "Bagian proyek",

@@ -60,6 +60,8 @@ export const messages = {
     "Il test non può essere eseguito con le scritture bloccate, quindi non è stato verificato nulla.",
   "error.projects.runNoRounds": "Non restano round dopo {rounds}. {reason}",
   "error.projects.runReviewEnded": "La revisione è terminata con {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Revisionato dallo stesso bot che ha scritto la modifica. Nessun altro bot è in questo progetto.",
   "error.projects.runReady": "Pronta per la revisione e l'approvazione.",
   "error.projects.runStopped": "Fermata dalla persona. La copia di lavoro viene conservata.",
   "error.projects.runItemRemoved": "L'attività è stata rimossa. La copia di lavoro viene conservata.",

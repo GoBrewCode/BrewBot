@@ -61,6 +61,8 @@ export const messages = {
     "Le test ne peut pas s’exécuter avec les écritures bloquées, rien n’a donc été vérifié.",
   "error.projects.runNoRounds": "Il ne reste aucun tour après {rounds}. {reason}",
   "error.projects.runReviewEnded": "La revue s’est terminée avec {outcome}.",
+  "error.projects.reviewBySameBot":
+    "Revu par le même bot qui a écrit la modification. Aucun autre bot n’est dans ce projet.",
   "error.projects.runReady": "Prête pour la revue et l’approbation.",
   "error.projects.runStopped": "Arrêtée par la personne. La copie de travail est conservée.",
   "error.projects.runItemRemoved": "La tâche a été supprimée. La copie de travail est conservée.",

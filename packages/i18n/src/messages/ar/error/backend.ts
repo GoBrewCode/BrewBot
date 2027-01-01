@@ -588,7 +588,7 @@ export const messages = {
   "error.backend.taskControlInvalid": "أدخل taskId لمهمة بدأتها. تحتاج الرسالة أيضًا إلى نص.",
   "error.backend.taskOwnChatOnly": "ابدأ مهمة من دردشتك فقط. لا يمكن لقناة أو محادثة مراسلة أو مهمة أخرى بدء مهمة.",
   "error.backend.projectThreadUnconfined":
-    "لا يستطيع هذا المزوّد إبقاء مهمة المشروع داخل نسخة العمل على هذا الحاسوب، لذلك لا يشغّل BrewBot المهمة. استخدم Claude أو Codex لمهام المشروع.",
+    "لا يستطيع {provider} منع git push من مهمة مشروع، لذلك لا يشغّل BrewBot المهمة هنا. يستطيع Claude وCodex القيام بذلك.",
   "error.backend.projectThreadFolderBlocked":
     "مجلد مهمة المشروع هذه يتداخل مع مجلد لا يستطيع BrewBot الكتابة فيه، لذلك لا يشغّل BrewBot المهمة.",
   "error.backend.projectThreadToolRefused":

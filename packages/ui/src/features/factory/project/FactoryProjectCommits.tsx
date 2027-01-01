@@ -1,5 +1,5 @@
 import type { ProjectActivity, ProjectCell, ProjectTaskProgress, SlpcListItem } from "@brewbot/contracts/ipc";
-import { Badge, Input } from "@brewbot/ui";
+import { Badge, Button, Input } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { SlpcBoardAgent } from "../../slpc-board/slpc-board-model";
@@ -173,8 +173,9 @@ export function FactoryProjectCommits(props: FactoryProjectCommitsProps) {
         <div class="fp-grid" style={{ "--fp-grid-columns": String(GRID_COLUMNS) }}>
           <For each={slots()}>
             {(cell, index) => (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 ref={(el) => {
                   cellEls[index()] = el;
                 }}
@@ -208,12 +209,22 @@ export function FactoryProjectCommits(props: FactoryProjectCommitsProps) {
             <h4 class="fp-chart-title">{chartLabel()}</h4>
             <fieldset class="fp-segment fp-chart-unit">
               <legend class="fp-sr-only">{chartLabel()}</legend>
-              <button type="button" aria-pressed={unit() === "hour" ? "true" : "false"} onClick={() => setUnit("hour")}>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-pressed={unit() === "hour" ? "true" : "false"}
+                onClick={() => setUnit("hour")}
+              >
                 {t("factoryProject.chart.hour")}
-              </button>
-              <button type="button" aria-pressed={unit() === "day" ? "true" : "false"} onClick={() => setUnit("day")}>
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-pressed={unit() === "day" ? "true" : "false"}
+                onClick={() => setUnit("day")}
+              >
                 {t("factoryProject.chart.day")}
-              </button>
+              </Button>
             </fieldset>
           </div>
           <div class="fp-chart" role="img" aria-label={chartLabel()}>
@@ -226,13 +237,14 @@ export function FactoryProjectCommits(props: FactoryProjectCommitsProps) {
             <legend class="fp-sr-only">{t("factoryProject.table.label")}</legend>
             <For each={FILTERS}>
               {(option) => (
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="sm"
                   aria-pressed={filter() === option ? "true" : "false"}
                   onClick={() => setFilter(option)}
                 >
                   {t(FILTER_KEY[option])}
-                </button>
+                </Button>
               )}
             </For>
           </fieldset>
@@ -285,14 +297,15 @@ export function FactoryProjectCommits(props: FactoryProjectCommitsProps) {
                       <td class="fp-col-time">{time(cell.at)}</td>
                       <td class="fp-col-bot">{botName(cell.agentId)}</td>
                       <td class="fp-col-task">
-                        <button
-                          type="button"
+                        <Button
+                          variant="link"
+                          size="sm"
                           class="fp-link"
                           title={`${botName(cell.agentId)} · #${cell.itemId} ${cell.itemTitle}`}
                           onClick={() => props.onOpenTask(cell.itemId)}
                         >
                           #{cell.itemId} {cell.itemTitle}
-                        </button>
+                        </Button>
                       </td>
                       <td class={cell.sha ? "fp-mono fp-col-commit" : "fp-col-commit"}>
                         {cell.sha ? cell.sha.slice(0, 7) : "--"}
