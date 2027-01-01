@@ -442,7 +442,7 @@ export function SlpcBoardScreen(props: SlpcBoardScreenProps) {
         status={board.status()}
         error={board.error()}
         onRetry={() => void board.retry()}
-        view={view()}
+        view={factoryChannel() === null ? view() : "board"}
         onViewChange={setView}
         factory={factory()}
         columns={visibleBoardColumns(columns.columns())}
