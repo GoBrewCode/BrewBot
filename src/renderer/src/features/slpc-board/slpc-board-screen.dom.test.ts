@@ -292,3 +292,18 @@ describe("R-RB-33 Work of one project", () => {
     for (const [input] of calls) expect(input.filter?.channelId).toBe("group-2");
   });
 });
+
+describe("R-FAC-06 factory view from the org chart", () => {
+  afterEach(() => {
+    window.localStorage.removeItem("openbot:slpc-board-view");
+  });
+
+  it("R-FAC-06 a project opened from the org chart shows the five-column factory even in list view", async () => {
+    window.localStorage.setItem("openbot:slpc-board-view", "list");
+    const { host } = groupedHost();
+    render(() => SlpcBoardScreen({ host, agents: [], groups: GROUPS, channelId: "group-2" }));
+    for (const label of ["To do", "Doing", "Checking", "Needs you", "Done"]) {
+      await waitFor(() => expect(screen.getAllByText(label).length).toBeGreaterThan(0));
+    }
+  });
+});
