@@ -1,6 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import {
   AGENT_RUNTIME_SNAPSHOT_BYTES_LIMIT,
@@ -453,7 +452,7 @@ import {
   SIDEBAR_PINS_CAPABILITY,
 } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import { withSkillSuggestionNames } from "@brewbot/contracts/team-protocol/skill-learning-v1";
-import { SLPC_BOARD_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
+import { SLPC_BOARD_CAPABILITY, SLPC_FACTORY_CAPABILITY } from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import {
   noticeTurnsForPeer,
   STOPPED_NOTICE_TURN_CAPABILITY,
@@ -834,7 +833,7 @@ const RUNTIME_SNAPSHOT_REQUEST_INTERVAL_MS = 1_000;
 const TEST_LEGACY_EVENT_PROTOCOL = "openbot-events";
 const TEST_LEGACY_SNAPSHOT_PROTOCOL = "openbot-events-v2";
 const requireModule = createRequire(import.meta.url);
-const webSockets: typeof Ws = requireModule(join(dirname(requireModule.resolve("ws/package.json")), "index.js"));
+const webSockets: typeof Ws = requireModule("ws");
 
 const logger = createBrewBotLogger("team-api-server");
 
@@ -4317,6 +4316,7 @@ export class TeamApiServer {
         if (capability === CRM_CAPABILITY) return this.#options.crm !== undefined;
         if (capability === TEAM_MEMBER_NAME_CAPABILITY) return this.#options.renamesMembers?.() === true;
         if (capability === SLPC_BOARD_CAPABILITY) return this.#options.slpcBoard !== undefined;
+        if (capability === SLPC_FACTORY_CAPABILITY) return this.#options.slpcBoard !== undefined;
         if (
           capability === EMAIL_CAPABILITY ||
           capability === EMAIL_MULTI_ACCOUNT_CAPABILITY ||

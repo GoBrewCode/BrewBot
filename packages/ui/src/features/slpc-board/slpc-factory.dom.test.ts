@@ -141,6 +141,7 @@ describe("R-FAC-02 card facts", () => {
             stage: "work",
             round: 2,
             maxRounds: 3,
+            formalReturns: 0,
             verdict: null,
             requirements: [
               { id: "R-A-01", text: "", covered: true },

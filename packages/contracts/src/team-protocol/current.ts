@@ -324,7 +324,7 @@ import { SKILL_LIBRARY_CAPABILITY } from "./skill-library-v1";
 import { SKILL_PROBLEMS_CAPABILITY } from "./skill-problems-v1";
 import { SKILLS_ADMIN_CAPABILITY } from "./skills-admin-v1";
 import { SKILLS_EVENTS_CAPABILITY } from "./skills-events-v1";
-import { SLPC_BOARD_CAPABILITY } from "./slpc-board-v1";
+import { SLPC_BOARD_CAPABILITY, SLPC_FACTORY_CAPABILITY } from "./slpc-board-v1";
 import { SPOKEN_MESSAGE_CAPABILITY } from "./spoken-message-v1";
 import { SPREADSHEET_CELLS_CAPABILITY } from "./spreadsheet-cells-v1";
 import { STOPPED_NOTICE_TURN_CAPABILITY } from "./stopped-notice-turn-v1";
@@ -661,6 +661,7 @@ export {
   SKILLS_ADMIN_CAPABILITY,
   SKILLS_EVENTS_CAPABILITY,
   SLPC_BOARD_CAPABILITY,
+  SLPC_FACTORY_CAPABILITY,
   STORAGE_CAPABILITY,
   STORAGE_CHANNEL_CAPABILITY,
   STORAGE_DISK_CAPABILITY,
@@ -1210,6 +1211,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [CLIENT_COMPUTER_GRANTS_CAPABILITY, V10],
   [TEAM_MEMBER_NAME_CAPABILITY, V10],
   [CLIENT_COMPUTER_CHANNELS_CAPABILITY, V10],
+  [SLPC_FACTORY_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

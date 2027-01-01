@@ -38,6 +38,15 @@ function fakeHost() {
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
     deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    factory: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factorySeries: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factoryRuns: vi.fn(async () => {
+      throw new Error("not used");
+    }),
     onChanged: vi.fn(() => () => {}),
   };
   return { host, overview, items };
@@ -169,6 +178,15 @@ function groupedHost() {
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
     deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    factory: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factorySeries: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factoryRuns: vi.fn(async () => {
+      throw new Error("not used");
+    }),
     onChanged: vi.fn((next: () => void) => {
       listeners.add(next);
       return () => listeners.delete(next);
@@ -263,7 +281,11 @@ describe("R-RB-33 Work of one project", () => {
     await waitFor(() => expect(screen.getAllByRole("heading", { name: "Plan to approve" })).toHaveLength(1));
     expect(screen.getByRole("heading", { level: 1, name: "Second group" })).toBeTruthy();
     const views = screen.getByRole("navigation", { name: "Board view" });
-    expect(Array.from(views.querySelectorAll("button"), (button) => button.textContent)).toEqual(["List", "Board"]);
+    expect(Array.from(views.querySelectorAll("button"), (button) => button.textContent)).toEqual([
+      "List",
+      "Board",
+      "Metrics",
+    ]);
     expect(screen.queryByRole("navigation", { name: "Channels" })).toBeNull();
     const calls = vi.mocked(host.items).mock.calls;
     expect(calls.length).toBeGreaterThan(1);

@@ -629,6 +629,8 @@
     "./features/slpc-board/SlpcBoardView": "./src/features/slpc-board/SlpcBoardView.tsx",
     "./features/slpc-board/SlpcFactory": "./src/features/slpc-board/SlpcFactory.tsx",
     "./features/slpc-board/slpc-factory": "./src/features/slpc-board/slpc-factory.ts",
+    "./features/slpc-board/SlpcFactoryMetrics": "./src/features/slpc-board/SlpcFactoryMetrics.tsx",
+    "./features/slpc-board/slpc-metrics": "./src/features/slpc-board/slpc-metrics.ts",
     "./features/slpc-board/SlpcChannelTeam": "./src/features/slpc-board/SlpcChannelTeam.tsx",
     "./features/slpc-board/SlpcDeleteDialog": "./src/features/slpc-board/SlpcDeleteDialog.tsx",
     "./features/slpc-board/SlpcDepartments": "./src/features/slpc-board/SlpcDepartments.tsx",

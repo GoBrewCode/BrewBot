@@ -765,6 +765,14 @@ import type {
   SlpcSetRoleInput,
 } from "./ipc-slpc-board";
 import type {
+  SlpcFactoryInput,
+  SlpcFactoryRunPage,
+  SlpcFactoryRunsInput,
+  SlpcFactorySeries,
+  SlpcFactorySeriesInput,
+  SlpcFactorySummary,
+} from "./ipc-slpc-factory";
+import type {
   ClearStorageInput,
   DeleteStoredFileInput,
   GetStorageUsageInput,
@@ -2215,6 +2223,9 @@ export const IPC_ENDPOINTS = {
     dropItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:drop-item"),
     deleteItem: scopedRequest<SlpcItemInput, SlpcApplyResult>()("slpc-board:delete-item"),
     askForChanges: scopedRequest<SlpcAskInput, SlpcApplyResult>()("slpc-board:ask-for-changes"),
+    factory: scopedRequest<SlpcFactoryInput, SlpcFactorySummary>()("slpc-board:factory"),
+    factorySeries: scopedRequest<SlpcFactorySeriesInput, SlpcFactorySeries>()("slpc-board:factory-series"),
+    factoryRuns: scopedRequest<SlpcFactoryRunsInput, SlpcFactoryRunPage>()("slpc-board:factory-runs"),
   },
   email: {
     settings: scopedQuery<EmailSettings>()("email:settings"),

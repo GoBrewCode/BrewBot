@@ -54,6 +54,15 @@ function fakeHost(roles: (channelId: string) => Promise<SlpcChannelRole[]>) {
     dropItem: vi.fn(async () => ({ itemId: null, item: null })),
     deleteItem: vi.fn(async () => ({ itemId: null, item: null })),
     askForChanges: vi.fn(async () => ({ itemId: null, item: null })),
+    factory: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factorySeries: vi.fn(async () => {
+      throw new Error("not used");
+    }),
+    factoryRuns: vi.fn(async () => {
+      throw new Error("not used");
+    }),
     onChanged: vi.fn((listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

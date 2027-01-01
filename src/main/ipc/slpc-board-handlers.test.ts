@@ -54,6 +54,9 @@ function register(shared = true) {
       dropItem: refuse,
       deleteItem: refuse,
       askForChanges: refuse,
+      factory: refuse,
+      factorySeries: refuse,
+      factoryRuns: refuse,
     },
     remoteServers: {
       supportsCapability: () => shared,
