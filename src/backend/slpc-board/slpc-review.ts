@@ -156,7 +156,7 @@ export function reviewOfItem(item: SlpcWorkItem, activity: readonly SlpcActivity
     stage: stageOf(item, verdict),
     round: roundOf(activity),
     maxRounds: SLPC_MAX_ROUNDS,
-    formalReturns: formalReturnsOf(detail.activity),
+    formalReturns: formalReturnsOf(activity),
     verdict,
     requirements: requirementsOf(item.acceptanceCriteria, latestAnswer(activity)),
   };
