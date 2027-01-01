@@ -1,4 +1,4 @@
-import type { AgentTask, SlpcListItem } from "@brewbot/contracts/ipc";
+import type { AgentTasksSnapshot, SlpcListItem } from "@brewbot/contracts/ipc";
 import { Badge, Button, NativeSelect } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { type ComponentProps, createSignal, For, onSettled, Show } from "solid-js";
@@ -18,6 +18,7 @@ import { TONE_VARIANT } from "./SlpcItemList";
 import { pickOption, type SlpcBoardAgent } from "./slpc-board-model";
 import {
   busyBots,
+  concurrentLimit,
   createdFinishedSeries,
   EMPTY_RUNS_FILTER,
   filterRuns,
@@ -42,8 +43,8 @@ const CHART_DAY_MS = 24 * 60 * 60 * 1000;
 export interface SlpcFactoryMetricsProps {
   items: readonly SlpcListItem[];
   agents: readonly SlpcBoardAgent[];
-  /** Live agent tasks by bot id, for the concurrent-bots number. */
-  botTasks: Readonly<Record<string, readonly AgentTask[]>>;
+  /** Live agent task snapshots by bot id, for the concurrent run limit. */
+  botSnapshots: Readonly<Record<string, AgentTasksSnapshot | undefined>>;
 }
 
 const ALL = "__all__";
@@ -83,6 +84,7 @@ export function SlpcFactoryMetrics(props: SlpcFactoryMetricsProps) {
   const runs = () => props.items.map((item) => runOf(item, botName));
   const shown = () => filterRuns(runs(), filter());
   const busy = () => busyBots(props.items, props.agents);
+  const limit = () => concurrentLimit(props.botSnapshots);
   const series = () => createdFinishedSeries(props.items, CHART_DAYS);
   const chartRows = () =>
     series().map((row) => ({
@@ -142,6 +144,9 @@ export function SlpcFactoryMetrics(props: SlpcFactoryMetricsProps) {
               {(bot) => <li>{bot().name}</li>}
             </For>
           </ul>
+        </Show>
+        <Show when={limit() > 0}>
+          <p class="slpc-metrics-limit">{t("slpcBoard.metrics.concurrent.limit", { limit: format.number(limit()) })}</p>
         </Show>
       </section>
       <section class="slpc-metrics-chart">

@@ -616,7 +616,9 @@ export class SlpcStore {
              SUM(state = 'Active') AS active,
              SUM(${PENDING_APPROVAL_SQL} OR state = 'Blocked') AS needs_you,
              SUM(state = 'Closed' AND EXISTS (SELECT 1 FROM slpc_work_item_activity AS closed
-               WHERE closed.work_item_id = slpc_work_items.id AND closed.new_state = 'Closed' AND closed.created_at >= ?)) AS done_today
+               WHERE closed.work_item_id = slpc_work_items.id AND closed.new_state = 'Closed' AND closed.created_at >= ?)) AS done_today,
+             (SELECT COUNT(DISTINCT assignee_agent_id) FROM slpc_work_items AS busy
+               WHERE busy.channel_id = slpc_work_items.channel_id AND busy.state = 'Active' AND busy.assignee_agent_id IS NOT NULL) AS busy_bots
            FROM slpc_work_items WHERE channel_id IS NOT NULL AND state <> 'Removed'
            GROUP BY channel_id ORDER BY channel_id`,
         )
@@ -631,6 +633,7 @@ export class SlpcStore {
       needsYou: requiredNumberColumn(row, "needs_you"),
       doneToday: requiredNumberColumn(row, "done_today"),
       working: this.workingTitles(requiredStringColumn(row, "channel_id")),
+      busyBots: requiredNumberColumn(row, "busy_bots"),
     }));
     return rows;
   }

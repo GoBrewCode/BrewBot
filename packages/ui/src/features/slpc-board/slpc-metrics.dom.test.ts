@@ -2,6 +2,7 @@ import type { SlpcListItem } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   busyBots,
+  concurrentLimit,
   createdFinishedSeries,
   EMPTY_RUNS_FILTER,
   filterRuns,
@@ -125,5 +126,18 @@ describe("R-MET-04 no status grid", () => {
   it("keeps the run model to per-item rows: a run row has no cell or grid field", () => {
     const row = runOf(item({ id: 9, state: "Active" }), nameOf);
     expect(Object.keys(row).filter((name) => /grid|cell/i.test(name))).toEqual([]);
+  });
+});
+
+describe("R-MET-05 concurrent run limit from the task snapshots", () => {
+  it("adds up each bot's own task limit and skips bots without a snapshot", () => {
+    expect(
+      concurrentLimit({
+        "agent-2": { agentId: "agent-2", limit: 3, tasks: [] },
+        "agent-3": { agentId: "agent-3", limit: 2, tasks: [] },
+        "agent-4": undefined,
+      }),
+    ).toBe(5);
+    expect(concurrentLimit({})).toBe(0);
   });
 });

@@ -16803,6 +16803,24 @@
     "tr",
     "zh"
   ],
+  "slpcBoard.metrics.concurrent.limit": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "slpcBoard.metrics.chart.label": [
     "ar",
     "de",
@@ -19864,6 +19882,24 @@
     "tr",
     "zh"
   ],
+  "slpcBoard.org.leadChanged": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "slpcBoard.org.newDepartment": [
     "ar",
     "de",
@@ -19936,6 +19972,24 @@
     "tr",
     "zh"
   ],
+  "slpcBoard.org.stat.blocked": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
   "slpcBoard.org.stat.bots": [
     "ar",
     "de",
@@ -19955,6 +20009,24 @@
     "zh"
   ],
   "slpcBoard.org.stat.doneToday": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "th",
+    "tr",
+    "zh"
+  ],
+  "slpcBoard.org.stat.idle": [
     "ar",
     "de",
     "es",

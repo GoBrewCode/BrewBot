@@ -1,4 +1,4 @@
-import type { AgentTask, SlpcListItem } from "@brewbot/contracts/ipc";
+import type { AgentTask, AgentTasksSnapshot, SlpcListItem } from "@brewbot/contracts/ipc";
 
 /** Where one SLPC item stands for the runs table. */
 export type RunState = "running" | "queued" | "done" | "failed";
@@ -109,4 +109,12 @@ export function createdFinishedSeries(items: readonly SlpcListItem[], days: numb
 /** A bot's live agent tasks: the running ones are its current runs. */
 export function runningTaskCount(tasks: readonly AgentTask[]): number {
   return tasks.filter((task) => task.state === "running").length;
+}
+
+/**
+ * How many threads the factory's bots can run at the same time: the sum of each bot's own task
+ * limit from its live task snapshot. 0 when no bot has limit data yet, so the line stays hidden.
+ */
+export function concurrentLimit(botSnapshots: Readonly<Record<string, AgentTasksSnapshot | undefined>>): number {
+  return Object.values(botSnapshots).reduce((sum, snapshot) => sum + Math.max(0, snapshot?.limit ?? 0), 0);
 }

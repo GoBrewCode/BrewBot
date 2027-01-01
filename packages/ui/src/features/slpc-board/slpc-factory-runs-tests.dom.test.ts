@@ -77,7 +77,7 @@ const ITEMS: readonly SlpcListItem[] = [
 ];
 
 function props(patch: Partial<SlpcFactoryMetricsProps> = {}): SlpcFactoryMetricsProps {
-  return { items: ITEMS, agents: AGENTS, botTasks: {}, ...patch };
+  return { items: ITEMS, agents: AGENTS, botSnapshots: {}, ...patch };
 }
 
 function shownIds(): number[] {

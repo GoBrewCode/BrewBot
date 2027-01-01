@@ -258,12 +258,12 @@ describe("team chart", () => {
     dispose();
   });
 
-  it("R-ORG-01 shows the factory card numbers: bots, working, need you, current work, done today", async () => {
+  it("R-ORG-01 shows the factory card numbers: bots, working, idle, need you, stuck, current work, done today", async () => {
     const departments = [
       {
         id: "a",
         name: "Plant A",
-        memberIds: ["lead", "peer"],
+        memberIds: ["lead", "peer", "spare"],
         roles: [role("lead", "lead"), role("peer", "peer")],
         counts: {
           channelId: "a",
@@ -274,6 +274,7 @@ describe("team chart", () => {
           active: 2,
           needsYou: 3,
           doneToday: 5,
+          busyBots: 2,
           working: ["Fix the oven", "Pack the boxes"],
         },
       },
@@ -290,12 +291,40 @@ describe("team chart", () => {
     );
     const area = within(screen.getByRole("group", { name: "Plant A" }));
     const statValue = (label: string) => area.getByText(label).closest(".slpc-org-stat")?.textContent ?? "";
-    expect(statValue("Bots")).toContain("2");
+    expect(statValue("Bots")).toContain("3");
     expect(statValue("Working")).toContain("2");
+    expect(statValue("Idle")).toContain("1");
     expect(statValue("Need you")).toContain("3");
+    expect(statValue("Stuck")).toContain("1");
     expect(statValue("Done today")).toContain("5");
     expect(area.getByText("Fix the oven")).toBeInTheDocument();
     expect(area.getByText("Pack the boxes")).toBeInTheDocument();
+  });
+
+  it("R-ORG-02 warns when a bot has no role, the team lacks a lead, or the lead just changed", () => {
+    const departments = [
+      {
+        id: "a",
+        name: "Plant A",
+        memberIds: ["spare", "peer"],
+        roles: [role("peer", "peer")],
+        leadChanged: true,
+        counts: { channelId: "a", total: 1, done: 0, blocked: 0, pendingApproval: 0, needsYou: 0 },
+      },
+    ];
+    render(() =>
+      createComponent(SlpcOrgChart, {
+        departments,
+        agents: AGENTS,
+        chiefId: null,
+        onSetRole: () => undefined,
+        onSetCompany: () => undefined,
+      }),
+    );
+    const area = within(screen.getByRole("group", { name: "Plant A" }));
+    expect(area.getByText("Lead changed")).toBeInTheDocument();
+    expect(area.getAllByText("No role").length).toBeGreaterThan(0);
+    expect(area.getByText(/This team still needs: .*Lead/)).toBeInTheDocument();
   });
 
   it("R-ORG-02 opens the factory screen of the department behind the card button", () => {
@@ -348,6 +377,36 @@ describe("team chart", () => {
     expect(area.getByText("1 blocked")).toBeInTheDocument();
     expect(area.getByText("2 to approve")).toBeInTheDocument();
     expect(area.queryByRole("button", { name: "Open the factory screen of Plant A" })).toBeNull();
+  });
+
+  it("R-ORG-02 flags a department whose lead changed between reads", async () => {
+    const roles: Record<string, SlpcChannelRole[]> = { a: [role("lead", "lead")] };
+    const listeners: (() => void)[] = [];
+    const port = {
+      ...host(roles),
+      onChanged: vi.fn((listener: () => void) => {
+        listeners.push(listener);
+        return () => {};
+      }),
+    };
+    const { org, dispose } = createRoot((dispose) => ({
+      org: createSlpcOrgChart({
+        host: port,
+        groups: () => [{ id: "a", name: "A", memberIds: ["lead"] }],
+        active: () => true,
+        agents: () => [],
+        createBot,
+        join: async () => true,
+      }),
+      dispose,
+    }));
+    await waitFor(() => expect(org.departments()).toHaveLength(1));
+    expect(org.departments()[0]?.leadChanged).toBe(false);
+    roles.a = [role("peer", "peer"), role("boss", "lead")];
+    port.roles.mockClear();
+    for (const listener of listeners) listener();
+    await waitFor(() => expect(org.departments()[0]?.leadChanged).toBe(true));
+    dispose();
   });
 
   it("clears a read error when the next read works", async () => {
