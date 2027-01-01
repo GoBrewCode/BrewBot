@@ -106,9 +106,9 @@ export function SlpcReviewPanel(props: {
             {t("slpcBoard.review.round", { round: props.review.round, maxRounds: props.review.maxRounds })}
           </p>
         </Show>
-        <Show when={props.review.formalReturns > 0}>
+        <Show when={(props.review.formalReturns ?? 0) > 0}>
           <Badge variant="secondary">
-            {t("slpcBoard.review.formalReturns", { count: props.review.formalReturns })}
+            {t("slpcBoard.review.formalReturns", { count: props.review.formalReturns ?? 0 })}
           </Badge>
         </Show>
       </nav>

@@ -102,8 +102,8 @@ export interface SlpcReview {
   stage: SlpcStage;
   round: number;
   maxRounds: number;
-  /** Times the result came back for form only (missing requirement IDs), which burn no rework round. */
-  formalReturns: number;
+  /** Times the result came back for form only (missing requirement IDs), which burn no rework round; absent from older hosts. */
+  formalReturns?: number;
   verdict: SlpcVerdict | null;
   requirements: readonly SlpcRequirement[];
 }
@@ -684,7 +684,7 @@ function isSlpcReview(value: unknown): value is SlpcReview {
     isOneOf(SLPC_STAGES, value.stage) &&
     typeof value.round === "number" &&
     typeof value.maxRounds === "number" &&
-    typeof value.formalReturns === "number" &&
+    (value.formalReturns === undefined || typeof value.formalReturns === "number") &&
     (value.verdict === null || isOneOf(SLPC_VERDICTS, value.verdict)) &&
     Array.isArray(value.requirements) &&
     value.requirements.every(

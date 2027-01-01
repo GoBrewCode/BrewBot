@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { isSlpcItemDetail } from "@brewbot/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   currentVerdict,
@@ -151,5 +152,16 @@ describe("R-FLOW-11 stage", () => {
 
   it("R-FLOW-11 an item that is not approved is approve, whatever its state", () => {
     expect(reviewOf(detailOf(item({ approvedAt: null, state: "New" }), []))?.stage).toBe("approve");
+  });
+});
+
+describe("R-RWK-02 a review from an older host", () => {
+  it("R-RWK-02 an item detail whose review has no formalReturns still decodes", () => {
+    const base = detailOf(item(), []);
+    const current = reviewOf(base);
+    if (current === undefined) throw new Error("expected a review");
+    const { formalReturns: _count, ...older } = current;
+    expect(isSlpcItemDetail({ ...base, review: current })).toBe(true);
+    expect(isSlpcItemDetail({ ...base, review: older })).toBe(true);
   });
 });
