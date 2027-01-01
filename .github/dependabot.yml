@@ -21,6 +21,45 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+      # Bumped by hand: each has a file in patches/ that must be redone for the new version,
+      # or (react-native, storybook) the update breaks the mobile build or the stories.
+      # Keep this list in step with patchedDependencies in package.json.
+      - dependency-name: "@bacons/apple-targets"
+      - dependency-name: "@expo/cli"
+      - dependency-name: "@expo/ui"
+      - dependency-name: "@kobalte/core"
+      - dependency-name: "@legendapp/list"
+      - dependency-name: "@modelcontextprotocol/sdk"
+      - dependency-name: "@openpanel/react-native"
+      - dependency-name: "@react-native-masked-view/masked-view"
+      - dependency-name: "@storybook/*"
+      - dependency-name: "app-builder-lib"
+      - dependency-name: "cuelume"
+      - dependency-name: "dmg-builder"
+      - dependency-name: "expo"
+      - dependency-name: "expo-background-task"
+      - dependency-name: "expo-camera"
+      - dependency-name: "expo-document-picker"
+      - dependency-name: "expo-image"
+      - dependency-name: "expo-image-loader"
+      - dependency-name: "expo-network"
+      - dependency-name: "expo-router"
+      - dependency-name: "expo-sharing"
+      - dependency-name: "expo-speech-recognition"
+      - dependency-name: "expo-splash-screen"
+      - dependency-name: "expo-widgets"
+      - dependency-name: "node-gyp"
+      - dependency-name: "react-native"
+      - dependency-name: "react-native-gesture-handler"
+      - dependency-name: "react-native-keyboard-controller"
+      - dependency-name: "react-native-reanimated"
+      - dependency-name: "react-native-reserved-regions"
+      - dependency-name: "react-native-screens"
+      - dependency-name: "react-native-worklets"
+      - dependency-name: "solid-recharts"
+      - dependency-name: "solid-sonner"
+      - dependency-name: "storybook"
+      - dependency-name: "storybook-solidjs-vite"
 
   - package-ecosystem: github-actions
     directory: /
