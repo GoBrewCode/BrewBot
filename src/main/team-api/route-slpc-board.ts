@@ -1,4 +1,4 @@
-import type { SlpcItemDetail, SlpcWorkItem } from "@brewbot/contracts/ipc";
+import type { SlpcBoardSettings, SlpcItemDetail, SlpcWorkItem } from "@brewbot/contracts/ipc";
 import {
   SLPC_BOARD_CAPABILITY,
   SLPC_BOARD_ROUTES,
@@ -65,6 +65,14 @@ function namedDetail(detail: SlpcItemDetail | null, hostPerson: string): SlpcIte
   };
 }
 
+/**
+ * slpc-board-v1 clients of earlier releases refuse a settings key that they do not know, so the
+ * running limits stay out of this route. The factory summary gives the limit of each channel.
+ */
+function v1Settings({ runningLimits: _limits, ...settings }: SlpcBoardSettings): SlpcBoardSettings {
+  return settings;
+}
+
 export async function routeSlpcBoard(
   context: TeamApiRequestContext,
   board: TeamApiSlpcBoard | undefined,
@@ -90,9 +98,9 @@ export async function routeSlpcBoard(
     case SLPC_BOARD_ROUTES.apply:
       return json(200, await run(board.apply(parse(parseSlpcChange, body), actor)));
     case SLPC_BOARD_ROUTES.enabled:
-      return json(200, await run(board.settings()));
+      return json(200, v1Settings(await run(board.settings())));
     case SLPC_BOARD_ROUTES.setEnabled:
-      return json(200, await run(board.setSettings(parse(parseSlpcBoardSettings, body))));
+      return json(200, v1Settings(await run(board.setSettings(parse(parseSlpcBoardSettings, body)))));
     case SLPC_BOARD_ROUTES.roles:
       return json(200, await run(board.roles(parse(parseSlpcChannel, body).channelId)));
     case SLPC_BOARD_ROUTES.setRole: {

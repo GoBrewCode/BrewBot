@@ -3,7 +3,9 @@ import type {
   SlpcApplyResult,
   SlpcApproveInput,
   SlpcChange,
+  SlpcConcurrency,
   SlpcNewGoalInput,
+  SlpcQueueEntry,
   SlpcTaskOutcome,
 } from "@brewbot/contracts/ipc";
 import { missingSlpcRoles, SLPC_LIMITS } from "@brewbot/contracts/ipc";
@@ -45,6 +47,8 @@ const OPEN_TASK_STATES: readonly string[] = ["queued", "running", "waiting"];
 const RESULT_CHARACTERS = 2_000;
 const NOTICE_CHARACTERS = 300;
 const DISPATCHED = "dispatched to agent ";
+const QUEUED = "queued: ";
+const QUEUE_STATES: readonly SlpcState[] = ["New", "Accepted"];
 
 type VerdictChange = Extract<SlpcChange, { kind: "verdict" }>;
 
@@ -64,6 +68,8 @@ export interface SlpcFlowDependencies {
   readonly port: SlpcGroupPort | null;
   readonly enabled: () => boolean;
   readonly autoAccept: (channelId: string) => boolean;
+  /** The most work items that run at the same time in the channel, or null for no limit. */
+  readonly runningLimit?: (channelId: string) => number | null;
   readonly changed: () => void;
   readonly onError: (error: unknown) => void;
 }
@@ -93,6 +99,8 @@ export interface SlpcFlow {
   afterWrite(before: SlpcWorkItem, after: SlpcWorkItem, writer: SlpcWriter): Effect.Effect<void>;
   /** Approves the item without a person when its channel has auto accept on. */
   acceptWaiting(itemId: number | null): Effect.Effect<void>;
+  /** The running work items of the channel, its limit, and the approved items that wait for a free place. */
+  concurrency(channelId: string): Effect.Effect<SlpcConcurrency, SlpcBoardError>;
   reconcile(channelId: string): Effect.Effect<void>;
   reconcileAll(): Effect.Effect<void>;
 }
@@ -351,6 +359,47 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       if (noted) deps.changed();
     });
 
+  /** An approved work item that has not started yet. It waits in the queue while its channel is full. */
+  const queueable = (item: SlpcWorkItem): boolean =>
+    !item.goal && item.approvedAt !== null && item.rootTaskId === null && QUEUE_STATES.includes(item.state);
+
+  /** Work items that run now: an open task, or a start that is in progress. */
+  const runningCount = (items: readonly SlpcWorkItem[], channelId: string): number =>
+    items.filter((item) =>
+      item.rootTaskId === null
+        ? inFlight.has(item.id)
+        : item.state === "Active" && OPEN_TASK_STATES.includes(port?.task(channelId, item.rootTaskId)?.state ?? ""),
+    ).length;
+
+  const concurrencyOf = (channelId: string): SlpcConcurrency => {
+    const items = store.groupItems(channelId);
+    const limit = deps.runningLimit?.(channelId) ?? null;
+    const running = runningCount(items, channelId);
+    const waiting = items
+      .filter((item) => queueable(item) && !inFlight.has(item.id))
+      .sort((a, b) => (a.approvedAt ?? "").localeCompare(b.approvedAt ?? "") || a.id - b.id);
+    const free = limit === null ? waiting.length : Math.max(0, limit - running);
+    const queue: SlpcQueueEntry[] = waiting.slice(free).map((item, index) => ({
+      itemId: item.id,
+      position: index + 1,
+      queuedAt: item.approvedAt ?? item.updatedAt,
+      reason: "runningLimit",
+    }));
+    return { running, limit, queue };
+  };
+
+  /** Records once that the item waits for a free place, so the board can show why it did not start. */
+  const noteQueued = (itemId: number, running: number, limit: number): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      const detail = `${QUEUED}the running limit is reached (${running} of ${limit})`;
+      const noted = yield* attempt(() => {
+        if (store.lastActivityDetail(itemId)?.startsWith(QUEUED)) return false;
+        store.note(itemId, SYSTEM_ACTOR, "updated", detail);
+        return true;
+      }).pipe(Effect.catch(() => Effect.succeed(false)));
+      if (noted) deps.changed();
+    });
+
   const dispatch = (itemId: number): Effect.Effect<void> =>
     Effect.gen(function* () {
       if (!deps.enabled() || port === null || inFlight.has(itemId)) return;
@@ -367,6 +416,13 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       if (assignee === null || !group.members.some((member) => member.agentId === assignee)) {
         yield* failDispatch(item.id, boardError("error.slpc.assignee").message);
         return;
+      }
+      if (queueable(item)) {
+        const state = yield* attempt(() => concurrencyOf(item.channelId ?? ""));
+        if (state.queue.some((entry) => entry.itemId === item.id)) {
+          yield* noteQueued(item.id, state.running, state.limit ?? 0);
+          return;
+        }
       }
       const roles = yield* attempt(() => store.roles(item.channelId ?? ""));
       const goalParent = item.parentId === null ? null : yield* attempt(() => read(item.parentId ?? 0));
@@ -1246,6 +1302,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
     verdict,
     afterWrite,
     acceptWaiting,
+    concurrency: (channelId) => attempt(() => concurrencyOf(channelId)),
     reconcile,
     reconcileAll,
   };
