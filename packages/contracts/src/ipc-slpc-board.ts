@@ -102,6 +102,8 @@ export interface SlpcReview {
   stage: SlpcStage;
   round: number;
   maxRounds: number;
+  /** Times the result came back for form only (missing requirement IDs), which burn no rework round. */
+  formalReturns: number;
   verdict: SlpcVerdict | null;
   requirements: readonly SlpcRequirement[];
 }
@@ -170,6 +172,8 @@ export interface SlpcDepartmentCounts {
   doneToday?: number;
   /** Titles of the items bots work on right now; absent from older hosts. */
   working?: readonly string[];
+  /** Bots that own at least one active item; absent from older hosts. */
+  busyBots?: number;
 }
 
 export interface SlpcLeader {
@@ -643,6 +647,7 @@ function isSlpcReview(value: unknown): value is SlpcReview {
     isOneOf(SLPC_STAGES, value.stage) &&
     typeof value.round === "number" &&
     typeof value.maxRounds === "number" &&
+    typeof value.formalReturns === "number" &&
     (value.verdict === null || isOneOf(SLPC_VERDICTS, value.verdict)) &&
     Array.isArray(value.requirements) &&
     value.requirements.every(

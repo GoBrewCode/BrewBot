@@ -417,4 +417,4 @@ export function moveCard(
   });
 }
 
-export type SlpcViewMode = "list" | "board";
+export type SlpcViewMode = "list" | "board" | "metrics";

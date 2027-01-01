@@ -224,6 +224,7 @@ describe("R-SW-09 roles of a group", () => {
         active: 0,
         needsYou: 2,
         doneToday: 0,
+        busyBots: 0,
         working: [],
       },
       {
@@ -235,9 +236,50 @@ describe("R-SW-09 roles of a group", () => {
         active: 0,
         needsYou: 1,
         doneToday: 0,
+        busyBots: 0,
         working: [],
       },
     ]);
+  });
+
+  it("R-ORG-01 counts active items, busy bots, needs-you and done-today exactly", async () => {
+    const board = await openBoard();
+    const approvedAt = "2026-12-23T09:00:00.000Z";
+    const fresh = await personCreates("Task", "Waiting for approval", "group-a");
+    const blocked = await personCreates("Task", "Blocked", "group-a");
+    const closedToday = await personCreates("Task", "Closed today", "group-a");
+    const closedYesterday = await personCreates("Task", "Closed yesterday", "group-a");
+    const working = [
+      await personCreates("Task", "Working 1", "group-a"),
+      await personCreates("Task", "Working 2", "group-a"),
+      await personCreates("Task", "Working 3", "group-a"),
+    ];
+    const setItem = db.prepare(
+      "UPDATE slpc_work_items SET state = ?, approved_at = ?, assignee_agent_id = ? WHERE id = ?",
+    );
+    setItem.run("New", null, null, fresh.id);
+    setItem.run("Blocked", approvedAt, "bot-qc", blocked.id);
+    setItem.run("Closed", approvedAt, "bot-qc", closedToday.id);
+    setItem.run("Closed", approvedAt, "bot-qc", closedYesterday.id);
+    for (const item of working) setItem.run("Active", approvedAt, "bot-peer", item.id);
+    const log = db.prepare(
+      "INSERT INTO slpc_work_item_activity (work_item_id, actor, event, new_state, created_at) VALUES (?, 'you', 'state_changed', 'Closed', ?)",
+    );
+    log.run(closedToday.id, "2026-12-23T10:00:00.000Z");
+    log.run(closedYesterday.id, "2026-12-21T10:00:00.000Z");
+
+    const [groupA] = (await Effect.runPromise(board.overview())).departments;
+    expect(groupA).toMatchObject({
+      channelId: "group-a",
+      total: 7,
+      done: 2,
+      blocked: 1,
+      pendingApproval: 1,
+      active: 3,
+      needsYou: 2,
+      doneToday: 1,
+      busyBots: 1,
+    });
   });
 
   it("R-ORG-09 ranks the bots by the work they closed in the last 7 days", async () => {

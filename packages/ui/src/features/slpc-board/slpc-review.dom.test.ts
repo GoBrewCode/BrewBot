@@ -46,6 +46,7 @@ const REVIEW: SlpcReview = {
   stage: "qc",
   round: 1,
   maxRounds: 3,
+  formalReturns: 0,
   verdict: null,
   requirements: [{ id: "R-1", text: "The form submits", covered: true }],
 };
@@ -115,6 +116,19 @@ describe("R-UI-02 round text", () => {
   it("R-UI-02 shows no round text in the first round", () => {
     render(() => SlpcSheet(props({ detail: detail(TASK, REVIEW) })));
     expect(screen.queryByText(/^Round \d+ of \d+$/)).toBeNull();
+  });
+});
+
+describe("R-RWK-02 formal-return badge", () => {
+  it("R-RWK-02 shows a separate badge for formal returns, distinct from the content round", () => {
+    render(() => SlpcSheet(props({ detail: detail(TASK, { ...REVIEW, round: 2, formalReturns: 3 }) })));
+    expect(screen.getByText("Round 2 of 3")).toBeTruthy();
+    expect(screen.getByText("Sent back for form only: 3× (no round used)")).toBeTruthy();
+  });
+
+  it("R-RWK-02 shows no badge when no result came back for form only", () => {
+    render(() => SlpcSheet(props({ detail: detail(TASK, REVIEW) })));
+    expect(screen.queryByText(/form only/)).toBeNull();
   });
 });
 

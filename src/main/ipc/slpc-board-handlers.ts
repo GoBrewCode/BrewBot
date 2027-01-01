@@ -3,12 +3,20 @@ import {
   isSlpcApproveResult,
   isSlpcBoardSettings,
   isSlpcChannelRoles,
+  isSlpcFactoryRunPage,
+  isSlpcFactorySeries,
+  isSlpcFactorySummary,
   isSlpcItemDetailOrNull,
   isSlpcItemPage,
   isSlpcOverview,
 } from "@brewbot/contracts/ipc";
 import { guardedDecoder } from "@brewbot/contracts/ipc-decoding";
-import { SLPC_BOARD_CAPABILITY, SLPC_BOARD_ROUTES } from "@brewbot/contracts/team-protocol/slpc-board-v1";
+import {
+  SLPC_BOARD_CAPABILITY,
+  SLPC_BOARD_ROUTES,
+  SLPC_FACTORY_CAPABILITY,
+  SLPC_FACTORY_ROUTES,
+} from "@brewbot/contracts/team-protocol/slpc-board-v1";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
@@ -22,6 +30,9 @@ import {
   parseSlpcBoardSettings,
   parseSlpcChange,
   parseSlpcChannel,
+  parseSlpcFactory,
+  parseSlpcFactoryRuns,
+  parseSlpcFactorySeries,
   parseSlpcItem,
   parseSlpcItems,
   parseSlpcNewGoal,
@@ -32,7 +43,10 @@ import {
 interface SlpcBoardIpcDependencies {
   slpcBoard: SlpcBoardOperations;
   remoteServers: {
-    supportsCapability(serverId: string, capability: typeof SLPC_BOARD_CAPABILITY): boolean;
+    supportsCapability(
+      serverId: string,
+      capability: typeof SLPC_BOARD_CAPABILITY | typeof SLPC_FACTORY_CAPABILITY,
+    ): boolean;
     request: RemoteRequestFn;
   };
 }
@@ -41,15 +55,23 @@ export function slpcBoardIpcHandlers({
   slpcBoard,
   remoteServers,
 }: SlpcBoardIpcDependencies): Pick<IpcGroupHandlers, "slpcBoard"> {
-  function remote<T>(route: keyof typeof SLPC_BOARD_ROUTES, guard: (value: unknown) => value is T) {
+  function remoteAt<T>(
+    path: string,
+    capability: typeof SLPC_BOARD_CAPABILITY | typeof SLPC_FACTORY_CAPABILITY,
+    guard: (value: unknown) => value is T,
+  ) {
     return (body: unknown, serverId: string): Promise<T> => {
-      if (!remoteServers.supportsCapability(serverId, SLPC_BOARD_CAPABILITY))
+      if (!remoteServers.supportsCapability(serverId, capability))
         throw new Error(sourceText("error.slpc.serverTooOld"));
       const decode = guardedDecoder(guard, "remote SLPC board data");
-      return runCauseEffect(
-        remoteServers.request(serverId, SLPC_BOARD_ROUTES[route], decode, { method: "POST", body }),
-      );
+      return runCauseEffect(remoteServers.request(serverId, path, decode, { method: "POST", body }));
     };
+  }
+  function remote<T>(route: keyof typeof SLPC_BOARD_ROUTES, guard: (value: unknown) => value is T) {
+    return remoteAt(SLPC_BOARD_ROUTES[route], SLPC_BOARD_CAPABILITY, guard);
+  }
+  function factoryRemote<T>(route: keyof typeof SLPC_FACTORY_ROUTES, guard: (value: unknown) => value is T) {
+    return remoteAt(SLPC_FACTORY_ROUTES[route], SLPC_FACTORY_CAPABILITY, guard);
   }
   return {
     slpcBoard: {
@@ -104,6 +126,18 @@ export function slpcBoardIpcHandlers({
       askForChanges: scopedHandler(parseSlpcAsk, {
         local: (input) => Effect.runPromise(slpcBoard.askForChanges(input, SLPC_LOCAL_ACTOR)),
         remote: remote("askForChanges", isSlpcApplyResult),
+      }),
+      factory: scopedHandler(parseSlpcFactory, {
+        local: (input) => Effect.runPromise(slpcBoard.factory(input)),
+        remote: factoryRemote("factory", isSlpcFactorySummary),
+      }),
+      factorySeries: scopedHandler(parseSlpcFactorySeries, {
+        local: (input) => Effect.runPromise(slpcBoard.factorySeries(input)),
+        remote: factoryRemote("factorySeries", isSlpcFactorySeries),
+      }),
+      factoryRuns: scopedHandler(parseSlpcFactoryRuns, {
+        local: (input) => Effect.runPromise(slpcBoard.factoryRuns(input)),
+        remote: factoryRemote("factoryRuns", isSlpcFactoryRunPage),
       }),
     },
   };
