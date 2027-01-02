@@ -360,7 +360,7 @@ export function SlpcOrgPanel(
             <ExternalLink aria-hidden="true" />
           </Show>
           {props.variant === "factory"
-            ? t("factoryDiagram.room.open", { name: home().name })
+            ? t("factoryProjects.card.open", { name: home().name })
             : t("dashboard.doc.openChatShort")}
         </Button>
       </Show>
@@ -368,9 +368,6 @@ export function SlpcOrgPanel(
       {workflowList(() => ({ channelId: home().id, agentId: null }))}
       <Show when={props.variant === "factory"}>
         <h2>{t("factoryDiagram.bot.list")}</h2>
-        <Show when={home().memberIds.length === 0}>
-          <p class="slpc-muted">{t("factoryDiagram.room.empty")}</p>
-        </Show>
         <ul class="slpc-org-bots">
           <For each={props.agents.filter((entry) => home().memberIds.includes(entry.id))} keyed={(entry) => entry.id}>
             {(entry) => (
