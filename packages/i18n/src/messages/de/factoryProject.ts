@@ -8,6 +8,12 @@ export const messages = {
   "factoryProject.header.moreAdd": "Weitere Wege, Arbeit hinzuzufügen",
   "factoryProject.autoAccept.hint":
     "Überspringt nur die Plan-Freigabe. Jeder Push wartet weiterhin auf deine Freigabe.",
+  "factoryProject.autopilot.label": "Ohne mich arbeiten",
+  "factoryProject.autopilot.hint":
+    "Bis die Zeit abläuft, starten Pläne ohne deine Freigabe, und eine angehaltene Aufgabe wird bis zu 3-mal erneut versucht. Jeder Push wartet weiter auf dich. Lass BrewBot geöffnet.",
+  "factoryProject.autopilot.hours": "{count} Std.",
+  "factoryProject.autopilot.on": "Arbeitet selbstständig bis {time}. Jeder Push wartet weiter auf dich.",
+  "factoryProject.autopilot.stop": "Stoppen",
   "factoryProject.header.schedule": "Zeitplan",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Projektbereiche",

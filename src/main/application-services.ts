@@ -154,6 +154,7 @@ import { setWindowsProcessTreeLauncher } from "../backend/processes/windows-proc
 import { projectGit } from "../backend/project-git/project-git";
 import { confineTestTarget } from "../backend/project-git/project-git-confine";
 import { createProjectApproval } from "../backend/projects/project-approval";
+import { autopilotMayStart, createProjectAutopilot } from "../backend/projects/project-autopilot";
 import { removeChannelWorktrees } from "../backend/projects/project-channel-worktrees";
 import { runProjectCheck } from "../backend/projects/project-check";
 import { createProjectJournal } from "../backend/projects/project-journal";
@@ -3757,6 +3758,7 @@ export async function createApplicationServices({
       service.channels.store.exists(channelId) ? service.channels.store.get(channelId).instructions : "",
     report: (error) => logger.warn("BrewBot could not run a project task.", toLogValue(error)),
     isArchived: (channelId) => service.channels.store.archivedIds().has(channelId),
+    mayStart: (channelId) => autopilotMayStart(slpcBoardPreference.get(), channelId, Date.now()),
   });
   const projectApproval = createProjectApproval({
     database: store.database.connection,
@@ -3779,6 +3781,7 @@ export async function createApplicationServices({
     route: (channelId: string, itemId: string) => projectScheduler.route(channelId, itemId),
     stopItem: (channelId: string, itemId: string) =>
       projectScheduler.stopItem(channelId, itemId).catch(() => undefined),
+    returnUnstarted: (channelId: string) => projectStore.returnUnstarted(channelId, "BrewBot"),
   };
   const slpcBoard = await Effect.runPromise(
     createSlpcBoard({
@@ -3800,7 +3803,14 @@ export async function createApplicationServices({
     void Effect.runPromise(slpcBoard.reconcile(channelId));
   });
   slpcBoardHandle = slpcBoard;
+  const stopAutopilot = createProjectAutopilot({
+    settings: () => slpcBoardPreference.get(),
+    save: (settings) => Effect.runPromise(slpcBoard.setSettings(settings)),
+    scheduler: projectScheduler,
+    report: (error) => logger.warn("BrewBot could not run a project on its own.", toLogValue(error)),
+  }).start();
   teardown.push(TEARDOWN_ORDER.slpcBoard, "the SLPC board", () => {
+    stopAutopilot();
     slpcBoardHandle = null;
     return Effect.runPromise(slpcBoard.close());
   });

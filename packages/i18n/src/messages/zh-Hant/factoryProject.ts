@@ -8,6 +8,12 @@ export const messages = {
   "factoryProject.header.newGoal": "新目標",
   "factoryProject.header.moreAdd": "更多新增工作的方式",
   "factoryProject.autoAccept.hint": "只跳過計劃審批，每次推送仍需要你審批。",
+  "factoryProject.autopilot.label": "無需我在場工作",
+  "factoryProject.autopilot.hint":
+    "在時間結束之前，計劃無需你批准即可開始，停止的任務最多重試 3 次。每次推送仍需等待你批准。請保持 BrewBot 開啟。",
+  "factoryProject.autopilot.hours": "{count} 小時",
+  "factoryProject.autopilot.on": "自動工作至 {time}。每次推送仍需等待你批准。",
+  "factoryProject.autopilot.stop": "停止",
   "factoryProject.header.schedule": "計劃",
   "factoryProject.header.threads": "討論串 {value}",
   "factoryProject.menu.label": "專案分區",

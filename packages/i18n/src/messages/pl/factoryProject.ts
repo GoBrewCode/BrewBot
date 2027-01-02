@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "Nowy cel",
   "factoryProject.header.moreAdd": "Więcej sposobów dodawania pracy",
   "factoryProject.autoAccept.hint": "Pomija tylko zatwierdzenie planu. Każdy push nadal czeka na twoje zatwierdzenie.",
+  "factoryProject.autopilot.label": "Praca beze mnie",
+  "factoryProject.autopilot.hint":
+    "Do końca czasu plany ruszają bez Twojej zgody, a zatrzymane zadanie jest ponawiane do 3 razy. Każdy push nadal czeka na Ciebie. Nie zamykaj BrewBot.",
+  "factoryProject.autopilot.hours": "{count} godz.",
+  "factoryProject.autopilot.on": "Pracuje samodzielnie do {time}. Każdy push nadal czeka na Ciebie.",
+  "factoryProject.autopilot.stop": "Zatrzymaj",
   "factoryProject.header.schedule": "Harmonogram",
   "factoryProject.header.threads": "Wątki {value}",
   "factoryProject.menu.label": "Sekcje projektu",

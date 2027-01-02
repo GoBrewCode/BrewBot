@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "เป้าหมายใหม่",
   "factoryProject.header.moreAdd": "วิธีเพิ่มงานอื่น ๆ",
   "factoryProject.autoAccept.hint": "ข้ามเฉพาะการอนุมัติแผนเท่านั้น การ push แต่ละครั้งยังคงรอการอนุมัติจากคุณ",
+  "factoryProject.autopilot.label": "ทำงานโดยไม่มีฉัน",
+  "factoryProject.autopilot.hint":
+    "จนกว่าจะหมดเวลา แผนจะเริ่มโดยไม่ต้องรอการอนุมัติ และงานที่หยุดจะลองใหม่ได้สูงสุด 3 ครั้ง ทุกการ push ยังรอคุณอยู่ เปิด BrewBot ไว้",
+  "factoryProject.autopilot.hours": "{count} ชม.",
+  "factoryProject.autopilot.on": "ทำงานเองจนถึง {time} ทุกการ push ยังรอคุณอยู่",
+  "factoryProject.autopilot.stop": "หยุด",
   "factoryProject.header.schedule": "ตารางเวลา",
   "factoryProject.header.threads": "เธรด {value}",
   "factoryProject.menu.label": "ส่วนของโปรเจกต์",

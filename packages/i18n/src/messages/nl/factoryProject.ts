@@ -8,6 +8,12 @@ export const messages = {
   "factoryProject.header.moreAdd": "Meer manieren om werk toe te voegen",
   "factoryProject.autoAccept.hint":
     "Slaat alleen de goedkeuring van het plan over. Elke push wacht nog steeds op jouw goedkeuring.",
+  "factoryProject.autopilot.label": "Zonder mij werken",
+  "factoryProject.autopilot.hint":
+    "Tot de tijd om is, starten plannen zonder jouw goedkeuring en wordt een gestopte taak tot 3 keer opnieuw geprobeerd. Elke push wacht nog steeds op jou. Houd BrewBot open.",
+  "factoryProject.autopilot.hours": "{count} u",
+  "factoryProject.autopilot.on": "Werkt zelfstandig tot {time}. Elke push wacht nog steeds op jou.",
+  "factoryProject.autopilot.stop": "Stoppen",
   "factoryProject.header.schedule": "Planning",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Projectsecties",

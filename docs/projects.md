@@ -37,6 +37,11 @@ before anything lands on the main branch. The page shows only on the local serve
    during a drag to cancel it. Removing a bot from the chart asks first.
 8. **Auto accept** in **Settings** skips your approval of a plan: the tasks of a plan start by themselves.
    Other tasks still wait for you, and every landing needs **Approve**.
+9. **Work without me** in **Settings** lets the project work on its own for 1, 2, 4 or 8 hours. Until then,
+   plans start by themselves, and a task that stops with a problem is tried again after 1, 10 and 30 minutes.
+   A task that you stopped is not tried again. At the end, or when you press **Stop**, no new task starts;
+   tasks that run finish their turn, and planned tasks that did not start wait for your approval again.
+   Landing, pushing and questions from a bot always wait for you. BrewBot must stay open.
 
 ## Threads and worktrees
 

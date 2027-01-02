@@ -1,4 +1,4 @@
-import type { SlpcBoardSettings } from "@brewbot/contracts/ipc";
+import { type SlpcBoardSettings, slpcAutopilotActive } from "@brewbot/contracts/ipc";
 import { createSignal, onCleanup } from "solid-js";
 import type { SlpcBoardHost } from "./slpc-board-port";
 
@@ -14,15 +14,13 @@ export function createSlpcAutoAccept(host: SettingsHost, channelId: () => string
     const next = await host.settings().catch(() => undefined);
     if (request === generation && next !== undefined) setSettings(next);
   };
-  const change = async (on: boolean): Promise<void> => {
+  const change = async (patch: (current: SlpcBoardSettings, channel: string) => SlpcBoardSettings): Promise<void> => {
     const channel = channelId();
     if (channel === null || busy()) return;
     setBusy(true);
     setError(undefined);
     try {
-      const current = await host.settings();
-      const others = (current.autoAcceptChannels ?? []).filter((id) => id !== channel);
-      await host.setSettings({ ...current, autoAcceptChannels: on ? [...others, channel] : others });
+      await host.setSettings(patch(await host.settings(), channel));
       await read();
     } catch (caught) {
       setError(caught);
@@ -44,7 +42,18 @@ export function createSlpcAutoAccept(host: SettingsHost, channelId: () => string
       on: current.autoAcceptChannels?.includes(channel) === true,
       busy: busy(),
       error: error(),
-      onChange: (on: boolean) => void change(on),
+      onChange: (on: boolean) =>
+        void change((saved, id) => {
+          const others = (saved.autoAcceptChannels ?? []).filter((other) => other !== id);
+          return { ...saved, autoAcceptChannels: on ? [...others, id] : others };
+        }),
+      autopilotUntil: slpcAutopilotActive(current, channel, Date.now()) ? current.autopilotUntil?.[channel] : undefined,
+      onAutopilot: (hours: number | null) =>
+        void change((saved, id) => {
+          const until = Object.entries(saved.autopilotUntil ?? {}).filter(([other]) => other !== id);
+          if (hours !== null) until.push([id, new Date(Date.now() + hours * 3_600_000).toISOString()]);
+          return { ...saved, autopilotUntil: Object.fromEntries(until) };
+        }),
     };
   };
 }

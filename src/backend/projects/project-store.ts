@@ -417,6 +417,19 @@ export class ProjectStore {
       .run(channelId);
   }
 
+  returnUnstarted(channelId: string, approver: string): void {
+    this.#db
+      .prepare(
+        `UPDATE slpc_work_items SET approved_at = NULL, approved_by = NULL
+         WHERE channel_id = ? AND goal = 0 AND approved_by = ? AND state NOT IN ('Closed', 'Removed', 'Resolved')
+           AND NOT EXISTS (
+             SELECT 1 FROM project_runs AS r
+             WHERE r.channel_id = slpc_work_items.channel_id AND r.item_id = CAST(slpc_work_items.id AS TEXT)
+           )`,
+      )
+      .run(channelId, approver);
+  }
+
   planFailuresOf(channelId: string): Map<string, string> {
     return new Map(
       databaseRows(

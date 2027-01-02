@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "מטרה חדשה",
   "factoryProject.header.moreAdd": "דרכים נוספות להוסיף עבודה",
   "factoryProject.autoAccept.hint": "מדלג רק על אישור התוכנית. כל דחיפה (push) עדיין ממתינה לאישורך.",
+  "factoryProject.autopilot.label": "עבודה בלעדיי",
+  "factoryProject.autopilot.hint":
+    "עד תום הזמן, תוכניות מתחילות בלי אישורך, ומשימה שנעצרה מנוסה שוב עד 3 פעמים. כל דחיפה עדיין ממתינה לך. השאר את BrewBot פתוח.",
+  "factoryProject.autopilot.hours": "{count} ש׳",
+  "factoryProject.autopilot.on": "עובד לבד עד {time}. כל דחיפה עדיין ממתינה לך.",
+  "factoryProject.autopilot.stop": "עצירה",
   "factoryProject.header.schedule": "לוח זמנים",
   "factoryProject.header.threads": "שרשורים {value}",
   "factoryProject.menu.label": "מקטעי הפרויקט",

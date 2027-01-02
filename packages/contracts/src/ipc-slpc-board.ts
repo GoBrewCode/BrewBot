@@ -323,11 +323,22 @@ export interface SlpcApplyResult {
  * `autoAcceptChannels`: channels where new work starts without the approval of a person. Left out keeps the list.
  * `runningLimits`: the most work items that run at the same time in a channel. A channel that is not in the
  * record has no limit. Left out keeps the record.
+ * `autopilotUntil`: the time (ISO 8601) until which a project channel works without a person. Until then its
+ * plans start by themselves and a stopped task is tried again. Left out keeps the record.
  */
 export interface SlpcBoardSettings {
   enabled: boolean;
   autoAcceptChannels?: readonly string[];
   runningLimits?: Readonly<Record<string, number>>;
+  autopilotUntil?: Readonly<Record<string, string>>;
+}
+
+/** The longest time, in hours, that a project can work without a person. */
+export const SLPC_AUTOPILOT_MAX_HOURS = 24;
+
+export function slpcAutopilotActive(settings: SlpcBoardSettings, channelId: string, now: number): boolean {
+  const left = Date.parse(settings.autopilotUntil?.[channelId] ?? "") - now;
+  return left > 0 && left <= SLPC_AUTOPILOT_MAX_HOURS * 3_600_000;
 }
 
 /** The highest running limit that a channel can have. */
@@ -568,13 +579,25 @@ export function isSlpcChange(value: unknown): value is SlpcChange {
 export function isSlpcBoardSettings(value: unknown): value is SlpcBoardSettings {
   return (
     isDynamicRecord(value) &&
-    hasOnly(value, ["enabled", "autoAcceptChannels", "runningLimits"]) &&
+    hasOnly(value, ["enabled", "autoAcceptChannels", "runningLimits", "autopilotUntil"]) &&
     isBoolean(value.enabled) &&
     isOptional(
       value.autoAcceptChannels,
       (list): list is string[] => Array.isArray(list) && list.length <= 1_000 && list.every(isChannelId),
     ) &&
-    isOptional(value.runningLimits, isRunningLimits)
+    isOptional(value.runningLimits, isRunningLimits) &&
+    isOptional(value.autopilotUntil, isAutopilotUntil)
+  );
+}
+
+function isAutopilotUntil(value: unknown): value is Record<string, string> {
+  if (!isDynamicRecord(value)) return false;
+  const entries = Object.entries(value);
+  return (
+    entries.length <= 1_000 &&
+    entries.every(
+      ([channelId, until]) => isChannelId(channelId) && isBoundedString(until, 40) && !Number.isNaN(Date.parse(until)),
+    )
   );
 }
 

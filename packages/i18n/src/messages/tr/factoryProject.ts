@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "Yeni hedef",
   "factoryProject.header.moreAdd": "İş eklemenin diğer yolları",
   "factoryProject.autoAccept.hint": "Yalnızca plan onayını atlar. Her push yine sizin onayınızı bekler.",
+  "factoryProject.autopilot.label": "Bensiz çalış",
+  "factoryProject.autopilot.hint":
+    "Süre dolana kadar planlar onayın olmadan başlar ve duran bir görev en fazla 3 kez yeniden denenir. Her push yine seni bekler. BrewBot'u açık tut.",
+  "factoryProject.autopilot.hours": "{count} sa",
+  "factoryProject.autopilot.on": "{time} saatine kadar kendi başına çalışır. Her push yine seni bekler.",
+  "factoryProject.autopilot.stop": "Durdur",
   "factoryProject.header.schedule": "Zamanlama",
   "factoryProject.header.threads": "Mesaj dizileri {value}",
   "factoryProject.menu.label": "Proje bölümleri",

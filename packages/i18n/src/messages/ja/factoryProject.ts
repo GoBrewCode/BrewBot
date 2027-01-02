@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "新しい目標",
   "factoryProject.header.moreAdd": "作業を追加するその他の方法",
   "factoryProject.autoAccept.hint": "計画の承認だけを省略します。各プッシュは引き続きあなたの承認を待ちます。",
+  "factoryProject.autopilot.label": "自動で作業する",
+  "factoryProject.autopilot.hint":
+    "時間になるまで、計画は承認なしで始まり、止まったタスクは最大3回まで再試行されます。プッシュは引き続きあなたの承認を待ちます。BrewBot を開いたままにしてください。",
+  "factoryProject.autopilot.hours": "{count}時間",
+  "factoryProject.autopilot.on": "{time} まで自動で作業します。プッシュは引き続きあなたの承認を待ちます。",
+  "factoryProject.autopilot.stop": "停止",
   "factoryProject.header.schedule": "スケジュール",
   "factoryProject.header.threads": "スレッド {value}",
   "factoryProject.menu.label": "プロジェクトのセクション",
