@@ -37,7 +37,7 @@ export const messages = {
   "provider.status.checking": "正在检查",
   "provider.status.off": "关闭",
   "provider.gemini.hostSignIn":
-    "要连接 Gemini，请在主机上打开 BrewBot，并在“服务器设置 > 服务商”中选择“连接”。Google 登录需要该主机上有浏览器，不支持远程登录。",
+    "要连接 Antigravity，请在主机上打开 BrewBot，并在“服务器设置 > 服务商”中选择“连接”。Google 登录需要该主机上有浏览器，不支持远程登录。",
   "provider.key.free": "免费",
   "provider.action.connect": "连接",
   "provider.action.reconnect": "重新接入",
@@ -192,10 +192,10 @@ export const messages = {
   "provider.museKey.label": "Meta API 密钥",
   "provider.geminiKey.title": "Gemini API 密钥",
   "provider.geminiKey.description":
-    "在这台电脑上保存 Gemini API 密钥。已保存的密钥会优先于你的 Google 账户使用。要用 Google 登录，请移除该密钥，并在 Gemini 行选择“连接”。",
+    "在这台电脑上保存 Gemini API 密钥。已保存的密钥会优先于你的 Google 账户使用。要用 Google 登录，请移除该密钥，并在 Antigravity 行选择“连接”。",
 
   "provider.geminiKey.descriptionHost":
-    "在主机上保存 Gemini API 密钥。保存后会替代 Google 账号登录。若要用 Google 登录，请先移除密钥，再在 Gemini 行上选择“连接”。",
+    "在主机上保存 Gemini API 密钥。保存后会替代 Google 账号登录。若要用 Google 登录，请先移除密钥，再在 Antigravity 行上选择“连接”。",
   "provider.geminiKey.label": "Gemini API 密钥",
   "provider.claudeKey.title": "Anthropic API 密钥",
   "provider.claudeKey.label": "Anthropic API 密钥",
@@ -208,9 +208,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude 将密钥保存在主机上，仅供此账号使用。Anthropic 按密钥对每个请求计费，而不是按 Claude 套餐。其他账号不受影响。",
   "provider.geminiAccountKey.description":
-    "Gemini 将密钥保存在这台电脑上，仅供此账号使用。Google 按密钥对每个请求计费，而不是按 Google AI 套餐。其他账号不受影响。",
+    "Antigravity 将密钥保存在这台电脑上，仅供此账号使用。Google 按密钥对每个请求计费，而不是按 Google AI 套餐。其他账号不受影响。",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini 将密钥保存在主机上，仅供此账号使用。Google 按密钥对每个请求计费，而不是按 Google AI 套餐。其他账号不受影响。",
+    "Antigravity 将密钥保存在主机上，仅供此账号使用。Google 按密钥对每个请求计费，而不是按 Google AI 套餐。其他账号不受影响。",
   "provider.cursorKey.title": "Cursor API 密钥",
   "provider.cursorKey.description":
     "第一个之后的每个 Cursor 账号都使用 API 密钥。在 Cursor 控制台的 Integrations 中创建密钥，然后粘贴到这里。密钥保存在这台电脑上。",
@@ -342,7 +342,7 @@ export const messages = {
   "provider.settings.noKey": "没有密钥",
   "provider.settings.keyOptional": "可选。使用密钥可添加付费模型。",
   "provider.settings.keyAlternative": "或者粘贴 {name} API 密钥。",
-  "provider.settings.geminiKeyInUse": "Gemini 使用此密钥，而不是你的 Google AI 套餐。不会显示该套餐的用量。",
+  "provider.settings.geminiKeyInUse": "Antigravity 使用此密钥，而不是你的 Google AI 套餐。不会显示该套餐的用量。",
   "provider.settings.geminiKeyReplacesAccount":
     "已保存的 Gemini API 密钥代替 Google 登录使用。要使用 Google 套餐及其模型，请删除该密钥。",
   "provider.settings.claudeKeyAlternative":

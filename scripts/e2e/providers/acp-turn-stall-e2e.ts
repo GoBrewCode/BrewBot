@@ -664,7 +664,7 @@ try {
     );
     assert.equal(
       hungListTurn.value.error,
-      sourceText("error.provider.acpUnresponsive", { provider: "Gemini" }),
+      sourceText("error.provider.acpUnresponsive", { provider: "Antigravity" }),
       "The failure says that Gemini did not answer.",
     );
   }
@@ -775,7 +775,7 @@ try {
   assert.equal(twice.value.status, "failed", "A prompt that is silent twice fails the turn.");
   assert.equal(
     twice.value.error,
-    sourceText("error.agent.turnStalled", { provider: "Gemini" }),
+    sourceText("error.agent.turnStalled", { provider: "Antigravity" }),
     "The failure tells the user to send the message again.",
   );
   assert.ok(twice.elapsedMs >= FIRST_UPDATE_MS * 2, "Each prompt gets the whole limit.");

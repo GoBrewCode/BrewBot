@@ -33,7 +33,7 @@ const NAMES: Record<ManagedProviderId, string> = {
   claude: "Claude",
   grok: "Grok",
   opencode: "OpenCode",
-  antigravity: "Gemini",
+  antigravity: "Antigravity",
   cursor: "Cursor",
   cline: "Cline",
   kimi: "Kimi",

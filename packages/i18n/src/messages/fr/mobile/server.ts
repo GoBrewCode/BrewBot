@@ -1486,7 +1486,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "Gratuit",
   "mobile.server.providers.keyOptional": "Facultatif. Une clé ajoute des modèles payants.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini utilise cette clé, pas votre forfait Google AI. L’usage du forfait n’est pas affiché.",
+    "Antigravity utilise cette clé, pas votre forfait Google AI. L’usage du forfait n’est pas affiché.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic facture le crédit API de la clé, pas votre forfait Claude. Sélectionnez le compte de la clé API dans le menu des modèles d’un agent. Si vous ne vous êtes jamais connecté à Claude, ou si vous le déconnectez, tous les agents utilisent la clé. Si votre connexion à Claude expire, les agents de ce compte s’arrêtent jusqu’à ce que vous vous reconnectiez.",
   "mobile.server.providers.codexKeyInUse":

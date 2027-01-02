@@ -40,7 +40,7 @@ export const messages = {
   "provider.status.checking": "Conferindo",
   "provider.status.off": "Desligado",
   "provider.gemini.hostSignIn":
-    "Para conectar o Gemini, abra o BrewBot no computador anfitrião e selecione Conectar em Configurações do servidor > Provedores. O login do Google precisa de um navegador nesse computador anfitrião. Login remoto não é suportado.",
+    "Para conectar o Antigravity, abra o BrewBot no computador anfitrião e selecione Conectar em Configurações do servidor > Provedores. O login do Google precisa de um navegador nesse computador anfitrião. Login remoto não é suportado.",
   "provider.key.free": "Gratuito",
   "provider.action.connect": "Conectar",
   "provider.action.reconnect": "Reconectar",
@@ -197,9 +197,9 @@ export const messages = {
   "provider.museKey.label": "Chave de API da Meta",
   "provider.geminiKey.title": "Chave de API do Gemini",
   "provider.geminiKey.description":
-    "Salve uma chave de API do Gemini neste computador. Uma chave salva é usada no lugar da sua conta Google. Para entrar com o Google, remova a chave e selecione Conectar na linha do Gemini.",
+    "Salve uma chave de API do Gemini neste computador. Uma chave salva é usada no lugar da sua conta Google. Para entrar com o Google, remova a chave e selecione Conectar na linha do Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Salve uma chave de API do Gemini no host. Uma chave salva é usada no lugar da sua conta Google. Para entrar com o Google, remova a chave e selecione Conectar na linha do Gemini.",
+    "Salve uma chave de API do Gemini no host. Uma chave salva é usada no lugar da sua conta Google. Para entrar com o Google, remova a chave e selecione Conectar na linha do Antigravity.",
   "provider.geminiKey.label": "Chave de API do Gemini",
   "provider.claudeKey.title": "Chave de API da Anthropic",
   "provider.claudeKey.description":
@@ -214,9 +214,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "O Claude salva a chave no computador anfitrião só para esta conta. A Anthropic cobra cada solicitação na chave, não em um plano do Claude. Suas outras contas não mudam.",
   "provider.geminiAccountKey.description":
-    "O Gemini salva a chave neste computador só para esta conta. A Google cobra cada solicitação na chave, não em um plano do Google AI. Suas outras contas não mudam.",
+    "O Antigravity salva a chave neste computador só para esta conta. A Google cobra cada solicitação na chave, não em um plano do Google AI. Suas outras contas não mudam.",
   "provider.geminiAccountKey.descriptionHost":
-    "O Gemini salva a chave no computador anfitrião só para esta conta. A Google cobra cada solicitação na chave, não em um plano do Google AI. Suas outras contas não mudam.",
+    "O Antigravity salva a chave no computador anfitrião só para esta conta. A Google cobra cada solicitação na chave, não em um plano do Google AI. Suas outras contas não mudam.",
   "provider.cursorKey.title": "Chave de API do Cursor",
   "provider.cursorKey.description":
     "Cada conta do Cursor depois da primeira usa uma chave de API. Crie uma chave no painel do Cursor, em Integrations, e cole aqui. A chave é salva neste computador.",

@@ -373,45 +373,45 @@ export const messages = {
   "error.provider.noAgentProcess": "Tidak ada proses {provider} yang berjalan untuk agen ini.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} berhenti sebelum proses agen dimulai.",
   "error.provider.archiveUnreadable": "Arsip runtime tidak dapat dibaca atau menggunakan format yang tidak didukung.",
-  "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di BrewBot untuk melanjutkan.",
-  "error.provider.antigravityNotStarted": "Server Gemini ditemukan, tetapi versinya tidak dapat dibaca.",
+  "error.provider.antigravityMissing": "Antigravity belum diunduh. Unduh di BrewBot untuk melanjutkan.",
+  "error.provider.antigravityNotStarted": "Server Antigravity ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.antigravityOverrideInvalid":
-    "Server Gemini di BREWBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang BrewBot.",
-  "error.provider.antigravityVersionUnreadable": "Gagal membaca versi server Gemini.",
-  "error.provider.antigravitySignIn": "Masuk dengan Google untuk menggunakan Gemini.",
+    "Server Antigravity di BREWBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang BrewBot.",
+  "error.provider.antigravityVersionUnreadable": "Gagal membaca versi server Antigravity.",
+  "error.provider.antigravitySignIn": "Masuk dengan Google untuk menggunakan Antigravity.",
   "error.provider.antigravityModelAtCapacity":
     "Saat ini Google tidak memiliki kapasitas tersisa untuk model Gemini ini. Penyebabnya bukan kuota paket Anda. Coba lagi dalam beberapa menit atau pilih model lain.\n{detail}",
   "error.provider.antigravityRateLimited":
-    "Gemini menolak permintaan karena batas laju permintaan atau kuota paket tercapai. Tunggu beberapa menit atau pilih model lain, lalu coba lagi.\n{detail}",
+    "Antigravity menolak permintaan karena batas laju permintaan atau kuota paket tercapai. Tunggu beberapa menit atau pilih model lain, lalu coba lagi.\n{detail}",
   "error.provider.antigravityQuotaReached":
-    "Menurut Google, batas penggunaan Gemini telah tercapai. Batas ini mungkin hanya berlaku untuk satu model sehingga halaman penggunaan paket masih dapat menampilkan sisa kuota. Pilih model Gemini lain atau tunggu hingga batas direset.\n{detail}",
+    "Menurut Google, batas penggunaan Antigravity telah tercapai. Batas ini mungkin hanya berlaku untuk satu model sehingga halaman penggunaan paket masih dapat menampilkan sisa kuota. Pilih model Gemini lain atau tunggu hingga batas direset.\n{detail}",
   "error.provider.antigravityQuotaLocked":
     "Google menghentikan sekelompok model dalam paket Anda hingga batas direset. Model Gemini lain mungkin menggunakan batas yang sama. Tunggu hingga batas direset atau pilih model dari penyedia lain.\n{detail}",
   "error.provider.antigravityModelUnavailable":
-    "Gemini belum dapat menggunakan model ini. Pilih model lain, lalu coba lagi.\n{detail}",
+    "Antigravity belum dapat menggunakan model ini. Pilih model lain, lalu coba lagi.\n{detail}",
   "error.provider.antigravityServiceFailure":
     "Layanan Gemini dari Google gagal menyelesaikan permintaan. Coba lagi dalam beberapa menit.\n{detail}",
   "error.provider.antigravitySignInRefused":
-    "Google tidak menerima data masuk Gemini untuk permintaan ini. Kirim ulang pesan Anda. Jika kesalahan berlanjut, hubungkan kembali Gemini di Pengaturan.\n{detail}",
+    "Google tidak menerima data masuk Antigravity untuk permintaan ini. Kirim ulang pesan Anda. Jika kesalahan berlanjut, hubungkan kembali Antigravity di Pengaturan.\n{detail}",
   "error.provider.antigravityToolFormatRefused":
-    "Gemini tidak dapat membaca format masukan alat dari salah satu aplikasi Anda sehingga agen ini tidak menjawab. Di Marketplace > Aplikasi, nonaktifkan aplikasi satu per satu dan kirim ulang pesan Anda, atau pilih model dari penyedia lain.",
+    "Antigravity tidak dapat membaca format masukan alat dari salah satu aplikasi Anda sehingga agen ini tidak menjawab. Di Marketplace > Aplikasi, nonaktifkan aplikasi satu per satu dan kirim ulang pesan Anda, atau pilih model dari penyedia lain.",
   "error.provider.antigravityRequestRejected":
-    "Gemini menolak permintaan ini. Pilih model lain, lalu kirim ulang pesan Anda. Jika gagal lagi, mulai obrolan baru.\n{detail}",
-  "error.provider.antigravityNetwork": "Koneksi Gemini terputus. Kirim ulang pesan Anda. ({cause})",
+    "Antigravity menolak permintaan ini. Pilih model lain, lalu kirim ulang pesan Anda. Jika gagal lagi, mulai obrolan baru.\n{detail}",
+  "error.provider.antigravityNetwork": "Koneksi Antigravity terputus. Kirim ulang pesan Anda. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini menolak permintaan ini tanpa memberikan alasan. BrewBot memulai sesi Gemini baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
+    "Antigravity menolak permintaan ini tanpa memberikan alasan. BrewBot memulai sesi Antigravity baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini gagal membaca riwayat tersimpan obrolan ini. BrewBot memulai sesi Gemini baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+    "Antigravity gagal membaca riwayat tersimpan obrolan ini. BrewBot memulai sesi Antigravity baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
   "error.provider.acpTurnStuck":
     "{provider} belum mengakhiri giliran sebelumnya sehingga tidak menerima pesan ini. BrewBot memulai sesi {provider} baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
   "error.provider.antigravityLicenseRefused":
     "Menurut Google, akun Anda tidak memiliki lisensi untuk menggunakan model ini. Pilih model lain, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
-    "Google tidak mengizinkan Gemini bekerja dari lokasi jaringan komputer yang menjalankan agen ini. Gunakan Gemini di komputer lain atau pilih penyedia lain untuk agen ini.\n{detail}",
+    "Google tidak mengizinkan Antigravity bekerja dari lokasi jaringan komputer yang menjalankan agen ini. Gunakan Antigravity di komputer lain atau pilih penyedia lain untuk agen ini.\n{detail}",
   "error.provider.antigravityTurnStopped":
-    "Gemini berhenti karena kesalahan. Kirim ulang pesan Anda. Jika berhenti lagi, pilih model atau penyedia lain.",
+    "Antigravity berhenti karena kesalahan. Kirim ulang pesan Anda. Jika berhenti lagi, pilih model atau penyedia lain.",
   "error.provider.antigravityConnectionLost":
-    "Koneksi Gemini ke agennya terputus dan Gemini berhenti. Kirim pesan untuk melanjutkan.",
+    "Koneksi Antigravity ke agennya terputus dan Antigravity berhenti. Kirim pesan untuk melanjutkan.",
   "error.provider.grokServiceFailure":
     "Layanan Grok sedang sibuk atau mengalami kesalahan. Coba lagi dalam beberapa menit atau pilih model lain.",
   "error.provider.grokConnectionFailed":
@@ -419,7 +419,7 @@ export const messages = {
   "error.provider.grokRefused":
     "Model Grok menolak permintaan ini. Ubah permintaan atau pilih model lain untuk agen ini, lalu coba lagi.\n{detail}",
   "error.provider.antigravityRemoteWindowsSignIn":
-    "Di host Windows, Gemini membuka halaman Google di host itu sendiri. Hubungkan Gemini di komputer host.",
+    "Di host Windows, Antigravity membuka halaman Google di host itu sendiri. Hubungkan Antigravity di komputer host.",
   "error.provider.cursorArchivePath": "Arsip Cursor berisi file yang tidak sesuai.",
   "error.provider.cursorChecksum": "Checksum runtime Cursor tidak cocok.",
   "error.provider.cursorReleaseShape": "Struktur rilis Cursor tidak sesuai.",
@@ -434,7 +434,7 @@ export const messages = {
   "error.provider.cursorNoModels":
     "Cursor tidak mengirim daftar modelnya. Pilih Hubungkan untuk masuk lagi ke Cursor. Jika pesan ini tetap muncul, pastikan paket Cursor Anda mencakup model.",
   "error.provider.geminiNoModels":
-    "Gemini tidak mengirim daftar modelnya. Pilih Hubungkan untuk masuk lagi dengan Google. Jika pesan ini tetap muncul, pastikan akun Google Anda dapat menggunakan Gemini.",
+    "Antigravity tidak mengirim daftar modelnya. Pilih Hubungkan untuk masuk lagi dengan Google. Jika pesan ini tetap muncul, pastikan akun Google Anda dapat menggunakan Antigravity.",
   "error.provider.clineArchivePath": "Arsip Cline memiliki jalur yang tidak sesuai.",
   "error.provider.clinePackageMismatch": "Paket Cline tidak sesuai dengan katalog runtime.",
   "error.provider.clineChecksum": "Checksum runtime Cline tidak cocok.",
@@ -568,13 +568,13 @@ export const messages = {
   "error.provider.geminiNoBrowserUseCode":
     "Komputer ini tidak memiliki browser untuk masuk dengan Google. Pilih Masuk dengan kode, buka tautan di perangkat apa pun, lalu tempelkan kode.",
   "error.provider.geminiOtherDeviceUseCode":
-    "Gemini hanya dapat menampilkan halaman masuk di komputer yang menjalankannya. Pilih Masuk dengan kode, buka tautan di perangkat apa pun, lalu tempelkan kode.",
+    "Antigravity hanya dapat menampilkan halaman masuk di komputer yang menjalankannya. Pilih Masuk dengan kode, buka tautan di perangkat apa pun, lalu tempelkan kode.",
   "error.provider.geminiOtherDeviceAccount":
-    "Gemini hanya dapat menampilkan halaman masuk di komputer yang menjalankannya. Pilih Tambahkan akun dengan kode, buka tautan di perangkat apa pun, lalu tempelkan kode.",
+    "Antigravity hanya dapat menampilkan halaman masuk di komputer yang menjalankannya. Pilih Tambahkan akun dengan kode, buka tautan di perangkat apa pun, lalu tempelkan kode.",
   "error.provider.geminiBrowserUnavailable":
-    "Gemini gagal membuka halaman masuk. Instal browser dan xdg-utils, lalu hubungkan dari sesi desktop di host ini. Server tanpa desktop tidak dapat menyelesaikan proses masuk ini.",
+    "Antigravity gagal membuka halaman masuk. Instal browser dan xdg-utils, lalu hubungkan dari sesi desktop di host ini. Server tanpa desktop tidak dapat menyelesaikan proses masuk ini.",
   "error.provider.geminiBrowserOpenFailed":
-    "Gemini gagal membuka halaman masuk di browser Anda. Periksa browser bawaan, lalu hubungkan kembali.",
+    "Antigravity gagal membuka halaman masuk di browser Anda. Periksa browser bawaan, lalu hubungkan kembali.",
   "error.provider.acpSignInFailed": "Proses masuk tidak selesai.",
   "error.provider.acpSignInFailedReason": "Proses masuk tidak selesai: {reason}",
   "error.provider.acpSignInNetwork":
@@ -585,25 +585,25 @@ export const messages = {
     "Penyedia ini tidak menawarkan metode masuk ini di komputer ini. Perbarui penyedia, lalu coba lagi.",
   "error.provider.httpsSignInLinkOnly": "Hanya tautan masuk HTTPS yang dapat dibuka di browser.",
   "error.provider.geminiKeyRefused":
-    "Gemini menolak kunci API yang tersimpan. Ganti atau hapus kunci di Pengaturan, lalu hubungkan kembali.",
+    "Antigravity menolak kunci API yang tersimpan. Ganti atau hapus kunci di Pengaturan, lalu hubungkan kembali.",
   "error.provider.geminiKeyRateLimited":
-    "Gemini menolak permintaan karena kunci API Gemini yang tersimpan mencapai batas laju permintaan atau kuotanya. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Tunggu beberapa menit atau pilih model lain, lalu coba lagi. Untuk menggunakan paket Google Anda, hapus kunci di Pengaturan.\n{detail}",
+    "Antigravity menolak permintaan karena kunci API Gemini yang tersimpan mencapai batas laju permintaan atau kuotanya. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Tunggu beberapa menit atau pilih model lain, lalu coba lagi. Untuk menggunakan paket Google Anda, hapus kunci di Pengaturan.\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "Kunci API Gemini yang tersimpan tidak memiliki kuota untuk model ini. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Pilih model lain atau hapus kunci di Pengaturan untuk menggunakan paket Google Anda.\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
-    "Gemini tidak dapat membuka file pengaturan akun ini sehingga tidak dapat masuk. Hapus akun ini dan tambahkan kembali.",
+    "Antigravity tidak dapat membuka file pengaturan akun ini sehingga tidak dapat masuk. Hapus akun ini dan tambahkan kembali.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Gemini, lalu tutup dan buka kembali BrewBot.",
+    "Antigravity tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Antigravity, lalu tutup dan buka kembali BrewBot.",
   "error.provider.geminiVerificationRequired":
-    "Google harus memverifikasi akun Anda sebelum Gemini dapat menjawab. Verifikasi akun Google di browser, lalu kirim ulang pesan Anda.",
+    "Google harus memverifikasi akun Anda sebelum Antigravity dapat menjawab. Verifikasi akun Google di browser, lalu kirim ulang pesan Anda.",
   "error.provider.geminiSignInVerifyAccount":
-    "Google harus memverifikasi akun Google ini sebelum Gemini dapat menggunakannya. Di tab Antigravity pertama di browser Anda, klik “Verify” dan selesaikan langkah-langkah Google. Lalu coba lagi.",
+    "Google harus memverifikasi akun Google ini sebelum Antigravity dapat menggunakannya. Di tab Antigravity pertama di browser Anda, klik “Verify” dan selesaikan langkah-langkah Google. Lalu coba lagi.",
   "error.provider.geminiSignInAccountRefused":
-    "Google tidak mengizinkan akun Google ini menggunakan Gemini. Tab Antigravity pertama di browser Anda menunjukkan alasannya. Perbaiki masalah di halaman itu, atau gunakan akun Google lain. Lalu coba lagi.",
+    "Google tidak mengizinkan akun Google ini menggunakan Antigravity. Tab Antigravity pertama di browser Anda menunjukkan alasannya. Perbaiki masalah di halaman itu, atau gunakan akun Google lain. Lalu coba lagi.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google menerima proses masuk, tetapi setelah itu Gemini tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan BrewBot, dan proksinya jika digunakan. Lalu coba lagi.",
+    "Google menerima proses masuk, tetapi setelah itu Antigravity tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan BrewBot, dan proksinya jika digunakan. Lalu coba lagi.",
   "error.provider.geminiSignInSetupFailed":
-    "Google menerima proses masuk, tetapi tidak dapat menyiapkan Gemini untuk akun ini. Coba lagi nanti.",
+    "Google menerima proses masuk, tetapi tidak dapat menyiapkan Antigravity untuk akun ini. Coba lagi nanti.",
   "error.provider.keyProviderRefused":
     "{provider} menolak kunci API yang tersimpan. Ganti atau hapus kunci di Pengaturan, lalu coba lagi.",
   "error.provider.keyProviderNoBalance":

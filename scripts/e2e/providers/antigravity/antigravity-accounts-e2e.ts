@@ -395,7 +395,7 @@ try {
   const connectError = oldError instanceof Error && oldError.cause instanceof Error ? oldError.cause.message : "";
   report.oldRuntime = { accounts: accountRows(runtime) !== undefined, connectError };
   assert.equal(report.oldRuntime.accounts, false);
-  assert.equal(connectError, sourceText("error.provider.accountsUnsupported", { provider: "Gemini" }));
+  assert.equal(connectError, sourceText("error.provider.accountsUnsupported", { provider: "Antigravity" }));
   assert.equal(oldStore.list().length, 0);
 
   const imported = await readFile(join(defaultData, TOKEN_FILE), "utf8");
@@ -521,7 +521,7 @@ try {
     savedPoolIgnored,
     turnedOff: store.pool("antigravity") === null,
   };
-  assert.equal(report.pool.error, sourceText("error.provider.accountPoolUnsupported", { provider: "Gemini" }));
+  assert.equal(report.pool.error, sourceText("error.provider.accountPoolUnsupported", { provider: "Antigravity" }));
   assert.ok(report.pool.savedPoolIgnored, "a Gemini pool from an older version does not move agents");
   assert.ok(report.pool.turnedOff, "the user can still turn the old pool off");
 
@@ -544,7 +544,7 @@ try {
     loggedOut: (await entries()).some((entry) => entry.event === "logout"),
     agentProcessKept: runtime.runsOnOwnProcess(agent.id),
   };
-  assert.equal(report.busyReconnect.error, sourceText("error.provider.cliBusyReconnect", { provider: "Gemini" }));
+  assert.equal(report.busyReconnect.error, sourceText("error.provider.cliBusyReconnect", { provider: "Antigravity" }));
   assert.equal(report.busyReconnect.loggedOut, false);
   assert.ok(report.busyReconnect.agentProcessKept);
 
@@ -769,7 +769,7 @@ try {
     rows: accountRows(runtime)?.length ?? 0,
   };
   assert.equal(report.sameLogin.ownEmailAtStart, null, "the first account had no email when Gemini started");
-  assert.equal(report.sameLogin.error, sourceText("error.provider.accountAlreadyAdded", { provider: "Gemini" }));
+  assert.equal(report.sameLogin.error, sourceText("error.provider.accountAlreadyAdded", { provider: "Antigravity" }));
   assert.equal(report.sameLogin.stored, 0, "the second sign-in with the same Google account is not kept");
   assert.equal(report.sameLogin.rows, 1);
 
@@ -799,7 +799,7 @@ try {
     keyChecks: [...keyChecks],
     removed: { key: accountKeys.get(`antigravity:${keyAccount.id}`) ?? null, rows: accountRows(runtime)?.length ?? 0 },
   };
-  assert.equal(report.keyAccount.refused, sourceText("error.provider.accountKeyRefused", { provider: "Gemini" }));
+  assert.equal(report.keyAccount.refused, sourceText("error.provider.accountKeyRefused", { provider: "Antigravity" }));
   assert.equal(report.keyAccount.storedAfterRefused, 0, "a refused key leaves no account");
   assert.equal(report.keyAccount.row?.state, "connected");
   assert.equal(report.keyAccount.row?.usesApiKey, true, "the row shows that the account uses an API key");

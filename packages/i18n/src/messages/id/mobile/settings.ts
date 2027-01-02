@@ -270,7 +270,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Tampilkan memori tersimpan",
   "mobile.settings.appearance.showAcpNotes": "Tampilkan catatan agen ACP",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "Tampilkan catatan yang ditulis Gemini, Grok, dan agen ACP lainnya di antara langkah sebagai pesan obrolan. Beberapa catatan berisi penalaran agen.",
+    "Tampilkan catatan yang ditulis Antigravity, Grok, dan agen ACP lainnya di antara langkah sebagai pesan obrolan. Beberapa catatan berisi penalaran agen.",
   "mobile.settings.appearance.fullVisuals": "Tampilkan pratinjau visual lengkap",
   "mobile.settings.appearance.fullVisualsFooter":
     "Visual, pratinjau HTML, atau diagram dari agen ditampilkan dengan tinggi penuh di obrolan. Jika opsi ini nonaktif, yang tinggi dipotong dan Anda dapat mengetuknya untuk melihat seluruhnya.",

@@ -177,7 +177,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "顯示已儲存的記憶",
   "mobile.settings.appearance.showAcpNotes": "顯示 ACP 智慧體的筆記",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "將 Gemini、Grok 和其他 ACP 智慧體在步驟之間寫的筆記顯示為聊天訊息。部分筆記包含智慧體的思考。",
+    "將 Antigravity、Grok 和其他 ACP 智慧體在步驟之間寫的筆記顯示為聊天訊息。部分筆記包含智慧體的思考。",
   "mobile.settings.appearance.fullVisuals": "完整顯示視覺化預覽",
   "mobile.settings.appearance.fullVisualsFooter":
     "智慧體的視覺化內容、HTML 頁面預覽或流程圖在聊天中按完整高度顯示。關閉時，較高的內容會被截斷，輕點即可檢視全部。",

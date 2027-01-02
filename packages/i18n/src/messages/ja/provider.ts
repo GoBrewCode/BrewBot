@@ -32,7 +32,7 @@ export const messages = {
   "provider.status.checking": "確認中",
   "provider.status.off": "オフ",
   "provider.gemini.hostSignIn":
-    "Gemini を接続するには、ホストで BrewBot を開き、「サーバーの設定」>「プロバイダー」で「接続」を選択してください。Google へのサインインには、そのホストのブラウザーが必要です。リモートでのサインインには対応していません。",
+    "Antigravity を接続するには、ホストで BrewBot を開き、「サーバーの設定」>「プロバイダー」で「接続」を選択してください。Google へのサインインには、そのホストのブラウザーが必要です。リモートでのサインインには対応していません。",
 
   "provider.key.free": "無料",
 
@@ -196,9 +196,9 @@ export const messages = {
   "provider.museKey.label": "Meta API キー",
   "provider.geminiKey.title": "Gemini API キー",
   "provider.geminiKey.description":
-    "このコンピューターに Gemini API キーを保存します。保存したキーは Google アカウントの代わりに使われます。Google でサインインするには、キーを削除してから Gemini の行で「接続」を選択してください。",
+    "このコンピューターに Gemini API キーを保存します。保存したキーは Google アカウントの代わりに使われます。Google でサインインするには、キーを削除してから Antigravity の行で「接続」を選択してください。",
   "provider.geminiKey.descriptionHost":
-    "ホストに Gemini API キーを保存します。保存したキーは Google アカウントの代わりに使われます。Google でサインインするには、キーを削除してから Gemini の行で「接続」を選択してください。",
+    "ホストに Gemini API キーを保存します。保存したキーは Google アカウントの代わりに使われます。Google でサインインするには、キーを削除してから Antigravity の行で「接続」を選択してください。",
   "provider.geminiKey.label": "Gemini API キー",
   "provider.claudeKey.title": "Anthropic API キー",
   "provider.claudeKey.description":
@@ -213,9 +213,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude はこのアカウント専用としてキーをホストに保存します。Anthropic は各リクエストを Claude プランではなくキーに請求します。ほかのアカウントは変わりません。",
   "provider.geminiAccountKey.description":
-    "Gemini はこのアカウント専用としてキーをこのコンピュータに保存します。Google は各リクエストを Google AI プランではなくキーに請求します。ほかのアカウントは変わりません。",
+    "Antigravity はこのアカウント専用としてキーをこのコンピュータに保存します。Google は各リクエストを Google AI プランではなくキーに請求します。ほかのアカウントは変わりません。",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini はこのアカウント専用としてキーをホストに保存します。Google は各リクエストを Google AI プランではなくキーに請求します。ほかのアカウントは変わりません。",
+    "Antigravity はこのアカウント専用としてキーをホストに保存します。Google は各リクエストを Google AI プランではなくキーに請求します。ほかのアカウントは変わりません。",
   "provider.cursorKey.title": "Cursor API キー",
   "provider.cursorKey.description":
     "2 つ目以降の Cursor アカウントは API キーを使います。Cursor ダッシュボードの Integrations でキーを作成し、ここに貼り付けてください。キーはこのコンピューターに保存されます。",

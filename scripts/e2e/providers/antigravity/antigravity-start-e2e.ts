@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
-import { sourceText } from "@brewbot/i18n/source";
+import { localizeSourceText, sourceText } from "@brewbot/i18n/source";
 import { teeLogLines } from "@brewbot/logging";
 import { Effect, Result } from "effect";
 import { ConversationRuntime } from "../../../../src/backend/agent/conversation-runtime";
@@ -292,6 +292,20 @@ try {
   await waitFor("the fake server to unpack", async () => (await starts()).length === 1);
   const [started] = await starts();
   assert.ok(started);
+  assert.equal(
+    localizeSourceText(sourceText("error.provider.antigravityMissing"), "en"),
+    "Antigravity is not downloaded. Download it in BrewBot to continue.",
+    "the English screen names Antigravity while the released error text stays the same",
+  );
+  const keyLimit = { detail: sourceText("error.provider.antigravitySignIn") };
+  assert.equal(
+    localizeSourceText(sourceText("error.provider.geminiKeyRateLimited", keyLimit), "en"),
+    sourceText("error.provider.geminiKeyRateLimited", { detail: "Sign in with Google to use Antigravity." }).replace(
+      "Gemini refused",
+      "Antigravity refused",
+    ),
+    "the Gemini API key keeps its name, and the nested detail names Antigravity",
+  );
   const tempRoot = join(stoppedRoot, "antigravity");
   const envInRoot = [started.TMP, started.TEMP, started.TMPDIR].every((path) => path.startsWith(`${tempRoot}${sep}`));
   const unpackedWhileRunning = (await entries(started.unpacked)).length > 0;
@@ -322,7 +336,7 @@ try {
   };
   assert.equal(report.startCap.spawns, attempts, "one start for each request, and no restart by itself");
   assert.equal(capRow?.state, "error");
-  assert.equal(capRow?.message, sourceText("error.provider.startPaused", { provider: "Gemini" }));
+  assert.equal(capRow?.message, sourceText("error.provider.startPaused", { provider: "Antigravity" }));
 
   await runCauseEffect(providers.refreshProviders({ automatic: true }).pipe(Effect.ignore));
   report.automaticRefresh = { spawns: (await starts()).length - attempts };
@@ -337,7 +351,7 @@ try {
   );
   report.sameTime = { spawns: (await starts()).length - together, message: antigravityRow(providers)?.message };
   assert.equal(report.sameTime.spawns, 1, "one start for requests at the same time");
-  assert.equal(report.sameTime.message, sourceText("error.provider.startPaused", { provider: "Gemini" }));
+  assert.equal(report.sameTime.message, sourceText("error.provider.startPaused", { provider: "Antigravity" }));
 
   const beforeUserRefresh = (await starts()).length;
   await runCauseEffect(providers.refreshProviders({ automatic: false }).pipe(Effect.ignore));
@@ -357,7 +371,7 @@ try {
   report.lowDisk = { attempts, spawns: (await starts()).length, message: antigravityRow(lowDisk)?.message };
   await runCauseEffect(lowDisk.dispose());
   assert.equal(report.lowDisk.spawns, 0);
-  assert.equal(report.lowDisk.message, sourceText("error.provider.tempDiskSpace", { provider: "Gemini" }));
+  assert.equal(report.lowDisk.message, sourceText("error.provider.tempDiskSpace", { provider: "Antigravity" }));
 
   const sweepRoot = join(root, "temp-sweep");
   await mkdir(join(sweepRoot, "antigravity", "run-earlier", "_MEI1a2b"), { recursive: true });
@@ -385,10 +399,13 @@ try {
     lastError: slow.lastError("antigravity"),
   };
   assert.equal(timedOut.state, "error");
-  assert.equal(timedOut.message, sourceText("error.provider.cliTimedOut", { provider: "Gemini" }));
+  assert.equal(timedOut.message, sourceText("error.provider.cliTimedOut", { provider: "Antigravity" }));
   assert.equal(timedOut.connectionState, "connecting", "the picker keeps Gemini while the retry waits");
   assert.equal(timedOut.signInPending, false, "a retry opens no sign-in page");
-  assert.equal(timedOut.lastError, sourceText("error.provider.acpStartTimedOut", { provider: "Gemini", seconds: "5" }));
+  assert.equal(
+    timedOut.lastError,
+    sourceText("error.provider.acpStartTimedOut", { provider: "Antigravity", seconds: "5" }),
+  );
   await waitFor(
     "the retry to connect the slow server",
     async () => antigravityRow(slow)?.state === "available",
@@ -522,7 +539,7 @@ try {
     retry: { spawns: 0, state: undefined },
   };
   assert.ok(report.firstInstallTimeout.activated, "a start that timed out keeps the first install");
-  assert.equal(activationRow?.message, sourceText("error.provider.cliTimedOut", { provider: "Gemini" }));
+  assert.equal(activationRow?.message, sourceText("error.provider.cliTimedOut", { provider: "Antigravity" }));
   await waitFor(
     "the retry to connect the first install",
     async () => antigravityRow(firstInstall)?.state === "available",
@@ -576,7 +593,7 @@ try {
   assert.equal(
     report.keyAuthenticateHang.lastError,
     sourceText("error.provider.acpStartTimedOut", {
-      provider: "Gemini",
+      provider: "Antigravity",
       seconds: String(KEY_AUTH_START_TIMEOUT_MS / 1_000),
     }),
   );

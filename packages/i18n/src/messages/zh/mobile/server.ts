@@ -1365,7 +1365,7 @@ export const messages = {
   "mobile.server.providers.versionDownloaded": "{version} · 由 BrewBot 下载",
   "mobile.server.providers.keyFree": "免费",
   "mobile.server.providers.keyOptional": "可选。添加密钥后可使用付费模型。",
-  "mobile.server.providers.geminiKeyInUse": "Gemini 使用该密钥，而不是你的 Google AI 套餐。不显示该套餐的用量。",
+  "mobile.server.providers.geminiKeyInUse": "Antigravity 使用该密钥，而不是你的 Google AI 套餐。不显示该套餐的用量。",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic 从该密钥的 API 额度计费，而不是你的 Claude 套餐。在助手的模型菜单中选择 API 密钥账户。如果你从未登录 Claude，或断开了它的连接，所有助手都使用该密钥。如果你的 Claude 登录过期，该账户上的助手会停止，直到你再次登录。",
   "mobile.server.providers.codexKeyInUse":

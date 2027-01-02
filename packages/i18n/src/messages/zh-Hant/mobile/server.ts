@@ -1367,7 +1367,7 @@ export const messages = {
   "mobile.server.providers.versionDownloaded": "{version} · 由 BrewBot 下載",
   "mobile.server.providers.keyFree": "免費",
   "mobile.server.providers.keyOptional": "可選。新增金鑰後可使用付費模型。",
-  "mobile.server.providers.geminiKeyInUse": "Gemini 使用該金鑰，而不是你的 Google AI 方案。不顯示該方案的用量。",
+  "mobile.server.providers.geminiKeyInUse": "Antigravity 使用該金鑰，而不是你的 Google AI 方案。不顯示該方案的用量。",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic 從該金鑰的 API 額度計費，而不是你的 Claude 方案。在助手的模型選單中選擇 API 金鑰帳戶。如果你從未登入 Claude，或斷開了它的連線，所有助手都使用該金鑰。如果你的 Claude 登入過期，該帳戶上的助手會停止，直到你再次登入。",
   "mobile.server.providers.codexKeyInUse":

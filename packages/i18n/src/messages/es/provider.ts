@@ -40,7 +40,7 @@ export const messages = {
   "provider.status.checking": "Comprobando",
   "provider.status.off": "Desactivado",
   "provider.gemini.hostSignIn":
-    "Para conectar Gemini, abre BrewBot en el host y selecciona Conectar en Ajustes del servidor > Proveedores. El inicio de sesión de Google necesita un navegador en ese host. No se admite el inicio de sesión remoto.",
+    "Para conectar Antigravity, abre BrewBot en el host y selecciona Conectar en Ajustes del servidor > Proveedores. El inicio de sesión de Google necesita un navegador en ese host. No se admite el inicio de sesión remoto.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Conectar",
   "provider.action.reconnect": "Reconectar",
@@ -198,9 +198,9 @@ export const messages = {
   "provider.museKey.label": "Clave de API de Meta",
   "provider.geminiKey.title": "Clave de API de Gemini",
   "provider.geminiKey.description":
-    "Guarda una clave de API de Gemini en este equipo. Una clave guardada se usa en lugar de tu cuenta de Google. Para iniciar sesión con Google, elimina la clave y selecciona Conectar en la fila de Gemini.",
+    "Guarda una clave de API de Gemini en este equipo. Una clave guardada se usa en lugar de tu cuenta de Google. Para iniciar sesión con Google, elimina la clave y selecciona Conectar en la fila de Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Guarda una clave de API de Gemini en el host. Una clave guardada se usa en lugar de tu cuenta de Google. Para iniciar sesión con Google, elimina la clave y selecciona Conectar en la fila de Gemini.",
+    "Guarda una clave de API de Gemini en el host. Una clave guardada se usa en lugar de tu cuenta de Google. Para iniciar sesión con Google, elimina la clave y selecciona Conectar en la fila de Antigravity.",
   "provider.geminiKey.label": "Clave de API de Gemini",
   "provider.claudeKey.title": "Clave de API de Anthropic",
   "provider.claudeKey.description":
@@ -215,9 +215,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude guarda la clave en el host solo para esta cuenta. Anthropic factura cada solicitud a la clave, no a un plan de Claude. Tus otras cuentas no cambian.",
   "provider.geminiAccountKey.description":
-    "Gemini guarda la clave en este ordenador solo para esta cuenta. Google factura cada solicitud a la clave, no a un plan de Google AI. Tus otras cuentas no cambian.",
+    "Antigravity guarda la clave en este ordenador solo para esta cuenta. Google factura cada solicitud a la clave, no a un plan de Google AI. Tus otras cuentas no cambian.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini guarda la clave en el host solo para esta cuenta. Google factura cada solicitud a la clave, no a un plan de Google AI. Tus otras cuentas no cambian.",
+    "Antigravity guarda la clave en el host solo para esta cuenta. Google factura cada solicitud a la clave, no a un plan de Google AI. Tus otras cuentas no cambian.",
   "provider.cursorKey.title": "Clave de API de Cursor",
   "provider.cursorKey.description":
     "Cada cuenta de Cursor después de la primera usa una clave de API. Crea una clave en el panel de Cursor, en Integrations, y pégala aquí. La clave se guarda en este equipo.",

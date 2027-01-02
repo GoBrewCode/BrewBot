@@ -1412,7 +1412,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "무료",
   "mobile.server.providers.keyOptional": "선택 사항이에요. 키를 추가하면 유료 모델을 사용할 수 있어요.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini가 Google AI 요금제가 아닌 이 키를 사용해요. 요금제의 사용량은 표시되지 않아요.",
+    "Antigravity가 Google AI 요금제가 아닌 이 키를 사용해요. 요금제의 사용량은 표시되지 않아요.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic은 Claude 플랜이 아닌 키의 API 크레딧으로 청구해요. 에이전트의 모델 메뉴에서 'API 키' 계정을 선택하세요. Claude에 로그인한 적이 없거나 Claude 연결을 해제하면 모든 에이전트가 키를 사용해요. Claude 로그인이 만료되면 해당 계정의 에이전트는 다시 로그인할 때까지 멈춰요.",
   "mobile.server.providers.codexKeyInUse":

@@ -47,7 +47,7 @@ export const messages = {
   "provider.status.checking": "Проверяется",
   "provider.status.off": "Выключен",
   "provider.gemini.hostSignIn":
-    "Чтобы подключить Gemini, откройте BrewBot на хосте и выберите «Подключить» в разделе «Настройки сервера» > «Провайдеры». Для входа через Google нужен браузер на этом хосте. Удалённый вход не поддерживается.",
+    "Чтобы подключить Antigravity, откройте BrewBot на хосте и выберите «Подключить» в разделе «Настройки сервера» > «Провайдеры». Для входа через Google нужен браузер на этом хосте. Удалённый вход не поддерживается.",
   "provider.key.free": "Бесплатный",
   "provider.action.connect": "Подключиться",
   "provider.action.reconnect": "Подключить снова",
@@ -208,9 +208,9 @@ export const messages = {
   "provider.museKey.label": "Ключ API Meta",
   "provider.geminiKey.title": "Ключ API Gemini",
   "provider.geminiKey.description":
-    "Сохраните ключ API Gemini на этом компьютере. Сохранённый ключ используется вместо аккаунта Google. Чтобы войти через Google, удалите ключ и нажмите «Подключить» в строке Gemini.",
+    "Сохраните ключ API Gemini на этом компьютере. Сохранённый ключ используется вместо аккаунта Google. Чтобы войти через Google, удалите ключ и нажмите «Подключить» в строке Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Сохраните ключ API Gemini на хосте. Сохранённый ключ используется вместо аккаунта Google. Чтобы войти через Google, удалите ключ и нажмите «Подключить» в строке Gemini.",
+    "Сохраните ключ API Gemini на хосте. Сохранённый ключ используется вместо аккаунта Google. Чтобы войти через Google, удалите ключ и нажмите «Подключить» в строке Antigravity.",
   "provider.geminiKey.label": "Ключ API Gemini",
   "provider.claudeKey.title": "Ключ API Anthropic",
   "provider.claudeKey.description":
@@ -225,9 +225,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude сохраняет ключ на хосте только для этого аккаунта. Anthropic списывает оплату за каждый запрос с ключа, а не с тарифа Claude. Другие аккаунты не меняются.",
   "provider.geminiAccountKey.description":
-    "Gemini сохраняет ключ на этом компьютере только для этого аккаунта. Google списывает оплату за каждый запрос с ключа, а не с тарифа Google AI. Другие аккаунты не меняются.",
+    "Antigravity сохраняет ключ на этом компьютере только для этого аккаунта. Google списывает оплату за каждый запрос с ключа, а не с тарифа Google AI. Другие аккаунты не меняются.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini сохраняет ключ на хосте только для этого аккаунта. Google списывает оплату за каждый запрос с ключа, а не с тарифа Google AI. Другие аккаунты не меняются.",
+    "Antigravity сохраняет ключ на хосте только для этого аккаунта. Google списывает оплату за каждый запрос с ключа, а не с тарифа Google AI. Другие аккаунты не меняются.",
   "provider.cursorKey.title": "Ключ API Cursor",
   "provider.cursorKey.description":
     "Каждый аккаунт Cursor после первого использует ключ API. Создайте ключ в панели Cursor в разделе Integrations и вставьте его сюда. Ключ сохраняется на этом компьютере.",

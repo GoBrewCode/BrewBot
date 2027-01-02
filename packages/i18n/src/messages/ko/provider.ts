@@ -32,7 +32,7 @@ export const messages = {
   "provider.status.checking": "확인 중",
   "provider.status.off": "꺼짐",
   "provider.gemini.hostSignIn":
-    "Gemini를 연결하려면 호스트에서 BrewBot을 열고 서버 설정 > 제공자에서 연결을 선택하세요. Google 로그인에는 해당 호스트의 브라우저가 필요해요. 원격 로그인은 지원하지 않아요.",
+    "Antigravity를 연결하려면 호스트에서 BrewBot을 열고 서버 설정 > 제공자에서 연결을 선택하세요. Google 로그인에는 해당 호스트의 브라우저가 필요해요. 원격 로그인은 지원하지 않아요.",
 
   "provider.key.free": "무료",
 
@@ -194,9 +194,9 @@ export const messages = {
   "provider.museKey.label": "Meta API 키",
   "provider.geminiKey.title": "Gemini API 키",
   "provider.geminiKey.description":
-    "이 컴퓨터에 Gemini API 키를 저장하세요. 저장된 키가 Google 계정보다 우선 사용돼요. Google로 로그인하려면 키를 제거하고 Gemini 행에서 연결을 선택하세요.",
+    "이 컴퓨터에 Gemini API 키를 저장하세요. 저장된 키가 Google 계정보다 우선 사용돼요. Google로 로그인하려면 키를 제거하고 Antigravity 행에서 연결을 선택하세요.",
   "provider.geminiKey.descriptionHost":
-    "호스트에 Gemini API 키를 저장하세요. 저장된 키가 Google 계정보다 우선 사용돼요. Google로 로그인하려면 키를 제거하고 Gemini 행에서 연결을 선택하세요.",
+    "호스트에 Gemini API 키를 저장하세요. 저장된 키가 Google 계정보다 우선 사용돼요. Google로 로그인하려면 키를 제거하고 Antigravity 행에서 연결을 선택하세요.",
   "provider.geminiKey.label": "Gemini API 키",
   "provider.claudeKey.title": "Anthropic API 키",
   "provider.claudeKey.description":
@@ -211,9 +211,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude는 이 계정 전용으로 키를 호스트에 저장해요. Anthropic는 각 요청을 Claude 요금제가 아닌 키에 청구해요. 다른 계정은 바뀌지 않아요.",
   "provider.geminiAccountKey.description":
-    "Gemini는 이 계정 전용으로 키를 이 컴퓨터에 저장해요. Google는 각 요청을 Google AI 요금제가 아닌 키에 청구해요. 다른 계정은 바뀌지 않아요.",
+    "Antigravity는 이 계정 전용으로 키를 이 컴퓨터에 저장해요. Google는 각 요청을 Google AI 요금제가 아닌 키에 청구해요. 다른 계정은 바뀌지 않아요.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini는 이 계정 전용으로 키를 호스트에 저장해요. Google는 각 요청을 Google AI 요금제가 아닌 키에 청구해요. 다른 계정은 바뀌지 않아요.",
+    "Antigravity는 이 계정 전용으로 키를 호스트에 저장해요. Google는 각 요청을 Google AI 요금제가 아닌 키에 청구해요. 다른 계정은 바뀌지 않아요.",
   "provider.cursorKey.title": "Cursor API 키",
   "provider.cursorKey.description":
     "두 번째부터의 Cursor 계정은 API 키를 사용해요. Cursor 대시보드의 Integrations에서 키를 만들어 여기에 붙여넣으세요. 키는 이 컴퓨터에 저장돼요.",
@@ -346,7 +346,7 @@ export const messages = {
   "provider.settings.keyOptional": "선택 사항이에요. 키를 추가하면 유료 모델을 사용할 수 있어요.",
   "provider.settings.keyAlternative": "또는 {name} API 키를 붙여넣으세요.",
   "provider.settings.geminiKeyInUse":
-    "Gemini가 Google AI 요금제가 아닌 이 키를 사용해요. 요금제의 사용량은 표시되지 않아요.",
+    "Antigravity가 Google AI 요금제가 아닌 이 키를 사용해요. 요금제의 사용량은 표시되지 않아요.",
   "provider.settings.geminiKeyReplacesAccount":
     "저장된 Gemini API 키가 Google 로그인 대신 사용돼요. Google 요금제와 그 모델을 사용하려면 키를 삭제하세요.",
   "provider.settings.claudeKeyInUse":

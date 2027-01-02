@@ -31,7 +31,7 @@ export const messages = {
   "provider.status.checking": "Controleren",
   "provider.status.off": "Uit",
   "provider.gemini.hostSignIn":
-    "Om Gemini te verbinden, open je BrewBot op de host en kies je Verbinden in Serverinstellingen > Aanbieders. Inloggen bij Google vereist een browser op die host. Op afstand inloggen wordt niet ondersteund.",
+    "Om Antigravity te verbinden, open je BrewBot op de host en kies je Verbinden in Serverinstellingen > Aanbieders. Inloggen bij Google vereist een browser op die host. Op afstand inloggen wordt niet ondersteund.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Verbinden",
   "provider.action.reconnect": "Opnieuw verbinden",
@@ -187,9 +187,9 @@ export const messages = {
   "provider.museKey.label": "Meta-API-sleutel",
   "provider.geminiKey.title": "Gemini-API-sleutel",
   "provider.geminiKey.description":
-    "Sla een Gemini-API-sleutel op deze computer op. Een opgeslagen sleutel wordt gebruikt in plaats van je Google-account. Om met Google in te loggen, verwijder je de sleutel en kies je Verbinden in de rij van Gemini.",
+    "Sla een Gemini-API-sleutel op deze computer op. Een opgeslagen sleutel wordt gebruikt in plaats van je Google-account. Om met Google in te loggen, verwijder je de sleutel en kies je Verbinden in de rij van Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Sla een Gemini-API-sleutel op de host op. Een opgeslagen sleutel wordt gebruikt in plaats van je Google-account. Om met Google in te loggen, verwijder je de sleutel en kies je Verbinden in de rij van Gemini.",
+    "Sla een Gemini-API-sleutel op de host op. Een opgeslagen sleutel wordt gebruikt in plaats van je Google-account. Om met Google in te loggen, verwijder je de sleutel en kies je Verbinden in de rij van Antigravity.",
   "provider.geminiKey.label": "Gemini-API-sleutel",
   "provider.claudeKey.title": "Anthropic-API-sleutel",
   "provider.claudeKey.description":
@@ -204,9 +204,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude bewaart de sleutel op de host, alleen voor dit account. Anthropic rekent elk verzoek af op de sleutel, niet op een Claude-abonnement. Je andere accounts veranderen niet.",
   "provider.geminiAccountKey.description":
-    "Gemini bewaart de sleutel op deze computer, alleen voor dit account. Google rekent elk verzoek af op de sleutel, niet op een Google AI-abonnement. Je andere accounts veranderen niet.",
+    "Antigravity bewaart de sleutel op deze computer, alleen voor dit account. Google rekent elk verzoek af op de sleutel, niet op een Google AI-abonnement. Je andere accounts veranderen niet.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini bewaart de sleutel op de host, alleen voor dit account. Google rekent elk verzoek af op de sleutel, niet op een Google AI-abonnement. Je andere accounts veranderen niet.",
+    "Antigravity bewaart de sleutel op de host, alleen voor dit account. Google rekent elk verzoek af op de sleutel, niet op een Google AI-abonnement. Je andere accounts veranderen niet.",
   "provider.cursorKey.title": "Cursor-API-sleutel",
   "provider.cursorKey.description":
     "Elk Cursor-account na het eerste gebruikt een API-sleutel. Maak een sleutel in het Cursor-dashboard, onder Integrations, en plak die hier. De sleutel wordt op deze computer opgeslagen.",
@@ -340,7 +340,7 @@ export const messages = {
   "provider.settings.keyOptional": "Optioneel. Een sleutel voegt betaalde modellen toe.",
   "provider.settings.keyAlternative": "Of plak een {name}-API-sleutel.",
   "provider.settings.geminiKeyInUse":
-    "Gemini gebruikt deze sleutel, niet je Google AI-abonnement. Het gebruik van het abonnement wordt niet getoond.",
+    "Antigravity gebruikt deze sleutel, niet je Google AI-abonnement. Het gebruik van het abonnement wordt niet getoond.",
   "provider.settings.geminiKeyReplacesAccount":
     "Een opgeslagen Gemini API-sleutel wordt gebruikt in plaats van een Google-aanmelding. Verwijder de sleutel om een Google-abonnement en de modellen ervan te gebruiken.",
   "provider.settings.claudeKeyInUse":

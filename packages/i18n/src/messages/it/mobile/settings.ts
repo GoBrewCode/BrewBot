@@ -188,7 +188,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Mostra i ricordi salvati",
   "mobile.settings.appearance.showAcpNotes": "Mostra le note degli agenti ACP",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "Mostra come messaggi della chat le note che Gemini, Grok e altri agenti ACP scrivono tra un passaggio e l'altro. Alcune note contengono il ragionamento dell'agente.",
+    "Mostra come messaggi della chat le note che Antigravity, Grok e altri agenti ACP scrivono tra un passaggio e l'altro. Alcune note contengono il ragionamento dell'agente.",
   "mobile.settings.appearance.fullVisuals": "Mostra anteprime visive complete",
   "mobile.settings.appearance.fullVisualsFooter":
     "Un elemento visivo, un'anteprima di HTML o un grafico di un agente appare nella chat a piena altezza. Se è disattivato, un elemento alto viene tagliato: toccalo per vederlo tutto.",

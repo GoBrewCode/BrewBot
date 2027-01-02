@@ -1790,7 +1790,7 @@ export const messages = {
   "mobile.server.providers.versionDownloaded": "{version} · نزّله BrewBot",
   "mobile.server.providers.keyFree": "مجاني",
   "mobile.server.providers.keyOptional": "اختياري. يضيف المفتاح نماذج مدفوعة.",
-  "mobile.server.providers.geminiKeyInUse": "يستخدم Gemini هذا المفتاح، لا خطة Google AI. لا يُعرض استخدام الخطة.",
+  "mobile.server.providers.geminiKeyInUse": "يستخدم Antigravity هذا المفتاح، لا خطة Google AI. لا يُعرض استخدام الخطة.",
   "mobile.server.providers.claudeKeyInUse":
     "تحتسب Anthropic رصيد API للمفتاح، وليس خطة Claude. اختر حساب مفتاح API في قائمة نموذج الوكيل. إذا لم تسجّل الدخول إلى Claude من قبل، أو قطعت اتصاله، يستخدم كل الوكلاء المفتاح. إذا انتهت صلاحية تسجيل دخولك إلى Claude، يتوقف الوكلاء على هذا الحساب حتى تسجّل الدخول مرة أخرى.",
   "mobile.server.providers.codexKeyInUse":

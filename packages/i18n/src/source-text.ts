@@ -1,6 +1,6 @@
 import type { UiAction, UiConfirmBlock, UiConfirmField } from "@brewbot/contracts/ui-blocks";
 import type { TranslatedLocale } from "./locale";
-import { createTranslate, type Translate } from "./message";
+import { createTranslate, type MessageCatalog, type PartialTranslation, type Translate } from "./message";
 import { source as en } from "./messages/en/source";
 import { sourceTranslation } from "./source-catalogs";
 import { type SourceMessages, sourceText } from "./source-english";
@@ -9,7 +9,20 @@ import { createSourceLocalizer } from "./source-matcher";
 export type { TranslatedLocale } from "./locale";
 export { type SourceMessages, sourceText } from "./source-english";
 
-const localizer = createSourceLocalizer({ source: en, translation: sourceTranslation });
+const RELEASED_ANTIGRAVITY_NAME = /\bGemini\b(?! (?:API key|model|service)\b)/g;
+
+const shownEnglish: PartialTranslation<MessageCatalog> = Object.fromEntries(
+  Object.entries(en).flatMap(([key, text]) =>
+    key.startsWith("error.provider.") && typeof text === "string"
+      ? [[key, text.replace(RELEASED_ANTIGRAVITY_NAME, "Antigravity")]]
+      : [],
+  ),
+);
+
+const localizer = createSourceLocalizer({
+  source: en,
+  translation: (locale) => (locale === "en" ? shownEnglish : sourceTranslation(locale)),
+});
 
 export function localizeSourceText(text: string, locale: TranslatedLocale): string {
   return localizer.localize(text, locale);

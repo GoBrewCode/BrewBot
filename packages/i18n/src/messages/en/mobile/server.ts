@@ -1702,7 +1702,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.providers.keyFree": "Free",
   "mobile.server.providers.keyOptional": "Optional. A key adds paid models.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini uses this key, not your Google AI plan. The plan's usage is not shown.",
+    "Antigravity uses this key, not your Google AI plan. The plan's usage is not shown.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic bills the key's API credit, not your Claude plan. Select the API key account in an agent's model menu. If you never signed in to Claude, or you disconnect it, all agents use the key. If your Claude sign-in expires, agents on that account stop until you sign in again.",
   "mobile.server.providers.codexKeyInUse":

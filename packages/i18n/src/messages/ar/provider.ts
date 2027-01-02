@@ -52,7 +52,7 @@ export const messages = {
   "provider.status.checking": "جارٍ التحقق",
   "provider.status.off": "متوقف",
   "provider.gemini.hostSignIn":
-    "لتوصيل Gemini، افتح BrewBot على المضيف واختر «اتصال» في إعدادات الخادم > المزوّدون. يحتاج تسجيل الدخول عبر Google إلى متصفح على ذلك المضيف. تسجيل الدخول عن بُعد غير مدعوم.",
+    "لتوصيل Antigravity، افتح BrewBot على المضيف واختر «اتصال» في إعدادات الخادم > المزوّدون. يحتاج تسجيل الدخول عبر Google إلى متصفح على ذلك المضيف. تسجيل الدخول عن بُعد غير مدعوم.",
   "provider.key.free": "مجاني",
   "provider.action.connect": "اتصال",
   "provider.action.reconnect": "إعادة الاتصال",
@@ -209,9 +209,9 @@ export const messages = {
   "provider.museKey.label": "مفتاح Meta API",
   "provider.geminiKey.title": "مفتاح Gemini API",
   "provider.geminiKey.description":
-    "احفظ مفتاح Gemini API على هذا الحاسوب. يُستخدم المفتاح المحفوظ بدلًا من حسابك في Google. لتسجيل الدخول باستخدام Google، أزل المفتاح واختر «اتصال» في صف Gemini.",
+    "احفظ مفتاح Gemini API على هذا الحاسوب. يُستخدم المفتاح المحفوظ بدلًا من حسابك في Google. لتسجيل الدخول باستخدام Google، أزل المفتاح واختر «اتصال» في صف Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "احفظ مفتاح Gemini API على المضيف. يُستخدم المفتاح المحفوظ بدلًا من حسابك في Google. لتسجيل الدخول باستخدام Google، أزل المفتاح واختر «اتصال» في صف Gemini.",
+    "احفظ مفتاح Gemini API على المضيف. يُستخدم المفتاح المحفوظ بدلًا من حسابك في Google. لتسجيل الدخول باستخدام Google، أزل المفتاح واختر «اتصال» في صف Antigravity.",
   "provider.geminiKey.label": "مفتاح Gemini API",
   "provider.claudeKey.title": "مفتاح Anthropic API",
   "provider.claudeKey.description":
@@ -232,9 +232,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "يحفظ Claude المفتاح على المضيف لهذا الحساب فقط. تحتسب Anthropic كل طلب على المفتاح، لا على خطة Claude. لا تتغير حساباتك الأخرى.",
   "provider.geminiAccountKey.description":
-    "يحفظ Gemini المفتاح على هذا الكمبيوتر لهذا الحساب فقط. تحتسب Google كل طلب على المفتاح، لا على خطة Google AI. لا تتغير حساباتك الأخرى.",
+    "يحفظ Antigravity المفتاح على هذا الكمبيوتر لهذا الحساب فقط. تحتسب Google كل طلب على المفتاح، لا على خطة Google AI. لا تتغير حساباتك الأخرى.",
   "provider.geminiAccountKey.descriptionHost":
-    "يحفظ Gemini المفتاح على المضيف لهذا الحساب فقط. تحتسب Google كل طلب على المفتاح، لا على خطة Google AI. لا تتغير حساباتك الأخرى.",
+    "يحفظ Antigravity المفتاح على المضيف لهذا الحساب فقط. تحتسب Google كل طلب على المفتاح، لا على خطة Google AI. لا تتغير حساباتك الأخرى.",
   "provider.cursorKey.title": "مفتاح Cursor API",
   "provider.cursorKey.description":
     "كل حساب Cursor بعد الأول يستخدم مفتاح API. أنشئ مفتاحًا في لوحة تحكم Cursor ضمن Integrations، ثم الصقه هنا. يُحفظ المفتاح على هذا الحاسوب.",
@@ -388,7 +388,7 @@ export const messages = {
   "provider.settings.noKey": "لا مفتاح",
   "provider.settings.keyOptional": "اختياري. يضيف المفتاح نماذج مدفوعة.",
   "provider.settings.keyAlternative": "أو الصق مفتاح {name} API.",
-  "provider.settings.geminiKeyInUse": "يستخدم Gemini هذا المفتاح، لا خطة Google AI. لا يُعرض استخدام الخطة.",
+  "provider.settings.geminiKeyInUse": "يستخدم Antigravity هذا المفتاح، لا خطة Google AI. لا يُعرض استخدام الخطة.",
   "provider.settings.geminiKeyReplacesAccount":
     "يُستخدم مفتاح Gemini API المحفوظ بدلًا من تسجيل الدخول بحساب Google. لاستخدام خطة Google ونماذجها، أزِل المفتاح.",
   "provider.settings.claudeKeyInUse":

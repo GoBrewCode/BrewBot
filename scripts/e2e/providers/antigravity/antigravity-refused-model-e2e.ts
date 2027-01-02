@@ -18,7 +18,7 @@ const controlPath = join(root, "control.json");
 const MODEL = "gemini-4-neon";
 const FALLBACK = "gemini-4-hydrogen";
 const MODELS = [MODEL, FALLBACK];
-const NOT_OFFERED = "Gemini does not offer Gemini 4 Neon now.";
+const NOT_OFFERED = "Antigravity does not offer Gemini 4 Neon now.";
 const LONG_TIMER_MS = 60_000;
 
 const realNow = Date.now.bind(Date);

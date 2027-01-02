@@ -199,7 +199,7 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
   },
   antigravity: {
     id: "antigravity",
-    displayName: "Gemini",
+    displayName: "Antigravity",
     cliName: "Antigravity CLI",
     onboardingDescription: "Google AI Pro or Ultra plan",
     signInMessage: "Sign in with Google to use Gemini.",

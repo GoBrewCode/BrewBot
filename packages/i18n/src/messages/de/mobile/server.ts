@@ -1509,7 +1509,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "Kostenlos",
   "mobile.server.providers.keyOptional": "Optional. Ein Schlüssel fügt kostenpflichtige Modelle hinzu.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini nutzt diesen Schlüssel, nicht dein Google-AI-Abo. Die Nutzung des Abos wird nicht angezeigt.",
+    "Antigravity nutzt diesen Schlüssel, nicht dein Google-AI-Abo. Die Nutzung des Abos wird nicht angezeigt.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic rechnet über das API-Guthaben des Schlüssels ab, nicht über dein Claude-Abo. Wähle das API-Schlüssel-Konto im Modellmenü eines Agenten. Wenn du dich nie bei Claude angemeldet hast oder Claude trennst, verwenden alle Agenten den Schlüssel. Wenn deine Claude-Anmeldung abläuft, halten die Agenten dieses Kontos an, bis du dich erneut anmeldest.",
   "mobile.server.providers.codexKeyInUse":

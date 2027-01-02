@@ -47,7 +47,7 @@ export const messages = {
   "provider.status.checking": "Sprawdzanie",
   "provider.status.off": "Wyłączony",
   "provider.gemini.hostSignIn":
-    "Aby połączyć Gemini, otwórz BrewBot na hoście i wybierz „Połącz” w sekcji Ustawienia serwera > Dostawcy. Logowanie Google wymaga przeglądarki na tym hoście. Zdalne logowanie nie jest obsługiwane.",
+    "Aby połączyć Antigravity, otwórz BrewBot na hoście i wybierz „Połącz” w sekcji Ustawienia serwera > Dostawcy. Logowanie Google wymaga przeglądarki na tym hoście. Zdalne logowanie nie jest obsługiwane.",
 
   "provider.key.free": "Darmowy",
 
@@ -211,9 +211,9 @@ export const messages = {
   "provider.museKey.label": "Klucz API Meta",
   "provider.geminiKey.title": "Klucz API Gemini",
   "provider.geminiKey.description":
-    "Zapisz klucz API Gemini na tym komputerze. Zapisany klucz jest używany zamiast konta Google. Aby zalogować się przez Google, usuń klucz i wybierz „Połącz” w wierszu Gemini.",
+    "Zapisz klucz API Gemini na tym komputerze. Zapisany klucz jest używany zamiast konta Google. Aby zalogować się przez Google, usuń klucz i wybierz „Połącz” w wierszu Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Zapisz klucz API Gemini na hoście. Zapisany klucz jest używany zamiast konta Google. Aby zalogować się przez Google, usuń klucz i wybierz „Połącz” w wierszu Gemini.",
+    "Zapisz klucz API Gemini na hoście. Zapisany klucz jest używany zamiast konta Google. Aby zalogować się przez Google, usuń klucz i wybierz „Połącz” w wierszu Antigravity.",
   "provider.geminiKey.label": "Klucz API Gemini",
   "provider.claudeKey.title": "Klucz API Anthropic",
   "provider.claudeKey.description":
@@ -228,9 +228,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude zapisuje klucz na hoście tylko dla tego konta. Anthropic nalicza opłatę za każde żądanie na klucz, a nie na plan Claude. Twoje inne konta się nie zmieniają.",
   "provider.geminiAccountKey.description":
-    "Gemini zapisuje klucz na tym komputerze tylko dla tego konta. Google nalicza opłatę za każde żądanie na klucz, a nie na plan Google AI. Twoje inne konta się nie zmieniają.",
+    "Antigravity zapisuje klucz na tym komputerze tylko dla tego konta. Google nalicza opłatę za każde żądanie na klucz, a nie na plan Google AI. Twoje inne konta się nie zmieniają.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini zapisuje klucz na hoście tylko dla tego konta. Google nalicza opłatę za każde żądanie na klucz, a nie na plan Google AI. Twoje inne konta się nie zmieniają.",
+    "Antigravity zapisuje klucz na hoście tylko dla tego konta. Google nalicza opłatę za każde żądanie na klucz, a nie na plan Google AI. Twoje inne konta się nie zmieniają.",
   "provider.cursorKey.title": "Klucz API Cursor",
   "provider.cursorKey.description":
     "Każde konto Cursor po pierwszym używa klucza API. Utwórz klucz w panelu Cursor, w sekcji Integrations, i wklej go tutaj. Klucz jest zapisywany na tym komputerze.",

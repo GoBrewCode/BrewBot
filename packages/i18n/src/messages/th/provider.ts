@@ -31,7 +31,7 @@ export const messages = {
   "provider.status.checking": "กำลังตรวจสอบ",
   "provider.status.off": "ปิด",
   "provider.gemini.hostSignIn":
-    "หากต้องการเชื่อมต่อ Gemini ให้เปิด BrewBot บนโฮสต์แล้วเลือก เชื่อมต่อ ใน การตั้งค่าเซิร์ฟเวอร์ > ผู้ให้บริการ การลงชื่อเข้าใช้ Google ต้องใช้เบราว์เซอร์บนโฮสต์นั้น ไม่รองรับการลงชื่อเข้าใช้ระยะไกล",
+    "หากต้องการเชื่อมต่อ Antigravity ให้เปิด BrewBot บนโฮสต์แล้วเลือก เชื่อมต่อ ใน การตั้งค่าเซิร์ฟเวอร์ > ผู้ให้บริการ การลงชื่อเข้าใช้ Google ต้องใช้เบราว์เซอร์บนโฮสต์นั้น ไม่รองรับการลงชื่อเข้าใช้ระยะไกล",
   "provider.key.free": "ฟรี",
   "provider.action.connect": "เชื่อมต่อ",
   "provider.action.reconnect": "เชื่อมต่อใหม่",
@@ -183,9 +183,9 @@ export const messages = {
   "provider.museKey.label": "คีย์ API ของ Meta",
   "provider.geminiKey.title": "คีย์ API ของ Gemini",
   "provider.geminiKey.description":
-    "บันทึกคีย์ API ของ Gemini บนคอมพิวเตอร์เครื่องนี้ คีย์ที่บันทึกไว้จะใช้แทนบัญชี Google ของคุณ หากต้องการลงชื่อเข้าใช้ด้วย Google ให้ลบคีย์แล้วเลือก เชื่อมต่อ ที่แถว Gemini",
+    "บันทึกคีย์ API ของ Gemini บนคอมพิวเตอร์เครื่องนี้ คีย์ที่บันทึกไว้จะใช้แทนบัญชี Google ของคุณ หากต้องการลงชื่อเข้าใช้ด้วย Google ให้ลบคีย์แล้วเลือก เชื่อมต่อ ที่แถว Antigravity",
   "provider.geminiKey.descriptionHost":
-    "บันทึกคีย์ API ของ Gemini บนโฮสต์ คีย์ที่บันทึกไว้จะใช้แทนบัญชี Google ของคุณ หากต้องการลงชื่อเข้าใช้ด้วย Google ให้ลบคีย์แล้วเลือก เชื่อมต่อ ที่แถว Gemini",
+    "บันทึกคีย์ API ของ Gemini บนโฮสต์ คีย์ที่บันทึกไว้จะใช้แทนบัญชี Google ของคุณ หากต้องการลงชื่อเข้าใช้ด้วย Google ให้ลบคีย์แล้วเลือก เชื่อมต่อ ที่แถว Antigravity",
   "provider.geminiKey.label": "คีย์ API ของ Gemini",
   "provider.claudeKey.title": "คีย์ API ของ Anthropic",
   "provider.claudeKey.description":
@@ -206,9 +206,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น Anthropic จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Claude บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
   "provider.geminiAccountKey.description":
-    "Gemini จะบันทึกคีย์ไว้บนคอมพิวเตอร์เครื่องนี้สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+    "Antigravity จะบันทึกคีย์ไว้บนคอมพิวเตอร์เครื่องนี้สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+    "Antigravity จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
   "provider.cursorKey.title": "คีย์ API ของ Cursor",
   "provider.cursorKey.description":
     "บัญชี Cursor ทุกบัญชีหลังจากบัญชีแรกจะใช้คีย์ API สร้างคีย์ในแดชบอร์ด Cursor ที่หัวข้อ Integrations แล้ววางที่นี่ คีย์จะบันทึกไว้บนคอมพิวเตอร์เครื่องนี้",
@@ -337,7 +337,7 @@ export const messages = {
   "provider.settings.noKey": "ไม่มีคีย์",
   "provider.settings.keyOptional": "ไม่บังคับ คีย์จะเพิ่มโมเดลแบบชำระเงิน",
   "provider.settings.keyAlternative": "หรือวางคีย์ API ของ {name}",
-  "provider.settings.geminiKeyInUse": "Gemini ใช้คีย์นี้ ไม่ใช่แพ็กเกจ Google AI ของคุณ จึงไม่แสดงการใช้งานของแพ็กเกจ",
+  "provider.settings.geminiKeyInUse": "Antigravity ใช้คีย์นี้ ไม่ใช่แพ็กเกจ Google AI ของคุณ จึงไม่แสดงการใช้งานของแพ็กเกจ",
   "provider.settings.geminiKeyReplacesAccount":
     "คีย์ API ของ Gemini ที่บันทึกไว้จะใช้แทนการลงชื่อเข้าใช้ Google หากต้องการใช้แพ็กเกจ Google และโมเดลของแพ็กเกจ ให้ลบคีย์",
   "provider.settings.claudeKeyInUse":
