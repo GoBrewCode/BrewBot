@@ -439,6 +439,7 @@ async function run(): Promise<void> {
         await page.getByRole("heading", { name: "Needs you" }).waitFor();
         const task = page.getByRole("listitem").filter({ hasText: "#101 Add the export button" });
         await task.waitFor();
+        await page.getByText("OpenCode cannot block git push from a project task").first().waitFor();
         await shot("needs");
         const planRow = page.getByRole("listitem").filter({ hasText: "tasks wait for plan approval" });
         await planRow.waitFor();

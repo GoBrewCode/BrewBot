@@ -58,8 +58,15 @@ const OVERVIEWS = new Map<string, ProjectOverview>([
       ],
       leadAgentId: "chief",
       needs: [
-        { itemId: 41, title: "Add filter chips", agentId: "chief", step: "ready", reviewable: true },
-        { itemId: 44, title: "Sync cart totals", agentId: "research", step: "stopped", reviewable: false },
+        { itemId: 41, title: "Add filter chips", agentId: "chief", step: "ready", reason: null, reviewable: true },
+        {
+          itemId: 44,
+          title: "Sync cart totals",
+          agentId: "research",
+          step: "stopped",
+          reason: "Stopped.",
+          reviewable: false,
+        },
       ],
       planItems: [
         { itemId: 51, title: "Draft chip layout", updatedAt: "2026-12-23T09:00:00.000Z" },

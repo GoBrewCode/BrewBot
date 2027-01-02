@@ -131,6 +131,9 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
           <span class="factory-needs-meta">
             {botOf(need().agentId)} · {row().project} · {t(STEP_KEY[need().step])}
           </span>
+          <Show when={need().step === "blocked" && need().reason}>
+            {(reason) => <span class="factory-needs-meta">{reason()}</span>}
+          </Show>
         </span>
         <Show
           when={need().reviewable}
