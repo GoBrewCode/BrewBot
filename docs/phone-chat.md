@@ -18,7 +18,24 @@ server and no phone app. It is off until a person turns it on in **Settings > Ph
 - **Tailscale** works from any place, when both devices are in the same tailnet.
 - The computer must be on, awake and running BrewBot. A firewall can ask to allow incoming connections.
 - When the address of the computer changes or you make a new code, scan the code again. Then remove the
-  home screen icon and add it again.
+  home screen icon and add it again. The page says when a code it has is no longer valid.
+- The page keeps the chat list and the text a person writes only in its memory while it is open. It
+  stores no chat content on the phone.
+
+## The page
+
+- The list of chats opens first, with the name, the last message, the time and the number of unread
+  messages of every chat.
+- Messages of different days have a day divider between them. A chat with no messages says so and
+  invites the first message.
+- When the reader is in older messages, a new message does not move the page. A button jumps to the
+  newest message.
+- The text a person writes grows with its content up to a limit, also in a browser without
+  `field-sizing`.
+- When the keyboard of the phone opens, the page follows the visible height of the browser.
+- The note about the home screen has its own steps for iPhone and iPad (Share) and for Android
+  (menu of Chrome).
+- Every button on the page has a touch target of at least 44 by 44.
 
 ## Limits
 

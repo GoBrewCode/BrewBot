@@ -5,6 +5,7 @@ import { createSignal, For, onCleanup } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { firstTextDirection, plainTextDirectionOverride } from "../../content-direction";
 import { useText } from "../../text";
+import { copyText } from "./copy-text";
 
 type DataTableFormat = "markdown" | "csv";
 
@@ -22,13 +23,11 @@ export function DataTable(props: { table: Tokens.Table; renderCell: (cell: Token
       format === "markdown"
         ? props.table.raw.replace(/^[ \t]+/gmu, "").trimEnd()
         : dataTableCsv([...(table?.rows ?? [])].map((row) => [...row.cells].map((cell) => cell.innerText.trim())));
-    try {
-      await navigator.clipboard.writeText(text);
+    const ok = await copyText(text, "app.clipboard.copyFailed");
+    if (ok) {
       setCopied(format);
       if (copiedTimer) clearTimeout(copiedTimer);
       copiedTimer = setTimeout(() => setCopied(null), 1_500);
-    } catch {
-      setCopied(null);
     }
   };
 

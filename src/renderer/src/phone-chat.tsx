@@ -1,4 +1,5 @@
 import { formatLocale, resolveLocale } from "@brewbot/i18n";
+import { Toaster } from "@brewbot/ui";
 import { render } from "@solidjs/web";
 import { syncColorScheme } from "./color-scheme";
 import { PhoneChatScreen } from "./features/phone-chat/PhoneChatScreen";
@@ -19,6 +20,7 @@ render(
       formatLocale={formatLocale("system", navigator.language)}
     >
       <PhoneChatScreen />
+      <Toaster />
     </StaticI18nProvider>
   ),
   root,
