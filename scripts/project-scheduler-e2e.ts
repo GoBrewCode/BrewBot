@@ -1514,6 +1514,50 @@ scenarios.push([
 ]);
 
 scenarios.push([
+  "31b a person's edit is checked again, and a send back tells the bot which files to keep",
+  async () => {
+    const channel = "chan-person-edit";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(3450, "Person edit", {})]);
+    store.setPlan(channel, "3450", "light", [], []);
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(() => stateOf(channel, "3450") === "waiting" && runOf(channel, "3450").headSha !== null, "ready");
+    const ready = runOf(channel, "3450");
+    store.updateRun({ ...ready, error: "No rounds are left." });
+    const row = store.get(channel);
+    assert.ok(row, "project row");
+    const approval = createProjectApproval({
+      database: db,
+      store,
+      git: core,
+      bot: scheduler,
+      rules: { instructions: () => "", save: async () => undefined },
+      changed: () => undefined,
+    });
+    const [path = ""] = git(ready.worktreePath, ["diff", "--name-only", ready.baseSha, "HEAD"]).trim().split("\n");
+    const file = await approval.readFile(row, 3450, path);
+    const headSha = ready.headSha ?? "";
+    await approval.saveFiles(row, {
+      channelId: channel,
+      itemId: 3450,
+      headSha,
+      files: [{ path, hash: file.hash, text: `${file.text}by hand\n` }],
+    });
+    await until(
+      () => runOf(channel, "3450").headSha !== headSha && stateOf(channel, "3450") === "waiting",
+      "reviewed again",
+    );
+    assert.equal(runOf(channel, "3450").error, null);
+    await scheduler.resume(runOf(channel, "3450"), "Change the title");
+    const sent = agent.sent.at(-1)?.text ?? "";
+    assert.ok(sent.includes("edited these files by hand") && sent.includes(`- ${path}`), sent);
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
   "32 a project with one bot reviews with that bot and says so; the review is not blocked",
   async () => {
     const channel = "chan-one-bot";

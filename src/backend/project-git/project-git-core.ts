@@ -188,12 +188,17 @@ export function parseDiffEntries(nameStatus: string, numstat: string): DiffEntry
   return entries;
 }
 
+export const PERSON_EDIT_TRAILER = "BrewBot-Edited-By";
+export const PERSON_EDIT = "person";
+
 export interface CommitEntry {
   readonly sha: string;
   readonly title: string;
   readonly time: string;
   readonly added: number;
   readonly removed: number;
+  readonly byPerson: boolean;
+  readonly files: readonly string[];
 }
 
 export function parseCommits(log: string): CommitEntry[] {
@@ -202,16 +207,18 @@ export function parseCommits(log: string): CommitEntry[] {
     .slice(1)
     .map((record) => {
       const [header = "", ...lines] = record.split("\n");
-      const [sha = "", title = "", time = ""] = header.split("\u001f");
+      const [sha = "", title = "", time = "", editor = ""] = header.split("\u001f");
+      const files: string[] = [];
       let added = 0;
       let removed = 0;
       for (const line of lines) {
-        const match = /^(\d+|-)\t(\d+|-)\t/.exec(line);
+        const match = /^(\d+|-)\t(\d+|-)\t(.+)$/.exec(line);
         if (!match) continue;
+        files.push(match[3] ?? "");
         added += match[1] === "-" ? 0 : Number(match[1]);
         removed += match[2] === "-" ? 0 : Number(match[2]);
       }
-      return { sha, title, time, added, removed };
+      return { sha, title, time, added, removed, byPerson: editor === PERSON_EDIT, files };
     });
 }
 

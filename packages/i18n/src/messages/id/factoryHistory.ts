@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "Dilanjutkan",
   "factoryHistory.kind.pushed": "Di-push",
   "factoryHistory.kind.conflict": "Konflik",
+  "factoryHistory.kind.edited": "Diedit oleh Anda",
   "factoryHistory.kind.intervention": "Intervensi",
   "factoryHistory.showMore": "Tampilkan lainnya",
   "factoryHistory.usage.title": "Token dan biaya per hari",

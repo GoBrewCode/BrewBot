@@ -1,8 +1,9 @@
-import type { ProjectReview } from "@brewbot/contracts/ipc";
+import type { ProjectFileEdit, ProjectReview } from "@brewbot/contracts/ipc";
 import type { AgentProfile } from "@brewbot/ui/data";
 import { FactoryReviewView, type ReviewBot } from "@brewbot/ui/features/factory/review/FactoryReviewView";
+import type { ReviewDraft } from "@brewbot/ui/features/factory/review/review-edits";
 import { currentText } from "@brewbot/ui/text";
-import { createSignal, onCleanup, onSettled } from "solid-js";
+import { createSignal, onCleanup, onSettled, untrack } from "solid-js";
 import type { FactoryHost } from "./factory-port";
 
 export interface FactoryReviewScreenProps {
@@ -12,6 +13,8 @@ export interface FactoryReviewScreenProps {
   agents: readonly AgentProfile[];
   onBack: () => void;
 }
+
+const drafts = new Map<string, ReviewDraft>();
 
 export function FactoryReviewScreen(props: FactoryReviewScreenProps) {
   const { t } = currentText();
@@ -24,6 +27,7 @@ export function FactoryReviewScreen(props: FactoryReviewScreenProps) {
   let request = 0;
 
   const target = () => ({ channelId: props.channelId, itemId: props.itemId });
+  const draftKey = untrack(() => `${props.channelId}:${props.itemId}`);
   const messageOf = (error: unknown): string =>
     error instanceof Error && error.message !== "" ? error.message : t("factoryReview.error.action");
 
@@ -82,6 +86,18 @@ export function FactoryReviewScreen(props: FactoryReviewScreenProps) {
     if (alive) props.onBack();
   }
 
+  async function saveFiles(headSha: string, files: ProjectFileEdit[]): Promise<void> {
+    setPending(true);
+    setActionError(null);
+    try {
+      await props.host.saveFiles({ ...target(), headSha, files });
+      drafts.delete(draftKey);
+    } finally {
+      if (alive) setPending(false);
+    }
+    if (alive) props.onBack();
+  }
+
   onSettled(() => void load());
   onCleanup(() => {
     alive = false;
@@ -99,6 +115,16 @@ export function FactoryReviewScreen(props: FactoryReviewScreenProps) {
       error={actionError()}
       copyBytes={copyBytes()}
       onBack={props.onBack}
+      draft={drafts.get(draftKey)}
+      onDraft={(draft) => {
+        if (draft === null) drafts.delete(draftKey);
+        else drafts.set(draftKey, draft);
+      }}
+      files={{
+        list: () => props.host.listFiles(target()),
+        read: (path) => props.host.readFile({ ...target(), path }),
+        save: saveFiles,
+      }}
       onRetry={() => void load()}
       onApprove={(headSha) => void act(() => props.host.approve({ ...target(), headSha }))}
       onSendBack={sendBack}

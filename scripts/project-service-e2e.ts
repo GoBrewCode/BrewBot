@@ -84,7 +84,7 @@ const approval = createProjectApproval({
   database: db,
   store,
   git: core,
-  bot: { resume: async () => undefined },
+  bot: { tick: async () => undefined, resume: async () => undefined },
   rules: { instructions: () => "", save: async () => undefined },
   changed: () => undefined,
   now: () => now,

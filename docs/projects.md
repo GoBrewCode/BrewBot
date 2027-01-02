@@ -21,6 +21,13 @@ before anything lands on the main branch. The page shows only on the local serve
    - **Approve** lands the task on the main branch (see below).
    - **Send back with reason** returns the task to its bot. The reason is required. If the send fails,
      the page keeps the reason you typed and shows the error.
+   - **Edit** opens the file in an editor, and **Edit another file** finds any other text file of the task.
+     You change the task's work copy, not the project folder. **Save and check** makes one commit, runs the
+     tests and the review again, and only then can you approve. The review marks that commit "Edited by you".
+     If the task goes back to its bot, the bot gets the list of the files you edited and is told to keep
+     your changes. Text files up to 1 MB can be edited, and only while the task waits for you. If a file
+     changed on disk after you opened it, BrewBot refuses the save and keeps your text. Links and files in
+     `.git` cannot be edited.
 5. **Team** adds and removes bots. Removing a bot asks first and lists its open tasks. A removal that
    fails shows its error and the bot stays in the team.
 6. **Schedule** on a project card, or the **Schedule for <project>** button, opens the routines of that

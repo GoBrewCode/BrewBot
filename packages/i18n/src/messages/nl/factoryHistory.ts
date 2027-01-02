@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "Hervat",
   "factoryHistory.kind.pushed": "Gepusht",
   "factoryHistory.kind.conflict": "Conflict",
+  "factoryHistory.kind.edited": "Door jou bewerkt",
   "factoryHistory.kind.intervention": "Ingreep",
   "factoryHistory.showMore": "Meer tonen",
   "factoryHistory.usage.title": "Tokens en kosten per dag",

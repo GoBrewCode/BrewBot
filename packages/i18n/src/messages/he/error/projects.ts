@@ -30,6 +30,12 @@ export const messages = {
   "error.projects.rulesFull": "כללי הפרויקט מלאים. קצרו אותם בכללים ושלחו את המשימה שוב.",
   "error.projects.worktreeBusy": "המשימה עדיין רצה. המתינו לסיומה לפני שמסירים את עותק העבודה שלה.",
   "error.projects.fileOutside": "הקובץ הזה לא נמצא בתוך עותק העבודה של המשימה.",
+  "error.projects.fileLink": "הקובץ הזה הוא קישור לקובץ אחר. יש לפתוח את הקובץ ההוא.",
+  "error.projects.fileNotText": "BrewBot יכול לערוך רק קובצי טקסט. יש לפתוח את הקובץ הזה באפליקציה אחרת.",
+  "error.projects.fileTooLarge": "הקובץ הזה גדול מדי לעריכה כאן. יש לפתוח אותו באפליקציה אחרת.",
+  "error.projects.fileChanged":
+    "הקובץ {path} השתנה בדיסק אחרי שפתחת אותו. הטקסט שלך נשמר כאן. יש להעתיק אותו ולפתוח את הקובץ שוב.",
+  "error.projects.fileNoChange": "אין בקבצים שינויים לשמירה.",
   "error.projects.copyKept": "BrewBot שמר את עותק העבודה של המשימה הזו.",
   "error.projects.fileMissing": "הקובץ הזה כבר לא קיים בעותק העבודה של המשימה.",
   "error.projects.planNotJson": "בתשובה אין אובייקט JSON.",

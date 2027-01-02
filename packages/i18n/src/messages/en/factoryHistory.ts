@@ -17,6 +17,7 @@ export const messages = defineMessages("factoryHistory", {
   "factoryHistory.kind.resumed": "Resumed",
   "factoryHistory.kind.pushed": "Pushed",
   "factoryHistory.kind.conflict": "Conflict",
+  "factoryHistory.kind.edited": "Edited by you",
   "factoryHistory.kind.intervention": "Intervention",
   "factoryHistory.showMore": "Show more",
   "factoryHistory.usage.title": "Tokens and cost per day",

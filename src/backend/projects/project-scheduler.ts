@@ -26,6 +26,7 @@ import {
 import {
   conflictPrompt,
   continuePrompt,
+  personEditsNote,
   planPrompt,
   planRetryPrompt,
   resumePrompt,
@@ -197,6 +198,11 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     return { root: rootPath, path: run.worktreePath, branch: run.branch, baseSha: run.baseSha };
   }
 
+  async function personEdits(run: ProjectRunRow, rootPath: string): Promise<string> {
+    const commits = await git(deps.git.commits(taskOf(run, rootPath)));
+    return personEditsNote([...new Set(commits.filter((commit) => commit.byPerson).flatMap((commit) => commit.files))]);
+  }
+
   function dependenciesOf(run: ProjectRunRow, items: Map<string, SchedulerItem>, planOf: PlanLookup) {
     return (planOf.get(run.itemId)?.dependsOn ?? []).map((id) => {
       const latest = store.latestRun(run.channelId, id);
@@ -304,7 +310,8 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     run.error = null;
     save(run);
     note(run.channelId, run.itemId, sourceText("error.projects.runRound", { round: run.round, max: SLPC_MAX_ROUNDS }));
-    const text = reworkPrompt(reason, run.round, SLPC_MAX_ROUNDS, deps.channelRules(run.channelId));
+    const rework = reworkPrompt(reason, run.round, SLPC_MAX_ROUNDS, deps.channelRules(run.channelId));
+    const text = `${await personEdits(run, rootPath)}${rework}`;
     if (run.threadTaskId === null || !agent.threadExists(run.agentId, run.threadTaskId)) {
       await openWork(run, items, rootPath, models, planOf, text);
       return;
@@ -859,6 +866,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
             text = conflictPrompt(merged.value.files, reason, rules);
           }
         }
+        text = `${await personEdits(fresh, row.rootPath)}${text}`;
         fresh.error = null;
         if (fresh.threadTaskId === null || !agent.threadExists(fresh.agentId, fresh.threadTaskId)) {
           await openWork(fresh, items, row.rootPath, row.models, planOf, text);

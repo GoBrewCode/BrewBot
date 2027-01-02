@@ -202,6 +202,38 @@ async function run(): Promise<void> {
 
     await scenario(
       browser,
+      "review: edit a file, save it, and closing with unsaved edits asks first",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        const review = page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Review", exact: true });
+        await review.click();
+        await page.getByRole("button", { name: "Edit", exact: true }).click();
+        const editor = page.getByRole("textbox", { name: "Edit src/report/filter.ts" });
+        await editor.click();
+        await page.keyboard.type("// typed ");
+        await page.getByText("Edited: src/report/filter.ts").waitFor();
+        await shot("editing");
+        assert.equal(await page.getByRole("button", { name: /^Approve/ }).isDisabled(), true, "approve waits");
+        await page.getByRole("button", { name: "Show changes" }).click();
+        await page.getByRole("button", { name: "Edit", exact: true }).click();
+        assert.match((await editor.textContent()) ?? "", /typed/, "the text stays when the diff is shown");
+        await page.getByRole("searchbox", { name: "Edit another file" }).fill("read");
+        await page.getByRole("button", { name: "README.md" }).last().click();
+        await page.getByRole("textbox", { name: "Edit README.md" }).waitFor();
+        await page.getByRole("button", { name: "Close review" }).click();
+        await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
+        await page.getByRole("button", { name: "Save and check" }).click();
+        await page.getByRole("heading", { name: "sample-project · main" }).waitFor();
+        await page.getByRole("button", { name: "Save and check" }).waitFor({ state: "detached" });
+        return "typed in two views, kept the text, asked before closing, and saved";
+      },
+    );
+
+    await scenario(
+      browser,
       "review: Remember for the whole project is off, then a tick prefills the rule from the reason",
       PLAYGROUND,
       async (page, shot) => {

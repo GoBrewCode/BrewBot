@@ -38,6 +38,12 @@ export const messages = {
   "error.projects.worktreeBusy":
     "La tarea todavía se está ejecutando. Espera a que termine antes de eliminar su copia de trabajo.",
   "error.projects.fileOutside": "Este archivo no está dentro de la copia de trabajo de la tarea.",
+  "error.projects.fileLink": "Este archivo es un enlace a otro archivo. Abre ese archivo.",
+  "error.projects.fileNotText": "BrewBot solo puede editar archivos de texto. Abre este archivo en otra aplicación.",
+  "error.projects.fileTooLarge": "Este archivo es demasiado grande para editarlo aquí. Ábrelo en otra aplicación.",
+  "error.projects.fileChanged":
+    "{path} cambió en el disco después de abrirlo. Tu texto se conserva aquí. Cópialo y vuelve a abrir el archivo.",
+  "error.projects.fileNoChange": "Los archivos no tienen cambios que guardar.",
   "error.projects.copyKept": "BrewBot conservó la copia de trabajo de esta tarea.",
   "error.projects.fileMissing": "Este archivo ya no existe en la copia de trabajo de la tarea.",
   "error.projects.planNotJson": "La respuesta no tiene un objeto JSON.",

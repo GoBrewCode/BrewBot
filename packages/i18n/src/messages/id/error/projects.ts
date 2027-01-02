@@ -34,6 +34,12 @@ export const messages = {
   "error.projects.rulesFull": "Aturan proyek sudah penuh. Persingkat aturan di Aturan, lalu kembalikan tugas lagi.",
   "error.projects.worktreeBusy": "Tugas masih berjalan. Tunggu sampai selesai sebelum menghapus salinan kerjanya.",
   "error.projects.fileOutside": "File ini tidak berada di dalam salinan kerja tugas.",
+  "error.projects.fileLink": "File ini adalah tautan ke file lain. Buka file tersebut.",
+  "error.projects.fileNotText": "BrewBot hanya dapat mengedit file teks. Buka file ini di aplikasi lain.",
+  "error.projects.fileTooLarge": "File ini terlalu besar untuk diedit di sini. Buka di aplikasi lain.",
+  "error.projects.fileChanged":
+    "{path} berubah di disk setelah Anda membukanya. Teks Anda tetap ada di sini. Salin, lalu buka file itu lagi.",
+  "error.projects.fileNoChange": "Tidak ada perubahan untuk disimpan.",
   "error.projects.copyKept": "BrewBot menyimpan salinan kerja tugas ini.",
   "error.projects.fileMissing": "File ini tidak ada lagi di salinan kerja tugas.",
   "error.projects.planNotJson": "Balasan tidak punya objek JSON.",

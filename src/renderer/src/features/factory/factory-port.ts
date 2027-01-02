@@ -6,12 +6,14 @@ import type {
   ProjectAttachInput,
   ProjectCreateInput,
   ProjectFileInput,
+  ProjectFileText,
   ProjectFolderChoice,
   ProjectInitInput,
   ProjectOverview,
   ProjectReplanInput,
   ProjectReview,
   ProjectReviewInput,
+  ProjectSaveFilesInput,
   ProjectSendBackInput,
   ProjectSummary,
   ProjectUnassignedWork,
@@ -39,6 +41,9 @@ export interface FactoryHost {
   stopTask(input: ProjectReviewInput): Promise<void>;
   resumeTask(input: ProjectReviewInput): Promise<void>;
   openFile(input: ProjectFileInput): Promise<void>;
+  listFiles(input: ProjectReviewInput): Promise<string[]>;
+  readFile(input: ProjectFileInput): Promise<ProjectFileText>;
+  saveFiles(input: ProjectSaveFilesInput): Promise<void>;
 }
 
 export function desktopFactoryHost(): FactoryHost {
@@ -62,5 +67,8 @@ export function desktopFactoryHost(): FactoryHost {
     stopTask: (input) => window.brewbot.projects.stopTask(input),
     resumeTask: (input) => window.brewbot.projects.resumeTask(input),
     openFile: (input) => window.brewbot.projects.openFile(input),
+    listFiles: (input) => window.brewbot.projects.listFiles(input),
+    readFile: (input) => window.brewbot.projects.readFile(input),
+    saveFiles: (input) => window.brewbot.projects.saveFiles(input),
   };
 }

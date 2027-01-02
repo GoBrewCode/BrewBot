@@ -35,6 +35,13 @@ export const messages = {
     "Proje kuralları dolu. Kuralları Kurallar bölümünde kısaltın, sonra görevi yeniden geri gönderin.",
   "error.projects.worktreeBusy": "Görev hâlâ çalışıyor. Çalışma kopyasını kaldırmadan önce bitmesini bekleyin.",
   "error.projects.fileOutside": "Bu dosya görevin çalışma kopyasının içinde değil.",
+  "error.projects.fileLink": "Bu dosya başka bir dosyaya bağlantı. Onun yerine o dosyayı aç.",
+  "error.projects.fileNotText":
+    "BrewBot yalnızca metin dosyalarını düzenleyebilir. Bu dosyayı başka bir uygulamada aç.",
+  "error.projects.fileTooLarge": "Bu dosya burada düzenlemek için çok büyük. Başka bir uygulamada aç.",
+  "error.projects.fileChanged":
+    "{path} sen açtıktan sonra diskte değişti. Metnin burada duruyor. Kopyala, sonra dosyayı yeniden aç.",
+  "error.projects.fileNoChange": "Dosyalarda kaydedilecek değişiklik yok.",
   "error.projects.copyKept": "BrewBot bu görevin çalışma kopyasını sakladı.",
   "error.projects.fileMissing": "Bu dosya artık görevin çalışma kopyasında yok.",
   "error.projects.planNotJson": "Yanıtta bir JSON nesnesi yok.",

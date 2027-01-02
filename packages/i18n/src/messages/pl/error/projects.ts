@@ -35,6 +35,12 @@ export const messages = {
   "error.projects.rulesFull": "Zasady projektu są pełne. Skróć je w Zasadach, a potem odeślij zadanie ponownie.",
   "error.projects.worktreeBusy": "Zadanie nadal działa. Poczekaj, aż się zakończy, zanim usuniesz jego kopię roboczą.",
   "error.projects.fileOutside": "Ten plik nie znajduje się w kopii roboczej zadania.",
+  "error.projects.fileLink": "Ten plik jest linkiem do innego pliku. Otwórz tamten plik.",
+  "error.projects.fileNotText": "BrewBot może edytować tylko pliki tekstowe. Otwórz ten plik w innej aplikacji.",
+  "error.projects.fileTooLarge": "Ten plik jest za duży, aby go tu edytować. Otwórz go w innej aplikacji.",
+  "error.projects.fileChanged":
+    "Plik {path} zmienił się na dysku po otwarciu. Twój tekst został tu zachowany. Skopiuj go i otwórz plik ponownie.",
+  "error.projects.fileNoChange": "Pliki nie mają zmian do zapisania.",
   "error.projects.copyKept": "BrewBot zachował kopię roboczą tego zadania.",
   "error.projects.fileMissing": "Ten plik już nie istnieje w kopii roboczej zadania.",
   "error.projects.planNotJson": "Odpowiedź nie zawiera obiektu JSON.",

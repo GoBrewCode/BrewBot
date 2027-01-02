@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "재개됨",
   "factoryHistory.kind.pushed": "푸시됨",
   "factoryHistory.kind.conflict": "충돌",
+  "factoryHistory.kind.edited": "내가 편집함",
   "factoryHistory.kind.intervention": "개입",
   "factoryHistory.showMore": "더 보기",
   "factoryHistory.usage.title": "날짜별 토큰과 비용",

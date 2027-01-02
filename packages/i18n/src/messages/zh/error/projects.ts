@@ -30,6 +30,12 @@ export const messages = {
   "error.projects.rulesFull": "项目规则已满。请在规则中缩短后，再次退回任务。",
   "error.projects.worktreeBusy": "任务仍在运行。请等它结束后再删除其工作副本。",
   "error.projects.fileOutside": "此文件不在任务的工作副本之内。",
+  "error.projects.fileLink": "此文件是指向另一个文件的链接。请改为打开那个文件。",
+  "error.projects.fileNotText": "BrewBot 只能编辑文本文件。请在其他应用中打开此文件。",
+  "error.projects.fileTooLarge": "此文件太大，无法在此编辑。请在其他应用中打开。",
+  "error.projects.fileChanged":
+    "{path} 在你打开后在磁盘上发生了更改。你的文字仍保留在这里。请复制文字，然后重新打开文件。",
+  "error.projects.fileNoChange": "文件没有可保存的更改。",
   "error.projects.copyKept": "BrewBot 保留了此任务的工作副本。",
   "error.projects.fileMissing": "此文件已不在任务的工作副本中。",
   "error.projects.planNotJson": "回复中没有 JSON 对象。",

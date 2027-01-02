@@ -34,6 +34,14 @@ export const messages = {
   "error.projects.rulesFull": "Правила проекта заполнены. Сократите их в разделе «Правила» и снова верните задачу.",
   "error.projects.worktreeBusy": "Задача ещё выполняется. Дождитесь завершения, прежде чем удалять её рабочую копию.",
   "error.projects.fileOutside": "Этот файл находится не в рабочей копии задачи.",
+  "error.projects.fileLink": "Этот файл — ссылка на другой файл. Откройте тот файл.",
+  "error.projects.fileNotText":
+    "BrewBot может изменять только текстовые файлы. Откройте этот файл в другом приложении.",
+  "error.projects.fileTooLarge":
+    "Этот файл слишком большой, чтобы изменять его здесь. Откройте его в другом приложении.",
+  "error.projects.fileChanged":
+    "Файл {path} изменился на диске после открытия. Ваш текст сохранён здесь. Скопируйте его и откройте файл снова.",
+  "error.projects.fileNoChange": "В файлах нет изменений для сохранения.",
   "error.projects.copyKept": "BrewBot сохранил рабочую копию этой задачи.",
   "error.projects.fileMissing": "Этого файла больше нет в рабочей копии задачи.",
   "error.projects.planNotJson": "В ответе нет объекта JSON.",

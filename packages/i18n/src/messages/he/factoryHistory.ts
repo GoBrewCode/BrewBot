@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "הומשכה",
   "factoryHistory.kind.pushed": "נדחפה",
   "factoryHistory.kind.conflict": "התנגשות",
+  "factoryHistory.kind.edited": "נערך על ידך",
   "factoryHistory.kind.intervention": "התערבות",
   "factoryHistory.showMore": "הצגת עוד",
   "factoryHistory.usage.title": "טוקנים ועלות לפי יום",

@@ -54,6 +54,7 @@ const KIND_KEY = {
   resumed: "factoryHistory.kind.resumed",
   pushed: "factoryHistory.kind.pushed",
   conflict: "factoryHistory.kind.conflict",
+  edited: "factoryHistory.kind.edited",
   intervention: "factoryHistory.kind.intervention",
 } as const satisfies Record<HistoryKind, string>;
 

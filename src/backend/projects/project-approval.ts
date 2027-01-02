@@ -1,12 +1,17 @@
-import { realpath } from "node:fs/promises";
-import { isAbsolute, resolve, sep } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { ProjectApproveInput, ProjectSendBackInput, SlpcState } from "@brewbot/contracts/ipc";
+import type {
+  ProjectApproveInput,
+  ProjectFileText,
+  ProjectSaveFilesInput,
+  ProjectSendBackInput,
+  SlpcState,
+} from "@brewbot/contracts/ipc";
 import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Result } from "effect";
 import type { ProjectGit, ProjectGitTask } from "../project-git/project-git";
 import type { ProjectGitError } from "../project-git/project-git-errors";
 import { SlpcStore } from "../slpc-board/slpc-store";
+import { pathInWorktree, readWorktreeText, writeWorktreeTexts } from "./project-files";
 import type { ProjectJournal } from "./project-journal";
 import { appendProjectRule, type ProjectRulesStore } from "./project-rules";
 import type { ProjectRow, ProjectRunRow, ProjectStore } from "./project-store";
@@ -17,6 +22,7 @@ const REMOVABLE = new Set<string>(["landed", "failed", "dropped"]);
 
 export interface ProjectBotPort {
   resume(run: ProjectRunRow, reason: string): Promise<void>;
+  tick(channelId: string): Promise<void>;
 }
 
 export interface ProjectApprovalDependencies {
@@ -194,15 +200,45 @@ export function createProjectApproval(deps: ProjectApprovalDependencies) {
   }
 
   async function worktreeFile(project: ProjectRow, itemId: number, path: string): Promise<string> {
-    const run = latest(project, itemId);
-    if (path.trim() === "" || isAbsolute(path)) fail(sourceText("error.projects.fileOutside"));
-    const base = await realpath(run.worktreePath).catch(() => fail(sourceText("error.projects.reviewWorktreeMissing")));
-    const target = await realpath(resolve(base, path)).catch(() => fail(sourceText("error.projects.fileMissing")));
-    if (!target.startsWith(`${base}${sep}`)) fail(sourceText("error.projects.fileOutside"));
-    return target;
+    return pathInWorktree(latest(project, itemId).worktreePath, path);
   }
 
-  return { approve, sendBack, worktreeSize, removeWorktree, worktreeFile };
+  async function listFiles(project: ProjectRow, itemId: number): Promise<string[]> {
+    return perform(deps.git.listFiles(taskOf(project, waiting(project, itemId))));
+  }
+
+  async function readFile(project: ProjectRow, itemId: number, path: string): Promise<ProjectFileText> {
+    return readWorktreeText(waiting(project, itemId).worktreePath, path);
+  }
+
+  async function saveFiles(project: ProjectRow, input: ProjectSaveFilesInput): Promise<void> {
+    await exclusive(project.channelId, async () => {
+      const run = waiting(project, input.itemId);
+      const task = taskOf(project, run);
+      const status = await perform(deps.git.status(task));
+      if (status.dirty) fail(sourceText("error.projects.reviewDirty"));
+      if (status.headSha !== input.headSha || (run.headSha !== null && run.headSha !== input.headSha))
+        fail(sourceText("error.projects.reviewMoved"));
+      const files = input.files.map((file) => file.path);
+      const written = await writeWorktreeTexts(run.worktreePath, input.files);
+      let headSha: string | null;
+      try {
+        headSha = await perform(
+          deps.git.commitPersonEdit(task, { message: `Edit ${files.join(", ")}`.slice(0, 200), files }),
+        );
+      } catch (error) {
+        await written.restore();
+        throw error;
+      }
+      if (headSha === null) fail(sourceText("error.projects.fileNoChange"));
+      const fresh = deps.store.runById(run.runId);
+      if (fresh?.state === "waiting" && fresh.error !== null) deps.store.updateRun({ ...fresh, error: null });
+      deps.journal?.(Number(run.itemId), "edited", files.join(", "));
+    });
+    await deps.bot.tick(project.channelId);
+  }
+
+  return { approve, sendBack, worktreeSize, removeWorktree, worktreeFile, listFiles, readFile, saveFiles };
 }
 
 export type ProjectApproval = ReturnType<typeof createProjectApproval>;

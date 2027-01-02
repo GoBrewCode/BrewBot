@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "再開",
   "factoryHistory.kind.pushed": "プッシュ済み",
   "factoryHistory.kind.conflict": "競合",
+  "factoryHistory.kind.edited": "あなたが編集",
   "factoryHistory.kind.intervention": "介入",
   "factoryHistory.showMore": "もっと見る",
   "factoryHistory.usage.title": "1 日ごとのトークンと費用",

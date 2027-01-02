@@ -8,7 +8,8 @@ import { ConfirmDialog } from "../../../confirm-dialog";
 import { Textarea } from "../../../form";
 import { Spinner } from "../../../surface";
 import { useText } from "../../../text";
-import { ReviewDiffPane } from "./ReviewDiffPane";
+import { ReviewEditPane, ReviewFileSearch } from "./ReviewEditPane";
+import { createReviewEdits, type ReviewDraft, type ReviewFileAccess } from "./review-edits";
 import "./factory-review.css";
 
 export interface ReviewBot {
@@ -33,6 +34,9 @@ export interface FactoryReviewViewProps {
   onOpenExternal: (path: string) => void;
   onDeleteCopy?: () => void;
   sendBackDraft?: SendBackDraft;
+  files?: ReviewFileAccess;
+  draft?: ReviewDraft;
+  onDraft?: (draft: ReviewDraft | null) => void;
 }
 
 interface SendBackDraft {
@@ -62,6 +66,9 @@ function sumOf(files: readonly ProjectReviewFile[], key: "added" | "removed"): n
 }
 
 export function FactoryReviewView(props: FactoryReviewViewProps): JSX.Element {
+  const { t } = useText();
+  const [edited, setEdited] = createSignal(props.draft !== undefined);
+  const [leaveOpen, setLeaveOpen] = createSignal(false);
   const ready = createMemo(() => (props.status === "ready" ? props.review : null));
   return (
     <section class="factory-review-panel" aria-busy={props.status === "loading" ? "true" : undefined}>
@@ -71,7 +78,7 @@ export function FactoryReviewView(props: FactoryReviewViewProps): JSX.Element {
             {(review) => <ReviewTitle review={review()} bots={props.bots} />}
           </Show>
         </h2>
-        <CloseButton onClick={props.onBack} />
+        <CloseButton onClick={() => (edited() ? setLeaveOpen(true) : props.onBack())} />
       </header>
       <Show when={ready()} fallback={<ReviewState status={props.status} onRetry={props.onRetry} />}>
         {(review) => (
@@ -86,9 +93,28 @@ export function FactoryReviewView(props: FactoryReviewViewProps): JSX.Element {
             onOpenExternal={props.onOpenExternal}
             onDeleteCopy={props.onDeleteCopy ?? (() => undefined)}
             sendBackDraft={props.sendBackDraft}
+            files={props.files}
+            draft={props.draft}
+            onDraft={(draft) => {
+              setEdited(draft !== null);
+              props.onDraft?.(draft);
+            }}
           />
         )}
       </Show>
+      <ConfirmDialog
+        open={leaveOpen()}
+        tone="destructive"
+        title={t("factoryReview.edit.leaveTitle")}
+        description={t("factoryReview.edit.leaveDescription")}
+        confirmLabel={t("factoryReview.edit.discard")}
+        onCancel={() => setLeaveOpen(false)}
+        onConfirm={() => {
+          setLeaveOpen(false);
+          props.onDraft?.(null);
+          props.onBack();
+        }}
+      />
     </section>
   );
 }
@@ -164,6 +190,9 @@ interface ReviewContentProps {
   onOpenExternal: (path: string) => void;
   onDeleteCopy: () => void;
   sendBackDraft?: SendBackDraft;
+  files: ReviewFileAccess | undefined;
+  draft: ReviewDraft | undefined;
+  onDraft: (draft: ReviewDraft | null) => void;
 }
 
 function ReviewContent(props: ReviewContentProps): JSX.Element {
@@ -182,6 +211,17 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
   const [approveSha, setApproveSha] = createSignal("");
   const [approveCount, setApproveCount] = createSignal(0);
   const [deleteOpen, setDeleteOpen] = createSignal(false);
+  const edits = createReviewEdits({
+    access: () => props.files,
+    headSha: () => props.review.headSha,
+    initial: untrack(() => props.draft),
+    onDraft: (draft) => props.onDraft(draft),
+    failure: (error) =>
+      error instanceof Error && error.message !== "" ? error.message : t("factoryReview.error.action"),
+  });
+  const editable = () => props.files !== undefined && props.review.blocked === null;
+  const changedPaths = () => edits.changed().map((file) => file.path);
+
   const noCommits = () => props.review.commits.length === 0;
   const conflictList = () => props.review.conflictFiles ?? [];
 
@@ -209,6 +249,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
   const approveBlock = createMemo((): string | null => {
     const review = props.review;
     if (props.pending) return t("factoryReview.pending");
+    if (changedPaths().length > 0) return t("factoryReview.edit.saveFirst");
     if (review.blocked) return review.blocked;
     if (conflictCount() > 0) return t("factoryReview.disabled.conflicts", { count: conflictCount() });
     if (review.tests.state === "failed") return t("factoryReview.disabled.testsFailed");
@@ -337,8 +378,13 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
                         variant="ghost"
                         size="sm"
                         class="factory-review-file"
-                        aria-current={selectedFile()?.path === file.path ? "true" : undefined}
-                        onClick={() => setSelectedPath(file.path)}
+                        aria-current={(edits.path() ?? selectedFile()?.path) === file.path ? "true" : undefined}
+                        onClick={() => {
+                          setSelectedPath(file.path);
+                          if (edits.path() === null) return;
+                          if (file.binary || file.kind === "deleted") edits.close();
+                          else void edits.open(file.path);
+                        }}
                       >
                         <span class="factory-review-file-path">{file.path}</span>
                         <Show when={file.added > 0}>
@@ -354,6 +400,9 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
               </Show>
             </ul>
           </div>
+          <Show when={editable()}>
+            <ReviewFileSearch edits={edits} pending={props.pending} />
+          </Show>
           <div class="factory-review-meta">
             <h3 class="factory-review-label">{t("factoryReview.commits.label")}</h3>
             <ul>
@@ -365,6 +414,10 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
                   {(commit) => (
                     <li>
                       <code>{commit.sha.slice(0, 7)}</code> {commit.title}
+                      <Show when={commit.byPerson}>
+                        {" · "}
+                        <strong>{t("factoryReview.edit.byYou")}</strong>
+                      </Show>
                     </li>
                   )}
                 </For>
@@ -383,7 +436,13 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
             </ul>
           </div>
         </aside>
-        <ReviewDiffPane file={selectedFile()} onOpenExternal={props.onOpenExternal} />
+        <ReviewEditPane
+          edits={edits}
+          file={selectedFile()}
+          editable={editable()}
+          pending={props.pending}
+          onOpenExternal={props.onOpenExternal}
+        />
       </div>
 
       <footer class="factory-review-foot">
@@ -421,12 +480,23 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
             </span>
           )}
         </Show>
-        <Show when={props.error ?? props.review.error}>
+        <Show when={edits.error() ?? props.error ?? props.review.error}>
           {(text) => (
             <span class="factory-review-notice" role="alert">
               {text()}
             </span>
           )}
+        </Show>
+        <Show when={changedPaths().length > 0}>
+          <span class="factory-review-notice" role="status">
+            {t("factoryReview.edit.changed", { files: changedPaths().join(", ") })}
+          </span>
+          <Button variant="outline" type="button" disabled={props.pending} onClick={() => edits.discard()}>
+            {t("factoryReview.edit.discard")}
+          </Button>
+          <Button variant="default" type="button" disabled={props.pending} onClick={() => void edits.save()}>
+            {t("factoryReview.edit.save")}
+          </Button>
         </Show>
         <Show when={approveBlock()}>
           {(text) => (
@@ -439,7 +509,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
           <Button
             variant="outline"
             type="button"
-            disabled={props.pending}
+            disabled={props.pending || changedPaths().length > 0}
             onClick={() =>
               props
                 .onSendBack(
@@ -457,7 +527,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
         <Button
           variant="outline"
           type="button"
-          disabled={props.pending}
+          disabled={props.pending || changedPaths().length > 0}
           onClick={() => {
             setReasonError(null);
             setSendBackOpen(true);
