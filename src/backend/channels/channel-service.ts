@@ -988,8 +988,7 @@ export class ChannelService {
             ownerAgentId: (index === 0 ? recipients[0] : undefined) ?? item.ownerAgentId,
           }),
         );
-        const task =
-          resumed[0] ?? this.newTask(current.id, id, text, recipients[0] ?? repliedMember ?? current.leadAgentId);
+        const task = resumed[0] ?? this.newTask(current.id, id, text, recipients[0] ?? repliedMember ?? null);
         const others = [
           ...resumed.slice(1),
           ...recipients.slice(1).map((agentId) => this.newTask(current.id, id, text, agentId)),
@@ -1243,7 +1242,7 @@ export class ChannelService {
       ];
       const [owner = null, ...rest] = recipients;
       const scoped = (item: ChannelTask): ChannelTask => (historyScope ? { ...item, historyScope } : item);
-      const task = scoped(this.newTask(current.id, id, text, owner ?? current.leadAgentId));
+      const task = scoped(this.newTask(current.id, id, text, owner));
       const others = rest.map((agentId) => scoped(this.newTask(current.id, id, text, agentId)));
       const message = this.message(current.id, task.id, { kind: "member", ...actor }, text, id);
       if (committed) message.message.attachments = committed.attachments;
@@ -2034,7 +2033,6 @@ export class ChannelService {
                   { kind: "coordinator", id: "coordinator", name: "Coordinator" },
                   detail,
                 ),
-                ...this.#ownerlessStopNotes(channelId, task, detail),
               ],
             }),
           );

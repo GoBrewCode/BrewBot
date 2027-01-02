@@ -3,11 +3,13 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AgentSummary, ChannelTask } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 import { Effect } from "effect";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BrewBotDatabase } from "../brewbot-database";
 import { runCauseEffect } from "../effect-boundary";
 import { MailboxStore } from "../mailbox/mailbox-store";
+import { ChannelOperationError } from "./channel-effects";
 import { ChannelImages } from "./channel-images";
 import { ChannelService } from "./channel-service";
 
@@ -18,6 +20,7 @@ let database: BrewBotDatabase;
 let channels: ChannelService;
 let errors: unknown[];
 let projectHook: () => Effect.Effect<void> = () => Effect.void;
+let leadAnswer: Effect.Effect<string, ChannelOperationError>;
 
 function agent(id: string, name: string): AgentSummary {
   return {
@@ -43,6 +46,7 @@ const AGENTS = [agent("bot-lead", "Lead"), agent("bot-peer", "Peer")];
 
 beforeEach(async () => {
   errors = [];
+  leadAnswer = Effect.die(new Error("no model in tests"));
   root = await mkdtemp(join(tmpdir(), "route-owner-"));
   database = new BrewBotDatabase(root);
   await runCauseEffect(database.initialize());
@@ -52,7 +56,7 @@ beforeEach(async () => {
     new ChannelImages(join(root, "images")),
     {
       agents: () => AGENTS,
-      generate: () => Effect.die(new Error("no model in tests")),
+      generate: () => leadAnswer,
       schedule: () => {},
       interrupt: () => Effect.void,
       busy: () => false,
@@ -114,16 +118,21 @@ const send = (text: string) =>
   );
 
 describe("a task from a person message in a channel", () => {
-  it("R-ROUT-01: has an owner right away even when the message names nobody", async () => {
+  it("R-ROUT-01: goes to the member that the lead selects when the message names nobody", async () => {
+    leadAnswer = Effect.succeed('{"agentIds":["m2"]}');
     await send("cái tính năng agent factory dùng sao");
-    const task = tasks().at(-1);
-    expect(task?.ownerAgentId).toBe("bot-lead");
-    expect(task?.state).toBe("queued");
+    await vi.waitFor(() => expect(tasks().at(-1)?.ownerAgentId).toBe("bot-peer"));
+    expect(tasks().at(-1)?.state).toBe("queued");
+    expect(messages().some((item) => item.author.kind === "coordinator")).toBe(false);
   });
 
-  it("R-ROUT-01: routing still retargets the owner after the lead default", async () => {
+  it("R-ROUT-01: posts one note with the reason when the lead cannot select a member", async () => {
+    const reason = sourceText("error.backend.channelLeadBilling");
+    leadAnswer = Effect.fail(new ChannelOperationError({ cause: new Error(reason) }));
     await send("Do it");
-    expect(tasks().at(-1)?.ownerAgentId).toBe("bot-lead");
+    await vi.waitFor(() => expect(tasks().at(-1)?.state).toBe("paused"));
+    const notes = messages().filter((item) => item.author.kind === "coordinator");
+    expect(notes.map((item) => item.message.text)).toEqual([reason]);
   });
 
   it("R-ROUT-02: a paused ownerless task posts a channel note with ways to continue", async () => {
