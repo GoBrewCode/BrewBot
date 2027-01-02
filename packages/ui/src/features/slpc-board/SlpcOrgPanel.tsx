@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   ConfirmDialog,
+  ExternalLink,
   Field,
   Link2,
   MessageSquare,
@@ -296,6 +297,17 @@ export function SlpcOrgPanel(
         </option>
         <For each={props.agents}>{(entry) => <option value={entry.id}>{entry.name}</option>}</For>
       </NativeSelect>
+      <Show when={props.variant === "factory" && props.agents.find((entry) => entry.id === holderOf(role()))} keyed>
+        {(bot) => (
+          <>
+            <div class="slpc-org-portrait">
+              <AgentToon agent={bot} seed={bot.id} size="lg" />
+              <span class="slpc-org-name">{bot.name}</span>
+            </div>
+            {props.botDetail?.(bot.id)}
+          </>
+        )}
+      </Show>
     </>
   );
   const backToBots = () => (
@@ -344,12 +356,42 @@ export function SlpcOrgPanel(
       {back(home().name)}
       <Show when={props.onOpen}>
         <Button variant="outline" size="sm" onClick={() => props.onOpen?.(home().id)}>
-          <MessageSquare aria-hidden="true" />
-          {t("dashboard.doc.openChatShort")}
+          <Show when={props.variant === "factory"} fallback={<MessageSquare aria-hidden="true" />}>
+            <ExternalLink aria-hidden="true" />
+          </Show>
+          {props.variant === "factory"
+            ? t("factoryDiagram.room.open", { name: home().name })
+            : t("dashboard.doc.openChatShort")}
         </Button>
       </Show>
       {connect(home().id, null, home().name)}
       {workflowList(() => ({ channelId: home().id, agentId: null }))}
+      <Show when={props.variant === "factory"}>
+        <h2>{t("factoryDiagram.bot.list")}</h2>
+        <Show when={home().memberIds.length === 0}>
+          <p class="slpc-muted">{t("factoryDiagram.room.empty")}</p>
+        </Show>
+        <ul class="slpc-org-bots">
+          <For each={props.agents.filter((entry) => home().memberIds.includes(entry.id))} keyed={(entry) => entry.id}>
+            {(entry) => (
+              <li>
+                <Button
+                  variant="ghost"
+                  class="slpc-org-bot"
+                  onClick={() => props.onSelect({ channelId: home().id, agentId: entry().id })}
+                >
+                  <AgentAvatar agent={entry()} class="slpc-org-avatar" motion="hover" />
+                  <span class="slpc-org-name">{entry().name}</span>
+                  <span class="slpc-org-bot-note">
+                    <Show when={roleIn(home(), entry().id)}>{(role) => <span>{t(ROLE_KEY[role()])}</span>}</Show>
+                    {props.seatStatus?.(home().id, entry().id)}
+                  </span>
+                </Button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
       <Show when={props.onSetMember}>
         <NativeSelect
           aria-label={t("channel.members.add")}

@@ -306,7 +306,7 @@ function botRefusal(store: SlpcStore, change: SlpcChange, caller: SlpcAgentCalle
   const roles = target.group === null ? [] : store.roles(target.group);
   const role = roles.find((entry) => entry.agentId === caller.agentId)?.role ?? null;
   const refusal = slpcBotRefusal({
-    caller: { agentId: caller.agentId, role, groupHasRoles: roles.length > 0 },
+    caller: { agentId: caller.agentId, role, groupHasRoles: roles.some((entry) => entry.role !== "chief") },
     action: change,
     item: target.item,
     closeGate: closeGateOf(store, change, target, roles),

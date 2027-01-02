@@ -85,7 +85,7 @@ export async function appointCompanyRole(input: {
   for (const channel of input.channels) {
     if (channel.id === input.exceptChannelId || channel.archived) continue;
     const roles = await input.roles(channel.id);
-    if (roles.length === 0) continue;
+    if (!roles.some((entry) => input.role === "chief" || entry.role !== "chief")) continue;
     if (!roles.some((entry) => entry.role === input.role)) missing.push(channel.id);
     if (channel.members.some((member) => member.agentId === input.agentId)) continue;
     const draft = channelDraftOf(channel);

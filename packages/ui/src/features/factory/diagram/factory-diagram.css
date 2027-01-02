@@ -338,6 +338,26 @@
   border-radius: var(--brewbot-radius-md);
 }
 
+.slpc-org-factory .slpc-org-bot-note {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  margin-inline-start: auto;
+  color: var(--brewbot-text-muted);
+  font-size: var(--brewbot-text-xs);
+}
+
+.slpc-org-factory .slpc-org-bot-note .factory-diagram-status {
+  color: inherit;
+  font-size: inherit;
+  opacity: 1;
+}
+
+.slpc-org-factory .slpc-org-bot-note .factory-diagram-status:is([data-kind="running"], [data-kind="needs"]) {
+  color: var(--brewbot-text-primary);
+}
+
 .slpc-org-factory .slpc-org-back.ui-button {
   align-self: flex-start;
   padding-inline-start: 0;

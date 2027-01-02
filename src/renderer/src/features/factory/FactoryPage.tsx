@@ -27,6 +27,7 @@ import { desktopPluginsHost } from "../plugins/plugins-port";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
+import { defaultChief } from "../slpc-board/slpc-company";
 import { createSlpcOrgChart } from "../slpc-board/slpc-org-chart";
 import { readOrgLayout, writeOrgLayout } from "../slpc-board/slpc-org-layout";
 import { useWindowPage } from "../window/window-page-context";
@@ -223,7 +224,7 @@ export function FactoryPage(props: FactoryPageProps) {
       projects={factory.projects()}
       overviews={overviewsNow()}
       bots={agentsOf()}
-      chiefId={slpcCompanyHolder(org.departments(), "chief") ?? null}
+      chiefId={slpcCompanyHolder(org.departments(), "chief") ?? defaultChief(agentsOf())?.id ?? null}
       supervisorIds={supervisorIds()}
       positions={layout()}
       onPositions={(positions) => {

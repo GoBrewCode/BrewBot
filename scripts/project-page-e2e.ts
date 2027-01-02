@@ -395,6 +395,40 @@ async function run(): Promise<void> {
         return "the chief is shown, and the refused role change stays on the page as an alert";
       },
     );
+
+    await scenario(
+      browser,
+      "diagram: projects without SLPC roles have a chief, a new chief is saved, and the side panel lists the team",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page.evaluate(`(() => {
+          const rows = {};
+          window.brewbot.slpcBoard.roles = async ({ channelId }) => rows[channelId] ?? [];
+          window.brewbot.slpcBoard.setRole = async ({ channelId, agentId, role }) => {
+            rows[channelId] = [{ agentId, role }];
+            return rows[channelId];
+          };
+        })()`);
+        await page.getByRole("button", { name: "Agent factory" }).first().click();
+        await page.getByRole("button", { name: "Diagram" }).click();
+        const chart = page.getByRole("region", { name: "Team chart" });
+        const top = chart.locator('[data-org-company="chief"]');
+        await top.getByText("Chief", { exact: true }).waitFor();
+        await chart
+          .locator("[data-org-department]")
+          .first()
+          .click({ position: { x: 40, y: 140 } });
+        const side = chart.getByRole("complementary");
+        await side.getByRole("button", { name: /^Research/ }).waitFor();
+        await side.getByRole("button", { name: /^Chief/ }).waitFor();
+        await shot("project-team");
+        await top.getByRole("button").click();
+        await side.getByRole("combobox").selectOption({ label: "Research" });
+        await top.getByText("Research", { exact: true }).waitFor();
+        await shot("new-chief");
+        return "the bot titled Chief of staff leads by default, the team is listed, and the new chief takes the top";
+      },
+    );
   } finally {
     await browser.close();
     const ok = results.every((result) => result.ok);
