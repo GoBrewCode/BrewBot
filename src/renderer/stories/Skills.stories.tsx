@@ -78,13 +78,7 @@ function SkillsStory(props: { model: SkillsModel; bot?: string | null; addOpen?:
   return (
     <TextProvider locale="en">
       <div style={{ height: "100vh", display: "flex", "flex-direction": "column" }}>
-        <SkillsView
-          model={props.model}
-          botId={botId()}
-          onBotChange={setBotId}
-          onBack={() => undefined}
-          onAdd={() => undefined}
-        />
+        <SkillsView model={props.model} botId={botId()} onBotChange={setBotId} onAdd={() => undefined} />
         <Show when={props.addOpen}>
           <AddSkillDialog
             model={props.model}
@@ -105,6 +99,10 @@ export const AllSkills: Story = {
 
 export const OneBot: Story = {
   render: () => <SkillsStory model={demoModel({})} bot="ana" />,
+};
+
+export const EmptyAll: Story = {
+  render: () => <SkillsStory model={demoModel({}, {})} />,
 };
 
 export const EmptyBot: Story = {
@@ -130,7 +128,6 @@ export const NoBots: Story = {
         model={{ ...demoModel({}), agents: () => [] }}
         botId={null}
         onBotChange={() => undefined}
-        onBack={() => undefined}
         onAdd={() => undefined}
       />
     </TextProvider>

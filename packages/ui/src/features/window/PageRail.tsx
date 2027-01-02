@@ -346,7 +346,7 @@ function RailMoreMenu(props: {
   pages: readonly RailPage[];
   current: PageRailPage | null;
   pinned: readonly PageRailPinnablePage[];
-  shown: readonly PageRailPinnablePage[];
+  wide: boolean;
   onPinChange: (page: PageRailPinnablePage, pinned: boolean) => void;
 }) {
   const { t } = useText();
@@ -361,10 +361,10 @@ function RailMoreMenu(props: {
     props.pages.some(
       (page) =>
         page.id ===
-          railSlotOf(
-            props.current,
-            props.pages.some((entry) => entry.id === "office"),
-          ) && !props.shown.includes(page.id),
+        railSlotOf(
+          props.current,
+          props.pages.some((entry) => entry.id === "office"),
+        ),
     );
   return (
     <DropdownMenu.Root
@@ -373,7 +373,7 @@ function RailMoreMenu(props: {
       onOpenChange={changeOpen}
       getAnchorRect={(element?: HTMLElement) => anchor ?? element?.getBoundingClientRect()}
     >
-      <MotionTooltip content={t("app.rail.more")} suppressed={props.open}>
+      <MotionTooltip content={t("app.rail.more")} suppressed={props.open || props.wide}>
         <DropdownMenu.Trigger
           ref={(element: HTMLElement) => {
             trigger = element;
@@ -516,17 +516,26 @@ export function PageRail(props: PageRailProps) {
       const rendered = ringLayout().shown.length + (ringLayout().more.length > 0 ? 1 : 0);
       const endWithoutRings = endBox.offsetHeight - rendered * slot;
       const ringMinimum = rendered > 0 ? slot : 0;
-      const pagesWithoutPinned = pagesBox.offsetHeight - shownPinnedPages().length * slot;
+      const pagesWithoutPinned =
+        pagesBox.offsetHeight - shownPinnedPages().length * slot - (moreList().length > 0 ? slot : 0);
       const height =
         nav.getBoundingClientRect().bottom -
         Number.parseFloat(getComputedStyle(nav).paddingBlockEnd) -
         pagesBox.getBoundingClientRect().top -
         RAIL_MIN_FREE;
-      const pinnedRoom = height - pagesWithoutPinned - endWithoutRings - ringMinimum;
-      const pinnedFit = Math.max(0, Math.min(pinnedPages().length, Math.floor(pinnedRoom / slot)));
-      setPageSlots(pinnedFit === pinnedPages().length ? Number.POSITIVE_INFINITY : pinnedFit);
-      const free = height - pagesWithoutPinned - pinnedFit * slot - endWithoutRings;
-      setRingSlots(Math.max(1, Math.floor(free / slot)));
+      const room = height - pagesWithoutPinned - endWithoutRings - ringMinimum;
+      const pinnedCount = pinnedPages().length;
+      const moreNeeded = pages().length > pinnedCount;
+      const fitAll = room - (moreNeeded ? slot : 0);
+      if (Math.floor(fitAll / slot) >= pinnedCount) {
+        setPageSlots(Number.POSITIVE_INFINITY);
+        setRingSlots(Math.max(1, Math.floor((fitAll + ringMinimum - pinnedCount * slot) / slot)));
+      } else {
+        const withMore = room - slot;
+        const pinnedFit = Math.max(0, Math.min(pinnedCount, Math.floor(withMore / slot)));
+        setPageSlots(pinnedFit);
+        setRingSlots(Math.max(1, Math.floor((withMore + ringMinimum - pinnedFit * slot) / slot)));
+      }
     };
     let frame = 0;
     const observer = new ResizeObserver(() => {
@@ -593,6 +602,10 @@ export function PageRail(props: PageRailProps) {
   });
   const pinnedPages = createMemo(() => pages().filter((page) => props.pinned.includes(page.id)));
   const shownPinnedPages = createMemo(() => pinnedPages().slice(0, pageSlots()));
+  const moreList = createMemo(() => {
+    const shownIds = shownPinnedPages().map((page) => page.id);
+    return pages().filter((page) => !shownIds.includes(page.id));
+  });
   const shown = (item: PageRailHideableItem) => !props.hiddenItems?.includes(item);
   const serverResourcesAlwaysChange = () => {
     const onHiddenChange = props.onHiddenChange;
@@ -625,7 +638,7 @@ export function PageRail(props: PageRailProps) {
           <RailButton
             label={t("app.rail.agents")}
             current={props.current === "agents"}
-            suppressTooltip={moreOpen()}
+            suppressTooltip={props.wide || moreOpen()}
             onClick={props.onAgents}
           >
             <RailIcon name="agents" />
@@ -635,10 +648,14 @@ export function PageRail(props: PageRailProps) {
               <RailButton
                 label={page().label}
                 current={railSlotOf(props.current, !!props.onOffice) === page().id}
-                suppressTooltip={moreOpen()}
+                suppressTooltip={props.wide || moreOpen()}
                 menu={[
                   ...(page().menu ?? []),
-                  { label: t("sidebar.unpin"), icon: PinOff, open: () => props.onPinChange(page().id, false) },
+                  {
+                    label: t("app.rail.unpinPage", { name: page().label }),
+                    icon: PinOff,
+                    open: () => props.onPinChange(page().id, false),
+                  },
                 ]}
                 onClick={page().open}
                 onPreload={page().preload}
@@ -652,21 +669,27 @@ export function PageRail(props: PageRailProps) {
               <RailButton
                 label={t("app.rail.skills")}
                 current={props.current === "skills"}
+                suppressTooltip={props.wide}
                 onClick={(button) => onSkills()(button)}
               >
                 <RailIcon name="skills" />
               </RailButton>
             )}
           </Show>
-          <RailMoreMenu
-            open={moreOpen()}
-            onOpenChange={setMoreOpen}
-            pages={pages()}
-            current={props.current}
-            pinned={props.pinned}
-            shown={shownPinnedPages().map((page) => page.id)}
-            onPinChange={props.onPinChange}
-          />
+          <Show when={moreList().length > 0}>
+            <RailMoreMenu
+              open={moreOpen()}
+              onOpenChange={setMoreOpen}
+              pages={moreList()}
+              current={props.current}
+              pinned={props.pinned}
+              wide={props.wide === true}
+              onPinChange={(page, pinned) => {
+                if (moreList().length === 1) setMoreOpen(false);
+                props.onPinChange(page, pinned);
+              }}
+            />
+          </Show>
         </div>
         <div
           class="window-rail-end"
@@ -719,6 +742,7 @@ export function PageRail(props: PageRailProps) {
                 <RailButton
                   label={t("app.rail.marketplace")}
                   current={props.current === "marketplace"}
+                  suppressTooltip={props.wide}
                   onClick={() => onMarketplace()()}
                 >
                   <RailIcon name="marketplace" />
@@ -733,6 +757,7 @@ export function PageRail(props: PageRailProps) {
                   : t("app.rail.settings")
               }
               current={props.current === "settings"}
+              suppressTooltip={props.wide}
               onClick={props.onSettings}
             >
               <RailIcon name="settings" />

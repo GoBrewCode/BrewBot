@@ -73,6 +73,7 @@ export const messages = {
   "app.rail.settingsNotice": "Pengaturan. {notice}",
   "app.rail.more": "Lainnya",
   "app.rail.pinPage": "Sematkan {name} di bilah navigasi",
+  "app.rail.unpinPage": "Lepas sematan {name} dari rel",
   "app.page.serverFallback": "Server",
   "app.help.label": "Bantuan",
   "app.help.whatsNew": "Yang baru",

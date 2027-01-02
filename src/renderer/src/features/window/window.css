@@ -841,7 +841,7 @@
   display: contents;
 }
 
-.app-frame-edge-layout > .window-page:has(> :is(.factory-stage, .skills-page))::before {
+.app-frame-edge-layout > .window-page:has(> :is(.factory-stage, .page-shell))::before {
   content: "";
   flex: none;
   height: var(--left-header-height);

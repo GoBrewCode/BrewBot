@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "Ayarlar. {notice}",
   "app.rail.more": "Daha fazla",
   "app.rail.pinPage": "{name} sayfasını çubuğa sabitle",
+  "app.rail.unpinPage": "{name} öğesini kenar çubuğundan kaldır",
   "app.page.serverFallback": "Sunucu",
   "app.help.label": "Yardım",
   "app.help.whatsNew": "Yenilikler",

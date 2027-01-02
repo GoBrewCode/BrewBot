@@ -485,6 +485,7 @@
     "./features/window/page-groups": "./src/features/window/page-groups.ts",
     "./features/window/PageRail": "./src/features/window/PageRail.tsx",
     "./features/window/page-rail.css": "./src/features/window/page-rail.css",
+    "./features/window/page-shell.css": "./src/features/window/page-shell.css",
     "./features/window/RailServerResources": "./src/features/window/RailServerResources.tsx",
     "./features/usage/AgentUsageReport": "./src/features/usage/AgentUsageReport.tsx",
     "./features/usage/UsageChart": "./src/features/usage/UsageChart.tsx",

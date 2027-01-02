@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "設定。{notice}",
   "app.rail.more": "その他",
   "app.rail.pinPage": "{name}をバーに固定",
+  "app.rail.unpinPage": "{name} をバーから外す",
   "app.page.serverFallback": "サーバー",
   "app.help.label": "ヘルプ",
   "app.help.whatsNew": "新機能",

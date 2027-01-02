@@ -4,20 +4,23 @@ import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { Button } from "../../../button";
 import type { AgentProfile } from "../../../data";
 import { Input } from "../../../form";
-import { Plus, Search } from "../../../icons";
+import { CalendarDays, Plus, Search } from "../../../icons";
+import { LayoutDashboard, Workflow } from "../../../navigation-icons";
 import { Spinner } from "../../../surface";
 import { useText } from "../../../text";
 import { AgentAvatar } from "../../agents/AgentAvatar";
+import { AgentToon } from "../../agents/AgentToon";
+import { PageMenuGroup, PageMenuItem, PageShell } from "../../window/PageShell";
 import { COLUMN_KEY, type FactoryColumn } from "../project/factory-project-model";
 import { type NeedsYouActions, NeedsYouPanel, type NeedsYouProject } from "./NeedsYouPanel";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectPickerDialog } from "./ProjectPickerDialog";
 import {
-  doneTodayOf,
   filterProjects,
   needsYouOf,
   type ProjectOverviewOf,
   sortProjects,
+  sumOf,
   workingCountOf,
 } from "./projects-model";
 
@@ -76,19 +79,16 @@ export interface UnassignedWork {
 }
 
 export function ProjectsView(props: ProjectsViewProps) {
-  const { t } = useText();
+  const { t, format } = useText();
   const [pickingFor, setPickingFor] = createSignal<AgentProfile | null>(null);
   const known = (): ProjectOverview[] =>
     props.projects.flatMap((project) => {
       const overview = props.overviewOf(project.channelId);
       return overview ? [overview] : [];
     });
-  const hasOverview = () => known().length > 0;
-  const needTasks = () => known().reduce((sum, overview) => sum + needsYouOf(overview), 0);
-  const needProjects = () => known().filter((overview) => needsYouOf(overview) > 0).length;
-  const cardsOn = () => props.view === undefined || props.view === "cards";
-  const needsPanelOn = () =>
-    needTasks() > 0 || props.needsOnly || needsProjects().some((project) => project.planItems.length > 0);
+  const total = (pick: (overview: ProjectOverview) => number | null) => sumOf(known().map(pick));
+  const totalText = (value: number | null) => (value === null ? "--" : format.number(value));
+  const needTotal = () => total((overview) => needsYouOf(overview));
   const needsProjects = (): NeedsYouProject[] =>
     props.projects.flatMap((project) => {
       const overview = props.overviewOf(project.channelId);
@@ -104,63 +104,18 @@ export function ProjectsView(props: ProjectsViewProps) {
           ]
         : [];
     });
+  const needsPanelOn = () => needsProjects().some((project) => project.needs.length + project.planItems.length > 0);
   const visible = () =>
     sortProjects(filterProjects(props.projects, props.query, props.needsOnly, props.overviewOf), props.overviewOf);
-  const namesOf = (agents: readonly AgentProfile[]) => agents.map((agent) => agent.name).join(", ");
   const slotOn = () =>
     props.view === "schedule" ? props.schedule !== undefined : props.view === "diagram" && props.diagram !== undefined;
   const scheduleOn = () => props.view === "schedule" && props.schedule !== undefined;
-  const needsHead = () => (
-    <>
-      <span>
-        {t("factoryProjects.needs.summary", {
-          tasks: hasOverview() ? t("factoryProjects.needs.tasks", { count: needTasks() }) : "--",
-          projects: hasOverview() ? t("factoryProjects.needs.projects", { count: needProjects() }) : "--",
-        })}
-      </span>
-      <Button
-        variant="link"
-        size="sm"
-        class="factory-link"
-        disabled={!hasOverview()}
-        aria-pressed={props.needsOnly ? "true" : "false"}
-        onClick={() => props.onNeedsOnly(!props.needsOnly)}
-      >
-        {props.needsOnly ? t("factoryProjects.needs.showAll") : t("factoryProjects.needs.showOnly")}
-      </Button>
-    </>
-  );
-  const views = (): { id: FactoryView; label: string }[] => [
-    { id: "cards", label: t("factoryProjects.view.cards") },
-    { id: "diagram", label: t("factoryProjects.view.diagram") },
-    { id: "schedule", label: t("factoryProjects.view.schedule") },
-  ];
-  return (
-    <section class="factory-page" aria-labelledby="factory-title">
-      <header class="factory-topbar">
-        <h1 id="factory-title" class="factory-title">
-          {t("factoryProjects.page.title")}
-        </h1>
-        <div class="factory-grow" />
-        <Show when={props.diagram !== undefined || props.schedule !== undefined}>
-          <div class="factory-view-switch">
-            <For each={views()}>
-              {(option) => (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  class="factory-view-option"
-                  aria-pressed={
-                    props.view === option.id || (option.id === "cards" && props.view === undefined) ? "true" : "false"
-                  }
-                  onClick={() => props.onView?.(option.id)}
-                >
-                  {option.label}
-                </Button>
-              )}
-            </For>
-          </div>
-        </Show>
+  const isEmpty = () => props.projects.length === 0 && props.status === "ready";
+  const cardsOn = () => !slotOn();
+
+  const actions = () =>
+    isEmpty() ? undefined : (
+      <>
         <Show when={!scheduleOn()}>
           <label class="factory-search">
             <span class="factory-sr-only">{t("factoryProjects.search.label")}</span>
@@ -177,20 +132,58 @@ export function ProjectsView(props: ProjectsViewProps) {
           <Plus aria-hidden="true" />
           {t("factoryProjects.add")}
         </Button>
-      </header>
-      <Show when={cardsOn() ? needsPanelOn() : needTasks() > 0 || props.needsOnly}>
-        <Show when={cardsOn()} fallback={<div class="factory-needs">{needsHead()}</div>}>
-          <NeedsYouPanel
-            head={needTasks() > 0 || props.needsOnly ? needsHead() : <span>{t("factoryProjects.needs.title")}</span>}
-            projects={needsProjects()}
-            agents={props.agents}
-            unlisted={known().reduce((sum, overview) => sum + needsYouOf(overview) - overview.needs.length, 0)}
-            working={workingCountOf(known())}
-            doneToday={doneTodayOf(known())}
-            actions={props.needsActions}
+      </>
+    );
+
+  const menu = () => (
+    <>
+      <PageMenuGroup>
+        <PageMenuItem
+          label={t("factoryProjects.view.cards")}
+          lead={<LayoutDashboard />}
+          current={props.view === undefined || props.view === "cards"}
+          onSelect={() => props.onView?.("cards")}
+        />
+        <Show when={props.diagram !== undefined}>
+          <PageMenuItem
+            label={t("factoryProjects.view.diagram")}
+            lead={<Workflow />}
+            current={props.view === "diagram"}
+            onSelect={() => props.onView?.("diagram")}
           />
         </Show>
+        <Show when={props.schedule !== undefined}>
+          <PageMenuItem
+            label={t("factoryProjects.view.schedule")}
+            lead={<CalendarDays />}
+            current={props.view === "schedule"}
+            onSelect={() => props.onView?.("schedule")}
+          />
+        </Show>
+      </PageMenuGroup>
+      <Show when={props.projects.length > 0}>
+        <PageMenuGroup label={t("factoryProjects.menu.projects")}>
+          <For each={sortProjects(props.projects, props.overviewOf)}>
+            {(project) => {
+              const need = () => needsYouOf(props.overviewOf(project.channelId));
+              return (
+                <PageMenuItem
+                  label={project.name}
+                  count={need() > 0 ? format.number(need()) : undefined}
+                  countTone={need() > 0 ? "need" : undefined}
+                  countLabel={need() > 0 ? t("factoryProjects.menu.needCount", { count: need() }) : undefined}
+                  onSelect={() => props.onOpen(project.channelId)}
+                />
+              );
+            }}
+          </For>
+        </PageMenuGroup>
       </Show>
+    </>
+  );
+
+  const notices = () => (
+    <>
       <Show when={props.notice}>
         {(message) => (
           <p class="factory-notice" role="alert">
@@ -218,143 +211,216 @@ export function ProjectsView(props: ProjectsViewProps) {
           </div>
         )}
       </Show>
-      <Show
-        when={slotOn()}
-        fallback={
-          <Switch>
-            <Match when={props.status === "loading"}>
-              <div class="factory-loading" role="status">
-                <Spinner size="lg" />
-                <span class="factory-sr-only">{t("factoryProjects.list.loading")}</span>
-              </div>
-            </Match>
-            <Match when={props.status === "error"}>
-              <div class="factory-state" role="alert">
-                <span class="factory-state-error">{props.error ?? t("factoryProjects.list.error")}</span>
-                <Button variant="outline" size="sm" onClick={() => props.onRetry()}>
-                  {t("factoryProjects.retry")}
-                </Button>
-              </div>
-            </Match>
-            <Match when={props.projects.length === 0}>
-              <div class="factory-state">
-                <strong>{t("factoryProjects.list.empty.title")}</strong>
-                <span>{t("factoryProjects.list.empty.hint")}</span>
-                <Button variant="default" size="sm" onClick={() => props.onAdd()}>
-                  <Plus aria-hidden="true" />
-                  {t("factoryProjects.add")}
-                </Button>
-              </div>
-            </Match>
-            <Match when={true}>
-              <Show
-                when={visible().length > 0}
-                fallback={
-                  (props.taskHits?.length ?? 0) > 0 || props.searchError ? undefined : (
-                    <div class="factory-state">{t("factoryProjects.list.noMatch", { query: props.query.trim() })}</div>
-                  )
-                }
-              >
-                <ul class="factory-grid" aria-label={t("factoryProjects.list.label")}>
-                  <For each={visible()}>
-                    {(project) => (
-                      <li>
-                        <ProjectCard
-                          project={project}
-                          overview={props.overviewOf(project.channelId)}
-                          agents={props.agents}
-                          onOpen={props.onOpen}
-                          onReattach={props.onReattach}
-                          onSchedule={props.onSchedule}
-                        />
-                      </li>
-                    )}
-                  </For>
-                </ul>
-              </Show>
-            </Match>
-          </Switch>
-        }
+    </>
+  );
+
+  const tiles = () => (
+    <div class="factory-tiles">
+      <Button
+        variant="ghost"
+        size="sm"
+        class="factory-tile factory-tile-action"
+        disabled={known().length === 0}
+        aria-pressed={props.needsOnly ? "true" : "false"}
+        onClick={() => props.onNeedsOnly(!props.needsOnly)}
       >
-        {props.view === "schedule" ? props.schedule : props.diagram}
-      </Show>
-      <Show when={!slotOn() && (props.taskHits?.length ?? 0) > 0}>
-        <h2 class="factory-group-title">{t("factoryProjects.search.tasks")}</h2>
-        <div class="factory-unassigned">
-          <ul class="factory-unassigned-list factory-unassigned-rows">
-            <For each={props.taskHits ?? []}>
-              {(hit) => (
-                <li class="factory-unassigned-row">
-                  <span class="factory-unassigned-work-name">
-                    #{hit.id} {hit.title}
-                  </span>
-                  <span class="factory-unassigned-work-count">
-                    {t("factoryProjects.search.meta", {
-                      project: hit.projectName,
-                      state: hit.column === null ? "--" : t(COLUMN_KEY[hit.column]),
-                    })}
-                  </span>
-                  <Button
-                    variant="link"
-                    size="sm"
-                    class="factory-link"
-                    onClick={() => props.onOpenTask?.(hit.channelId, hit.id)}
-                  >
-                    {t("common.open")}
-                  </Button>
-                </li>
-              )}
-            </For>
-          </ul>
+        <span class="factory-tile-value" data-tone={(needTotal() ?? 0) > 0 ? "need" : undefined}>
+          {totalText(needTotal())}
+        </span>
+        <span class="factory-tile-label">{t("factoryProjects.tile.needs")}</span>
+        <span class="factory-tile-hint">
+          {props.needsOnly ? t("factoryProjects.needs.showAll") : t("factoryProjects.needs.showOnly")}
+        </span>
+      </Button>
+      <div class="factory-tile">
+        <span class="factory-tile-value">{totalText(total((overview) => overview.running))}</span>
+        <span class="factory-tile-label">{t("factoryProjects.tile.running")}</span>
+      </div>
+      <div class="factory-tile">
+        <span class="factory-tile-value">{totalText(total((overview) => overview.doneToday))}</span>
+        <span class="factory-tile-label">{t("factoryProjects.tile.doneToday")}</span>
+      </div>
+      <div class="factory-tile">
+        <span class="factory-tile-value">{totalText(total((overview) => overview.commitsToday))}</span>
+        <span class="factory-tile-label">{t("factoryProjects.tile.commits")}</span>
+      </div>
+    </div>
+  );
+
+  const list = () => (
+    <Switch>
+      <Match when={props.status === "loading"}>
+        <div class="factory-loading" role="status">
+          <Spinner size="lg" />
+          <span class="factory-sr-only">{t("factoryProjects.list.loading")}</span>
         </div>
-      </Show>
-      <Show when={!slotOn() && (props.unassignedWork?.length ?? 0) > 0}>
-        <h2 class="factory-group-title">{t("factoryProjects.unassignedWork.title")}</h2>
-        <div class="factory-unassigned">
-          <ul class="factory-unassigned-list factory-unassigned-rows">
-            <For each={props.unassignedWork ?? []}>
-              {(work) => (
-                <li class="factory-unassigned-row">
-                  <span class="factory-unassigned-work-name">{work.name}</span>
-                  <span class="factory-unassigned-work-count">
-                    {t("factoryProjects.unassignedWork.tasks", { count: work.taskCount })}
-                  </span>
-                  <Button variant="link" size="sm" class="factory-link" onClick={() => props.onOpenUnassigned?.(work)}>
-                    {t("factoryProjects.open")}
-                  </Button>
-                  <Button
-                    variant="link"
-                    size="sm"
-                    class="factory-link"
-                    onClick={() => props.onAttachUnassigned?.(work)}
-                  >
-                    {t("factoryProjects.unassignedWork.attach")}
-                  </Button>
-                </li>
-              )}
-            </For>
-          </ul>
+      </Match>
+      <Match when={props.status === "error"}>
+        <div class="factory-state" role="alert">
+          <span class="factory-state-error">{props.error ?? t("factoryProjects.list.error")}</span>
+          <Button variant="outline" size="sm" onClick={() => props.onRetry()}>
+            {t("factoryProjects.retry")}
+          </Button>
         </div>
-      </Show>
-      <Show when={!slotOn() && props.unassigned.length > 0}>
-        <h2 class="factory-group-title">{t("factoryProjects.unassigned.title")}</h2>
-        <div class="factory-unassigned">
-          <p>{t("factoryProjects.unassigned.line", { names: namesOf(props.unassigned) })}</p>
-          <ul class="factory-unassigned-list">
-            <For each={props.unassigned}>
-              {(agent) => (
+      </Match>
+      <Match when={props.projects.length === 0}>
+        <div class="factory-empty">
+          <Show when={props.agents.length > 0}>
+            <div class="factory-empty-toons" aria-hidden="true">
+              <For each={props.agents.slice(0, 3)}>
+                {(agent) => <AgentToon agent={agent} seed={agent.id} size="md" />}
+              </For>
+            </div>
+          </Show>
+          <h2 class="factory-empty-title">{t("factoryProjects.list.empty.title")}</h2>
+          <p class="factory-empty-hint">{t("factoryProjects.list.empty.hint")}</p>
+          <ol class="factory-empty-steps">
+            <li>
+              <span class="factory-empty-num" aria-hidden="true">
+                1
+              </span>
+              {t("factoryProjects.empty.step.folder")}
+            </li>
+            <li>
+              <span class="factory-empty-num" aria-hidden="true">
+                2
+              </span>
+              {t("factoryProjects.empty.step.bots")}
+            </li>
+            <li>
+              <span class="factory-empty-num" aria-hidden="true">
+                3
+              </span>
+              {t("factoryProjects.empty.step.goal")}
+            </li>
+          </ol>
+          <Button variant="default" size="sm" onClick={() => props.onAdd()}>
+            <Plus aria-hidden="true" />
+            {t("factoryProjects.add")}
+          </Button>
+        </div>
+      </Match>
+      <Match when={true}>
+        <Show
+          when={visible().length > 0}
+          fallback={
+            (props.taskHits?.length ?? 0) > 0 || props.searchError ? undefined : (
+              <div class="factory-state">{t("factoryProjects.list.noMatch", { query: props.query.trim() })}</div>
+            )
+          }
+        >
+          <ul class="factory-grid" aria-label={t("factoryProjects.list.label")}>
+            <For each={visible()}>
+              {(project) => (
                 <li>
-                  <AgentAvatar agent={agent} motion="idle" class="factory-face" />
-                  <span>{agent.name}</span>
-                  <Button variant="link" size="sm" class="factory-link" onClick={() => setPickingFor(agent)}>
-                    {t("factoryProjects.unassigned.move")}
-                  </Button>
+                  <ProjectCard
+                    project={project}
+                    overview={props.overviewOf(project.channelId)}
+                    agents={props.agents}
+                    onOpen={props.onOpen}
+                    onReattach={props.onReattach}
+                    onSchedule={props.onSchedule}
+                  />
                 </li>
               )}
             </For>
           </ul>
-        </div>
+        </Show>
+      </Match>
+    </Switch>
+  );
+
+  const overview = () => (
+    <>
+      <Show when={cardsOn() && props.projects.length > 0}>{tiles()}</Show>
+      <Show when={cardsOn() && needsPanelOn()}>
+        <NeedsYouPanel
+          projects={needsProjects()}
+          agents={props.agents}
+          unlisted={known().reduce((sum, overview) => sum + needsYouOf(overview) - overview.needs.length, 0)}
+          working={workingCountOf(known())}
+          actions={props.needsActions}
+        />
       </Show>
+      {list()}
+      <Show when={cardsOn() && (props.taskHits?.length ?? 0) > 0}>
+        <h2 class="factory-group-title">{t("factoryProjects.search.tasks")}</h2>
+        <ul class="factory-rows">
+          <For each={props.taskHits ?? []}>
+            {(hit) => (
+              <li class="factory-row">
+                <span class="factory-row-name">
+                  #{hit.id} {hit.title}
+                </span>
+                <span class="factory-row-meta">
+                  {t("factoryProjects.search.meta", {
+                    project: hit.projectName,
+                    state: hit.column === null ? "--" : t(COLUMN_KEY[hit.column]),
+                  })}
+                </span>
+                <Button variant="outline" size="sm" onClick={() => props.onOpenTask?.(hit.channelId, hit.id)}>
+                  {t("common.open")}
+                </Button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
+      <Show when={cardsOn() && (props.unassignedWork?.length ?? 0) > 0}>
+        <h2 class="factory-group-title">{t("factoryProjects.unassignedWork.title")}</h2>
+        <ul class="factory-rows">
+          <For each={props.unassignedWork ?? []}>
+            {(work) => (
+              <li class="factory-row">
+                <span class="factory-row-name">{work.name}</span>
+                <span class="factory-row-meta">
+                  {t("factoryProjects.unassignedWork.tasks", { count: work.taskCount })}
+                </span>
+                <Button variant="outline" size="sm" onClick={() => props.onOpenUnassigned?.(work)}>
+                  {t("factoryProjects.open")}
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => props.onAttachUnassigned?.(work)}>
+                  {t("factoryProjects.unassignedWork.attach")}
+                </Button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
+      <Show when={cardsOn() && props.projects.length > 0 && props.unassigned.length > 0}>
+        <h2 class="factory-group-title">{t("factoryProjects.unassigned.title")}</h2>
+        <ul class="factory-bot-grid">
+          <For each={props.unassigned}>
+            {(agent) => (
+              <li class="factory-bot-card">
+                <AgentAvatar agent={agent} motion="idle" class="factory-face" />
+                <span class="factory-bot-name">{agent.name}</span>
+                <Button variant="outline" size="sm" onClick={() => setPickingFor(agent)}>
+                  {t("factoryProjects.unassigned.move")}
+                </Button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
+    </>
+  );
+
+  return (
+    <>
+      <PageShell
+        titleId="factory-title"
+        title={t("factoryProjects.page.title")}
+        menuLabel={t("factoryProjects.menu.label")}
+        menu={menu()}
+        actions={actions()}
+        notices={notices()}
+        fill={slotOn()}
+      >
+        <Show when={slotOn()} fallback={overview()}>
+          <div class="factory-slot">{props.view === "schedule" ? props.schedule : props.diagram}</div>
+        </Show>
+      </PageShell>
       <Show when={pickingFor()}>
         {(agent) => (
           <ProjectPickerDialog
@@ -370,6 +436,6 @@ export function ProjectsView(props: ProjectsViewProps) {
           />
         )}
       </Show>
-    </section>
+    </>
   );
 }

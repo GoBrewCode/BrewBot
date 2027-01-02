@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "การตั้งค่า {notice}",
   "app.rail.more": "เพิ่มเติม",
   "app.rail.pinPage": "ปักหมุด {name} ไว้ที่แถบ",
+  "app.rail.unpinPage": "เลิกปักหมุด {name} จากแถบ",
   "app.page.serverFallback": "เซิร์ฟเวอร์",
   "app.help.label": "ช่วยเหลือ",
   "app.help.whatsNew": "มีอะไรใหม่",

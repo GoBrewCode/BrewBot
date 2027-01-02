@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "הגדרות. {notice}",
   "app.rail.more": "עוד",
   "app.rail.pinPage": "הצמדת {name} לסרגל",
+  "app.rail.unpinPage": "ביטול הצמדת {name} מהסרגל",
   "app.page.serverFallback": "שרת",
   "app.help.label": "עזרה",
   "app.help.whatsNew": "מה חדש",

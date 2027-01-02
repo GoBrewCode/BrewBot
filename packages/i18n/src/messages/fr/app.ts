@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "Réglages. {notice}",
   "app.rail.more": "Plus",
   "app.rail.pinPage": "Épingler {name} à la barre",
+  "app.rail.unpinPage": "Détacher {name} de la barre",
   "app.page.serverFallback": "Serveur",
   "app.help.label": "Aide",
   "app.help.whatsNew": "Nouveautés",

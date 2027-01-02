@@ -73,6 +73,7 @@ export const messages = {
   "app.rail.settingsNotice": "設定，{notice}",
   "app.rail.more": "更多",
   "app.rail.pinPage": "將{name}固定到側欄",
+  "app.rail.unpinPage": "將 {name} 從側欄取消固定",
   "app.page.serverFallback": "伺服器",
   "app.help.label": "幫助",
   "app.help.whatsNew": "更新內容",
