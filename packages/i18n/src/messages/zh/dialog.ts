@@ -29,4 +29,6 @@ export const messages = {
   "dialog.filter.workflow": "BrewBot 工作流文件",
   "dialog.chooseExternalLinkApp": "选择浏览器",
   "dialog.filter.applications": "应用程序",
+  "dialog.chooseWorkspaceFolder": "选择要导入的旧工作区文件夹",
+  "dialog.chooseProjectDocuments": "选择要添加的文档",
 } as const satisfies PartialTranslation<typeof source>;

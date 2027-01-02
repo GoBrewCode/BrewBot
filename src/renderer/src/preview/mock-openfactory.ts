@@ -1,10 +1,14 @@
 import type {
   BrewBotDesktopApi,
   OpenFactoryRun,
+  ProjectDocument,
   ProjectFolderChoice,
   ProjectSummary,
   ProjectUnassignedWork,
+  WorkspaceImportPreview,
+  WorkspaceImportReport,
 } from "@brewbot/contracts/ipc";
+import { sourceText } from "@brewbot/i18n/source";
 
 import type { MockChannelSeed } from "./mock-channels";
 import { emptyProjectActivity, mockProjectActivity } from "./mock-project-activity";
@@ -81,6 +85,64 @@ const UNASSIGNED_WORK: ProjectUnassignedWork[] = [
 export interface MockProjectsOptions {
   failSendBack?: boolean;
   channelMemberIds?: (channelId: string) => Promise<string[] | null>;
+  documentsEmpty?: boolean;
+  documentsMany?: boolean;
+  documentsFailLoads?: number;
+  documentsFailAdd?: boolean;
+  documentsFailRemove?: boolean;
+  workspaceCancel?: boolean;
+  workspaceFailChoose?: boolean;
+  workspaceHarnessBroken?: boolean;
+  workspaceRunFails?: number;
+  workspaceTokenExpired?: boolean;
+  workspaceConflicts?: boolean;
+}
+
+const SAMPLE_DOCUMENTS: ProjectDocument[] = [
+  { path: "docs/guide.md", size: 2048 },
+  { path: "docs/setup.md", size: 512 },
+  { path: "plans/cart.reqs.md", size: 8192 },
+  { path: "map/overview.md", size: 4096 },
+];
+
+function manyDocuments(): ProjectDocument[] {
+  return Array.from({ length: 1200 }, (_, index) => ({
+    path: `docs/topic-${String(Math.floor(index / 40)).padStart(2, "0")}/note-${index}.md`,
+    size: 1000 + index,
+  }));
+}
+
+function workspacePreview(options: MockProjectsOptions): WorkspaceImportPreview {
+  return {
+    token: "preview-workspace",
+    projects: [
+      { name: "old-shop", items: 3, documents: 4 },
+      { name: "old-billing", items: 0, documents: 0 },
+      { name: "old-notes", items: 2, documents: 1 },
+    ],
+    unassignedItems: 2,
+    interventions: 1,
+    harness: options.workspaceHarnessBroken
+      ? { status: "broken", reason: "unreadable", missingTables: [], missingColumns: [] }
+      : { status: "read", reason: null, missingTables: [], missingColumns: [] },
+    adjustments: [],
+    largeFiles: 1,
+    truncated: false,
+  };
+}
+
+function workspaceReport(conflicts: boolean): WorkspaceImportReport {
+  return {
+    items: { added: 5, existing: 0 },
+    interventions: { added: 1, existing: 0 },
+    documents: { added: 3, existing: 1 },
+    adjusted: [{ kind: "item", sourceId: 12, field: "state", reason: "state-unknown" }],
+    conflicts: conflicts ? ["old-shop/docs/guide.md"] : [],
+    skipped: [
+      { kind: "file", ref: "old-shop/docs/big.md", reason: "over-1-mb" },
+      { kind: "intervention", ref: "7", reason: "no-work-item" },
+    ],
+  };
 }
 
 export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopApi["projects"] {
@@ -128,6 +190,17 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
   const unavailable = async (): Promise<never> => {
     throw new Error("Projects are not available in the preview.");
   };
+  const documents = new Map<string, ProjectDocument[]>();
+  const documentsOf = (channelId: string): ProjectDocument[] => {
+    const known = documents.get(channelId);
+    if (known) return known;
+    const fresh = options.documentsEmpty ? [] : options.documentsMany ? manyDocuments() : SAMPLE_DOCUMENTS;
+    documents.set(channelId, structuredClone(fresh));
+    return documents.get(channelId) ?? [];
+  };
+  let loadFailures = options.documentsFailLoads ?? 0;
+  let runFailures = options.workspaceRunFails ?? 0;
+  let added = 0;
   return {
     chooseFolder: async () => folder(),
     initFolder: unavailable,
@@ -213,6 +286,46 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
       for (const file of files) previewFiles[file.path] = file.text;
     },
     openFile: async () => undefined,
+    workspaceChoose: async () => {
+      if (options.workspaceFailChoose) throw new Error("The folder could not be read.");
+      if (options.workspaceCancel) return null;
+      return structuredClone(workspacePreview(options));
+    },
+    workspaceRun: async (input) => {
+      if (options.workspaceTokenExpired) throw new Error(sourceText("error.projects.tokenExpired"));
+      if (runFailures > 0) {
+        runFailures -= 1;
+        throw new Error(sourceText("error.projects.importFailed"));
+      }
+      documentsOf(input.channelId).push(
+        { path: "old-shop/docs/imported-1.md", size: 900 },
+        { path: "old-shop/docs/imported-2.md", size: 1200 },
+        { path: "old-shop/plans/imported.md", size: 3000 },
+      );
+      return structuredClone(workspaceReport(options.workspaceConflicts === true));
+    },
+    documentList: async ({ channelId }) => {
+      if (loadFailures > 0) {
+        loadFailures -= 1;
+        throw new Error("The document service is offline.");
+      }
+      return structuredClone(documentsOf(channelId));
+    },
+    documentAdd: async ({ channelId, section }) => {
+      if (options.documentsFailAdd) throw new Error("The document folder is locked.");
+      added += 1;
+      documentsOf(channelId).push({ path: `${section}/added-${added}.md`, size: 700 });
+      return structuredClone(documentsOf(channelId));
+    },
+    documentOpen: async () => undefined,
+    documentRemove: async ({ channelId, path }) => {
+      if (options.documentsFailRemove) throw new Error("The document folder is locked.");
+      documents.set(
+        channelId,
+        documentsOf(channelId).filter((file) => file.path !== path),
+      );
+      return structuredClone(documentsOf(channelId));
+    },
   };
 }
 

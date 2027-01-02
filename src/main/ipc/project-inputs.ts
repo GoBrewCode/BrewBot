@@ -6,6 +6,9 @@ import type {
   ProjectArchiveInput,
   ProjectAttachInput,
   ProjectCreateInput,
+  ProjectDocumentAddInput,
+  ProjectDocumentInput,
+  ProjectDocumentListInput,
   ProjectFileInput,
   ProjectInitInput,
   ProjectMode,
@@ -16,7 +19,9 @@ import type {
   ProjectSaveFilesInput,
   ProjectSendBackInput,
   ProjectUpdateInput,
+  WorkspaceImportRunInput,
 } from "@brewbot/contracts/ipc";
+import { PROJECT_DOCUMENT_SECTIONS } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isBoolean, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import { requireString } from "./validation";
 
@@ -30,6 +35,8 @@ const SHA_LIMIT = 100;
 const REASON_LIMIT = 2000;
 const PATH_LIMIT = 1000;
 const DONE_WHEN_LIMIT = 4000;
+const PROJECT_NAME_LIMIT = 255;
+const PROJECT_NAME_COUNT_LIMIT = 500;
 
 function invalid(name: string): never {
   throw new Error(`Invalid ${name} input.`);
@@ -202,4 +209,37 @@ export async function openProjectFile(
   if (!isOpenableAttachmentName(path)) return shell.showItemInFolder(path);
   const error = await shell.openPath(path);
   if (error !== "") throw new Error(error);
+}
+
+export function parseWorkspaceImportRunInput(value: unknown): WorkspaceImportRunInput {
+  const input = parseBase(value, "workspace import");
+  if (!Array.isArray(input.projectNames) || input.projectNames.length > PROJECT_NAME_COUNT_LIMIT)
+    invalid("workspace import projects");
+  if (!isBoolean(input.includeUnassigned)) invalid("workspace import");
+  return {
+    token: requireString(input.token, "token", TOKEN_LIMIT),
+    channelId: requireString(input.channelId, "channelId", INPUT_LIMITS.identifier),
+    projectNames: input.projectNames.map((name) => requireString(name, "projectName", PROJECT_NAME_LIMIT)),
+    includeUnassigned: input.includeUnassigned,
+  };
+}
+
+export function parseProjectDocumentListInput(value: unknown): ProjectDocumentListInput {
+  const input = parseBase(value, "project documents");
+  return { channelId: requireString(input.channelId, "channelId", INPUT_LIMITS.identifier) };
+}
+
+export function parseProjectDocumentAddInput(value: unknown): ProjectDocumentAddInput {
+  const input = parseBase(value, "project document add");
+  const section = PROJECT_DOCUMENT_SECTIONS.find((name) => name === input.section);
+  if (section === undefined) invalid("project document section");
+  return { channelId: requireString(input.channelId, "channelId", INPUT_LIMITS.identifier), section };
+}
+
+export function parseProjectDocumentInput(value: unknown): ProjectDocumentInput {
+  const input = parseBase(value, "project document");
+  return {
+    channelId: requireString(input.channelId, "channelId", INPUT_LIMITS.identifier),
+    path: requireString(input.path, "path", PATH_LIMIT),
+  };
 }

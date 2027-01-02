@@ -985,6 +985,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const item = itemId === null ? null : yield* attempt(() => read(itemId));
       if (item === null || item.channelId === null || item.goal || item.approvedAt !== null) return;
       if (!deps.enabled() || port === null || !deps.autoAccept(item.channelId)) return;
+      if (yield* attempt(() => store.isImported(item.id))) return;
       if (deps.projects?.owns(item.channelId) === true && !explicit) return;
       if (item.state === "Blocked" || !PENDING_STATES.includes(item.state)) return;
       if (port.group(item.channelId)?.archived !== false || (yield* attempt(() => splitStillRuns(item)))) return;

@@ -26,4 +26,6 @@ export const messages = {
   "dialog.filter.workflow": "BrewBot ワークフローファイル",
   "dialog.chooseExternalLinkApp": "ブラウザーを選択",
   "dialog.filter.applications": "アプリケーション",
+  "dialog.chooseWorkspaceFolder": "取り込む古いワークスペースのフォルダーを選択",
+  "dialog.chooseProjectDocuments": "追加するドキュメントを選択",
 } as const satisfies PartialTranslation<typeof source>;

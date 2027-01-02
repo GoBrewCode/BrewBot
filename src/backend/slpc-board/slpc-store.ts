@@ -132,6 +132,31 @@ export interface SlpcIntakeResult {
   readonly item: SlpcWorkItem | null;
 }
 
+export interface SlpcImportItemInput {
+  readonly type: SlpcType;
+  readonly title: string;
+  readonly description: string;
+  readonly acceptanceCriteria: string;
+  readonly state: SlpcState;
+  readonly priority: SlpcPriority;
+  readonly severity: SlpcSeverity | null;
+  readonly parentId: number | null;
+  readonly specPath: string | null;
+  readonly channelId: string;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly detail: string;
+}
+
+export interface SlpcImportInterventionInput {
+  readonly workItemId: number;
+  readonly type: SlpcInterventionType;
+  readonly source: SlpcInterventionSource;
+  readonly description: string;
+  readonly impact: string;
+  readonly createdAt: string;
+}
+
 type EditableField =
   | "title"
   | "description"
@@ -378,6 +403,81 @@ export class SlpcStore {
         .run(input.workType, summary, input.lane, item?.id ?? null, at);
       return { intake: this.#intake(Number(result.lastInsertRowid)), item };
     });
+  }
+
+  /** An item brought in from another workspace. Keeps its times and never approves it: approval stays a person's call. */
+  importItem(input: SlpcImportItemInput, actor: string): SlpcWorkItem {
+    const actorName = textLength(actor, "actor", 1, 255);
+    requireEnum(input.state, SLPC_STATES, "state");
+    const values = this.#validate(
+      input.type,
+      {
+        title: input.title,
+        description: input.description,
+        acceptanceCriteria: input.acceptanceCriteria,
+        priority: input.priority,
+        severity: input.severity,
+        parentId: input.parentId,
+        worktreePath: null,
+        worktreeBranch: null,
+        specPath: input.specPath,
+      },
+      null,
+    );
+    this.#requireChannel(input.channelId);
+    return withTransaction(this.#db, () => {
+      const result = this.#db
+        .prepare(
+          `INSERT INTO slpc_work_items (type, title, description, acceptance_criteria, state, priority, severity,
+            parent_id, spec_path, channel_id, goal, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
+        )
+        .run(
+          input.type,
+          values.title,
+          values.description,
+          values.acceptanceCriteria,
+          input.state,
+          values.priority,
+          values.severity,
+          values.parentId,
+          values.specPath,
+          input.channelId,
+          input.createdAt,
+          input.updatedAt,
+        );
+      const id = Number(result.lastInsertRowid);
+      this.#activity(id, actorName, "updated", this.#now(), input.detail);
+      return this.#requireItem(id);
+    });
+  }
+
+  /** An intervention brought in from another workspace. Keeps its time; an approval type does not approve the item. */
+  importIntervention(input: SlpcImportInterventionInput, actor: string): SlpcIntervention {
+    const actorName = textLength(actor, "actor", 1, 255);
+    requireEnum(input.type, SLPC_INTERVENTION_TYPES, "type");
+    requireEnum(input.source, SLPC_INTERVENTION_SOURCES, "source");
+    const description = textLength(input.description.trim(), "description", 1, 4000);
+    const impact = textLength(input.impact, "impact", 0, 4000);
+    return withTransaction(this.#db, () => {
+      this.#requireItem(input.workItemId);
+      const result = this.#db
+        .prepare(
+          "INSERT INTO slpc_interventions (work_item_id, type, source, description, impact, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        )
+        .run(input.workItemId, input.type, input.source, description, impact, input.createdAt);
+      this.#activity(input.workItemId, actorName, "intervention", this.#now(), `${input.type} from ${input.source}`);
+      return this.#intervention(Number(result.lastInsertRowid));
+    });
+  }
+
+  /** True for an item that came in through a workspace import. Automatic approval skips these. */
+  isImported(id: number): boolean {
+    return (
+      databaseRow(
+        this.#db.prepare("SELECT 1 AS found FROM workspace_import_sources WHERE work_item_id = ? LIMIT 1").get(id),
+      ) !== null
+    );
   }
 
   // ---- reads --------------------------------------------------------------------------------

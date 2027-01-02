@@ -89,4 +89,16 @@ export const messages = {
   "error.projects.runNotResumable": "Hanya tugas yang menunggu atau sedang berjalan yang bisa menerima balasan.",
   "error.projects.runResumeRefused": "Tugas ini siap ditinjau. Setujui atau kembalikan tugas ini sebagai gantinya.",
   "error.projects.planFolderInside": "Perencanaan harus dijalankan di luar folder proyek.",
+  "error.projects.importNotWorkspace":
+    "Folder ini bukan ruang kerja BrewBot. Folder ini memerlukan folder projects atau basis data harness.",
+  "error.projects.importNothing": "Pilih minimal satu proyek atau pekerjaan tanpa proyek untuk diimpor.",
+  "error.projects.importFailed": "Impor gagal. Tidak ada yang berubah.",
+  "error.projects.documentPath": "Jalur dokumen ini tidak diizinkan. Pilih file di dalam dokumen proyek.",
+  "error.projects.documentMissing": "Dokumen ini sudah tidak ada.",
+  "error.projects.documentExcluded":
+    "File ini tidak bisa ditambahkan. Kelihatannya rahasia atau folder hasil generate.",
+  "error.projects.documentNotFile": "Pilih file biasa. Tautan dan folder tidak bisa dipakai.",
+  "error.projects.documentTooLarge": "Dokumen di atas 1 MB tidak bisa ditambahkan.",
+  "error.projects.documentExists": "Sudah ada dokumen dengan nama ini. Hapus dulu.",
+  "error.projects.documentSection": "Pilih docs, plans, atau map sebagai bagian.",
 } as const satisfies PartialTranslation<typeof source>;

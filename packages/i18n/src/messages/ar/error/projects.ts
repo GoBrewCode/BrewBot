@@ -82,4 +82,15 @@ export const messages = {
   "error.projects.runNotResumable": "يمكن الرد فقط على مهمة في الانتظار أو قيد التشغيل.",
   "error.projects.runResumeRefused": "هذه المهمة جاهزة للمراجعة. وافق عليها أو أعدها.",
   "error.projects.planFolderInside": "يجب أن يعمل التخطيط خارج مجلد المشروع.",
+  "error.projects.importNotWorkspace":
+    "هذا المجلد ليس مساحة عمل BrewBot. يحتاج إلى مجلد projects أو ملف قاعدة بيانات harness.",
+  "error.projects.importNothing": "اختر مشروعًا واحدًا على الأقل أو العمل غير المعيّن لاستيراده.",
+  "error.projects.importFailed": "فشل الاستيراد. لم يتغير أي شيء.",
+  "error.projects.documentPath": "مسار المستند غير مسموح به. اختر ملفًا داخل مستندات المشروع.",
+  "error.projects.documentMissing": "هذا المستند لم يعد موجودًا.",
+  "error.projects.documentExcluded": "لا يمكن إضافة هذا الملف. يبدو أنه سر أو مجلد مُنشأ تلقائيًا.",
+  "error.projects.documentNotFile": "اختر ملفًا عاديًا. لا يمكن استخدام الروابط أو المجلدات.",
+  "error.projects.documentTooLarge": "لا يمكن إضافة مستندات أكبر من 1 MB.",
+  "error.projects.documentExists": "يوجد مستند بهذا الاسم بالفعل. احذفه أولًا.",
+  "error.projects.documentSection": "اختر docs أو plans أو map كقسم.",
 } as const satisfies PartialTranslation<typeof source>;

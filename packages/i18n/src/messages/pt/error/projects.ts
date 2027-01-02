@@ -89,4 +89,16 @@ export const messages = {
   "error.projects.runNotResumable": "Só uma tarefa em espera ou em execução pode receber uma resposta.",
   "error.projects.runResumeRefused": "Esta tarefa está pronta para revisão. Aprove-a ou devolva-a.",
   "error.projects.planFolderInside": "O planejamento deve rodar fora da pasta do projeto.",
+  "error.projects.importNotWorkspace":
+    "Esta pasta não é um espaço de trabalho do BrewBot. Ela precisa de uma pasta projects ou de um banco de dados harness.",
+  "error.projects.importNothing": "Escolha pelo menos um projeto ou o trabalho sem projeto para importar.",
+  "error.projects.importFailed": "A importação falhou. Nada foi alterado.",
+  "error.projects.documentPath":
+    "Este caminho de documento não é permitido. Escolha um arquivo dentro dos documentos do projeto.",
+  "error.projects.documentMissing": "Este documento não existe mais.",
+  "error.projects.documentExcluded": "Este arquivo não pode ser adicionado. Parece um segredo ou uma pasta gerada.",
+  "error.projects.documentNotFile": "Escolha um arquivo comum. Links e pastas não podem ser usados.",
+  "error.projects.documentTooLarge": "Documentos com mais de 1 MB não podem ser adicionados.",
+  "error.projects.documentExists": "Já existe um documento com este nome. Remova-o primeiro.",
+  "error.projects.documentSection": "Escolha docs, plans ou map como seção.",
 } as const satisfies PartialTranslation<typeof source>;

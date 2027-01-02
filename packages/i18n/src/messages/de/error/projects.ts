@@ -95,4 +95,17 @@ export const messages = {
   "error.projects.runNotResumable": "Nur eine wartende oder laufende Aufgabe kann eine Antwort bekommen.",
   "error.projects.runResumeRefused": "Diese Aufgabe ist bereit zur Prüfung. Gib sie frei oder schicke sie zurück.",
   "error.projects.planFolderInside": "Die Planung muss außerhalb des Projektordners laufen.",
+  "error.projects.importNotWorkspace":
+    "Dieser Ordner ist kein BrewBot-Arbeitsbereich. Er braucht einen projects-Ordner oder eine harness-Datenbank.",
+  "error.projects.importNothing": "Wähle mindestens ein Projekt oder die nicht zugeordneten Aufgaben zum Importieren.",
+  "error.projects.importFailed": "Der Import ist fehlgeschlagen. Es wurde nichts geändert.",
+  "error.projects.documentPath":
+    "Dieser Dokumentpfad ist nicht erlaubt. Wähle eine Datei im Dokumentordner des Projekts.",
+  "error.projects.documentMissing": "Dieses Dokument gibt es nicht mehr.",
+  "error.projects.documentExcluded":
+    "Diese Datei kann nicht hinzugefügt werden. Sie sieht nach einem Geheimnis oder einem erzeugten Ordner aus.",
+  "error.projects.documentNotFile": "Wähle eine normale Datei. Links und Ordner sind nicht erlaubt.",
+  "error.projects.documentTooLarge": "Dokumente über 1 MB können nicht hinzugefügt werden.",
+  "error.projects.documentExists": "Ein Dokument mit diesem Namen gibt es schon. Entferne es zuerst.",
+  "error.projects.documentSection": "Wähle docs, plans oder map als Bereich.",
 } as const satisfies PartialTranslation<typeof source>;

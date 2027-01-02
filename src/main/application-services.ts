@@ -158,7 +158,9 @@ import { createProjectApproval } from "../backend/projects/project-approval";
 import { autopilotMayStart, createProjectAutopilot } from "../backend/projects/project-autopilot";
 import { removeChannelWorktrees } from "../backend/projects/project-channel-worktrees";
 import { runProjectCheck } from "../backend/projects/project-check";
+import { createProjectDocuments, documentIndexOf, documentsFolderOf } from "../backend/projects/project-documents";
 import { createProjectJournal } from "../backend/projects/project-journal";
+import { documentLines } from "../backend/projects/project-prompt";
 import { projectReviewGit } from "../backend/projects/project-review";
 import {
   createProjectScheduler,
@@ -202,6 +204,7 @@ import {
   type WorkflowsHandle,
   workflowNoticeEvent,
 } from "../backend/workflows/workflows";
+import { createWorkspaceImport } from "../backend/workspace-import/project-import";
 import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account/account-activity-reporter";
 import { type AccountLiveConnection, createAccountLiveConnection } from "./account/account-live-connection";
 import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account/account-service-access";
@@ -3142,6 +3145,11 @@ export async function createApplicationServices({
     channelOwnsProject: (channelId) => projectStore.get(channelId) !== null,
     channelProjectDeleted: async (channelId) => {
       await projectScheduler.stopChannel(channelId).catch(() => undefined);
+      await projectDocuments
+        .removeAll(channelId)
+        .catch((error) =>
+          logger.warn("BrewBot could not remove the documents of a deleted project channel.", toLogValue(error)),
+        );
       await removeChannelWorktrees(projectStore, projectGitService, channelId, ({ branch, error }) =>
         logger.warn("BrewBot could not remove a task worktree of a deleted project channel.", {
           channelId,
@@ -3744,6 +3752,20 @@ export async function createApplicationServices({
     () => new Date().toISOString(),
     (error) => logger.warn("BrewBot could not write a project event.", toLogValue(error)),
   );
+  const documentsBase = join(app.getPath("userData"), "project-documents");
+  const projectHas = (channelId: string) => projectStore.get(channelId) !== null;
+  const projectDocuments = createProjectDocuments({
+    base: documentsBase,
+    hasProject: projectHas,
+    trash: (path) => shell.trashItem(path),
+  });
+  const projectImport = createWorkspaceImport({
+    db: store.database.connection,
+    store: projectBoard,
+    documentsBase,
+    hasProject: projectHas,
+    changed: () => service.notifySlpcBoardChanged(),
+  });
   const projectScheduler = createProjectScheduler({
     journal: projectJournal,
     store: projectStore,
@@ -3758,6 +3780,12 @@ export async function createApplicationServices({
     },
     channelRules: (channelId) =>
       service.channels.store.exists(channelId) ? service.channels.store.get(channelId).instructions : "",
+    documents: (channelId, itemId) =>
+      documentLines(
+        documentIndexOf(documentsBase, channelId),
+        projectBoard.getItem(Number(itemId))?.item.specPath ?? null,
+      ),
+    documentsFolder: (channelId) => documentsFolderOf(documentsBase, channelId),
     report: (error) => logger.warn("BrewBot could not run a project task.", toLogValue(error)),
     isArchived: (channelId) => service.channels.store.archivedIds().has(channelId),
     mayStart: (channelId) => autopilotMayStart(slpcBoardPreference.get(), channelId, Date.now()),
@@ -6349,6 +6377,8 @@ export async function createApplicationServices({
     },
     projects: {
       service: projectService,
+      documents: projectDocuments,
+      workspaceImport: projectImport,
       getMainWindow: windows.getMainWindow,
       translate: language.translate,
       runCheck: (channelId: string) =>

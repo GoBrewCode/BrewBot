@@ -677,6 +677,8 @@
     "./features/factory/harness/RulesSection": "./src/features/factory/harness/RulesSection.tsx",
     "./features/factory/harness/TeamSection": "./src/features/factory/harness/TeamSection.tsx",
     "./features/factory/harness/HistorySection": "./src/features/factory/harness/HistorySection.tsx",
+    "./features/factory/harness/DocsSection": "./src/features/factory/harness/DocsSection.tsx",
+    "./features/factory/harness/WorkspaceImportDialog": "./src/features/factory/harness/WorkspaceImportDialog.tsx",
     "./features/factory/harness/harness-history-model": "./src/features/factory/harness/harness-history-model.ts",
     "./features/factory/harness/team-history.css": "./src/features/factory/harness/team-history.css",
     "./features/factory/diagram/factory-diagram.css": "./src/features/factory/diagram/factory-diagram.css",

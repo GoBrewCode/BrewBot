@@ -157,6 +157,7 @@ describe("agent thread workflow migration", () => {
       "project_task_plan",
       "project_plan_threads",
       "project_plan_failures",
+      "workspace_import_sources",
     ];
     expect(Object.keys(after).filter((table) => !addedTables.includes(table))).toEqual(Object.keys(before));
     for (const table of addedTables) expect(after[table], table).toEqual([]);

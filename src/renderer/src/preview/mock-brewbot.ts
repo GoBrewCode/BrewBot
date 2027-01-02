@@ -318,7 +318,7 @@ import { createMockMessaging } from "./mock-messaging";
 import { createMockNearWallet } from "./mock-near-wallet";
 import { createMockNotificationRules } from "./mock-notification-rules";
 import { createMockOnePasswordConnector } from "./mock-onepassword-connector";
-import { mockOpenFactory, mockProjects } from "./mock-openfactory";
+import { type MockProjectsOptions, mockOpenFactory, mockProjects } from "./mock-openfactory";
 import { createMockPasswordManagers } from "./mock-password-managers";
 import { createMockPhoneChat } from "./mock-phone-chat";
 import { mockChannelPlugins, mockPlugins } from "./mock-plugins";
@@ -349,6 +349,7 @@ export interface MockBrewBotOptions
     MockRoutineResultsOptions {
   appInfo?: AppInfo;
   projectsFailSendBack?: boolean;
+  projectsOptions?: MockProjectsOptions;
   channelsFailSave?: boolean;
   analyticsPreference?: AnalyticsPreference;
   analyticsDefault?: boolean;
@@ -2056,6 +2057,7 @@ export function createMockBrewBot(options: MockBrewBotOptions = {}): MockBrewBot
     openFactory: mockOpenFactory(() => emitAgentEvent({ type: "crm-changed" })),
     projects: mockProjects({
       failSendBack: options.projectsFailSendBack,
+      ...options.projectsOptions,
       channelMemberIds: async (channelId) => {
         const channel = (await mockChannels.listChannels()).find((entry) => entry.id === channelId);
         return channel ? channel.members.map((member) => member.agentId) : null;

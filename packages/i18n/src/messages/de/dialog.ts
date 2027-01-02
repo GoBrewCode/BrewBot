@@ -26,4 +26,6 @@ export const messages = {
   "dialog.filter.workflow": "BrewBot-Workflow-Dateien",
   "dialog.chooseExternalLinkApp": "Browser auswählen",
   "dialog.filter.applications": "Programme",
+  "dialog.chooseWorkspaceFolder": "Alten Arbeitsbereich-Ordner zum Importieren wählen",
+  "dialog.chooseProjectDocuments": "Dokumente zum Hinzufügen wählen",
 } as const satisfies PartialTranslation<typeof source>;

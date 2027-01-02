@@ -91,4 +91,15 @@ export const messages = {
   "error.projects.runNotResumable": "Ответ можно получить только у задачи в ожидании или в работе.",
   "error.projects.runResumeRefused": "Эта задача готова к проверке. Одобрите её или верните.",
   "error.projects.planFolderInside": "Планирование должно выполняться за пределами папки проекта.",
+  "error.projects.importNotWorkspace":
+    "Эта папка не является рабочим пространством BrewBot. Нужна папка projects или база данных harness.",
+  "error.projects.importNothing": "Выберите хотя бы один проект или работу без проекта для импорта.",
+  "error.projects.importFailed": "Импорт не удался. Ничего не изменено.",
+  "error.projects.documentPath": "Этот путь к документу не разрешён. Выберите файл внутри документов проекта.",
+  "error.projects.documentMissing": "Этого документа больше нет.",
+  "error.projects.documentExcluded": "Этот файл нельзя добавить. Он похож на секрет или созданную папку.",
+  "error.projects.documentNotFile": "Выберите обычный файл. Ссылки и папки не подходят.",
+  "error.projects.documentTooLarge": "Документы больше 1 МБ нельзя добавить.",
+  "error.projects.documentExists": "Документ с таким именем уже есть. Сначала удалите его.",
+  "error.projects.documentSection": "Выберите docs, plans или map как раздел.",
 } as const satisfies PartialTranslation<typeof source>;

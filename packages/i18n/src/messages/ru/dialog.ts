@@ -26,4 +26,6 @@ export const messages = {
   "dialog.filter.workflow": "Файлы рабочих процессов BrewBot",
   "dialog.chooseExternalLinkApp": "Выберите браузер",
   "dialog.filter.applications": "Приложения",
+  "dialog.chooseWorkspaceFolder": "Выберите папку старого рабочего пространства для импорта",
+  "dialog.chooseProjectDocuments": "Выберите документы для добавления",
 } as const satisfies PartialTranslation<typeof source>;

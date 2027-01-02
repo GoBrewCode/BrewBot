@@ -5,6 +5,10 @@ import type {
   ProjectArchiveInput,
   ProjectAttachInput,
   ProjectCreateInput,
+  ProjectDocument,
+  ProjectDocumentAddInput,
+  ProjectDocumentInput,
+  ProjectDocumentListInput,
   ProjectFileInput,
   ProjectFileText,
   ProjectFolderChoice,
@@ -19,6 +23,9 @@ import type {
   ProjectUnassignedWork,
   ProjectUpdateInput,
   ProjectWorktreeSize,
+  WorkspaceImportPreview,
+  WorkspaceImportReport,
+  WorkspaceImportRunInput,
 } from "@brewbot/contracts/ipc";
 
 export interface FactoryHost {
@@ -44,6 +51,12 @@ export interface FactoryHost {
   listFiles(input: ProjectReviewInput): Promise<string[]>;
   readFile(input: ProjectFileInput): Promise<ProjectFileText>;
   saveFiles(input: ProjectSaveFilesInput): Promise<void>;
+  workspaceChoose(): Promise<WorkspaceImportPreview | null>;
+  workspaceRun(input: WorkspaceImportRunInput): Promise<WorkspaceImportReport>;
+  documentList(input: ProjectDocumentListInput): Promise<ProjectDocument[]>;
+  documentAdd(input: ProjectDocumentAddInput): Promise<ProjectDocument[]>;
+  documentOpen(input: ProjectDocumentInput): Promise<void>;
+  documentRemove(input: ProjectDocumentInput): Promise<ProjectDocument[]>;
 }
 
 export function desktopFactoryHost(): FactoryHost {
@@ -70,5 +83,11 @@ export function desktopFactoryHost(): FactoryHost {
     listFiles: (input) => window.brewbot.projects.listFiles(input),
     readFile: (input) => window.brewbot.projects.readFile(input),
     saveFiles: (input) => window.brewbot.projects.saveFiles(input),
+    workspaceChoose: () => window.brewbot.projects.workspaceChoose(),
+    workspaceRun: (input) => window.brewbot.projects.workspaceRun(input),
+    documentList: (input) => window.brewbot.projects.documentList(input),
+    documentAdd: (input) => window.brewbot.projects.documentAdd(input),
+    documentOpen: (input) => window.brewbot.projects.documentOpen(input),
+    documentRemove: (input) => window.brewbot.projects.documentRemove(input),
   };
 }

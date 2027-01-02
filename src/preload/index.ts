@@ -441,6 +441,7 @@ import {
 } from "./plugins-decoding";
 import {
   decodeProjectActivity,
+  decodeProjectDocumentList,
   decodeProjectFileList,
   decodeProjectFileText,
   decodeProjectFolder,
@@ -451,6 +452,8 @@ import {
   decodeProjectSummaryList,
   decodeProjectUnassignedWorkList,
   decodeProjectWorktreeSize,
+  decodeWorkspaceImportPreviewOrNull,
+  decodeWorkspaceImportReport,
 } from "./projects-decoding";
 import { decodeProviderRuntimeSnapshot } from "./provider-runtime";
 import {
@@ -1221,6 +1224,12 @@ const brewbotApi: BrewBotDesktopApi = {
     listFiles: decodeProjectFileList,
     readFile: decodeProjectFileText,
     saveFiles: decodeVoid,
+    workspaceChoose: decodeWorkspaceImportPreviewOrNull,
+    workspaceRun: decodeWorkspaceImportReport,
+    documentList: decodeProjectDocumentList,
+    documentAdd: decodeProjectDocumentList,
+    documentOpen: decodeVoid,
+    documentRemove: decodeProjectDocumentList,
   }),
   crm: bridgeGroup(IPC_ENDPOINTS.crm, {
     overview: decodeCrmOverview,

@@ -29,4 +29,6 @@ export const messages = {
   "dialog.filter.workflow": "קובצי תהליכי עבודה של BrewBot",
   "dialog.chooseExternalLinkApp": "בחירת דפדפן",
   "dialog.filter.applications": "אפליקציות",
+  "dialog.chooseWorkspaceFolder": "בחרו תיקיית סביבת עבודה ישנה לייבוא",
+  "dialog.chooseProjectDocuments": "בחרו מסמכים להוספה",
 } as const satisfies PartialTranslation<typeof source>;

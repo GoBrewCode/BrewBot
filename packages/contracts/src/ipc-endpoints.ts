@@ -949,6 +949,15 @@ import type {
   WorkflowWebhookSecret,
 } from "./ipc-workflows";
 import type {
+  ProjectDocument,
+  ProjectDocumentAddInput,
+  ProjectDocumentInput,
+  ProjectDocumentListInput,
+  WorkspaceImportPreview,
+  WorkspaceImportReport,
+  WorkspaceImportRunInput,
+} from "./ipc-workspace-import";
+import type {
   LicenseCheckoutRequest,
   LicensePlanRequest,
   LicenseRenewalRequest,
@@ -2262,6 +2271,12 @@ export const IPC_ENDPOINTS = {
     listFiles: request<ProjectReviewInput, string[]>()("projects:list-files"),
     readFile: request<ProjectFileInput, ProjectFileText>()("projects:read-file"),
     saveFiles: request<ProjectSaveFilesInput, void>()("projects:save-files"),
+    workspaceChoose: request<undefined, WorkspaceImportPreview | null>()("projects:workspace-choose"),
+    workspaceRun: request<WorkspaceImportRunInput, WorkspaceImportReport>()("projects:workspace-run"),
+    documentList: request<ProjectDocumentListInput, ProjectDocument[]>()("projects:document-list"),
+    documentAdd: request<ProjectDocumentAddInput, ProjectDocument[]>()("projects:document-add"),
+    documentOpen: request<ProjectDocumentInput, void>()("projects:document-open"),
+    documentRemove: request<ProjectDocumentInput, ProjectDocument[]>()("projects:document-remove"),
   },
   slpcBoard: {
     overview: scopedQuery<SlpcOverview>()("slpc-board:overview"),
