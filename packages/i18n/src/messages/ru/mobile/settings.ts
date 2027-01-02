@@ -204,7 +204,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Показывать сохранённые воспоминания",
   "mobile.settings.appearance.showAcpNotes": "Показывать заметки ACP-агентов",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "Показывает как сообщения в чате заметки, которые Gemini, Grok и другие ACP-агенты пишут между шагами. Некоторые заметки содержат размышления агента.",
+    "Показывает как сообщения в чате заметки, которые Antigravity, Grok и другие ACP-агенты пишут между шагами. Некоторые заметки содержат размышления агента.",
   "mobile.settings.appearance.fullVisuals": "Показывать визуальные превью полностью",
   "mobile.settings.appearance.fullVisualsFooter":
     "Визуальный ответ, просмотр HTML или схема агента показываются в чате на всю высоту. Если выключено, высокий элемент обрезается; нажмите на него, чтобы увидеть всё.",

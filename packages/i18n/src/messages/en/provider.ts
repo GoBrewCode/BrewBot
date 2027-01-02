@@ -31,7 +31,7 @@ export const messages = defineMessages("provider", {
   "provider.status.checking": "Checking",
   "provider.status.off": "Off",
   "provider.gemini.hostSignIn":
-    "To connect Gemini, open BrewBot on the host and select Connect in Server settings > Providers. Google sign-in needs a browser on that host. Remote sign-in is not supported.",
+    "To connect Antigravity, open BrewBot on the host and select Connect in Server settings > Providers. Google sign-in needs a browser on that host. Remote sign-in is not supported.",
 
   "provider.key.free": "Free",
 
@@ -193,9 +193,9 @@ export const messages = defineMessages("provider", {
   "provider.museKey.label": "Meta API key",
   "provider.geminiKey.title": "Gemini API key",
   "provider.geminiKey.description":
-    "Save a Gemini API key on this computer. A saved key is used instead of your Google account. To sign in with Google, remove the key and select Connect on the Gemini row.",
+    "Save a Gemini API key on this computer. A saved key is used instead of your Google account. To sign in with Google, remove the key and select Connect on the Antigravity row.",
   "provider.geminiKey.descriptionHost":
-    "Save a Gemini API key on the host. A saved key is used instead of your Google account. To sign in with Google, remove the key and select Connect on the Gemini row.",
+    "Save a Gemini API key on the host. A saved key is used instead of your Google account. To sign in with Google, remove the key and select Connect on the Antigravity row.",
   "provider.geminiKey.label": "Gemini API key",
   "provider.claudeKey.title": "Anthropic API key",
   "provider.claudeKey.description":
@@ -216,9 +216,9 @@ export const messages = defineMessages("provider", {
   "provider.claudeAccountKey.descriptionHost":
     "Claude saves the key on the host for this account only. Anthropic bills each request to the key, not to a Claude plan. Your other accounts do not change.",
   "provider.geminiAccountKey.description":
-    "Gemini saves the key on this computer for this account only. Google bills each request to the key, not to a Google AI plan. Your other accounts do not change.",
+    "Antigravity saves the key on this computer for this account only. Google bills each request to the key, not to a Google AI plan. Your other accounts do not change.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini saves the key on the host for this account only. Google bills each request to the key, not to a Google AI plan. Your other accounts do not change.",
+    "Antigravity saves the key on the host for this account only. Google bills each request to the key, not to a Google AI plan. Your other accounts do not change.",
   "provider.cursorKey.title": "Cursor API key",
   "provider.cursorKey.description":
     "Each Cursor account after the first uses an API key. Make a key in the Cursor dashboard, under Integrations, and paste it here. The key is saved on this computer.",
@@ -352,7 +352,8 @@ export const messages = defineMessages("provider", {
   "provider.settings.noKey": "No key",
   "provider.settings.keyOptional": "Optional. A key adds paid models.",
   "provider.settings.keyAlternative": "Or paste a {name} API key.",
-  "provider.settings.geminiKeyInUse": "Gemini uses this key, not your Google AI plan. The plan's usage is not shown.",
+  "provider.settings.geminiKeyInUse":
+    "Antigravity uses this key, not your Google AI plan. The plan's usage is not shown.",
   "provider.settings.geminiKeyReplacesAccount":
     "A saved Gemini API key is used instead of a Google sign-in. To use a Google plan and its models, remove the key.",
   "provider.settings.claudeKeyInUse":

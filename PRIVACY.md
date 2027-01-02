@@ -2295,7 +2295,7 @@ Network traffic can also occur when:
   else about the user's agents, conversations or files is sent to the Agent API;
 - an installed build checks GitHub Releases for updates;
 - BrewBot checks for new provider CLI releases when it starts, once an hour, and when you select
-  `Check for updates`. It asks `api.github.com` for Codex, Kimi, GitHub Copilot, Mistral and Gemini, `registry.npmjs.org` for Claude,
+  `Check for updates`. It asks `api.github.com` for Codex, Kimi, GitHub Copilot, Mistral and Antigravity, `registry.npmjs.org` for Claude,
   OpenCode, Kimi and Cline, `x.ai/cli` for Grok, `raw.githubusercontent.com/agentclientprotocol/registry` and
   `downloads.cursor.com` (for the download size) for Cursor, `static.devin.ai` (the manifest, and the
   download size) for Devin, and it reads a list of blocked
@@ -2933,16 +2933,16 @@ the key only to `opencode.ai/zen/go/v1/usage`. When OpenCode rejects a key, Brew
 the next one. BrewBot does not store, log, or show these keys. BrewBot does not copy OpenCode credentials or upload its session
 files. OpenCode manages its own login and resume state.
 
-### Gemini
+### Antigravity
 
 BrewBot downloads Google's Antigravity CLI from its GitHub releases (`github.com`) when you select
-Download on the Gemini row. Google's license does not let BrewBot include it in the application. BrewBot
+Download on the Antigravity row. Google's license does not let BrewBot include it in the application. BrewBot
 starts the CLI's `acp` server as a local process. Prompts, attachments, and tool results go to that process,
 and the server sends them to Google. Connect opens Google's sign-in page in your browser. On this
 computer, Sign in saves a Gemini API key instead: BrewBot encrypts it in its existing provider
 credential store, gives it to the server as `GEMINI_API_KEY`, and redacts it from logs. The server
 sends the key to Google. The server keeps its login and session files in `~/.gemini/antigravity-acp`, or in the same folder of
-`$GEMINI_HOME`. BrewBot tells it to keep the Google token in a file there, not in the macOS Keychain. Each Gemini
+`$GEMINI_HOME`. BrewBot tells it to keep the Google token in a file there, not in the macOS Keychain. Each Antigravity
 account that you add after the first keeps them in a folder of its own in BrewBot's data folder, and gets no saved API key;
 Remove deletes that folder. Once, when an account still has the token file of the earlier Antigravity server
 (`acp_token.json`), BrewBot copies its refresh token into the new token file in the same folder, so you do not
@@ -2950,7 +2950,7 @@ sign in again. The old file stays. The CLI's own log in that folder names your G
 not upload these files and does not put them in a diagnostics export. Reconnect and Remove delete the token file but
 do not revoke the sign-in at Google; remove Antigravity's access in your Google account to do that. Google's terms
 apply: <https://antigravity.google/terms>.
-Gemini agents stay on this computer: BrewBot does not show them to team members.
+Antigravity agents stay on this computer: BrewBot does not show them to team members.
 
 BrewBot does not call Google's internal Code Assist service. For the Usage page it runs the
 Antigravity CLI's own `/usage` command, which asks Google for the plan limits of that account. Each run
@@ -3174,7 +3174,7 @@ rows are in `openbot-provider-detection-v1.json` in the app profile.
 
 ### Provider variables
 
-An owner or admin can give Claude, Codex and Gemini environment variables on each provider page in
+An owner or admin can give Claude, Codex and Antigravity environment variables on each provider page in
 Server settings → Providers. When the variables name another address, such as a proxy like
 CLIProxyAPI, the model requests of that provider, with the conversation, attachments and tool results
 that they carry, go to that address and not to Anthropic, OpenAI or Google. What that address sends

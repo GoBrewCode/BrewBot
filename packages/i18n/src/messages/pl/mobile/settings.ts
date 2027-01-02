@@ -204,7 +204,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Pokazuj zapisane wspomnienia",
   "mobile.settings.appearance.showAcpNotes": "Pokazuj notatki agentów ACP",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "Pokazuje jako wiadomości czatu notatki, które Gemini, Grok i inni agenci ACP piszą między krokami. Niektóre notatki zawierają myślenie agenta.",
+    "Pokazuje jako wiadomości czatu notatki, które Antigravity, Grok i inni agenci ACP piszą między krokami. Niektóre notatki zawierają myślenie agenta.",
   "mobile.settings.appearance.fullVisuals": "Pokazuj pełne podglądy wizualne",
   "mobile.settings.appearance.fullVisualsFooter":
     "Wizualizacja, podgląd HTML lub diagram od agenta ma w czacie pełną wysokość. Gdy to jest wyłączone, wysoki element jest przycięty. Dotknij go, aby zobaczyć całość.",

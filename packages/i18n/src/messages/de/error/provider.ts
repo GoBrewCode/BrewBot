@@ -387,46 +387,47 @@ export const messages = {
   "error.provider.archiveUnreadable":
     "Das Laufzeitarchiv kann nicht gelesen werden oder verwendet ein nicht unterstütztes Format.",
   "error.provider.antigravityMissing":
-    "Gemini wurde nicht heruntergeladen. Lade es in BrewBot herunter, um fortzufahren.",
+    "Antigravity wurde nicht heruntergeladen. Lade es in BrewBot herunter, um fortzufahren.",
   "error.provider.antigravityNotStarted":
-    "Der Gemini-Server wurde gefunden, aber seine Version kann nicht gelesen werden.",
+    "Der Antigravity-Server wurde gefunden, aber seine Version kann nicht gelesen werden.",
   "error.provider.antigravityOverrideInvalid":
-    "Der Gemini-Server in BREWBOT_ANTIGRAVITY_PATH fehlt oder ist nicht ausführbar. Korrigiere den Pfad oder entferne die Variable und starte BrewBot dann neu.",
-  "error.provider.antigravityVersionUnreadable": "Die Version des Gemini-Servers konnte nicht gelesen werden.",
-  "error.provider.antigravitySignIn": "Melde dich mit Google an, um Gemini zu verwenden.",
+    "Der Antigravity-Server in BREWBOT_ANTIGRAVITY_PATH fehlt oder ist nicht ausführbar. Korrigiere den Pfad oder entferne die Variable und starte BrewBot dann neu.",
+  "error.provider.antigravityVersionUnreadable": "Die Version des Antigravity-Servers konnte nicht gelesen werden.",
+  "error.provider.antigravitySignIn": "Melde dich mit Google an, um Antigravity zu verwenden.",
   "error.provider.antigravityModelAtCapacity":
     "Google hat für dieses Gemini-Modell gerade keine freie Kapazität. Das Kontingent deines Tarifs ist nicht die Ursache. Versuche es in ein paar Minuten erneut oder wähle ein anderes Modell.\n{detail}",
   "error.provider.antigravityRateLimited":
-    "Gemini hat die Anfrage abgelehnt, weil ein Ratenlimit oder das Kontingent des Tarifs erreicht ist. Warte ein paar Minuten oder wähle ein anderes Modell und versuche es dann erneut.\n{detail}",
+    "Antigravity hat die Anfrage abgelehnt, weil ein Ratenlimit oder das Kontingent des Tarifs erreicht ist. Warte ein paar Minuten oder wähle ein anderes Modell und versuche es dann erneut.\n{detail}",
   "error.provider.antigravityQuotaReached":
-    "Google meldet, dass ein Gemini-Nutzungslimit erreicht ist. Das Limit kann für ein einzelnes Modell gelten, daher kann die Nutzungsseite deines Tarifs noch Rest anzeigen. Wähle ein anderes Gemini-Modell oder warte auf das Zurücksetzen.\n{detail}",
+    "Google meldet, dass ein Antigravity-Nutzungslimit erreicht ist. Das Limit kann für ein einzelnes Modell gelten, daher kann die Nutzungsseite deines Tarifs noch Rest anzeigen. Wähle ein anderes Gemini-Modell oder warte auf das Zurücksetzen.\n{detail}",
   "error.provider.antigravityQuotaLocked":
     "Google hat eine Gruppe von Modellen in deinem Tarif bis zum Zurücksetzen des Limits gesperrt. Ein anderes Gemini-Modell kann dasselbe Limit haben. Warte auf das Zurücksetzen oder wähle ein Modell eines anderen Anbieters.\n{detail}",
   "error.provider.antigravityModelUnavailable":
-    "Gemini kann dieses Modell gerade nicht verwenden. Wähle ein anderes Modell und versuche es dann erneut.\n{detail}",
+    "Antigravity kann dieses Modell gerade nicht verwenden. Wähle ein anderes Modell und versuche es dann erneut.\n{detail}",
   "error.provider.antigravityServiceFailure":
     "Der Gemini-Dienst von Google hat die Anfrage nicht abgeschlossen. Versuche es in ein paar Minuten erneut.\n{detail}",
   "error.provider.antigravitySignInRefused":
-    "Google hat die Gemini-Anmeldung für diese Anfrage nicht akzeptiert. Sende deine Nachricht erneut. Wenn der Fehler bleibt, verbinde Gemini in den Einstellungen neu.\n{detail}",
+    "Google hat die Antigravity-Anmeldung für diese Anfrage nicht akzeptiert. Sende deine Nachricht erneut. Wenn der Fehler bleibt, verbinde Antigravity in den Einstellungen neu.\n{detail}",
   "error.provider.antigravityToolFormatRefused":
-    "Gemini kann das Eingabeformat eines Tools aus einer deiner Apps nicht lesen, daher hat dieser Agent nicht geantwortet. Schalte unter Marktplatz, Apps jeweils eine App aus und sende deine Nachricht erneut, oder wähle ein Modell eines anderen Anbieters.",
+    "Antigravity kann das Eingabeformat eines Tools aus einer deiner Apps nicht lesen, daher hat dieser Agent nicht geantwortet. Schalte unter Marktplatz, Apps jeweils eine App aus und sende deine Nachricht erneut, oder wähle ein Modell eines anderen Anbieters.",
   "error.provider.antigravityRequestRejected":
-    "Gemini hat diese Anfrage abgelehnt. Wähle ein anderes Modell und sende deine Nachricht erneut. Wenn es wieder fehlschlägt, starte einen neuen Chat.\n{detail}",
-  "error.provider.antigravityNetwork": "Gemini hat die Verbindung verloren. Sende deine Nachricht erneut. ({cause})",
+    "Antigravity hat diese Anfrage abgelehnt. Wähle ein anderes Modell und sende deine Nachricht erneut. Wenn es wieder fehlschlägt, starte einen neuen Chat.\n{detail}",
+  "error.provider.antigravityNetwork":
+    "Antigravity hat die Verbindung verloren. Sende deine Nachricht erneut. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini hat diese Anfrage abgelehnt und keinen Grund genannt. BrewBot hat eine neue Gemini-Sitzung mit dem Chatverlauf gestartet. Versuche es erneut. Wenn der Fehler bleibt, wähle ein anderes Modell.",
+    "Antigravity hat diese Anfrage abgelehnt und keinen Grund genannt. BrewBot hat eine neue Antigravity-Sitzung mit dem Chatverlauf gestartet. Versuche es erneut. Wenn der Fehler bleibt, wähle ein anderes Modell.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini konnte den gespeicherten Verlauf dieses Chats nicht lesen. BrewBot hat eine neue Gemini-Sitzung mit dem Chatverlauf gestartet. Sende deine Nachricht erneut.",
+    "Antigravity konnte den gespeicherten Verlauf dieses Chats nicht lesen. BrewBot hat eine neue Antigravity-Sitzung mit dem Chatverlauf gestartet. Sende deine Nachricht erneut.",
   "error.provider.acpTurnStuck":
     "{provider} hat seinen vorherigen Durchgang nicht beendet und diese Nachricht deshalb nicht angenommen. BrewBot hat eine neue {provider}-Sitzung mit dem Chatverlauf gestartet. Sende deine Nachricht erneut.",
   "error.provider.antigravityLicenseRefused":
     "Google sagt, dass dein Konto keine Lizenz für dieses Modell hat. Wähle ein anderes Modell und sende deine Nachricht erneut.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
-    "Google lässt Gemini am Netzwerkstandort des Computers, auf dem dieser Agent läuft, nicht arbeiten. Nutze Gemini auf einem anderen Computer oder wähle einen anderen Anbieter für diesen Agenten.\n{detail}",
+    "Google lässt Antigravity am Netzwerkstandort des Computers, auf dem dieser Agent läuft, nicht arbeiten. Nutze Antigravity auf einem anderen Computer oder wähle einen anderen Anbieter für diesen Agenten.\n{detail}",
   "error.provider.antigravityTurnStopped":
-    "Gemini wurde wegen eines Fehlers beendet. Sende deine Nachricht erneut. Wenn es wieder stoppt, wähle ein anderes Modell oder einen anderen Anbieter.",
+    "Antigravity wurde wegen eines Fehlers beendet. Sende deine Nachricht erneut. Wenn es wieder stoppt, wähle ein anderes Modell oder einen anderen Anbieter.",
   "error.provider.antigravityConnectionLost":
-    "Gemini hat die Verbindung zu seinem Agenten verloren und wurde beendet. Sende eine Nachricht, um fortzufahren.",
+    "Antigravity hat die Verbindung zu seinem Agenten verloren und wurde beendet. Sende eine Nachricht, um fortzufahren.",
   "error.provider.grokServiceFailure":
     "Der Grok-Dienst ist ausgelastet oder hat einen Fehler. Versuche es in ein paar Minuten erneut oder wähle ein anderes Modell.",
   "error.provider.grokConnectionFailed":
@@ -434,7 +435,7 @@ export const messages = {
   "error.provider.grokRefused":
     "Das Grok-Modell hat diese Anfrage abgelehnt. Ändere die Anfrage oder wähle ein anderes Modell für diesen Agenten und versuche es dann erneut.\n{detail}",
   "error.provider.antigravityRemoteWindowsSignIn":
-    "Auf einem Windows-Host öffnet Gemini die Google-Seite auf dem Host selbst. Verbinde Gemini auf dem Host-Computer.",
+    "Auf einem Windows-Host öffnet Antigravity die Google-Seite auf dem Host selbst. Verbinde Antigravity auf dem Host-Computer.",
   "error.provider.cursorArchivePath": "Das Cursor-Archiv enthält eine unerwartete Datei.",
   "error.provider.cursorChecksum": "Die Prüfsumme der Cursor-Laufzeit stimmt nicht überein.",
   "error.provider.cursorReleaseShape": "Die Cursor-Version hat eine unerwartete Struktur.",
@@ -449,7 +450,7 @@ export const messages = {
   "error.provider.cursorNoModels":
     "Cursor hat seine Modellliste nicht gesendet. Wähle „Verbinden“, um dich erneut bei Cursor anzumelden. Wenn diese Meldung bleibt, prüfe, ob dein Cursor-Tarif Modelle enthält.",
   "error.provider.geminiNoModels":
-    "Gemini hat seine Modellliste nicht gesendet. Wähle „Verbinden“, um dich erneut mit Google anzumelden. Wenn diese Meldung bleibt, prüfe, ob dein Google-Konto Gemini nutzen kann.",
+    "Antigravity hat seine Modellliste nicht gesendet. Wähle „Verbinden“, um dich erneut mit Google anzumelden. Wenn diese Meldung bleibt, prüfe, ob dein Google-Konto Antigravity nutzen kann.",
   "error.provider.clineArchivePath": "Das Cline-Archiv hat einen unerwarteten Pfad.",
   "error.provider.clinePackageMismatch": "Das Cline-Paket stimmt nicht mit dem Laufzeitkatalog überein.",
   "error.provider.clineChecksum": "Die Prüfsumme der Cline-Laufzeit stimmt nicht überein.",
@@ -582,13 +583,13 @@ export const messages = {
   "error.provider.geminiNoBrowserUseCode":
     "Dieser Computer hat keinen Browser für die Google-Anmeldung. Wähle „Mit Code anmelden“, öffne den Link auf einem beliebigen Gerät und füge dann den Code ein.",
   "error.provider.geminiOtherDeviceUseCode":
-    "Gemini zeigt seine Anmeldeseite nur auf dem Computer, auf dem es läuft. Wähle „Mit Code anmelden“, öffne den Link auf einem beliebigen Gerät und füge dann den Code ein.",
+    "Antigravity zeigt seine Anmeldeseite nur auf dem Computer, auf dem es läuft. Wähle „Mit Code anmelden“, öffne den Link auf einem beliebigen Gerät und füge dann den Code ein.",
   "error.provider.geminiOtherDeviceAccount":
-    "Gemini zeigt seine Anmeldeseite nur auf dem Computer, auf dem es läuft. Wähle „Konto mit Code hinzufügen“, öffne den Link auf einem beliebigen Gerät und füge dann den Code ein.",
+    "Antigravity zeigt seine Anmeldeseite nur auf dem Computer, auf dem es läuft. Wähle „Konto mit Code hinzufügen“, öffne den Link auf einem beliebigen Gerät und füge dann den Code ein.",
   "error.provider.geminiBrowserUnavailable":
-    "Gemini konnte die Anmeldeseite nicht öffnen. Installiere einen Browser und xdg-utils und verbinde dich dann aus einer Desktop-Sitzung auf diesem Host. Ein Server ohne Desktop kann diese Anmeldung nicht abschließen.",
+    "Antigravity konnte die Anmeldeseite nicht öffnen. Installiere einen Browser und xdg-utils und verbinde dich dann aus einer Desktop-Sitzung auf diesem Host. Ein Server ohne Desktop kann diese Anmeldung nicht abschließen.",
   "error.provider.geminiBrowserOpenFailed":
-    "Gemini konnte die Anmeldeseite nicht in deinem Browser öffnen. Prüfe deinen Standardbrowser und verbinde dich dann erneut.",
+    "Antigravity konnte die Anmeldeseite nicht in deinem Browser öffnen. Prüfe deinen Standardbrowser und verbinde dich dann erneut.",
   "error.provider.acpSignInFailed": "Die Anmeldung wurde nicht abgeschlossen.",
   "error.provider.acpSignInFailedReason": "Die Anmeldung wurde nicht abgeschlossen: {reason}",
   "error.provider.acpSignInNetwork":
@@ -599,25 +600,25 @@ export const messages = {
     "Dieser Anbieter bietet diese Anmeldung auf diesem Computer nicht an. Aktualisiere den Anbieter und versuche es dann erneut.",
   "error.provider.httpsSignInLinkOnly": "Im Browser können nur HTTPS-Anmeldelinks geöffnet werden.",
   "error.provider.geminiKeyRefused":
-    "Gemini hat den gespeicherten API-Schlüssel abgelehnt. Ersetze oder entferne den Schlüssel in den Einstellungen und verbinde dich dann erneut.",
+    "Antigravity hat den gespeicherten API-Schlüssel abgelehnt. Ersetze oder entferne den Schlüssel in den Einstellungen und verbinde dich dann erneut.",
   "error.provider.geminiKeyRateLimited":
-    "Gemini hat die Anfrage abgelehnt, weil dein gespeicherter Gemini-API-Schlüssel ein Ratenlimit oder sein Kontingent erreicht hat. Der Schlüssel wird statt deines Google-Tarifs verwendet. Warte ein paar Minuten oder wähle ein anderes Modell und versuche es dann erneut. Um deinen Google-Tarif zu verwenden, entferne den Schlüssel in den Einstellungen.\n{detail}",
+    "Antigravity hat die Anfrage abgelehnt, weil dein gespeicherter Gemini-API-Schlüssel ein Ratenlimit oder sein Kontingent erreicht hat. Der Schlüssel wird statt deines Google-Tarifs verwendet. Warte ein paar Minuten oder wähle ein anderes Modell und versuche es dann erneut. Um deinen Google-Tarif zu verwenden, entferne den Schlüssel in den Einstellungen.\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "Dein gespeicherter Gemini-API-Schlüssel hat kein Kontingent für dieses Modell. Der Schlüssel wird statt deines Google-Tarifs verwendet. Wähle ein anderes Modell oder entferne den Schlüssel in den Einstellungen, um deinen Google-Tarif zu verwenden.\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
-    "Gemini kann die Einstellungsdatei dieses Kontos nicht öffnen und sich deshalb nicht anmelden. Entferne dieses Konto und füge es erneut hinzu.",
+    "Antigravity kann die Einstellungsdatei dieses Kontos nicht öffnen und sich deshalb nicht anmelden. Entferne dieses Konto und füge es erneut hinzu.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini kann seine Einstellungsdatei auf diesem Computer nicht öffnen und sich deshalb nicht anmelden. Beende die anderen Apps, die Gemini verwenden, und starte BrewBot dann neu.",
+    "Antigravity kann seine Einstellungsdatei auf diesem Computer nicht öffnen und sich deshalb nicht anmelden. Beende die anderen Apps, die Antigravity verwenden, und starte BrewBot dann neu.",
   "error.provider.geminiVerificationRequired":
-    "Google muss dein Konto bestätigen, bevor Gemini antworten kann. Bestätige dein Google-Konto in einem Browser und sende deine Nachricht dann erneut.",
+    "Google muss dein Konto bestätigen, bevor Antigravity antworten kann. Bestätige dein Google-Konto in einem Browser und sende deine Nachricht dann erneut.",
   "error.provider.geminiSignInVerifyAccount":
-    "Google muss dieses Google-Konto bestätigen, bevor Gemini es nutzen kann. Klicke im ersten Antigravity-Tab in deinem Browser auf „Verify“ und schließe die Schritte bei Google ab. Versuche es dann erneut.",
+    "Google muss dieses Google-Konto bestätigen, bevor Antigravity es nutzen kann. Klicke im ersten Antigravity-Tab in deinem Browser auf „Verify“ und schließe die Schritte bei Google ab. Versuche es dann erneut.",
   "error.provider.geminiSignInAccountRefused":
-    "Google lässt dieses Google-Konto Gemini nicht nutzen. Der erste Antigravity-Tab in deinem Browser zeigt den Grund. Behebe das Problem auf dieser Seite oder nutze ein anderes Google-Konto. Versuche es dann erneut.",
+    "Google lässt dieses Google-Konto Antigravity nicht nutzen. Der erste Antigravity-Tab in deinem Browser zeigt den Grund. Behebe das Problem auf dieser Seite oder nutze ein anderes Google-Konto. Versuche es dann erneut.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google hat die Anmeldung angenommen, aber Gemini konnte Google danach nicht erreichen. Prüfe die Netzwerkverbindung des Computers, auf dem BrewBot läuft, und seinen Proxy, falls er einen nutzt. Versuche es dann erneut.",
+    "Google hat die Anmeldung angenommen, aber Antigravity konnte Google danach nicht erreichen. Prüfe die Netzwerkverbindung des Computers, auf dem BrewBot läuft, und seinen Proxy, falls er einen nutzt. Versuche es dann erneut.",
   "error.provider.geminiSignInSetupFailed":
-    "Google hat die Anmeldung angenommen, konnte Gemini für dieses Konto aber nicht einrichten. Versuche es später erneut.",
+    "Google hat die Anmeldung angenommen, konnte Antigravity für dieses Konto aber nicht einrichten. Versuche es später erneut.",
   "error.provider.keyProviderRefused":
     "{provider} hat den gespeicherten API-Schlüssel abgelehnt. Ersetze oder entferne den Schlüssel in den Einstellungen und versuche es dann erneut.",
   "error.provider.keyProviderNoBalance":

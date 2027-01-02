@@ -278,7 +278,7 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.appearance.showMemoryChanges": "Show saved memories",
   "mobile.settings.appearance.showAcpNotes": "Show notes from ACP agents",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "Show the notes that Gemini, Grok and other ACP agents write between steps as chat messages. Some notes contain the agent's reasoning.",
+    "Show the notes that Antigravity, Grok and other ACP agents write between steps as chat messages. Some notes contain the agent's reasoning.",
   "mobile.settings.appearance.fullVisuals": "Show full visual previews",
   "mobile.settings.appearance.fullVisualsFooter":
     "A visual, HTML preview or diagram from an agent shows at its full height in the chat. When this is off, a tall one is cut, and you tap it to see all of it.",

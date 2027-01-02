@@ -31,7 +31,7 @@ export const messages = {
   "provider.status.checking": "Memeriksa",
   "provider.status.off": "Nonaktif",
   "provider.gemini.hostSignIn":
-    "Untuk menghubungkan Gemini, buka BrewBot di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
+    "Untuk menghubungkan Antigravity, buka BrewBot di host dan pilih Hubungkan di Pengaturan server > Penyedia. Anda perlu browser di host tersebut untuk masuk dengan Google. Proses masuk jarak jauh tidak didukung.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Hubungkan",
   "provider.action.reconnect": "Hubungkan kembali",
@@ -187,9 +187,9 @@ export const messages = {
   "provider.museKey.label": "Kunci API Meta",
   "provider.geminiKey.title": "Kunci API Gemini",
   "provider.geminiKey.description":
-    "Simpan kunci API Gemini di komputer ini. Kunci yang disimpan akan menggantikan akun Google Anda. Untuk masuk dengan Google, hapus kunci dan pilih Hubungkan di baris Gemini.",
+    "Simpan kunci API Gemini di komputer ini. Kunci yang disimpan akan menggantikan akun Google Anda. Untuk masuk dengan Google, hapus kunci dan pilih Hubungkan di baris Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "Simpan kunci API Gemini di host. Kunci yang disimpan akan menggantikan akun Google Anda. Untuk masuk dengan Google, hapus kunci dan pilih Hubungkan di baris Gemini.",
+    "Simpan kunci API Gemini di host. Kunci yang disimpan akan menggantikan akun Google Anda. Untuk masuk dengan Google, hapus kunci dan pilih Hubungkan di baris Antigravity.",
   "provider.geminiKey.label": "Kunci API Gemini",
   "provider.claudeKey.title": "Kunci API Anthropic",
   "provider.claudeKey.description":
@@ -210,9 +210,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude menyimpan kunci di host hanya untuk akun ini. Anthropic membebankan biaya setiap permintaan ke kunci tersebut, bukan ke paket Claude. Akun Anda yang lain tidak berubah.",
   "provider.geminiAccountKey.description":
-    "Gemini menyimpan kunci di komputer ini hanya untuk akun ini. Google membebankan biaya setiap permintaan ke kunci tersebut, bukan ke paket Google AI. Akun Anda yang lain tidak berubah.",
+    "Antigravity menyimpan kunci di komputer ini hanya untuk akun ini. Google membebankan biaya setiap permintaan ke kunci tersebut, bukan ke paket Google AI. Akun Anda yang lain tidak berubah.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini menyimpan kunci di host hanya untuk akun ini. Google membebankan biaya setiap permintaan ke kunci tersebut, bukan ke paket Google AI. Akun Anda yang lain tidak berubah.",
+    "Antigravity menyimpan kunci di host hanya untuk akun ini. Google membebankan biaya setiap permintaan ke kunci tersebut, bukan ke paket Google AI. Akun Anda yang lain tidak berubah.",
   "provider.cursorKey.title": "Kunci API Cursor",
   "provider.cursorKey.description":
     "Setiap akun Cursor setelah akun pertama menggunakan kunci API. Buat kunci di bagian Integrations di dasbor Cursor dan tempel di sini. Kunci disimpan di komputer ini.",
@@ -344,7 +344,7 @@ export const messages = {
   "provider.settings.keyOptional": "Opsional. Kunci menambahkan model berbayar.",
   "provider.settings.keyAlternative": "Atau tempel kunci API {name}.",
   "provider.settings.geminiKeyInUse":
-    "Gemini menggunakan kunci ini, bukan paket Google AI Anda. Penggunaan paket tidak ditampilkan.",
+    "Antigravity menggunakan kunci ini, bukan paket Google AI Anda. Penggunaan paket tidak ditampilkan.",
   "provider.settings.geminiKeyReplacesAccount":
     "Kunci API Gemini yang tersimpan digunakan sebagai pengganti akun Google. Untuk menggunakan paket Google dan modelnya, hapus kunci.",
   "provider.settings.claudeKeyInUse":

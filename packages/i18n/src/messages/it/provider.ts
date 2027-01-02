@@ -41,7 +41,7 @@ export const messages = {
   "provider.status.checking": "Verifica",
   "provider.status.off": "Spento",
   "provider.gemini.hostSignIn":
-    "Per connettere Gemini, apri BrewBot sull’host e seleziona Connetti in Impostazioni server > Provider. L’accesso con Google richiede un browser su quell’host. L’accesso da remoto non è supportato.",
+    "Per connettere Antigravity, apri BrewBot sull’host e seleziona Connetti in Impostazioni server > Provider. L’accesso con Google richiede un browser su quell’host. L’accesso da remoto non è supportato.",
   "provider.key.free": "Gratis",
   "provider.action.connect": "Collega",
   "provider.action.reconnect": "Ricollega",
@@ -202,10 +202,10 @@ export const messages = {
   "provider.museKey.label": "Chiave API di Meta",
   "provider.geminiKey.title": "Chiave API Gemini",
   "provider.geminiKey.description":
-    "Salva una chiave API Gemini su questo computer. Una chiave salvata ha la precedenza sul tuo account Google. Per accedere con Google, rimuovi la chiave e seleziona Connetti nella riga di Gemini.",
+    "Salva una chiave API Gemini su questo computer. Una chiave salvata ha la precedenza sul tuo account Google. Per accedere con Google, rimuovi la chiave e seleziona Connetti nella riga di Antigravity.",
 
   "provider.geminiKey.descriptionHost":
-    "Salva una chiave API di Gemini sull'host. Una chiave salvata viene usata al posto del tuo account Google. Per accedere con Google, rimuovi la chiave e seleziona «Connetti» nella riga di Gemini.",
+    "Salva una chiave API di Gemini sull'host. Una chiave salvata viene usata al posto del tuo account Google. Per accedere con Google, rimuovi la chiave e seleziona «Connetti» nella riga di Antigravity.",
   "provider.geminiKey.label": "Chiave API Gemini",
   "provider.claudeKey.title": "Chiave API di Anthropic",
   "provider.claudeKey.description":
@@ -220,9 +220,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude salva la chiave sull'host solo per questo account. Anthropic addebita ogni richiesta alla chiave, non a un piano Claude. Gli altri account non cambiano.",
   "provider.geminiAccountKey.description":
-    "Gemini salva la chiave su questo computer solo per questo account. Google addebita ogni richiesta alla chiave, non a un piano Google AI. Gli altri account non cambiano.",
+    "Antigravity salva la chiave su questo computer solo per questo account. Google addebita ogni richiesta alla chiave, non a un piano Google AI. Gli altri account non cambiano.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini salva la chiave sull'host solo per questo account. Google addebita ogni richiesta alla chiave, non a un piano Google AI. Gli altri account non cambiano.",
+    "Antigravity salva la chiave sull'host solo per questo account. Google addebita ogni richiesta alla chiave, non a un piano Google AI. Gli altri account non cambiano.",
   "provider.cursorKey.title": "Chiave API di Cursor",
   "provider.cursorKey.description":
     "Ogni account Cursor dopo il primo usa una chiave API. Crea una chiave nella dashboard di Cursor, in Integrations, e incollala qui. La chiave viene salvata su questo computer.",

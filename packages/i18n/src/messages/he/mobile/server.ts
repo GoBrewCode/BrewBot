@@ -1626,7 +1626,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "חינם",
   "mobile.server.providers.keyOptional": "אופציונלי. מפתח מוסיף מודלים בתשלום.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini משתמש במפתח הזה, ולא בתוכנית Google AI שלך. השימוש בתוכנית לא מוצג.",
+    "Antigravity משתמש במפתח הזה, ולא בתוכנית Google AI שלך. השימוש בתוכנית לא מוצג.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic מחייבת את קרדיט ה-API של המפתח, ולא את מינוי Claude. יש לבחור את חשבון מפתח ה-API בתפריט המודל של סוכן. אם מעולם לא הייתה התחברות אל Claude, או לאחר ניתוק שלו, כל הסוכנים משתמשים במפתח. אם ההתחברות אל Claude פגה, הסוכנים בחשבון הזה נעצרים עד להתחברות מחדש.",
   "mobile.server.providers.codexKeyInUse":

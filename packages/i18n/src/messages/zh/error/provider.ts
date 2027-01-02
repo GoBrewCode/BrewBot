@@ -326,47 +326,47 @@ export const messages = {
   "error.provider.noAgentProcess": "{provider} 没有为该助手运行的进程。",
   "error.provider.stoppedBeforeAgentProcess": "{provider} 在该助手的进程启动之前就停止了。",
   "error.provider.archiveUnreadable": "无法读取运行环境压缩包，或其格式不受支持。",
-  "error.provider.antigravityMissing": "尚未下载 Gemini。请在 BrewBot 中下载后继续。",
-  "error.provider.antigravityNotStarted": "找到了 Gemini 服务器，但无法读取它的版本。",
+  "error.provider.antigravityMissing": "尚未下载 Antigravity。请在 BrewBot 中下载后继续。",
+  "error.provider.antigravityNotStarted": "找到了 Antigravity 服务器，但无法读取它的版本。",
   "error.provider.antigravityOverrideInvalid":
-    "BREWBOT_ANTIGRAVITY_PATH 中的 Gemini 服务器不存在或不可执行。请更正路径或删除该变量，然后重启 BrewBot。",
-  "error.provider.antigravityVersionUnreadable": "无法读取 Gemini 服务器的版本。",
-  "error.provider.antigravitySignIn": "请用 Google 登录以使用 Gemini。",
+    "BREWBOT_ANTIGRAVITY_PATH 中的 Antigravity 服务器不存在或不可执行。请更正路径或删除该变量，然后重启 BrewBot。",
+  "error.provider.antigravityVersionUnreadable": "无法读取 Antigravity 服务器的版本。",
+  "error.provider.antigravitySignIn": "请用 Google 登录以使用 Antigravity。",
   "error.provider.antigravityModelAtCapacity":
     "Google 目前没有此 Gemini 模型的空闲容量。原因不是你的套餐配额。请几分钟后重试，或改用其他模型。\n{detail}",
   "error.provider.antigravityRateLimited":
-    "Gemini 因达到速率限制或套餐配额而拒绝了该请求。请等几分钟或选择其他模型，然后重试。\n{detail}",
+    "Antigravity 因达到速率限制或套餐配额而拒绝了该请求。请等几分钟或选择其他模型，然后重试。\n{detail}",
   "error.provider.antigravityQuotaReached":
-    "Google 表示已达到 Gemini 的使用上限。该上限可能只针对某一个模型，因此你的套餐用量页面可能显示还有剩余。请选择其他 Gemini 模型，或等待重置。\n{detail}",
+    "Google 表示已达到 Antigravity 的使用上限。该上限可能只针对某一个模型，因此你的套餐用量页面可能显示还有剩余。请选择其他 Gemini 模型，或等待重置。\n{detail}",
   "error.provider.antigravityQuotaLocked":
     "Google 已暂停你套餐中的一组模型，直到上限重置。其他 Gemini 模型可能共用同一上限。请等待重置，或选择其他提供商的模型。\n{detail}",
-  "error.provider.antigravityModelUnavailable": "Gemini 目前无法使用此模型。请选择其他模型，然后重试。\n{detail}",
+  "error.provider.antigravityModelUnavailable": "Antigravity 目前无法使用此模型。请选择其他模型，然后重试。\n{detail}",
   "error.provider.antigravityServiceFailure": "Google 的 Gemini 服务没有完成该请求。请几分钟后重试。\n{detail}",
   "error.provider.antigravitySignInRefused":
-    "Google 未接受此请求的 Gemini 登录。请重新发送你的消息；若错误持续，请在设置中重新连接 Gemini。\n{detail}",
+    "Google 未接受此请求的 Antigravity 登录。请重新发送你的消息；若错误持续，请在设置中重新连接 Antigravity。\n{detail}",
   "error.provider.antigravityToolFormatRefused":
-    "Gemini 无法读取你某个应用中一个工具的输入格式，因此此智能体没有回答。请在“市场”的“应用”中一次关闭一个应用并重新发送消息，或选择其他提供商的模型。",
+    "Antigravity 无法读取你某个应用中一个工具的输入格式，因此此智能体没有回答。请在“市场”的“应用”中一次关闭一个应用并重新发送消息，或选择其他提供商的模型。",
   "error.provider.antigravityRequestRejected":
-    "Gemini 拒绝了此请求。请改用其他模型，然后重新发送消息。如果仍然失败，请开始新对话。\n{detail}",
-  "error.provider.antigravityNetwork": "Gemini 的连接已断开。请重新发送消息。({cause})",
+    "Antigravity 拒绝了此请求。请改用其他模型，然后重新发送消息。如果仍然失败，请开始新对话。\n{detail}",
+  "error.provider.antigravityNetwork": "Antigravity 的连接已断开。请重新发送消息。({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini 拒绝了此请求，但没有给出原因。BrewBot 已带着聊天记录开启新的 Gemini 会话，请重试。如果仍然报错，请换一个模型。",
+    "Antigravity 拒绝了此请求，但没有给出原因。BrewBot 已带着聊天记录开启新的 Antigravity 会话，请重试。如果仍然报错，请换一个模型。",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini 无法读取此聊天的已保存记录。BrewBot 已带着聊天记录开启新的 Gemini 会话。请重新发送你的消息。",
+    "Antigravity 无法读取此聊天的已保存记录。BrewBot 已带着聊天记录开启新的 Antigravity 会话。请重新发送你的消息。",
   "error.provider.acpTurnStuck":
     "{provider} 没有结束上一轮，因此没有接受这条消息。BrewBot 已带着聊天记录开启新的 {provider} 会话。请重新发送你的消息。",
   "error.provider.antigravityLicenseRefused":
     "Google 表示你的账户没有使用该模型的许可。请改用其他模型，然后重新发送消息。\n{detail}",
   "error.provider.antigravityLocationUnsupported":
-    "Google 不允许在运行此助手的电脑所在的网络位置使用 Gemini。请在其他电脑上使用 Gemini，或为此助手选择其他服务商。\n{detail}",
+    "Google 不允许在运行此助手的电脑所在的网络位置使用 Antigravity。请在其他电脑上使用 Antigravity，或为此助手选择其他服务商。\n{detail}",
   "error.provider.antigravityTurnStopped":
-    "Gemini 因出错而停止。请重新发送你的消息。如果再次停止，请选择其他模型或提供商。",
-  "error.provider.antigravityConnectionLost": "Gemini 与其代理的连接已断开，已停止。请发送一条消息以继续。",
+    "Antigravity 因出错而停止。请重新发送你的消息。如果再次停止，请选择其他模型或提供商。",
+  "error.provider.antigravityConnectionLost": "Antigravity 与其代理的连接已断开，已停止。请发送一条消息以继续。",
   "error.provider.grokServiceFailure": "Grok 服务繁忙或出错。请过几分钟再试，或选择其他模型。",
   "error.provider.grokConnectionFailed": "Grok 无法连接到其服务。请检查网络连接，然后重新发送消息。",
   "error.provider.grokRefused": "Grok 模型拒绝了此请求。请修改请求，或为此智能体选择其他模型，然后重试。\n{detail}",
   "error.provider.antigravityRemoteWindowsSignIn":
-    "在 Windows 主机上，Gemini 会在主机本身打开 Google 页面。请在主机电脑上连接 Gemini。",
+    "在 Windows 主机上，Antigravity 会在主机本身打开 Google 页面。请在主机电脑上连接 Antigravity。",
   "error.provider.cursorArchivePath": "Cursor 压缩包中有意外的文件。",
   "error.provider.cursorChecksum": "Cursor 运行环境的校验和不匹配。",
   "error.provider.cursorReleaseShape": "Cursor 发布版本的结构不符合预期。",
@@ -381,7 +381,7 @@ export const messages = {
   "error.provider.cursorNoModels":
     "Cursor 没有发送模型列表。请选择“连接”，重新登录 Cursor。如果此消息仍然存在，请确认你的 Cursor 套餐包含模型。",
   "error.provider.geminiNoModels":
-    "Gemini 没有发送模型列表。请选择“连接”，重新使用 Google 登录。如果此消息仍然存在，请确认你的 Google 账号可以使用 Gemini。",
+    "Antigravity 没有发送模型列表。请选择“连接”，重新使用 Google 登录。如果此消息仍然存在，请确认你的 Google 账号可以使用 Antigravity。",
   "error.provider.clineArchivePath": "Cline 压缩包的路径不符合预期。",
   "error.provider.clinePackageMismatch": "Cline 软件包与运行环境目录不匹配。",
   "error.provider.clineChecksum": "Cline 运行环境的校验和不匹配。",
@@ -505,12 +505,12 @@ export const messages = {
   "error.provider.geminiNoBrowserUseCode":
     "这台电脑没有可用于 Google 登录的浏览器。请选择“用验证码登录”，在任意设备上打开链接，然后粘贴验证码。",
   "error.provider.geminiOtherDeviceUseCode":
-    "Gemini 只能在运行它的电脑上显示登录页面。请选择“用验证码登录”，在任意设备上打开链接，然后粘贴验证码。",
+    "Antigravity 只能在运行它的电脑上显示登录页面。请选择“用验证码登录”，在任意设备上打开链接，然后粘贴验证码。",
   "error.provider.geminiOtherDeviceAccount":
-    "Gemini 只能在运行它的电脑上显示登录页面。请选择“用验证码添加账号”，在任意设备上打开链接，然后粘贴验证码。",
+    "Antigravity 只能在运行它的电脑上显示登录页面。请选择“用验证码添加账号”，在任意设备上打开链接，然后粘贴验证码。",
   "error.provider.geminiBrowserUnavailable":
-    "Gemini 无法打开登录页面。请安装浏览器和 xdg-utils，然后在这台主机的桌面会话中连接。没有桌面的服务器无法完成此登录。",
-  "error.provider.geminiBrowserOpenFailed": "Gemini 无法在浏览器中打开登录页面。请检查默认浏览器，然后重新连接。",
+    "Antigravity 无法打开登录页面。请安装浏览器和 xdg-utils，然后在这台主机的桌面会话中连接。没有桌面的服务器无法完成此登录。",
+  "error.provider.geminiBrowserOpenFailed": "Antigravity 无法在浏览器中打开登录页面。请检查默认浏览器，然后重新连接。",
   "error.provider.acpSignInFailed": "登录没有完成。",
   "error.provider.acpSignInFailedReason": "登录没有完成：{reason}",
   "error.provider.acpSignInNetwork":
@@ -519,24 +519,25 @@ export const messages = {
   "error.provider.acpSignOutFailedReason": "退出登录未完成：{reason}",
   "error.provider.acpSignInMethodMissing": "该服务商在这台电脑上不提供此登录方式。请更新服务商，然后重试。",
   "error.provider.httpsSignInLinkOnly": "浏览器中只能打开 HTTPS 登录链接。",
-  "error.provider.geminiKeyRefused": "Gemini 拒绝了已保存的 API 密钥。请在“设置”中替换或移除该密钥，然后重新连接。",
+  "error.provider.geminiKeyRefused":
+    "Antigravity 拒绝了已保存的 API 密钥。请在“设置”中替换或移除该密钥，然后重新连接。",
   "error.provider.geminiKeyRateLimited":
-    "由于已保存的 Gemini API 密钥触发速率限制或用尽配额，Gemini 拒绝了该请求。该密钥正在代替你的 Google 套餐使用。请等待几分钟或改用其他模型后重试。如需使用 Google 套餐，请在设置中移除该密钥。\n{detail}",
+    "由于已保存的 Gemini API 密钥触发速率限制或用尽配额，Antigravity 拒绝了该请求。该密钥正在代替你的 Google 套餐使用。请等待几分钟或改用其他模型后重试。如需使用 Google 套餐，请在设置中移除该密钥。\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "已保存的 Gemini API 密钥没有此模型的配额。该密钥正在代替你的 Google 套餐使用。请改用其他模型，或在设置中移除该密钥以使用 Google 套餐。\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
-    "Gemini 无法打开此账号的设置文件，因此无法登录。请移除此账号，然后重新添加。",
+    "Antigravity 无法打开此账号的设置文件，因此无法登录。请移除此账号，然后重新添加。",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini 无法打开此电脑上的设置文件，因此无法登录。请退出其他使用 Gemini 的应用，然后退出并重新打开 BrewBot。",
+    "Antigravity 无法打开此电脑上的设置文件，因此无法登录。请退出其他使用 Antigravity 的应用，然后退出并重新打开 BrewBot。",
   "error.provider.geminiVerificationRequired":
-    "Gemini 回答前，Google 需要验证你的账号。在浏览器中验证你的 Google 账号，然后重新发送消息。",
+    "Antigravity 回答前，Google 需要验证你的账号。在浏览器中验证你的 Google 账号，然后重新发送消息。",
   "error.provider.geminiSignInVerifyAccount":
-    "Gemini 使用该 Google 账号前，Google 需要验证该账号。在浏览器的第一个 Antigravity 标签页中点击“Verify”，并完成 Google 的步骤。然后重试。",
+    "Antigravity 使用该 Google 账号前，Google 需要验证该账号。在浏览器的第一个 Antigravity 标签页中点击“Verify”，并完成 Google 的步骤。然后重试。",
   "error.provider.geminiSignInAccountRefused":
-    "Google 不允许该 Google 账号使用 Gemini。浏览器中的第一个 Antigravity 标签页会显示原因。在该页面上解决问题，或使用其他 Google 账号。然后重试。",
+    "Google 不允许该 Google 账号使用 Antigravity。浏览器中的第一个 Antigravity 标签页会显示原因。在该页面上解决问题，或使用其他 Google 账号。然后重试。",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google 已接受登录，但之后 Gemini 无法连接到 Google。请检查运行 BrewBot 的电脑的网络连接；如果使用代理，也请检查代理。然后重试。",
-  "error.provider.geminiSignInSetupFailed": "Google 已接受登录，但无法为该账号设置 Gemini。请稍后重试。",
+    "Google 已接受登录，但之后 Antigravity 无法连接到 Google。请检查运行 BrewBot 的电脑的网络连接；如果使用代理，也请检查代理。然后重试。",
+  "error.provider.geminiSignInSetupFailed": "Google 已接受登录，但无法为该账号设置 Antigravity。请稍后重试。",
   "error.provider.keyProviderRefused": "{provider} 拒绝了已保存的 API 密钥。请在设置中更换或移除该密钥，然后重试。",
   "error.provider.keyProviderNoBalance": "已保存 API 密钥的 {provider} 账户没有余额。请为账户充值，然后重试。",
   "error.provider.keyProviderLowCredit":

@@ -35,7 +35,7 @@ export const messages = {
   "provider.status.checking": "בודק",
   "provider.status.off": "כבוי",
   "provider.gemini.hostSignIn":
-    "כדי לחבר את Gemini, יש לפתוח את BrewBot במארח ולבחור חיבור בהגדרות השרת > ספקים. התחברות עם Google דורשת דפדפן במארח הזה. התחברות מרחוק אינה נתמכת.",
+    "כדי לחבר את Antigravity, יש לפתוח את BrewBot במארח ולבחור חיבור בהגדרות השרת > ספקים. התחברות עם Google דורשת דפדפן במארח הזה. התחברות מרחוק אינה נתמכת.",
   "provider.key.free": "חינם",
   "provider.action.connect": "חיבור",
   "provider.action.reconnect": "חיבור מחדש",
@@ -191,9 +191,9 @@ export const messages = {
   "provider.museKey.label": "מפתח Meta API",
   "provider.geminiKey.title": "מפתח Gemini API",
   "provider.geminiKey.description":
-    "אפשר לשמור מפתח Gemini API במחשב הזה. מפתח שמור בא במקום חשבון Google שלך. כדי להתחבר עם Google, יש להסיר את המפתח ולבחור חיבור בשורה של Gemini.",
+    "אפשר לשמור מפתח Gemini API במחשב הזה. מפתח שמור בא במקום חשבון Google שלך. כדי להתחבר עם Google, יש להסיר את המפתח ולבחור חיבור בשורה של Antigravity.",
   "provider.geminiKey.descriptionHost":
-    "אפשר לשמור מפתח Gemini API במארח. מפתח שמור בא במקום חשבון Google שלך. כדי להתחבר עם Google, יש להסיר את המפתח ולבחור חיבור בשורה של Gemini.",
+    "אפשר לשמור מפתח Gemini API במארח. מפתח שמור בא במקום חשבון Google שלך. כדי להתחבר עם Google, יש להסיר את המפתח ולבחור חיבור בשורה של Antigravity.",
   "provider.geminiKey.label": "מפתח Gemini API",
   "provider.claudeKey.title": "מפתח Anthropic API",
   "provider.claudeKey.description":
@@ -214,9 +214,9 @@ export const messages = {
   "provider.claudeAccountKey.descriptionHost":
     "Claude שומר את המפתח במארח עבור החשבון הזה בלבד. Anthropic מחייבת כל בקשה במפתח, ולא בתוכנית Claude. שאר החשבונות שלך לא משתנים.",
   "provider.geminiAccountKey.description":
-    "Gemini שומר את המפתח במחשב הזה עבור החשבון הזה בלבד. Google מחייבת כל בקשה במפתח, ולא בתוכנית Google AI. שאר החשבונות שלך לא משתנים.",
+    "Antigravity שומר את המפתח במחשב הזה עבור החשבון הזה בלבד. Google מחייבת כל בקשה במפתח, ולא בתוכנית Google AI. שאר החשבונות שלך לא משתנים.",
   "provider.geminiAccountKey.descriptionHost":
-    "Gemini שומר את המפתח במארח עבור החשבון הזה בלבד. Google מחייבת כל בקשה במפתח, ולא בתוכנית Google AI. שאר החשבונות שלך לא משתנים.",
+    "Antigravity שומר את המפתח במארח עבור החשבון הזה בלבד. Google מחייבת כל בקשה במפתח, ולא בתוכנית Google AI. שאר החשבונות שלך לא משתנים.",
   "provider.cursorKey.title": "מפתח Cursor API",
   "provider.cursorKey.description":
     "כל חשבון Cursor אחרי הראשון משתמש במפתח API. יש ליצור מפתח בלוח הבקרה של Cursor, תחת Integrations, ולהדביק אותו כאן. המפתח נשמר במחשב הזה.",
@@ -354,7 +354,7 @@ export const messages = {
   "provider.settings.noKey": "אין מפתח",
   "provider.settings.keyOptional": "אופציונלי. מפתח מוסיף מודלים בתשלום.",
   "provider.settings.keyAlternative": "או להדביק מפתח API של {name}.",
-  "provider.settings.geminiKeyInUse": "Gemini משתמש במפתח הזה, ולא בתוכנית Google AI שלך. השימוש בתוכנית לא מוצג.",
+  "provider.settings.geminiKeyInUse": "Antigravity משתמש במפתח הזה, ולא בתוכנית Google AI שלך. השימוש בתוכנית לא מוצג.",
   "provider.settings.geminiKeyReplacesAccount":
     "מפתח Gemini API שמור משמש במקום התחברות עם Google. כדי להשתמש בתוכנית Google ובמודלים שלה, הסר את המפתח.",
   "provider.settings.claudeKeyInUse":

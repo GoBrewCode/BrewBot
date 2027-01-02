@@ -1399,6 +1399,10 @@ accept only `AGENT_PROVIDERS` and reject other values before they write an event
 
 ### Gemini
 
+BrewBot shows this provider as Antigravity. The released English error texts still say Gemini, so that
+older clients match them; `localizeSourceText` shows them with the name Antigravity. Gemini stays the
+name of Google's models, its API key and live voice. The rest of this section calls the provider Gemini.
+
 The Gemini provider (id `antigravity`) starts the `acp` command of Google's Antigravity CLI
 (`antigravity`, from GitHub `google-antigravity/antigravity-cli`). Google's license does not allow
 redistribution, so the runtime manager downloads the archive on the user's computer. Each archive

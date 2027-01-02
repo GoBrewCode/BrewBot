@@ -35,7 +35,7 @@ const KEY_TEXT = {
     label: "provider.museKey.label",
   },
   antigravity: {
-    name: "Gemini",
+    name: "Antigravity",
     title: "provider.geminiKey.title",
     description: "provider.geminiKey.description",
     descriptionHost: "provider.geminiKey.descriptionHost",

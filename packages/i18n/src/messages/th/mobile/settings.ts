@@ -265,7 +265,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "แสดงความจำที่บันทึก",
   "mobile.settings.appearance.showAcpNotes": "แสดงบันทึกจากเอเจนต์ ACP",
   "mobile.settings.appearance.showAcpNotesFooter":
-    "แสดงบันทึกที่ Gemini, Grok และเอเจนต์ ACP อื่นๆ เขียนระหว่างขั้นตอนเป็นข้อความแชท บันทึกบางรายการมีการคิดของเอเจนต์",
+    "แสดงบันทึกที่ Antigravity, Grok และเอเจนต์ ACP อื่นๆ เขียนระหว่างขั้นตอนเป็นข้อความแชท บันทึกบางรายการมีการคิดของเอเจนต์",
   "mobile.settings.appearance.fullVisuals": "แสดงตัวอย่างภาพแบบเต็ม",
   "mobile.settings.appearance.fullVisualsFooter":
     "ภาพ ตัวอย่าง HTML หรือไดอะแกรมจากเอเจนต์จะแสดงเต็มความสูงในแชท เมื่อปิด รายการที่สูงจะถูกตัด และคุณแตะเพื่อดูทั้งหมดได้",

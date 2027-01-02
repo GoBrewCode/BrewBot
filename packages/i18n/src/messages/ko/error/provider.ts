@@ -369,45 +369,45 @@ export const messages = {
   "error.provider.noAgentProcess": "{provider}에서 이 에이전트를 위해 실행 중인 프로세스가 없어요.",
   "error.provider.stoppedBeforeAgentProcess": "에이전트의 프로세스가 시작되기 전에 {provider}이(가) 중지되었어요.",
   "error.provider.archiveUnreadable": "런타임 아카이브를 읽을 수 없거나 지원하지 않는 형식이에요.",
-  "error.provider.antigravityMissing": "Gemini가 다운로드되지 않았어요. 계속하려면 BrewBot에서 다운로드하세요.",
-  "error.provider.antigravityNotStarted": "Gemini 서버를 찾았지만 버전을 읽을 수 없어요.",
+  "error.provider.antigravityMissing": "Antigravity가 다운로드되지 않았어요. 계속하려면 BrewBot에서 다운로드하세요.",
+  "error.provider.antigravityNotStarted": "Antigravity 서버를 찾았지만 버전을 읽을 수 없어요.",
   "error.provider.antigravityOverrideInvalid":
-    "BREWBOT_ANTIGRAVITY_PATH의 Gemini 서버가 없거나 실행할 수 없어요. 경로를 고치거나 변수를 삭제한 다음 BrewBot을 다시 시작하세요.",
-  "error.provider.antigravityVersionUnreadable": "Gemini 서버 버전을 읽을 수 없어요.",
-  "error.provider.antigravitySignIn": "Gemini를 사용하려면 Google로 로그인하세요.",
+    "BREWBOT_ANTIGRAVITY_PATH의 Antigravity 서버가 없거나 실행할 수 없어요. 경로를 고치거나 변수를 삭제한 다음 BrewBot을 다시 시작하세요.",
+  "error.provider.antigravityVersionUnreadable": "Antigravity 서버 버전을 읽을 수 없어요.",
+  "error.provider.antigravitySignIn": "Antigravity를 사용하려면 Google로 로그인하세요.",
   "error.provider.antigravityModelAtCapacity":
     "지금 Google에 이 Gemini 모델의 여유 용량이 없어요. 요금제 할당량 때문은 아니에요. 몇 분 후 다시 시도하거나 다른 모델을 선택해 주세요.\n{detail}",
   "error.provider.antigravityRateLimited":
-    "속도 제한 또는 요금제 할당량에 도달해서 Gemini가 요청을 거부했어요. 몇 분 기다리거나 다른 모델을 선택한 후 다시 시도해 주세요.\n{detail}",
+    "속도 제한 또는 요금제 할당량에 도달해서 Antigravity가 요청을 거부했어요. 몇 분 기다리거나 다른 모델을 선택한 후 다시 시도해 주세요.\n{detail}",
   "error.provider.antigravityQuotaReached":
-    "Google에 따르면 Gemini 사용 한도에 도달했어요. 한도가 모델별일 수 있어서 요금제의 사용량 페이지에는 더 많이 남아 있을 수 있어요. 다른 Gemini 모델을 선택하거나 초기화될 때까지 기다리세요.\n{detail}",
+    "Google에 따르면 Antigravity 사용 한도에 도달했어요. 한도가 모델별일 수 있어서 요금제의 사용량 페이지에는 더 많이 남아 있을 수 있어요. 다른 Gemini 모델을 선택하거나 초기화될 때까지 기다리세요.\n{detail}",
   "error.provider.antigravityQuotaLocked":
     "Google이 한도가 초기화될 때까지 요금제의 모델 그룹을 멈췄어요. 다른 Gemini 모델도 같은 한도를 쓸 수 있어요. 초기화될 때까지 기다리거나 다른 제공업체의 모델을 선택하세요.\n{detail}",
   "error.provider.antigravityModelUnavailable":
-    "Gemini가 지금은 이 모델을 사용할 수 없어요. 다른 모델을 선택한 후 다시 시도해 주세요.\n{detail}",
+    "Antigravity가 지금은 이 모델을 사용할 수 없어요. 다른 모델을 선택한 후 다시 시도해 주세요.\n{detail}",
   "error.provider.antigravityServiceFailure":
     "Google의 Gemini 서비스가 요청을 완료하지 못했어요. 몇 분 후 다시 시도해 주세요.\n{detail}",
   "error.provider.antigravitySignInRefused":
-    "Google이 이 요청의 Gemini 로그인을 받아들이지 않았어요. 메시지를 다시 보내 주세요. 오류가 계속되면 설정에서 Gemini를 다시 연결하세요.\n{detail}",
+    "Google이 이 요청의 Antigravity 로그인을 받아들이지 않았어요. 메시지를 다시 보내 주세요. 오류가 계속되면 설정에서 Antigravity를 다시 연결하세요.\n{detail}",
   "error.provider.antigravityToolFormatRefused":
-    "Gemini가 앱 중 하나에 있는 도구의 입력 형식을 읽을 수 없어 이 에이전트가 답하지 않았어요. 마켓플레이스의 앱에서 앱을 하나씩 끄고 메시지를 다시 보내거나, 다른 제공업체의 모델을 선택해 주세요.",
+    "Antigravity가 앱 중 하나에 있는 도구의 입력 형식을 읽을 수 없어 이 에이전트가 답하지 않았어요. 마켓플레이스의 앱에서 앱을 하나씩 끄고 메시지를 다시 보내거나, 다른 제공업체의 모델을 선택해 주세요.",
   "error.provider.antigravityRequestRejected":
-    "Gemini가 이 요청을 거부했어요. 다른 모델을 선택한 후 메시지를 다시 보내 주세요. 다시 실패하면 새 채팅을 시작해 주세요.\n{detail}",
-  "error.provider.antigravityNetwork": "Gemini의 연결이 끊겼어요. 메시지를 다시 보내 주세요. ({cause})",
+    "Antigravity가 이 요청을 거부했어요. 다른 모델을 선택한 후 메시지를 다시 보내 주세요. 다시 실패하면 새 채팅을 시작해 주세요.\n{detail}",
+  "error.provider.antigravityNetwork": "Antigravity의 연결이 끊겼어요. 메시지를 다시 보내 주세요. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini가 원인을 알리지 않고 이 요청을 거부했어요. BrewBot이 채팅 기록으로 새 Gemini 세션을 시작했어요. 다시 시도해 주세요. 오류가 계속되면 다른 모델을 선택하세요.",
+    "Antigravity가 원인을 알리지 않고 이 요청을 거부했어요. BrewBot이 채팅 기록으로 새 Antigravity 세션을 시작했어요. 다시 시도해 주세요. 오류가 계속되면 다른 모델을 선택하세요.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini가 이 채팅의 저장된 기록을 읽지 못했습니다. BrewBot이 채팅 기록으로 새 Gemini 세션을 시작했습니다. 메시지를 다시 보내세요.",
+    "Antigravity가 이 채팅의 저장된 기록을 읽지 못했습니다. BrewBot이 채팅 기록으로 새 Antigravity 세션을 시작했습니다. 메시지를 다시 보내세요.",
   "error.provider.acpTurnStuck":
     "{provider}이(가) 이전 턴을 끝내지 않아 이 메시지를 받지 않았습니다. BrewBot이 채팅 기록으로 새 {provider} 세션을 시작했습니다. 메시지를 다시 보내세요.",
   "error.provider.antigravityLicenseRefused":
     "Google에 따르면 이 계정에는 이 모델을 사용할 라이선스가 없어요. 다른 모델을 선택한 후 메시지를 다시 보내 주세요.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
-    "Google이 이 에이전트를 실행하는 컴퓨터의 네트워크 위치에서는 Gemini 사용을 허용하지 않아요. 다른 컴퓨터에서 Gemini를 사용하거나 이 에이전트에 다른 제공자를 선택하세요.\n{detail}",
+    "Google이 이 에이전트를 실행하는 컴퓨터의 네트워크 위치에서는 Antigravity 사용을 허용하지 않아요. 다른 컴퓨터에서 Antigravity를 사용하거나 이 에이전트에 다른 제공자를 선택하세요.\n{detail}",
   "error.provider.antigravityTurnStopped":
-    "Gemini가 오류로 중지됐어요. 메시지를 다시 보내 주세요. 다시 중지되면 다른 모델이나 제공자를 선택해 주세요.",
+    "Antigravity가 오류로 중지됐어요. 메시지를 다시 보내 주세요. 다시 중지되면 다른 모델이나 제공자를 선택해 주세요.",
   "error.provider.antigravityConnectionLost":
-    "Gemini가 에이전트와의 연결이 끊겨 중지됐어요. 계속하려면 메시지를 보내 주세요.",
+    "Antigravity가 에이전트와의 연결이 끊겨 중지됐어요. 계속하려면 메시지를 보내 주세요.",
   "error.provider.grokServiceFailure":
     "Grok 서비스가 혼잡하거나 오류가 있어요. 몇 분 후 다시 시도하거나 다른 모델을 선택해 주세요.",
   "error.provider.grokConnectionFailed":
@@ -415,7 +415,7 @@ export const messages = {
   "error.provider.grokRefused":
     "Grok 모델이 이 요청을 거부했어요. 요청을 바꾸거나 이 에이전트에 다른 모델을 선택한 다음 다시 시도해 주세요.\n{detail}",
   "error.provider.antigravityRemoteWindowsSignIn":
-    "Windows 호스트에서는 Gemini가 Google 페이지를 호스트에서 직접 엽니다. 호스트 컴퓨터에서 Gemini를 연결하세요.",
+    "Windows 호스트에서는 Antigravity가 Google 페이지를 호스트에서 직접 엽니다. 호스트 컴퓨터에서 Antigravity를 연결하세요.",
   "error.provider.cursorArchivePath": "Cursor 아카이브에 예상하지 못한 파일이 있어요.",
   "error.provider.cursorChecksum": "Cursor 런타임 체크섬이 일치하지 않아요.",
   "error.provider.cursorReleaseShape": "Cursor 릴리스의 형식이 예상과 달라요.",
@@ -430,7 +430,7 @@ export const messages = {
   "error.provider.cursorNoModels":
     "Cursor가 모델 목록을 보내지 않았습니다. '연결'을 선택해 Cursor에 다시 로그인하세요. 이 메시지가 계속 표시되면 Cursor 요금제에 모델이 포함되어 있는지 확인하세요.",
   "error.provider.geminiNoModels":
-    "Gemini가 모델 목록을 보내지 않았습니다. '연결'을 선택해 Google로 다시 로그인하세요. 이 메시지가 계속 표시되면 Google 계정에서 Gemini를 사용할 수 있는지 확인하세요.",
+    "Antigravity가 모델 목록을 보내지 않았습니다. '연결'을 선택해 Google로 다시 로그인하세요. 이 메시지가 계속 표시되면 Google 계정에서 Antigravity를 사용할 수 있는지 확인하세요.",
   "error.provider.clineArchivePath": "Cline 아카이브에 예상하지 못한 경로가 있어요.",
   "error.provider.clinePackageMismatch": "Cline 패키지가 런타임 카탈로그와 일치하지 않아요.",
   "error.provider.clineChecksum": "Cline 런타임 체크섬이 일치하지 않아요.",
@@ -562,13 +562,13 @@ export const messages = {
   "error.provider.geminiNoBrowserUseCode":
     "이 컴퓨터에는 Google 로그인에 쓸 브라우저가 없어요. ‘코드로 로그인’을 선택하고 아무 기기에서 링크를 연 다음 코드를 붙여넣어 주세요.",
   "error.provider.geminiOtherDeviceUseCode":
-    "Gemini 로그인 페이지는 Gemini를 실행하는 컴퓨터에서만 열 수 있어요. ‘코드로 로그인’을 선택하고 아무 기기에서 링크를 연 다음 코드를 붙여넣어 주세요.",
+    "Antigravity 로그인 페이지는 Antigravity를 실행하는 컴퓨터에서만 열 수 있어요. ‘코드로 로그인’을 선택하고 아무 기기에서 링크를 연 다음 코드를 붙여넣어 주세요.",
   "error.provider.geminiOtherDeviceAccount":
-    "Gemini 로그인 페이지는 Gemini를 실행하는 컴퓨터에서만 열 수 있어요. ‘코드로 계정 추가’를 선택하고 아무 기기에서 링크를 연 다음 코드를 붙여넣어 주세요.",
+    "Antigravity 로그인 페이지는 Antigravity를 실행하는 컴퓨터에서만 열 수 있어요. ‘코드로 계정 추가’를 선택하고 아무 기기에서 링크를 연 다음 코드를 붙여넣어 주세요.",
   "error.provider.geminiBrowserUnavailable":
-    "Gemini가 로그인 페이지를 열 수 없었어요. 브라우저와 xdg-utils를 설치한 후 이 호스트의 데스크톱 세션에서 연결하세요. 데스크톱이 없는 서버에서는 이 로그인을 완료할 수 없어요.",
+    "Antigravity가 로그인 페이지를 열 수 없었어요. 브라우저와 xdg-utils를 설치한 후 이 호스트의 데스크톱 세션에서 연결하세요. 데스크톱이 없는 서버에서는 이 로그인을 완료할 수 없어요.",
   "error.provider.geminiBrowserOpenFailed":
-    "Gemini가 브라우저에서 로그인 페이지를 열 수 없었어요. 기본 브라우저를 확인한 후 다시 연결하세요.",
+    "Antigravity가 브라우저에서 로그인 페이지를 열 수 없었어요. 기본 브라우저를 확인한 후 다시 연결하세요.",
   "error.provider.acpSignInFailed": "로그인이 완료되지 않았어요.",
   "error.provider.acpSignInFailedReason": "로그인이 완료되지 않았어요: {reason}",
   "error.provider.acpSignInNetwork":
@@ -579,25 +579,25 @@ export const messages = {
     "이 제공자는 이 컴퓨터에서 이 로그인 방식을 제공하지 않아요. 제공자를 업데이트한 후 다시 시도해 주세요.",
   "error.provider.httpsSignInLinkOnly": "브라우저에서는 HTTPS 로그인 링크만 열 수 있어요.",
   "error.provider.geminiKeyRefused":
-    "Gemini가 저장된 API 키를 거부했어요. 설정에서 키를 교체하거나 제거한 후 다시 연결하세요.",
+    "Antigravity가 저장된 API 키를 거부했어요. 설정에서 키를 교체하거나 제거한 후 다시 연결하세요.",
   "error.provider.geminiKeyRateLimited":
-    "저장된 Gemini API 키가 속도 제한 또는 할당량에 도달해서 Gemini가 요청을 거부했어요. 이 키는 Google 요금제 대신 사용돼요. 몇 분 기다리거나 다른 모델을 선택한 후 다시 시도해 주세요. Google 요금제를 사용하려면 설정에서 키를 제거하세요.\n{detail}",
+    "저장된 Gemini API 키가 속도 제한 또는 할당량에 도달해서 Antigravity가 요청을 거부했어요. 이 키는 Google 요금제 대신 사용돼요. 몇 분 기다리거나 다른 모델을 선택한 후 다시 시도해 주세요. Google 요금제를 사용하려면 설정에서 키를 제거하세요.\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "저장된 Gemini API 키에는 이 모델의 할당량이 없어요. 이 키는 Google 요금제 대신 사용돼요. 다른 모델을 선택하거나, Google 요금제를 사용하려면 설정에서 키를 제거하세요.\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
-    "Gemini가 이 계정의 설정 파일을 열 수 없어서 로그인할 수 없어요. 이 계정을 제거한 후 다시 추가하세요.",
+    "Antigravity가 이 계정의 설정 파일을 열 수 없어서 로그인할 수 없어요. 이 계정을 제거한 후 다시 추가하세요.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini가 이 컴퓨터에서 설정 파일을 열 수 없어서 로그인할 수 없어요. Gemini를 사용하는 다른 앱을 종료한 후 BrewBot을 종료하고 다시 여세요.",
+    "Antigravity가 이 컴퓨터에서 설정 파일을 열 수 없어서 로그인할 수 없어요. Antigravity를 사용하는 다른 앱을 종료한 후 BrewBot을 종료하고 다시 여세요.",
   "error.provider.geminiVerificationRequired":
-    "Gemini가 답하려면 Google에서 계정을 인증해야 해요. 브라우저에서 Google 계정을 인증한 후 메시지를 다시 보내세요.",
+    "Antigravity가 답하려면 Google에서 계정을 인증해야 해요. 브라우저에서 Google 계정을 인증한 후 메시지를 다시 보내세요.",
   "error.provider.geminiSignInVerifyAccount":
-    "Gemini가 이 Google 계정을 사용하려면 Google에서 계정을 확인해야 해요. 브라우저의 첫 번째 Antigravity 탭에서 ‘Verify’를 클릭하고 Google 단계를 완료하세요. 그런 다음 다시 시도하세요.",
+    "Antigravity가 이 Google 계정을 사용하려면 Google에서 계정을 확인해야 해요. 브라우저의 첫 번째 Antigravity 탭에서 ‘Verify’를 클릭하고 Google 단계를 완료하세요. 그런 다음 다시 시도하세요.",
   "error.provider.geminiSignInAccountRefused":
-    "Google에서 이 Google 계정의 Gemini 사용을 허용하지 않아요. 브라우저의 첫 번째 Antigravity 탭에 이유가 표시돼요. 그 페이지에서 문제를 해결하거나 다른 Google 계정을 사용하세요. 그런 다음 다시 시도하세요.",
+    "Google에서 이 Google 계정의 Antigravity 사용을 허용하지 않아요. 브라우저의 첫 번째 Antigravity 탭에 이유가 표시돼요. 그 페이지에서 문제를 해결하거나 다른 Google 계정을 사용하세요. 그런 다음 다시 시도하세요.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google에서 로그인을 승인했지만, 그 후 Gemini가 Google에 연결하지 못했어요. BrewBot을 실행하는 컴퓨터의 네트워크 연결을 확인하고, 프록시를 사용한다면 프록시도 확인하세요. 그런 다음 다시 시도하세요.",
+    "Google에서 로그인을 승인했지만, 그 후 Antigravity가 Google에 연결하지 못했어요. BrewBot을 실행하는 컴퓨터의 네트워크 연결을 확인하고, 프록시를 사용한다면 프록시도 확인하세요. 그런 다음 다시 시도하세요.",
   "error.provider.geminiSignInSetupFailed":
-    "Google에서 로그인을 승인했지만, 이 계정에 Gemini를 설정하지 못했어요. 나중에 다시 시도하세요.",
+    "Google에서 로그인을 승인했지만, 이 계정에 Antigravity를 설정하지 못했어요. 나중에 다시 시도하세요.",
   "error.provider.keyProviderRefused":
     "{provider}가 저장된 API 키를 거부했어요. 설정에서 키를 교체하거나 제거한 후 다시 시도하세요.",
   "error.provider.keyProviderNoBalance":

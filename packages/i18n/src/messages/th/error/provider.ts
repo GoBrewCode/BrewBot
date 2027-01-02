@@ -332,46 +332,47 @@ export const messages = {
   "error.provider.noAgentProcess": "{provider} ไม่มีโปรเซสที่ทำงานอยู่สำหรับเอเจนต์นี้",
   "error.provider.stoppedBeforeAgentProcess": "{provider} หยุดก่อนที่โปรเซสของเอเจนต์จะเริ่ม",
   "error.provider.archiveUnreadable": "อ่านไฟล์บีบอัดของรันไทม์ไม่ได้ หรือใช้รูปแบบที่ไม่รองรับ",
-  "error.provider.antigravityMissing": "ยังไม่ได้ดาวน์โหลด Gemini ดาวน์โหลดใน BrewBot เพื่อดำเนินการต่อ",
-  "error.provider.antigravityNotStarted": "พบเซิร์ฟเวอร์ Gemini แต่อ่านเวอร์ชันไม่ได้",
+  "error.provider.antigravityMissing": "ยังไม่ได้ดาวน์โหลด Antigravity ดาวน์โหลดใน BrewBot เพื่อดำเนินการต่อ",
+  "error.provider.antigravityNotStarted": "พบเซิร์ฟเวอร์ Antigravity แต่อ่านเวอร์ชันไม่ได้",
   "error.provider.antigravityOverrideInvalid":
-    "เซิร์ฟเวอร์ Gemini ใน BREWBOT_ANTIGRAVITY_PATH หายไปหรือเรียกใช้ไม่ได้ แก้ไขพาธหรือนำตัวแปรออก แล้วรีสตาร์ต BrewBot",
-  "error.provider.antigravityVersionUnreadable": "อ่านเวอร์ชันของเซิร์ฟเวอร์ Gemini ไม่ได้",
-  "error.provider.antigravitySignIn": "ลงชื่อเข้าใช้ด้วย Google เพื่อใช้ Gemini",
+    "เซิร์ฟเวอร์ Antigravity ใน BREWBOT_ANTIGRAVITY_PATH หายไปหรือเรียกใช้ไม่ได้ แก้ไขพาธหรือนำตัวแปรออก แล้วรีสตาร์ต BrewBot",
+  "error.provider.antigravityVersionUnreadable": "อ่านเวอร์ชันของเซิร์ฟเวอร์ Antigravity ไม่ได้",
+  "error.provider.antigravitySignIn": "ลงชื่อเข้าใช้ด้วย Google เพื่อใช้ Antigravity",
   "error.provider.antigravityModelAtCapacity":
     "ตอนนี้ Google ไม่มีความจุว่างสำหรับโมเดล Gemini นี้ โควตาของแพ็กเกจคุณไม่ใช่สาเหตุ ลองอีกครั้งในอีกสักครู่ หรือเลือกโมเดลอื่น\n{detail}",
   "error.provider.antigravityRateLimited":
-    "Gemini ปฏิเสธคำขอเพราะถึงขีดจำกัดอัตราหรือโควตาของแพ็กเกจแล้ว รอสักครู่หรือเลือกโมเดลอื่น แล้วลองอีกครั้ง\n{detail}",
+    "Antigravity ปฏิเสธคำขอเพราะถึงขีดจำกัดอัตราหรือโควตาของแพ็กเกจแล้ว รอสักครู่หรือเลือกโมเดลอื่น แล้วลองอีกครั้ง\n{detail}",
   "error.provider.antigravityQuotaReached":
-    "Google แจ้งว่าถึงขีดจำกัดการใช้งาน Gemini แล้ว ขีดจำกัดนี้อาจเป็นของโมเดลเดียว หน้าการใช้งานของแพ็กเกจจึงอาจแสดงว่ายังเหลืออีก เลือกโมเดล Gemini อื่น หรือรอให้รีเซ็ต\n{detail}",
+    "Google แจ้งว่าถึงขีดจำกัดการใช้งาน Antigravity แล้ว ขีดจำกัดนี้อาจเป็นของโมเดลเดียว หน้าการใช้งานของแพ็กเกจจึงอาจแสดงว่ายังเหลืออีก เลือกโมเดล Gemini อื่น หรือรอให้รีเซ็ต\n{detail}",
   "error.provider.antigravityQuotaLocked":
     "Google หยุดกลุ่มโมเดลในแพ็กเกจของคุณจนกว่าขีดจำกัดจะรีเซ็ต โมเดล Gemini อื่นอาจมีขีดจำกัดเดียวกัน รอให้รีเซ็ต หรือเลือกโมเดลจากผู้ให้บริการอื่น\n{detail}",
-  "error.provider.antigravityModelUnavailable": "ตอนนี้ Gemini ใช้โมเดลนี้ไม่ได้ เลือกโมเดลอื่น แล้วลองอีกครั้ง\n{detail}",
+  "error.provider.antigravityModelUnavailable": "ตอนนี้ Antigravity ใช้โมเดลนี้ไม่ได้ เลือกโมเดลอื่น แล้วลองอีกครั้ง\n{detail}",
   "error.provider.antigravityServiceFailure": "บริการ Gemini ของ Google ทำคำขอไม่เสร็จ ลองอีกครั้งในอีกสักครู่\n{detail}",
   "error.provider.antigravitySignInRefused":
-    "Google ไม่ยอมรับการลงชื่อเข้าใช้ Gemini สำหรับคำขอนี้ ส่งข้อความอีกครั้ง หากข้อผิดพลาดยังเกิดอยู่ ให้เชื่อมต่อ Gemini อีกครั้งในการตั้งค่า\n{detail}",
+    "Google ไม่ยอมรับการลงชื่อเข้าใช้ Antigravity สำหรับคำขอนี้ ส่งข้อความอีกครั้ง หากข้อผิดพลาดยังเกิดอยู่ ให้เชื่อมต่อ Antigravity อีกครั้งในการตั้งค่า\n{detail}",
   "error.provider.antigravityToolFormatRefused":
-    "Gemini อ่านรูปแบบอินพุตของเครื่องมือจากแอปหนึ่งของคุณไม่ได้ เอเจนต์นี้จึงไม่ได้ตอบ ใน มาร์เก็ตเพลส → แอป ให้ปิดทีละแอปแล้วส่งข้อความอีกครั้ง หรือเลือกโมเดลจากผู้ให้บริการอื่น",
+    "Antigravity อ่านรูปแบบอินพุตของเครื่องมือจากแอปหนึ่งของคุณไม่ได้ เอเจนต์นี้จึงไม่ได้ตอบ ใน มาร์เก็ตเพลส → แอป ให้ปิดทีละแอปแล้วส่งข้อความอีกครั้ง หรือเลือกโมเดลจากผู้ให้บริการอื่น",
   "error.provider.antigravityRequestRejected":
-    "Gemini ปฏิเสธคำขอนี้ เลือกโมเดลอื่น แล้วส่งข้อความอีกครั้ง หากยังไม่สำเร็จ ให้เริ่มแชทใหม่\n{detail}",
-  "error.provider.antigravityNetwork": "Gemini ขาดการเชื่อมต่อ ส่งข้อความอีกครั้ง ({cause})",
+    "Antigravity ปฏิเสธคำขอนี้ เลือกโมเดลอื่น แล้วส่งข้อความอีกครั้ง หากยังไม่สำเร็จ ให้เริ่มแชทใหม่\n{detail}",
+  "error.provider.antigravityNetwork": "Antigravity ขาดการเชื่อมต่อ ส่งข้อความอีกครั้ง ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini ปฏิเสธคำขอนี้โดยไม่บอกสาเหตุ BrewBot เริ่มเซสชัน Gemini ใหม่พร้อมประวัติแชท ลองอีกครั้ง หากข้อผิดพลาดยังเกิดอยู่ ให้เลือกโมเดลอื่น",
+    "Antigravity ปฏิเสธคำขอนี้โดยไม่บอกสาเหตุ BrewBot เริ่มเซสชัน Antigravity ใหม่พร้อมประวัติแชท ลองอีกครั้ง หากข้อผิดพลาดยังเกิดอยู่ ให้เลือกโมเดลอื่น",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini อ่านประวัติที่บันทึกไว้ของแชทนี้ไม่ได้ BrewBot เริ่มเซสชัน Gemini ใหม่พร้อมประวัติแชท ส่งข้อความอีกครั้ง",
+    "Antigravity อ่านประวัติที่บันทึกไว้ของแชทนี้ไม่ได้ BrewBot เริ่มเซสชัน Antigravity ใหม่พร้อมประวัติแชท ส่งข้อความอีกครั้ง",
   "error.provider.acpTurnStuck":
     "{provider} ไม่ได้จบรอบก่อนหน้า จึงไม่ยอมรับข้อความนี้ BrewBot เริ่มเซสชัน {provider} ใหม่พร้อมประวัติแชท ส่งข้อความอีกครั้ง",
   "error.provider.antigravityLicenseRefused":
     "Google แจ้งว่าบัญชีของคุณไม่มีสิทธิ์การใช้งานโมเดลนี้ เลือกโมเดลอื่น แล้วส่งข้อความอีกครั้ง\n{detail}",
   "error.provider.antigravityLocationUnsupported":
-    "Google ไม่อนุญาตให้ Gemini ทำงานจากตำแหน่งเครือข่ายของคอมพิวเตอร์ที่รันเอเจนต์นี้ ใช้ Gemini บนคอมพิวเตอร์เครื่องอื่น หรือเลือกผู้ให้บริการอื่นให้เอเจนต์นี้\n{detail}",
-  "error.provider.antigravityTurnStopped": "Gemini หยุดเพราะเกิดข้อผิดพลาด ส่งข้อความอีกครั้ง หากหยุดอีก ให้เลือกโมเดลหรือผู้ให้บริการอื่น",
-  "error.provider.antigravityConnectionLost": "Gemini ขาดการเชื่อมต่อกับเอเจนต์และหยุดทำงาน ส่งข้อความเพื่อดำเนินการต่อ",
+    "Google ไม่อนุญาตให้ Antigravity ทำงานจากตำแหน่งเครือข่ายของคอมพิวเตอร์ที่รันเอเจนต์นี้ ใช้ Antigravity บนคอมพิวเตอร์เครื่องอื่น หรือเลือกผู้ให้บริการอื่นให้เอเจนต์นี้\n{detail}",
+  "error.provider.antigravityTurnStopped":
+    "Antigravity หยุดเพราะเกิดข้อผิดพลาด ส่งข้อความอีกครั้ง หากหยุดอีก ให้เลือกโมเดลหรือผู้ให้บริการอื่น",
+  "error.provider.antigravityConnectionLost": "Antigravity ขาดการเชื่อมต่อกับเอเจนต์และหยุดทำงาน ส่งข้อความเพื่อดำเนินการต่อ",
   "error.provider.grokServiceFailure": "บริการ Grok ไม่ว่างหรือเกิดข้อผิดพลาด ลองอีกครั้งในอีกสักครู่ หรือเลือกโมเดลอื่น",
   "error.provider.grokConnectionFailed": "Grok เชื่อมต่อบริการไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วส่งข้อความอีกครั้ง",
   "error.provider.grokRefused": "โมเดล Grok ปฏิเสธคำขอนี้ เปลี่ยนคำขอ หรือเลือกโมเดลอื่นให้เอเจนต์นี้ แล้วลองอีกครั้ง\n{detail}",
   "error.provider.antigravityRemoteWindowsSignIn":
-    "บนโฮสต์ Windows นั้น Gemini จะเปิดหน้า Google บนโฮสต์เอง เชื่อมต่อ Gemini บนคอมพิวเตอร์โฮสต์",
+    "บนโฮสต์ Windows นั้น Antigravity จะเปิดหน้า Google บนโฮสต์เอง เชื่อมต่อ Antigravity บนคอมพิวเตอร์โฮสต์",
   "error.provider.cursorArchivePath": "ไฟล์บีบอัดของ Cursor มีไฟล์ที่ไม่คาดคิด",
   "error.provider.cursorChecksum": "checksum ของรันไทม์ Cursor ไม่ตรงกัน",
   "error.provider.cursorReleaseShape": "รีลีสของ Cursor มีโครงสร้างที่ไม่คาดคิด",
@@ -386,7 +387,7 @@ export const messages = {
   "error.provider.cursorNoModels":
     "Cursor ไม่ได้ส่งรายการโมเดลมา เลือก “เชื่อมต่อ” เพื่อลงชื่อเข้าใช้ Cursor อีกครั้ง หากข้อความนี้ยังอยู่ ให้ตรวจสอบว่าแพ็กเกจ Cursor ของคุณมีโมเดล",
   "error.provider.geminiNoModels":
-    "Gemini ไม่ได้ส่งรายการโมเดลมา เลือก “เชื่อมต่อ” เพื่อลงชื่อเข้าใช้ด้วย Google อีกครั้ง หากข้อความนี้ยังอยู่ ให้ตรวจสอบว่าบัญชี Google ของคุณใช้ Gemini ได้",
+    "Antigravity ไม่ได้ส่งรายการโมเดลมา เลือก “เชื่อมต่อ” เพื่อลงชื่อเข้าใช้ด้วย Google อีกครั้ง หากข้อความนี้ยังอยู่ ให้ตรวจสอบว่าบัญชี Google ของคุณใช้ Antigravity ได้",
   "error.provider.clineArchivePath": "ไฟล์บีบอัดของ Cline มีพาธที่ไม่คาดคิด",
   "error.provider.clinePackageMismatch": "แพ็กเกจ Cline ไม่ตรงกับแค็ตตาล็อกรันไทม์",
   "error.provider.clineChecksum": "checksum ของรันไทม์ Cline ไม่ตรงกัน",
@@ -509,13 +510,13 @@ export const messages = {
   "error.provider.geminiNoBrowserUseCode":
     "คอมพิวเตอร์เครื่องนี้ไม่มีเบราว์เซอร์สำหรับลงชื่อเข้าใช้ Google เลือก “ลงชื่อเข้าใช้ด้วยรหัส” เปิดลิงก์บนอุปกรณ์ใดก็ได้ แล้ววางรหัส",
   "error.provider.geminiOtherDeviceUseCode":
-    "Gemini แสดงหน้าลงชื่อเข้าใช้ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้ Gemini เท่านั้น เลือก “ลงชื่อเข้าใช้ด้วยรหัส” เปิดลิงก์บนอุปกรณ์ใดก็ได้ แล้ววางรหัส",
+    "Antigravity แสดงหน้าลงชื่อเข้าใช้ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้ Antigravity เท่านั้น เลือก “ลงชื่อเข้าใช้ด้วยรหัส” เปิดลิงก์บนอุปกรณ์ใดก็ได้ แล้ววางรหัส",
   "error.provider.geminiOtherDeviceAccount":
-    "Gemini แสดงหน้าลงชื่อเข้าใช้ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้ Gemini เท่านั้น เลือก “เพิ่มบัญชีด้วยรหัส” เปิดลิงก์บนอุปกรณ์ใดก็ได้ แล้ววางรหัส",
+    "Antigravity แสดงหน้าลงชื่อเข้าใช้ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้ Antigravity เท่านั้น เลือก “เพิ่มบัญชีด้วยรหัส” เปิดลิงก์บนอุปกรณ์ใดก็ได้ แล้ววางรหัส",
   "error.provider.geminiBrowserUnavailable":
-    "Gemini เปิดหน้าลงชื่อเข้าใช้ไม่ได้ ติดตั้งเบราว์เซอร์และ xdg-utils แล้วเชื่อมต่อจากเซสชันเดสก์ท็อปบนโฮสต์นี้ เซิร์ฟเวอร์ที่ไม่มีเดสก์ท็อปลงชื่อเข้าใช้แบบนี้ให้เสร็จไม่ได้",
+    "Antigravity เปิดหน้าลงชื่อเข้าใช้ไม่ได้ ติดตั้งเบราว์เซอร์และ xdg-utils แล้วเชื่อมต่อจากเซสชันเดสก์ท็อปบนโฮสต์นี้ เซิร์ฟเวอร์ที่ไม่มีเดสก์ท็อปลงชื่อเข้าใช้แบบนี้ให้เสร็จไม่ได้",
   "error.provider.geminiBrowserOpenFailed":
-    "Gemini เปิดหน้าลงชื่อเข้าใช้ในเบราว์เซอร์ของคุณไม่ได้ ตรวจสอบเบราว์เซอร์เริ่มต้น แล้วเชื่อมต่ออีกครั้ง",
+    "Antigravity เปิดหน้าลงชื่อเข้าใช้ในเบราว์เซอร์ของคุณไม่ได้ ตรวจสอบเบราว์เซอร์เริ่มต้น แล้วเชื่อมต่ออีกครั้ง",
   "error.provider.acpSignInFailed": "ลงชื่อเข้าใช้ไม่สำเร็จ",
   "error.provider.acpSignInFailedReason": "ลงชื่อเข้าใช้ไม่สำเร็จ: {reason}",
   "error.provider.acpSignInNetwork":
@@ -524,24 +525,25 @@ export const messages = {
   "error.provider.acpSignOutFailedReason": "ออกจากระบบไม่สำเร็จ: {reason}",
   "error.provider.acpSignInMethodMissing": "ผู้ให้บริการนี้ไม่มีวิธีลงชื่อเข้าใช้นี้บนคอมพิวเตอร์เครื่องนี้ อัปเดตผู้ให้บริการ แล้วลองอีกครั้ง",
   "error.provider.httpsSignInLinkOnly": "เปิดได้เฉพาะลิงก์ลงชื่อเข้าใช้แบบ HTTPS ในเบราว์เซอร์เท่านั้น",
-  "error.provider.geminiKeyRefused": "Gemini ปฏิเสธ API key ที่บันทึกไว้ แทนที่หรือนำคีย์ออกในการตั้งค่า แล้วเชื่อมต่ออีกครั้ง",
+  "error.provider.geminiKeyRefused": "Antigravity ปฏิเสธ API key ที่บันทึกไว้ แทนที่หรือนำคีย์ออกในการตั้งค่า แล้วเชื่อมต่ออีกครั้ง",
   "error.provider.geminiKeyRateLimited":
-    "Gemini ปฏิเสธคำขอเพราะ Gemini API key ที่บันทึกไว้ถึงขีดจำกัดอัตราหรือโควตาแล้ว ระบบใช้คีย์นี้แทนแพ็กเกจ Google ของคุณ รอสักครู่หรือเลือกโมเดลอื่น แล้วลองอีกครั้ง หากต้องการใช้แพ็กเกจ Google ให้นำคีย์ออกในการตั้งค่า\n{detail}",
+    "Antigravity ปฏิเสธคำขอเพราะ Gemini API key ที่บันทึกไว้ถึงขีดจำกัดอัตราหรือโควตาแล้ว ระบบใช้คีย์นี้แทนแพ็กเกจ Google ของคุณ รอสักครู่หรือเลือกโมเดลอื่น แล้วลองอีกครั้ง หากต้องการใช้แพ็กเกจ Google ให้นำคีย์ออกในการตั้งค่า\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "Gemini API key ที่บันทึกไว้ไม่มีโควตาสำหรับโมเดลนี้ ระบบใช้คีย์นี้แทนแพ็กเกจ Google ของคุณ เลือกโมเดลอื่น หรือนำคีย์ออกในการตั้งค่าเพื่อใช้แพ็กเกจ Google\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
-    "Gemini เปิดไฟล์การตั้งค่าของบัญชีนี้ไม่ได้ จึงลงชื่อเข้าใช้ไม่ได้ นำบัญชีนี้ออกแล้วเพิ่มอีกครั้ง",
+    "Antigravity เปิดไฟล์การตั้งค่าของบัญชีนี้ไม่ได้ จึงลงชื่อเข้าใช้ไม่ได้ นำบัญชีนี้ออกแล้วเพิ่มอีกครั้ง",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini เปิดไฟล์การตั้งค่าบนคอมพิวเตอร์เครื่องนี้ไม่ได้ จึงลงชื่อเข้าใช้ไม่ได้ ปิดแอปอื่นที่ใช้ Gemini แล้วปิดและเปิด BrewBot อีกครั้ง",
+    "Antigravity เปิดไฟล์การตั้งค่าบนคอมพิวเตอร์เครื่องนี้ไม่ได้ จึงลงชื่อเข้าใช้ไม่ได้ ปิดแอปอื่นที่ใช้ Antigravity แล้วปิดและเปิด BrewBot อีกครั้ง",
   "error.provider.geminiVerificationRequired":
-    "Google ต้องยืนยันบัญชีของคุณก่อน Gemini จะตอบได้ ยืนยันบัญชี Google ในเบราว์เซอร์ แล้วส่งข้อความอีกครั้ง",
+    "Google ต้องยืนยันบัญชีของคุณก่อน Antigravity จะตอบได้ ยืนยันบัญชี Google ในเบราว์เซอร์ แล้วส่งข้อความอีกครั้ง",
   "error.provider.geminiSignInVerifyAccount":
-    "Google ต้องยืนยันบัญชี Google นี้ก่อนที่ Gemini จะใช้งานได้ ในแท็บ Antigravity แท็บแรกในเบราว์เซอร์ ให้คลิก “Verify” และทำตามขั้นตอนของ Google ให้เสร็จ แล้วลองอีกครั้ง",
+    "Google ต้องยืนยันบัญชี Google นี้ก่อนที่ Antigravity จะใช้งานได้ ในแท็บ Antigravity แท็บแรกในเบราว์เซอร์ ให้คลิก “Verify” และทำตามขั้นตอนของ Google ให้เสร็จ แล้วลองอีกครั้ง",
   "error.provider.geminiSignInAccountRefused":
-    "Google ไม่อนุญาตให้บัญชี Google นี้ใช้ Gemini แท็บ Antigravity แท็บแรกในเบราว์เซอร์จะแสดงเหตุผล แก้ไขปัญหาในหน้านั้น หรือใช้บัญชี Google อื่น แล้วลองอีกครั้ง",
+    "Google ไม่อนุญาตให้บัญชี Google นี้ใช้ Antigravity แท็บ Antigravity แท็บแรกในเบราว์เซอร์จะแสดงเหตุผล แก้ไขปัญหาในหน้านั้น หรือใช้บัญชี Google อื่น แล้วลองอีกครั้ง",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google ยอมรับการลงชื่อเข้าใช้แล้ว แต่หลังจากนั้น Gemini เชื่อมต่อ Google ไม่ได้ ตรวจสอบการเชื่อมต่อเครือข่ายของคอมพิวเตอร์ที่รัน BrewBot และพร็อกซีหากใช้งานอยู่ แล้วลองอีกครั้ง",
-  "error.provider.geminiSignInSetupFailed": "Google ยอมรับการลงชื่อเข้าใช้แล้ว แต่ตั้งค่า Gemini สำหรับบัญชีนี้ไม่ได้ ลองอีกครั้งในภายหลัง",
+    "Google ยอมรับการลงชื่อเข้าใช้แล้ว แต่หลังจากนั้น Antigravity เชื่อมต่อ Google ไม่ได้ ตรวจสอบการเชื่อมต่อเครือข่ายของคอมพิวเตอร์ที่รัน BrewBot และพร็อกซีหากใช้งานอยู่ แล้วลองอีกครั้ง",
+  "error.provider.geminiSignInSetupFailed":
+    "Google ยอมรับการลงชื่อเข้าใช้แล้ว แต่ตั้งค่า Antigravity สำหรับบัญชีนี้ไม่ได้ ลองอีกครั้งในภายหลัง",
   "error.provider.keyProviderRefused": "{provider} ปฏิเสธ API key ที่บันทึกไว้ แทนที่หรือนำคีย์ออกในการตั้งค่า แล้วลองอีกครั้ง",
   "error.provider.keyProviderNoBalance": "บัญชี {provider} ของ API key ที่บันทึกไว้ไม่มียอดเงินคงเหลือ เพิ่มเครดิตในบัญชี แล้วลองอีกครั้ง",
   "error.provider.keyProviderLowCredit":

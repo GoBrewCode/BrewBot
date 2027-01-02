@@ -1440,7 +1440,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "Gratis",
   "mobile.server.providers.keyOptional": "Optioneel. Een sleutel voegt betaalde modellen toe.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini gebruikt deze sleutel, niet je Google AI-abonnement. Het gebruik van het abonnement wordt niet getoond.",
+    "Antigravity gebruikt deze sleutel, niet je Google AI-abonnement. Het gebruik van het abonnement wordt niet getoond.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic brengt het API-tegoed van de sleutel in rekening, niet je Claude-abonnement. Kies het API-sleutelaccount in het modelmenu van een agent. Als je nooit bij Claude bent ingelogd, of als je de verbinding met Claude verbreekt, gebruiken alle agents de sleutel. Als je inlog bij Claude verloopt, stoppen de agents op dat account tot je opnieuw inlogt.",
   "mobile.server.providers.codexKeyInUse":

@@ -801,7 +801,7 @@ const API_KEY_ACCOUNT_TEXT: Partial<Record<AgentProviderId, KeyDialogText>> = {
     label: "provider.claudeKey.label",
   },
   antigravity: {
-    name: "Gemini",
+    name: "Antigravity",
     title: "provider.geminiKey.title",
     description: "provider.geminiAccountKey.description",
     descriptionHost: "provider.geminiAccountKey.descriptionHost",

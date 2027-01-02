@@ -148,7 +148,7 @@ export const Playground: Story = {
 
 export const HostPageOpening: Story = {
   args: {
-    providerName: "Gemini",
+    providerName: "Antigravity",
     state: { phase: "page", hostName: "Office server", page: null },
   },
 };

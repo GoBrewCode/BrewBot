@@ -1484,7 +1484,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "Gratuito",
   "mobile.server.providers.keyOptional": "Facoltativa. Una chiave aggiunge modelli a pagamento.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini usa questa chiave, non il tuo piano Google AI. L'utilizzo del piano non viene mostrato.",
+    "Antigravity usa questa chiave, non il tuo piano Google AI. L'utilizzo del piano non viene mostrato.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic addebita il credito API della chiave, non il tuo piano Claude. Seleziona l'account della chiave API nel menu dei modelli di un agente. Se non hai mai eseguito l'accesso a Claude, o se lo disconnetti, tutti gli agenti usano la chiave. Se il tuo accesso a Claude scade, gli agenti di quell'account si fermano finché non accedi di nuovo.",
   "mobile.server.providers.codexKeyInUse":

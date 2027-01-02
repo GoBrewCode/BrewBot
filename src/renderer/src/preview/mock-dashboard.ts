@@ -51,7 +51,7 @@ const MONTHLY_RUNS = chart(["type: bar", "title: Runs per month", "stacked: true
   "Oct,186,92,55",
   "Nov,204,99,63",
 ]);
-const PROVIDER_ROWS = ["Claude,4820000", "Codex,3140000", "Gemini,960000", "Pi,410000"];
+const PROVIDER_ROWS = ["Claude,4820000", "Codex,3140000", "Antigravity,960000", "Pi,410000"];
 const TOKENS = chart(
   ["type: bar", "title: Tokens this month by provider", "horizontal: true", "labels: true"],
   "provider,Tokens",
@@ -91,7 +91,7 @@ const TOKEN_FLOW = chart(["type: sankey", "title: Token flow"], "from,to,Tokens"
   "Claude,Research,1900000",
   "Codex,Research,1600000",
   "Codex,Sales Outbound,1200000",
-  "Gemini,Sales Outbound,960000",
+  "Antigravity,Sales Outbound,960000",
   "Pi,Chief,410000",
 ]);
 const BUDGET = chart(["type: gauge", "title: Budget this month", "unit: USD"], "Spent,Limit", ["84.2,120"]);

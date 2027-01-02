@@ -1457,7 +1457,7 @@ export const messages = {
   "mobile.server.providers.keyFree": "Ücretsiz",
   "mobile.server.providers.keyOptional": "İsteğe bağlı. Bir anahtar ücretli modeller ekler.",
   "mobile.server.providers.geminiKeyInUse":
-    "Gemini, Google AI planınızı değil bu anahtarı kullanır. Planın kullanımı gösterilmez.",
+    "Antigravity, Google AI planınızı değil bu anahtarı kullanır. Planın kullanımı gösterilmez.",
   "mobile.server.providers.claudeKeyInUse":
     "Anthropic, Claude planınızı değil anahtarın API kredisini faturalandırır. Bir ajanın model menüsünde API anahtarı hesabını seçin. Claude'da hiç oturum açmadıysanız veya bağlantısını keserseniz tüm ajanlar anahtarı kullanır. Claude oturumunuzun süresi dolarsa o hesaptaki ajanlar, yeniden oturum açana kadar durur.",
   "mobile.server.providers.codexKeyInUse":

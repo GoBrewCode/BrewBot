@@ -69,8 +69,8 @@ export const AuthenticationFailed: Story = {
 export const GeminiVerificationRequired: Story = {
   args: {
     message:
-      "Google must verify your account before Gemini can answer. Verify your Google account in a browser, then send your message again.",
-    title: "Gemini · Gemini 3 Flash",
+      "Google must verify your account before Antigravity can answer. Verify your Google account in a browser, then send your message again.",
+    title: "Antigravity · Gemini 3 Flash",
   },
   render: (args) => (
     <ComposerStack>
