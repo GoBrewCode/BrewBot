@@ -117,7 +117,7 @@ jobs:
 
       - name: Join the two macOS update feeds
         run: |
-          bun scripts/merge-mac-update-manifests.ts \
+          bun scripts/build/merge-mac-update-manifests.ts \
             assets/latest-macos-arm64.yml assets/latest-macos-x64.yml assets/latest-mac.yml
           rm assets/latest-macos-arm64.yml assets/latest-macos-x64.yml
           ls assets/latest.yml assets/latest-mac.yml assets/latest-linux.yml

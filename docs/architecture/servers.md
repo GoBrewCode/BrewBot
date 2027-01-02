@@ -234,9 +234,9 @@ chart with the same data. The reader uses a setting only when the chart and its 
 A waterfall uses the signed change or absolute balance on each row. A box plot needs five ordered
 values. A forecast starts after the last observed row. The row label must be unique.
 
-The [chart generation check](../../scripts/chart-generation-e2e.ts) installs the skill, runs its
+The [chart generation check](../../scripts/e2e/workflows/chart-generation-e2e.ts) installs the skill, runs its
 examples through the Dashboard tool, reads the cards through the Team API and saves a local copy
-of a public report. Run `bun scripts/chart-generation-e2e.ts`. Published Markdown reports use
+of a public report. Run `bun scripts/e2e/workflows/chart-generation-e2e.ts`. Published Markdown reports use
 static SVG and tables. They show the forecast period and references in text. On a small screen
 or for a chart with no static drawing, the report shows the data table.
 
@@ -246,7 +246,7 @@ Markdown reports have a Data table button. A chart with more than 50 rows shows 
 hidden table. The host still sends the full chart. Table and range changes stay on the client.
 When a full-window page covers a chat with chart previews, the renderer hides the chat but
 keeps its layout. This preserves the scroll position. Skipping layout with `content-visibility`
-could stop the Electron renderer during a resize. The [chat chart check](../../scripts/chat-chart-e2e.ts)
+could stop the Electron renderer during a resize. The [chat chart check](../../scripts/e2e/workflows/chat-chart-e2e.ts)
 opens the Dashboard from a chart, returns to chat and repeats the switch at a narrow width.
 See the [Dashboard benchmark](../development-checks.md#dashboard-and-chart-checks).
 
@@ -257,7 +257,7 @@ column, with two number cards in a row when neither has a trend. A long press li
 `move` action. Moving, removing a card and "Ask the agent to
 update" show only with more than `view` access. The phone draws each chart card with the desktop
 `@brewbot/charts` code in a WebView, so all chart types look the same as on the computer.
-`scripts/build-mobile-chart-view.ts` bundles `packages/charts/mobile-view/` into one HTML document
+`scripts/build/build-mobile-chart-view.ts` bundles `packages/charts/mobile-view/` into one HTML document
 with all CSS, JavaScript, the Inter font and the chart text of each language, and writes it to
 `chart-view-document.generated.ts`. The page has a Content Security Policy that permits no network
 request, and the WebView opens no link. The page reports its content height, so a legend below a chart
@@ -1285,7 +1285,7 @@ without the capability, and every protocol 6 or older request, gets the full lis
 
 Every current client sends `teamCapabilitiesForProtocol(7)`, so the phone, the web client and a
 joined desktop get the window without other client code. A released phone keeps the full list
-until it updates. `scripts/queue-window-e2e.ts` checks the frame size with and without the
+until it updates. `scripts/e2e/agents/queue-window-e2e.ts` checks the frame size with and without the
 capability.
 
 ### Open queues of all agents
@@ -1298,7 +1298,7 @@ answer has no finished history; agents that do not fit in one WebRTC frame, or t
 open deliveries, are in `omitted`, and the client reads them on the released route. The web client and a joined desktop use the route on
 connect, resync, agent changes and `queue-invalidated`, and read the full queue of an agent when the
 user opens its chat. A host without the capability gets the released per-agent reads.
-`scripts/team-api-routes-e2e.ts` checks the route.
+`scripts/e2e/servers/team-api-routes-e2e.ts` checks the route.
 
 ### Browser control and page state
 
@@ -1436,7 +1436,7 @@ or `PASSIVE_PATTERNS`. Use from another session of the member stops the phone pu
 and use keeps a hosted server running. A client sends some `POST` reads by itself: on a timer, on a
 host event such as `runtime-snapshot`, or when a page loads. Put each such read route in
 `PASSIVE_ROUTES` in the change that adds it, so that an open client that nobody uses does not stop the
-phone push. Keep a route that changes data out of the list. `scripts/computer-activity-e2e.ts` checks
+phone push. Keep a route that changes data out of the list. `scripts/e2e/desktop/computer-activity-e2e.ts` checks
 both cases through the Team API.
 
 ### Focus use
@@ -2176,7 +2176,7 @@ keep the IDs of those members (`requesterIds` in the stored message), so each ne
 keeps to the same levels. The field is optional JSON in `message_json`: there is no migration, and an
 older build ignores it. This is a routing rule for the BrewBot tools, not a wall between agents: an
 agent with Full access can still read the files of other agents on the host.
-`scripts/agent-message-access-e2e.ts` checks these rules.
+`scripts/e2e/agents/agent-message-access-e2e.ts` checks these rules.
 
 The host keeps the roles in `openbot-agent-access-v1.json`, by server ID (`src/main/agents/agent-access-store.ts`).
 It is a preference file, not the database: there is no migration, and an older build ignores it, so a
@@ -2353,7 +2353,7 @@ Billing is per server. One account can pay for several servers; each server has 
 subscription. The Account Worker (`apps/auth-api/src/server/billing-service.ts`) talks to the Stripe
 REST API with `fetch`; there is no Stripe SDK. The plan catalog in `packages/contracts/src/billing.ts`
 holds the plan IDs, storage, member and site limits, relative speed and lookup keys, and no amounts. The amounts are six Stripe Prices with the lookup
-keys `openbot_{plan}_{interval}`. `bun run api:stripe:bootstrap` (`scripts/stripe-bootstrap.ts`)
+keys `openbot_{plan}_{interval}`. `bun run api:stripe:bootstrap` (`scripts/hosting/stripe-bootstrap.ts`)
 creates them and the Customer Portal settings.
 
 - The add server dialog starts a plan. The hosting service
@@ -2405,14 +2405,14 @@ creates them and the Customer Portal settings.
   - A buyer outside the EU (also the UK, Norway and Switzerland) pays no VAT.
   - A `PUT` of new details also sets the Tax Rate of each open subscription with the metadata
     `openbot_vat_treatment`, so that the next invoice of a plan that runs gets the new VAT. Checkout,
-    the license split and `scripts/stripe-vat-migrate.ts` write that metadata. A plan from before VAT
+    the license split and `scripts/hosting/stripe-vat-migrate.ts` write that metadata. A plan from before VAT
     has none and keeps its tax. The buyer declares the new country with no proof, so each subscription
     whose VAT treatment changes writes a log line and sends a [pool alert](../hosted-servers.md#pool-alerts)
     with the customer, the subscription and the two countries.
   - A customer with no country (a client from before this step) gets a Checkout with Stripe Tax
     (`automatic_tax`, tax ID collection) and no VAT metadata, as before. With the Worker setting
     `BILLING_COUNTRY_REQUIRED=true` it gets 409 `billing_country_required` and must update. Production
-    sets it in `wrangler.jsonc` since desktop 0.72.0; run `scripts/stripe-vat-migrate.ts` once more
+    sets it in `wrangler.jsonc` since desktop 0.72.0; run `scripts/hosting/stripe-vat-migrate.ts` once more
     after the deploy, for plans that older clients bought with Stripe Tax before it. Checkout requires the billing address; when its country differs from the saved
     one, the webhook writes a log line and sends a [pool alert](../hosted-servers.md#pool-alerts)
     with the Checkout session ID and the two countries.
@@ -2421,7 +2421,7 @@ creates them and the Customer Portal settings.
     invoice of such a consumer in D1 (`billing_vat_oss_sales`) and sends one pool alert for a year at
     EUR 9,000 (`billing_vat_oss_alerts`). It converts other currencies with the ECB rates of
     `BillingUsd`. Refunds do not lower the total.
-  - `scripts/stripe-vat-migrate.ts` (a dry run by default; `--apply`, `--live`) moves the existing
+  - `scripts/hosting/stripe-vat-migrate.ts` (a dry run by default; `--apply`, `--live`) moves the existing
     subscriptions from Stripe Tax to the Tax Rate. A customer with no country, or in another EU
     country with an EU VAT ID that no check confirmed, keeps Stripe Tax and is named for a manual check.
 - The change and cancel actions open the Portal flow of one subscription. The Worker first checks
@@ -2665,7 +2665,7 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
   429 (at most 1 hour, as for the account session retry). A 4xx answer other than 408 and 429 stops
   the retries. A retry that wakes after the child process ended, after the server was published,
   or while no account is signed in does nothing. The wait does not hold the account step lock.
-  `bun scripts/local-server-publish-retry-e2e.ts` checks it with a real child process.
+  `bun scripts/e2e/servers/local-server-publish-retry-e2e.ts` checks it with a real child process.
 - **Members and invitations.** The child has no account session, so the desktop app sends the member
   and invitation calls of a registered server to the account service with its own session
   (`RemoteTeamDirectory`, `isRegisteredThisComputer`), as for a WebRTC server. Before the
@@ -2721,7 +2721,7 @@ Limits:
 
 ## macOS Host Manager
 
-`scripts/macos-tenant-setup.swift` is a separate administrator command for new Standard accounts.
+`scripts/build/macos-tenant-setup.swift` is a separate administrator command for new Standard accounts.
 It uses OpenDirectory directly, creates only new empty homes, and stores generated credentials
 in a new root-only file before account creation. It is not installed or called by the daemon.
 The Host PKG installs this as `create-tenants`, alongside the standalone `openbot-host` CLI.
@@ -2732,8 +2732,8 @@ not the host protocol. The root-only recovery file is removed after successful p
 payload manifest. Package installation preserves host registration and state; only the application
 is automatically updated. A Host Manager upgrade requires an administrator-installed signed PKG.
 
-The optional standalone root helper (`scripts/host-manager.ts`) uses the lifecycle in
-`src/main/host/host-manager.ts` and fixed macOS operations in `scripts/host-manager-macos.ts`.
+The optional standalone root helper (`scripts/hosting/host-manager.ts`) uses the lifecycle in
+`src/main/host/host-manager.ts` and fixed macOS operations in `scripts/hosting/host-manager-macos.ts`.
 `src/main/updates/host-update-coordinator.ts` is the unprivileged tenant client, not an update leader.
 The local protocol types live in `packages/contracts/src/host-manager.ts`; bounded file parsing
 and owner checks live in `src/main/updates/host-update-files.ts`. Only the helper publishes host control
@@ -2790,7 +2790,7 @@ is negotiated; older hosts keep the administrator-only panel.
 
 ## Remote connect measurement
 
-`bun run perf:remote` (`scripts/remote-sync-perf-e2e.ts`) is the baseline for lazy sync. It reports
+`bun run perf:remote` (`scripts/e2e/servers/remote-sync-perf-e2e.ts`) is the baseline for lazy sync. It reports
 the time until the workspace can be used, and the host requests that block that point.
 
 - `packages/team-client/src/sync-profile.ts` records each request of `RemotePeer` (web, mobile), of
@@ -2834,7 +2834,7 @@ the time until the workspace can be used, and the host requests that block that 
   by the full time and each data-channel send and message by half of it. The desktop Signal socket is
   in the hidden peer window, so it keeps its time. The report warns when this value is not equal to
   `--latency`. `BREWBOT_DEV_DOWNLINK_KBPS=<kbit/s>` also limits the data that an unpackaged desktop
-  client receives on the data channel to that rate. `scripts/workflow-canvas-pictures-perf-e2e.ts`
+  client receives on the data channel to that rate. `scripts/e2e/workflows/workflow-canvas-pictures-perf-e2e.ts`
   uses both values to measure the pictures of the Workflows canvas on a joined server.
 - A failed request records a safe code (`http/<status>/<code>`, `errno/<code>` or `error/<tag>`), and
   an interrupted one is `aborted`. The report counts them by route. It never records a message, a URL
@@ -2871,7 +2871,7 @@ A client connects to a live host with as few serial round trips as it can.
 - A wake from sleep probes each WebRTC host with a 3 s compatibility read
   (`REMOTE_WAKE_PROBE_TIMEOUT_MS`), not 15 s. With no answer, the client closes the path and
   connects again at once. The event reconnect backoff starts at 0.5 s with 20% jitter.
-  `scripts/sync-handshake-latency-e2e.ts` measures the compatibility reads, the agent list reads,
+  `scripts/e2e/servers/sync-handshake-latency-e2e.ts` measures the compatibility reads, the agent list reads,
   the wake recovery and the reconnect time with a simulated 60 ms round trip.
 - The web app loads the workspace code at the same time as the session request.
 - The web client stores the negotiated host protocol in `localStorage`

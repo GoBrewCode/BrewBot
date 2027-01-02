@@ -296,7 +296,7 @@ which it supplies as content slots. `ConversationHeader` owns the header control
 adapter owns context reads, capabilities, translations, and action error handling. Both shared
 components receive typed props and callbacks. The shared-package Biome override rejects
 application imports and direct desktop preload access. Boundary fixtures run with the focused
-`scripts/ui-foundation-check.test.ts` test.
+`scripts/checks/ui-foundation-check.test.ts` test.
 
 Desktop sidebar persistence stays in `sidebar-pins-storage.ts` and `sidebar-sections-storage.ts`.
 The main conversation controller, application contexts, and platform adapters stay in the

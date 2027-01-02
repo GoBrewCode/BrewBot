@@ -86,18 +86,18 @@ safe to replay. Keep domain retry and recovery rules at their existing owners.
     the provider history at start (`src/backend/providers/provider-history-import.ts`). `info` and above is written by default; `BREWBOT_LOG_LEVEL` changes the
     threshold. Machine-readable stdout (piped JSON, tags, harness URLs) uses
     `process.stdout.write` instead. Dev automation
-    (`scripts/dev-automation`, `bun run dev:automation`) drives the already-running dev app over its
+    (`scripts/dev/dev-automation`, `bun run dev:automation`) drives the already-running dev app over its
     remote-debugging CDP port and never launches a second instance, seeds, or resets the dev profile.
     Because several worktrees run dev side by side, each instance publishes its worktree, profile,
     renderer port and debugging port to a registry in the dev runtime directory
     (`devRuntimeDirectory()` in `src/main/development/development-runtime-directory.ts`,
-    `scripts/dev-automation/instance-registry.ts`). That directory does not follow `TMPDIR`, which can
+    `scripts/dev/dev-automation/instance-registry.ts`). That directory does not follow `TMPDIR`, which can
     differ from one shell to the next, so every command reads the registry the stack wrote to. The
     file in which a dev host hands its test client the connection is there too, one for each stack.
     Automation resolves the record of the worktree it runs in, verifies the renderer port and the `window.brewbot` preload bridge before driving a
     page, and refuses `click` or `type` on an instance it only inferred. A second registry beside it
-    (`scripts/dev-automation/stack-registry.ts`) records every port and pid a whole dev stack holds,
-    Storybook included, and `scripts/dev-automation/port-allocation.ts` serializes read, choose and
+    (`scripts/dev/dev-automation/stack-registry.ts`) records every port and pid a whole dev stack holds,
+    Storybook included, and `scripts/dev/dev-automation/port-allocation.ts` serializes read, choose and
     publish behind one machine-wide lock: probing a port and binding it seconds later is a check
     followed by a use, so two runners starting together both used to win 5173 and the unsuffixed
     `BrewBot Dev` profile with it. Ownership of that lock is a generation rather than a path: taking
@@ -117,7 +117,7 @@ safe to replay. Keep domain retry and recovery rules at their existing owners.
     identity: an instance record is stored under its pid, so the app that recycles one writes over
     the record of the app that had it. Each record dates itself, so the worktree and the recorded
     start time decide whose it is, and a live instance is never a dead stack's. `bun run dev:status` and `bun run dev:stop`
-    (`scripts/dev-stack.ts`) read those pids instead of matching a process name, which is what makes
+    (`scripts/dev/dev-stack.ts`) read those pids instead of matching a process name, which is what makes
     stopping one worktree's stack leave the others alone. Every dev window stays
     reachable: `pages` lists the targets and `--page=<target-id|url-substring>` drives any of them, so
     the app window is the default rather than a limit. Page URLs reach the diagnostics and the

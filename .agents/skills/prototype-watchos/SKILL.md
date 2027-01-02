@@ -321,7 +321,7 @@ Then stop. Do not commit, push, or open a PR unless the user asks.
     Use `bun run typecheck:node` for the host and the contracts `typecheck`
     script for the contract. Do not run the mobile typecheck.
   - Build and install on the simulator only on the user's request:
-    `bun scripts/mobile-ios.ts --configuration Release --no-bundler --device "<iPhone simulator>"`.
+    `bun scripts/build/mobile-ios.ts --configuration Release --no-bundler --device "<iPhone simulator>"`.
     It also installs the watch app on the paired watch simulator.
   - Say that the change makes a new runtime version: native code changes,
     so it cannot go to the store build over the air.

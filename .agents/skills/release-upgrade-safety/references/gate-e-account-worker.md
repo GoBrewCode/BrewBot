@@ -2,8 +2,8 @@
 
 Triggered by **any** addition, modification, deletion or rename under `apps/auth-api/migrations/`,
 a change to any non-UI file under `apps/auth-api/src/`, or a change to any of the five files that
-decide the deploy order: `.github/workflows/ci.yml`, `scripts/deploy-auth-api.ts`,
-`scripts/auth-api-objects-worker.ts` (the objects Worker migrations, bindings and deploy),
+decide the deploy order: `.github/workflows/ci.yml`, `scripts/hosting/deploy-auth-api.ts`,
+`scripts/hosting/auth-api-objects-worker.ts` (the objects Worker migrations, bindings and deploy),
 `apps/auth-api/package.json` and `apps/auth-api/wrangler.jsonc`.
 
 The `src/` half is wider than `routes/` and `server/` on purpose: `worker-entry.ts` is the deployed
@@ -16,11 +16,11 @@ hold:**
 
 - `.github/workflows/ci.yml` — "Apply production D1 migrations" runs before the Worker deploy in
   the same job.
-- `scripts/deploy-auth-api.ts` — applies remote D1 migrations, then builds, then runs
+- `scripts/hosting/deploy-auth-api.ts` — applies remote D1 migrations, then builds, then runs
   `wrangler deploy`. `apps/auth-api/package.json` `deploy` and `deploy:test` are its entrypoints,
   so a change to either can redirect or reorder the whole sequence.
 
-Both paths also deploy the objects Worker (`scripts/auth-api-objects-worker.ts`) before the main
+Both paths also deploy the objects Worker (`scripts/hosting/auth-api-objects-worker.ts`) before the main
 Worker. The objects Worker holds `AccountLive`, `HostState`, `ApnsProviderToken` and `TruthCounterSink`, and the main
 Worker binds them with `script_name`. If the main Worker deploys first, it binds classes that the
 objects Worker does not export yet. A release whose range moves a Durable Object class into or out

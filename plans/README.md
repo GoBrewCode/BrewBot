@@ -126,7 +126,7 @@ selection by leverage. The audit did not modify source code.
 | Finding | Category | Impact | Effort | Risk | Evidence |
 |---|---|---|---|---|---|
 | Conversation reads do not enforce thread ownership | security | A mismatched agent/thread pair can return another agent's message bodies | S | LOW | `src/backend/database/conversation-queries.ts:66-96,301-350` |
-| Generated plugin catalog has no CI freshness check | dx | Renderer, Worker, mobile, and snapshot listings can drift | S | LOW | `scripts/build-plugin-catalog.ts:634-636`, `docs/plugin-distribution.md:470-473` |
+| Generated plugin catalog has no CI freshness check | dx | Renderer, Worker, mobile, and snapshot listings can drift | S | LOW | `scripts/build/build-plugin-catalog.ts:634-636`, `docs/plugin-distribution.md:470-473` |
 | Channel summary listing repeats correlated database scans | perf | Large channel lists can block sidebar refreshes | M | MED | `src/backend/channel-store.ts:289-340` |
 | Remote API and team-client lack direct package protocol tests | tests | Standalone Signal or client regressions can bypass desktop E2E coverage | M | LOW/MED | `remote/api/package.json`, `packages/team-client/package.json` |
 | Contract decoders lack direct edge-case fixtures | tests | Malformed or legacy wire behavior can change without a boundary failure | M | LOW | `packages/contracts/src/team-protocol/v1.ts`, `provider-aware-codec.ts` |
@@ -146,6 +146,6 @@ selection by leverage. The audit did not modify source code.
 
 - Plan 014 landed in commit `6e8482570f`. Focused related tests passed with 238 tests.
 - Plan 015 landed in commit `eb2d4c7928`. The generated catalog check passes and CI now runs it.
-- Plan 016 landed in commit `a0cac6b8b4` and was reverted. The batched queries read every message row on each call and recounted all channels when one changed: 64 channels × 500 messages went from 1 ms to 44 ms on a repeated list. The per-channel unread query and its cache are back, as on `main`; the list queries now use cached statements. `scripts/channel-list-bench-e2e.ts` times cold, repeated and one-changed lists.
+- Plan 016 landed in commit `a0cac6b8b4` and was reverted. The batched queries read every message row on each call and recounted all channels when one changed: 64 channels × 500 messages went from 1 ms to 44 ms on a repeated list. The per-channel unread query and its cache are back, as on `main`; the list queries now use cached statements. `scripts/bench/channel-list-bench-e2e.ts` times cold, repeated and one-changed lists.
 - Plan 017 landed in commit `79772b6f48`. The direct remote protocol E2E passed 6 checks.
 - Plan 018 landed in commit `8e1e789e64`. Decoder E2E passed 9 checks.

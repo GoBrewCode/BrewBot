@@ -415,7 +415,7 @@ and stops with "Cannot decrypt production inputs" without its key.
 | `HOSTED_SERVERS_ALLOWED_USER_IDS` | Comma-separated account IDs or emails that can create servers. `api:deploy:test` sets it from `HOSTED_SERVERS_TEST_ALLOW_LIST` and refuses `*`: the test Worker is public, and it shares its boat account with production. |
 
 The `BOAT_API_KEY` in `.env.dev` is the development key of the boat test account. It also has
-command access, because the e2e script (`scripts/stripe-flows-e2e.ts`) reads the VM with it. Use it
+command access, because the e2e script (`scripts/e2e/billing/stripe-flows-e2e.ts`) reads the VM with it. Use it
 only with test data. The production key must be a boat key limited to sandbox create, get, list,
 update, stop, resume and delete. The Worker uses update (`PATCH`) for the lease and the name. Do not
 give it file, command, prompt or desktop access: this key must not read user data.
@@ -448,7 +448,7 @@ bun run api:deploy:test
 ```
 
 `HOSTED_SERVERS_TEST_ALLOW_LIST` has the account IDs of
-`bun scripts/stripe-flows-e2e.ts --print-user-ids`, so the e2e scenarios, which send no key, can
+`bun scripts/e2e/billing/stripe-flows-e2e.ts --print-user-ids`, so the e2e scenarios, which send no key, can
 create servers. The test and production Workers use one paid boat account (plan `box_20`), so
 they share its limits: 100 active sandboxes, 200 starts each day, and 2,000,000 compute seconds
 each month (about 555 hours).
@@ -481,7 +481,7 @@ servers, their webhooks and the cron continue.
    webhook. It writes the two keys and the two webhook signing secrets to the `cloudflare-production` GitHub Environment. Run it again at any time: it keeps
    a secret that the Environment has. `--replace-webhooks` makes new signing secrets.
    Run it again after a deploy that adds an event to `BILLING_WEBHOOK_EVENTS`
-   (`scripts/stripe-bootstrap.ts`), not before: an older Worker records an event that it does not
+   (`scripts/hosting/stripe-bootstrap.ts`), not before: an older Worker records an event that it does not
    know as received, and Stripe does not send it again.
 4. **Stripe Dashboard.** In live mode, in the failed-payment settings for subscriptions (Revenue
    recovery → Retries), set "If all retries for a payment fail" to cancel the subscription or to
@@ -863,7 +863,7 @@ main crashed it. The main thread then stopped in a blocking read of a Unix socke
 (`unix_seqpacket_recvmsg`, probably the reply of the zygote) and never returned. Main wrote no log
 line and used no CPU, and the host stayed off Signal for 24 hours until a restart. The Chromium call
 that blocked is not confirmed: the processes were gone after the restart.
-`scripts/hosted-watchdog-e2e.ts` (`bun run test:hosted-watchdog`) runs the watchdog with a 1 s
+`scripts/e2e/servers/hosted-watchdog-e2e.ts` (`bun run test:hosted-watchdog`) runs the watchdog with a 1 s
 interval against fake apps that write, stop writing or never write the file, that did not finish
 their start, that quit, or that are not `openbot`.
 
@@ -894,7 +894,7 @@ does not run in hosted mode, so this check is not there. Main does not restart:
 
 In November 2026 a Standard server on Leaseweb (0.80.0) stayed in agent setup for 3 days, before its
 providers started. No client could use it, and the automatic update waited for the setup. The step
-that did not finish is not confirmed. `scripts/hosted-stuck-setup-restart-e2e.ts`
+that did not finish is not confirmed. `scripts/e2e/servers/hosted-stuck-setup-restart-e2e.ts`
 (`bun run test:hosted-stuck-setup-restart`) runs the check with a 50 ms delay for a finished setup,
 agent work that ends, a setup that finishes during a file transfer, a stuck setup, a second check in the same boot, a new boot, a missing boot ID, a damaged
 or unwritable record, and a shutdown before the check.
@@ -1138,7 +1138,7 @@ without the `webhook` route answers 400, and Signal then starts nothing, as befo
 
 ## Tested on boat
 
-The `boat` scenario of `scripts/stripe-flows-e2e.ts` (see `apps/auth-api/README.md`) passed on
+The `boat` scenario of `scripts/e2e/billing/stripe-flows-e2e.ts` (see `apps/auth-api/README.md`) passed on
 2026-09-28 with a local Worker, the Stripe sandbox and a boat trial account. It confirmed:
 
 - the builder user has passwordless `sudo`, and AppArmor is enabled in the boat VM;
@@ -1273,7 +1273,7 @@ owner membership. It checks the paid plan and emails the owner the server name a
 not send another notice. A mail failure does not stop the server. Check the delivery status
 in `custom_server_ready_emails` by server ID.
 
-Run `bun scripts/custom-server-checkout-e2e.ts <local account service URL>` to check the
+Run `bun scripts/e2e/servers/custom-server-checkout-e2e.ts <local account service URL>` to check the
 pricing page and the order link. Run `bun apps/auth-api/scripts/configured-server-checkout-e2e.ts`
 to check payment, cancellation, a repeated webhook, assignment and the notice with a local mail relay.
 The reports are in `.brewbot-build/custom-server-checkout/`.
@@ -1390,7 +1390,7 @@ restarts.
 
 #### Pool operator
 
-The pool operator is a job on the core server of the operators, which is always on. `openbot-pool-moves.timer` starts `scripts/pool-operator/run-moves.sh` 2 minutes after
+The pool operator is a job on the core server of the operators, which is always on. `openbot-pool-moves.timer` starts `scripts/hosting/pool-operator/run-moves.sh` 2 minutes after
 the end of the last run. Each run gets the newest `main`, installs the packages when `bun.lock` changed,
 and runs `leaseweb-pool.ts moves --apply` as the user `pool-operator`. When GitHub does not answer, the
 run uses the commit that it has. After 3 failed runs in a row it posts an alert, then one after each 30
@@ -1406,7 +1406,7 @@ list. It has no root access to the core server, which also runs customer contain
   lists on the core server, and nothing else.
 - The unit runs without root, with at most 2 CPUs and 8 GB, and gives way to the containers. A move copies
   the data directly from machine to machine, not through the core server.
-- It has only the settings that `scripts/pool-operator/environment.ts` names. It has no `.env.keys`, no
+- It has only the settings that `scripts/hosting/pool-operator/environment.ts` names. It has no `.env.keys`, no
   Stripe key and no archive key. `POOL_OPERATOR_CLOUDFLARE_API_TOKEN` in
   `apps/auth-api/.env.production` is a token for D1 only; the job gets it as `CLOUDFLARE_API_TOKEN`.
 - It runs the code of `main`, so a person who can merge to `main` can run code with its access. A person
@@ -1416,13 +1416,13 @@ list. It has no root access to the core server, which also runs customer contain
 
 To set it up, or to install changed units or a new Node or Bun version:
 
-1. Run `ssh root@<core server> bash -s < scripts/pool-operator/setup.sh`. It installs no packages, does not
+1. Run `ssh root@<core server> bash -s < scripts/hosting/pool-operator/setup.sh`. It installs no packages, does not
    change the firewall or the SSH settings, and does not restart a service. It prints the public key of the
    job. The private key does not leave the core server.
 2. Add that key, with no options, to `/etc/ssh/openbot-operator-keys/root` of each pool machine. A machine
    that the bootstrap prepares later gets it from the list.
 3. Send the settings: `bunx @dotenvx/dotenvx@2.38.2 run --quiet -f apps/auth-api/.env.production -fk
-   <root>/.env.keys -- bun scripts/pool-operator/environment.ts root@<core server>`. Send them again after a
+   <root>/.env.keys -- bun scripts/hosting/pool-operator/environment.ts root@<core server>`. Send them again after a
    key changes.
 4. Run `systemctl start openbot-pool-moves.service` once and read `journalctl -u openbot-pool-moves`. Then
    run `systemctl enable --now openbot-pool-moves.timer`.
@@ -2533,7 +2533,7 @@ The desktop calls these routes through the IPC channels `billing:preview-plan-ch
 an account action, not a host feature, so it needs no Team API route. The mobile app only reads billing
 and has no plan change.
 
-The `plan-change-self-serve` scenario of `scripts/stripe-flows-e2e.ts` checks the plan list, the preview,
+The `plan-change-self-serve` scenario of `scripts/e2e/billing/stripe-flows-e2e.ts` checks the plan list, the preview,
 the refused old quote, the charge of the upgrade, the scheduled downgrade, keep, and the downgrade at the
 renewal.
 
@@ -2582,7 +2582,7 @@ times 6.
 - **Revenue.** MRR, the sales facts and the snapshots count each item that is not a license as server
   revenue, so the add-on is in them.
 
-The bootstrap of the storage Prices and the `storage-tier` scenario of `scripts/stripe-flows-e2e.ts`
+The bootstrap of the storage Prices and the `storage-tier` scenario of `scripts/e2e/billing/stripe-flows-e2e.ts`
 ran against a local Worker and Stripe test mode. That the Portal sets a new payment method on the subscription, which
 gives a retry a new idempotency key at once, is not confirmed.
 

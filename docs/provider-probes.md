@@ -27,7 +27,7 @@ how the CLI runs.
   walks the whole home folder and waits for the hook timeout.
 - **Tool search mode.** Start the CLI with `--debug=<folder>` and search the log for
   `Auto tool search` and `turn 1 start`. They show the tool search mode and the wait for MCP
-  servers. `scripts/claude-mcp-cache-bench.ts` compares the request size of each mode.
+  servers. `scripts/bench/claude-mcp-cache-bench.ts` compares the request size of each mode.
 - **Deferred tools.** Count the `ToolSearch` `tool_use` entries in the bench transcripts. A tool
   that the model finds through `ToolSearch` costs one more request (see
   [Built-in tool discovery](architecture/providers.md#built-in-tool-discovery)).
@@ -48,7 +48,7 @@ how the CLI runs.
   `userCode` and `verificationUrl`, and no complete verification URL, so BrewBot cannot show a QR
   code with the code in it. Stop with `account/login/cancel`.
 - **Developer instructions.** `thread/resume` ignores `developerInstructions`, and
-  `thread/inject_items` only adds items. `scripts/codex-turn-context-e2e.ts` tests the turn context
+  `thread/inject_items` only adds items. `scripts/e2e/providers/codex/codex-turn-context-e2e.ts` tests the turn context
   with a fake model (see [Built-in tool discovery](architecture/providers.md#built-in-tool-discovery)).
 
 ## Grok
@@ -99,7 +99,7 @@ how the CLI runs.
 
 ## OpenCode
 
-`scripts/opencode-agent-harness.ts` shows the isolation: a temporary `HOME` and XDG folders,
+`scripts/e2e/providers/opencode/opencode-agent-harness.ts` shows the isolation: a temporary `HOME` and XDG folders,
 `opencode service set port <free port>` before the start (the running BrewBot holds the default
 port), and a fake `mock/m` model through `@ai-sdk/openai-compatible`. The free OpenCode models share
 one limit; over ACP, a turn past it fails with `data.errorName: "provider.free-limit"`.
@@ -118,7 +118,7 @@ A `HERMES_HOME` outside `~/.hermes` installs its own runtime at the first ACP st
 user's `hermes` launchers to it. When you then delete that folder, the user's `hermes` stops. Use a
 profile: `HERMES_HOME=~/.hermes HERMES_DISABLE_LAZY_INSTALLS=1 hermes profile create <name>
 --no-alias`, run with `HERMES_HOME=~/.hermes/profiles/<name>`, then `hermes profile delete -y <name>`.
-`scripts/hermes-prompt-settings-bench.ts` does this and stops when the launchers change. If the
+`scripts/bench/hermes-prompt-settings-bench.ts` does this and stops when the launchers change. If the
 launchers are broken, run Hermes's `ensure_install_launchers` with the Python of the user's Hermes
 store and `HERMES_HOME` unset.
 

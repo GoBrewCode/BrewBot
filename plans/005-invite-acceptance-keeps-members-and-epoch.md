@@ -142,7 +142,7 @@ on a failure.
 Setup for each scenario:
 - A fresh migrated in-memory database. Insert one `remote_hosts` row and an
   owner `remote_memberships` row (`role = 'owner'`, `status = 'active'`). Copy
-  the INSERT shape from `publishHost` in `scripts/mobile-connected-devices-e2e.ts:58-75`.
+  the INSERT shape from `publishHost` in `scripts/e2e/mobile/mobile-connected-devices-e2e.ts:58-75`.
   Also insert the `users` rows that the foreign keys need (read
   `apps/auth-api/migrations` for the columns). If the member limit
   (`#memberLimit`) needs a plan row, insert what it reads.

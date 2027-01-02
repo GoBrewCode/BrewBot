@@ -524,7 +524,7 @@
     "./team-protocol/watch-relay-v1": "./src/team-protocol/watch-relay-v1.ts"
   },
   "scripts": {
-    "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
+    "typecheck": "bun ../../scripts/checks/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@betteroffice/xlsx": "0.7.1",

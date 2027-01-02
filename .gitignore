@@ -37,7 +37,7 @@ Shared/
 index-*.css
 .brewbot-browser-test/
 .brewbot-build/
-/scripts/provider-live/.e2e/
+/scripts/e2e/providers/provider-live/.e2e/
 /apps/auth-api/src/vendor/laser-flow/
 .worktrees/
 .claude/worktrees/

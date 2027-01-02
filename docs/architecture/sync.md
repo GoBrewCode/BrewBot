@@ -569,7 +569,7 @@ load, so the first load reads the synced handles and does not send the same HTTP
    clients to reload, call `flush()` before the broadcast.
 4. In each client, read the handle when its status is `synced` and use HTTP for each other status.
    Keep the HTTP path while a host in the support window does not serve the name.
-5. Add the steps to `scripts/sync-e2e.ts`, or to `scripts/sync-log-e2e.ts` for a log.
+5. Add the steps to `scripts/e2e/servers/sync-e2e.ts`, or to `scripts/e2e/servers/sync-log-e2e.ts` for a log.
 
 ## Sync in the sign-in step
 
@@ -623,13 +623,13 @@ The report is `.brewbot-build/fast-sync-connect-e2e/report.json`.
 The `event` frame decoder accepts any JSON payload: only `decodeSyncServerMessage` refuses an
 invalid host message.
 
-`scripts/sync-hub-cases.ts` (run by `bun run test:sync`) drives `SyncHub` with test collections and logs. It checks
+`scripts/e2e/servers/sync-hub-cases.ts` (run by `bun run test:sync`) drives `SyncHub` with test collections and logs. It checks
 the `limit` of a live reset, the shared `latest` read, the shared subscribe read and its end after a
 change, the upserts and deletes of `readKeys`, a large response above the hard mark, the close of a
 stalled client, a drain check after a subscribe adds data to the buffer, and the held live pushes of a slow
 client.
 
-`bun run test:sync` (`scripts/sync-e2e.ts`) starts a host and checks the subscribe diff, the push
+`bun run test:sync` (`scripts/e2e/servers/sync-e2e.ts`) starts a host and checks the subscribe diff, the push
 before each reload event, an update, a visibility change, the barrier, a reconnect with `have` and
 with a log cursor, older log pages, the team-client store with `mutate`, `sync-unavailable`, and
 the refusals. The report is `.brewbot-build/sync/report.json`.
@@ -645,7 +645,7 @@ scoped subscriptions, and that a client without `sync-v1` keeps each reload even
 The HTTP calls send protocol 10 capability lists with the absent list, so that the host uses the
 same capabilities as the event socket.
 
-`bun run test:sync-log` (`scripts/sync-log-e2e.ts`) starts a host and checks the message logs
+`bun run test:sync-log` (`scripts/e2e/servers/sync-log-e2e.ts`) starts a host and checks the message logs
 against the HTTP routes: the latest window and each older page (the last page has
 `olderCursor: null`), a new message, an edit, a reaction and a delete through `since`, a message
 inserted in the middle of a turn, a reconnect with `after` that gets only the diff, a reset for an
@@ -666,7 +666,7 @@ mark and after a shared row change. A client without the capability gets no meta
 meta collection messages, and that with a host that does not advertise it, the desktop subscribes
 to the meta collections.
 
-`bun run test:remote-sync-webrtc` (`scripts/remote-server-sync-webrtc-e2e.ts`) joins a host with
+`bun run test:remote-sync-webrtc` (`scripts/e2e/servers/remote-server-sync-webrtc-e2e.ts`) joins a host with
 `RemoteServerManager` over the `webrtc-v2` transport. Two loopback bridges carry the data channel
 frames in memory to a real `TeamWebRtcHostPeer`, with the end-to-end authentication. The check
 counts the sync `event-control` and `event` frames and the host HTTP calls. It checks the first
@@ -675,7 +675,7 @@ that causes `event-reset` and a resubscribe, and the `agent-messages.v1` log bef
 reconnect. It does not run ICE, DTLS or Signal. The report is
 `.brewbot-build/remote-server-sync-webrtc-e2e/report.json`.
 
-`bun scripts/web-multi-host-sync-e2e.ts` runs the real web runtime and host pool against scripted
+`bun scripts/e2e/servers/web-multi-host-sync-e2e.ts` runs the real web runtime and host pool against scripted
 host peers. Each host serves `agents.v1` from a real `SyncHub`. It checks that a switch to a
 background server and back makes no dial and no compatibility read, that a background resync gets
 a `sync-v1` diff and not `GET /v1/agents`, that a host without `sync-v1` keeps HTTP, that a stale peer

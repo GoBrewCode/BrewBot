@@ -89,8 +89,8 @@ What breaks:
   these tables).
 - Routes: `/v1/skills/**`, `/v1/marketplace/agents/**`, `/v1/agent-templates/**`,
   `/agents/$templateId`.
-- Writers outside the Worker: `scripts/publish-production-catalog.ts`,
-  `scripts/seed-marketplace-skills.ts`, `scripts/seed-marketplace-agents.ts`.
+- Writers outside the Worker: `scripts/build/publish-production-catalog.ts`,
+  `scripts/dev/seed-marketplace-skills.ts`, `scripts/dev/seed-marketplace-agents.ts`.
 - Moves: 98 q/min (G39 11 after the catalog cache, tail 87). At 10x the new database gets about
   1,600 q/min.
 

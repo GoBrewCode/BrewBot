@@ -381,7 +381,7 @@ To check the flow on a test emulator, use the English `cache.seedSession` light 
 and turn on gesture navigation. Select BrewBot as the default in Android. Open Settings >
 Digital assistant in BrewBot. Turn on Show over other apps, turn off Offer a screenshot
 and select None for the agent. With the device session open,
-run `bun scripts/mobile-assistant-e2e.ts <agent-device-command> <screen-height-in-pixels>`
+run `bun scripts/e2e/mobile/mobile-assistant-e2e.ts <agent-device-command> <screen-height-in-pixels>`
 from the repository root. Use the command bound to that test emulator. To test the
 screenshot preview on a test account, turn on Use screen and app data in Android and add
 `--screenshot`. Turn that permission off after the test. The test changes
@@ -392,7 +392,7 @@ selected with voice off. The report is in `.brewbot-build/mobile-assistant-e2e/r
 To check voice in the panel, use a test emulator with an online server. Select BrewBot as the
 default assistant, an agent, a speech model and a reply voice, and turn off Start voice
 automatically. Then run
-`bun scripts/mobile-assistant-voice-e2e.ts <agent-device-command> <adb-serial>`. It fails when voice
+`bun scripts/e2e/mobile/mobile-assistant-voice-e2e.ts <agent-device-command> <adb-serial>`. It fails when voice
 opens an Android permission window although the app has microphone access: that window pauses the
 panel and ends the call. The report is in `.brewbot-build/mobile-assistant-voice-e2e/report.json`.
 
@@ -673,7 +673,7 @@ bun run mobile:doctor
 
 ### Screen open times
 
-`scripts/mobile-screen-open-e2e.ts` measures how fast screens open. It opens chat, agent info,
+`scripts/e2e/mobile/mobile-screen-open-e2e.ts` measures how fast screens open. It opens chat, agent info,
 Settings, Server Settings and the Hidden chats sheet N times from the agent list, and writes the
 p50 and p90 times to `.brewbot-build/mobile-screen-open/<label>.json`. It drives the app through the
 Metro inspector, so it needs no taps and no deep link prompts.
@@ -688,7 +688,7 @@ screen content commits. `paintMs` adds two animation frames.
 1. Start Metro and open a development build on a simulator. For times near a release build, start
    Metro with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and `--no-dev --minify`.
 2. Sign in and open the agent list.
-3. Run `bun scripts/mobile-screen-open-e2e.ts --runs=20 --label=before`. Options: `--metro-port`,
+3. Run `bun scripts/e2e/mobile/mobile-screen-open-e2e.ts --runs=20 --label=before`. Options: `--metro-port`,
    `--screens=chat,settings`, `--device`, `--agent-id`, `--agent-server-id` and `--server-id`.
 4. After a change, run it again with `--label=after --baseline=.brewbot-build/mobile-screen-open/before.json`.
    The report then has the p50 and p90 differences.
@@ -698,7 +698,7 @@ simulator, with the same data and the same bundle mode.
 
 ### Load with many agents
 
-`scripts/mobile-agent-load-perf-e2e.ts` (`bun run perf:mobile-agent-load`) measures the JavaScript
+`scripts/e2e/mobile/mobile-agent-load-perf-e2e.ts` (`bun run perf:mobile-agent-load`) measures the JavaScript
 work of the app with many agents. It reads `src/features/screen-metrics/workload-probe.ts` over the
 Metro inspector. The probe has the same switch as the screen open probe and sends no data.
 
@@ -720,11 +720,11 @@ For a host with many agents, seed the development profile with `bun run dev:seed
 
 ### Chat open, media and streaming
 
-`scripts/mobile-chat-perf-e2e.ts` measures a Release build through
+`scripts/e2e/mobile/mobile-chat-perf-e2e.ts` measures a Release build through
 `src/features/screen-metrics/chat-perf-probe.ts`. It has the same switch as the probes above and
 uses the same control channel. Build the app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
 `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, then run
-`bun scripts/mobile-chat-perf-e2e.ts --control=<port> --relaunch=<command> --settle-ms=3000`.
+`bun scripts/e2e/mobile/mobile-chat-perf-e2e.ts --control=<port> --relaunch=<command> --settle-ms=3000`.
 
 - Chat open: the time until the rows of 5 agent chats and 3 channels show, and until the server
   page arrives, for the first and the second open.
@@ -741,12 +741,12 @@ It writes `.brewbot-build/mobile-chat-perf/<label>.json`.
 
 ### Workspace cache: start and background
 
-`scripts/mobile-workspace-cache-perf-e2e.ts` measures the encrypted workspace cache
+`scripts/e2e/mobile/mobile-workspace-cache-perf-e2e.ts` measures the encrypted workspace cache
 (`src/features/workspace/model/workspace-cache.ts`) in a Release build through
 `src/features/screen-metrics/workspace-cache-perf-probe.ts`. Build the app with
 `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1`, `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`
 and `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL_AT_BOOT=1`, then run
-`bun scripts/mobile-workspace-cache-perf-e2e.ts --control=<port> --relaunch=<command>`. On Android,
+`bun scripts/e2e/mobile/mobile-workspace-cache-perf-e2e.ts --control=<port> --relaunch=<command>`. On Android,
 run `adb reverse tcp:<port> tcp:<port>` first.
 
 The probe signs the app in to an account service that does not answer (`http://127.0.0.1:9`) and
@@ -762,16 +762,16 @@ simulator or emulator that is signed out: the probe does not replace a real sess
 - Read: the time to read the saved workspace and all its chats with a new cache object.
 
 It writes `.brewbot-build/mobile-workspace-cache-perf/<label>.json`. Use `--baseline=<earlier
-report>` to compare. `scripts/mobile-workspace-cache-e2e.ts` checks the upgrade and rollback of the
+report>` to compare. `scripts/e2e/mobile/mobile-workspace-cache-e2e.ts` checks the upgrade and rollback of the
 cache files against the code of `main` and of the first released format.
 
 ### Routine schedule
 
-`scripts/mobile-routines-perf-e2e.ts` measures how fast the Schedule screen of a server loads, through
+`scripts/e2e/mobile/mobile-routines-perf-e2e.ts` measures how fast the Schedule screen of a server loads, through
 `src/features/screen-metrics/routines-perf-probe.ts`. It has the same switch and control channel as
 the probes above. Build the app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
 `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, open the agent list, then run
-`bun scripts/mobile-routines-perf-e2e.ts --control=<port> --label=<name>`.
+`bun scripts/e2e/mobile/mobile-routines-perf-e2e.ts --control=<port> --label=<name>`.
 
 - For each added latency in `--latencies=` (default `0,150,400` ms), it opens the screen `--runs=`
   times (default 3) with an empty cache, and one time with the cache. The latency is added before
@@ -787,18 +787,18 @@ Use `--baseline=<earlier report>` to compare full builds on the same device and 
 The script writes `.brewbot-build/mobile-routines-perf/<label>.json`.
 
 To compare a full day with the released route on a built local host, use
-`bun scripts/routine-calendar-pages-e2e.ts <development-connection-file> 2026-12-21T23:00Z 2026-12-22T23:00Z Europe/Warsaw`.
+`bun scripts/e2e/workflows/routine-calendar-pages-e2e.ts <development-connection-file> 2026-12-21T23:00Z 2026-12-22T23:00Z Europe/Warsaw`.
 Use a local development member connection. Keep that file private. The script reads every page
 for the day and writes counts and timings to `.brewbot-build/routine-calendar-pages/`.
 
 ### Many routines
 
-`scripts/mobile-routines-lag-perf-e2e.ts` measures how the number of routines on a server changes the
+`scripts/e2e/mobile/mobile-routines-lag-perf-e2e.ts` measures how the number of routines on a server changes the
 app. It uses the same switch and control channel as the probes above, and
 `src/features/screen-metrics/drawer-perf-probe.tsx` for the side menu. Start `bun run dev`, build the
 app with `EXPO_PUBLIC_BREWBOT_SCREEN_METRICS=1` and
 `EXPO_PUBLIC_BREWBOT_WORKLOAD_CONTROL=http://127.0.0.1:<port>`, pair it, then run
-`bun scripts/mobile-routines-lag-perf-e2e.ts --control=<port> --routines=40 --active=on --schedule=interval --relaunch=<command>`.
+`bun scripts/e2e/mobile/mobile-routines-lag-perf-e2e.ts --control=<port> --routines=40 --active=on --schedule=interval --relaunch=<command>`.
 
 - Before it measures, it deletes all agent routines of the dev app over its debug port and makes
   `--routines` new ones. `--active=on` turns them on. `--schedule=interval` runs them every 3 to 15
@@ -1051,7 +1051,7 @@ The APK is not public after the build. It becomes public when the version is mar
 
 1. Fastlane (`fastlane android apk`) downloads the universal APK of that `versionCode` from Google
    Play, with the `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` of the `release-android` environment.
-2. `scripts/android-apk-release.ts stage` reads the package, the version and the build number in
+2. `scripts/build/android-apk-release.ts stage` reads the package, the version and the build number in
    the file and checks its signature. It stops when the file is not that build.
 3. The script puts the file on the draft GitHub release `android-v<version>` as
    `BrewBot-<version>.apk`. Only people who can write to the repository see a draft. A second build
@@ -1065,7 +1065,7 @@ artifacts of a public repository. The signed `.aab` of the build is such an arti
 `MOBILE_LATEST_VERSIONS.android` (`apps/auth-api/src/server/mobile-features-config.ts`), so the APK
 and Google Play give the same version. `bun run mobile:release:published android` sets that version.
 When that change is on `main`, the `Publish the Android APK` workflow (`publish-android-apk.yml`)
-makes the draft of that version public (`scripts/android-apk-release.ts publish`). The account
+makes the draft of that version public (`scripts/build/android-apk-release.ts publish`). The account
 Worker deploys at the end of CI, some minutes later, so the file is there before the site links to
 it. The release is a GitHub prerelease, as the remote desktop runtime releases are: a prerelease
 cannot become the "latest" release, so desktop downloads and updates do not change, and the notes
@@ -1147,15 +1147,15 @@ the largest effect on users, and write them with the version in `apps/mobile/rel
 
 Use the highlight rules of the desktop announcement. Both posts of a version use the same file.
 Replace the highlights of the previous version; the file holds only one version. Run
-`bun scripts/discord-mobile-release-announcement.ts check x.y.z` to see the posts.
+`bun scripts/build/discord-mobile-release-announcement.ts check x.y.z` to see the posts.
 `bun run mobile:release` and `bun run mobile:release:published` stop while the file is not ready,
 and the Changelog workflow stops a pull request that adds a store date before the file is ready.
 
-`bun scripts/discord-mobile-release-announcement.ts plan` shows the posts that are due and why the
+`bun scripts/build/discord-mobile-release-announcement.ts plan` shows the posts that are due and why the
 others wait. To post a version again, or an older one, run
 `gh workflow run mobile-release-announcement.yml --ref main -f version=x.y.z -f stores=ios -f again=true`.
 For a post that you sent by hand, run
-`bun scripts/discord-mobile-release-announcement.ts mark-posted x.y.z ios`, so the workflow does not send it again.
+`bun scripts/build/discord-mobile-release-announcement.ts mark-posted x.y.z ios`, so the workflow does not send it again.
 
 One-time setup:
 
@@ -1308,7 +1308,7 @@ other files stay for the next store version. See
   for `SecureStore` keys, files in the cache and the workspace copy.
 - New code that needs a native module must check that the module is there, or use a feature flag of
   the app version (`useMobileFeature`), so that it does nothing in an older binary.
-- `scripts/mobile-ota.ts` exports with `EXPO_NO_BUNDLE_SPLITTING=1`. Without it, `expo export` of
+- `scripts/build/mobile-ota.ts` exports with `EXPO_NO_BUNDLE_SPLITTING=1`. Without it, `expo export` of
   Expo CLI 58 stops at the DOM components with `Asset not found: _expo/static/js/web/__common-…js`.
   The DOM components of an update are thus one file each, and those in a binary are split. Check the
   previews of a chat (diagram, PDF, spreadsheet, HTML page, audio) on a phone after a change to a

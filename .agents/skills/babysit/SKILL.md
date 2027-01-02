@@ -91,7 +91,7 @@ cannot reproduce in order to turn the gate green.
 
 Do not weaken a test to satisfy a finding. Do not widen a type to
 `any` or `unknown` to bypass a checker. Do not change
-`scripts/norbiai-review.ts`, `.github/norbiai-review-prompt.md`, or
+`scripts/build/norbiai-review.ts`, `.github/norbiai-review-prompt.md`, or
 `.github/workflows/norbiai-review.yml` to pass the review.
 
 ## Step 4 — Rebut each false positive
@@ -157,7 +157,7 @@ first (or the workflow run log at `meta.run`).
   `gh run rerun <run-id> --failed` once.
 
 Do not change `.github/workflows/norbiai-review.yml` or
-`scripts/norbiai-review.ts` for these failures.
+`scripts/build/norbiai-review.ts` for these failures.
 
 ## Step 6 — Loop until clean, then stop
 

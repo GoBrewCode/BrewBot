@@ -22,7 +22,7 @@ The contracts package defines released Team API schemas and codecs used by prelo
 - `packages/contracts/src/team-protocol/v1.ts` contains the released v1 codec and message definitions.
 - `packages/contracts/src/team-protocol/provider-aware-codec.ts` contains the provider-aware codec family.
 - `packages/contracts/src/team-protocol/current.ts` defines current capability behavior.
-- The repository has E2E scripts such as `scripts/team-protocol-v10-e2e.ts`, but `rg --files packages/contracts | rg '(test|spec)\\.(ts|tsx)$'` currently returns no contract-local tests.
+- The repository has E2E scripts such as `scripts/e2e/servers/team-protocol-v10-e2e.ts`, but `rg --files packages/contracts | rg '(test|spec)\\.(ts|tsx)$'` currently returns no contract-local tests.
 - `packages/contracts/AGENTS.md` requires frozen codecs and fixtures for every supported protocol and says malformed known payloads must fail closed as `protocol_error`.
 
 ## Commands you will need

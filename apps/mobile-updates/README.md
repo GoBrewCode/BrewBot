@@ -21,7 +21,7 @@ combination of these three values, and the server keeps one pointer for each bin
 ## Bucket
 
 The private R2 bucket `openbot-mobile-updates` (binding `UPDATES`) has three kinds of objects.
-`src/protocol.ts` defines them, and `scripts/mobile-ota-lib.ts` writes them.
+`src/protocol.ts` defines them, and `scripts/build/mobile-ota-lib.ts` writes them.
 
 | Key | Content |
 | --- | --- |
@@ -34,7 +34,7 @@ manifest whose files are not there.
 
 ## Security
 
-- **The Worker has no key and no write route.** `scripts/mobile-ota.ts` signs each manifest and
+- **The Worker has no key and no write route.** `scripts/build/mobile-ota.ts` signs each manifest and
   each directive in GitHub Actions with the private key in the `release-mobile-ota` environment. The
   binary has the certificate (`apps/mobile/certs/certificate.pem`) and refuses a part whose signature
   the certificate does not accept. Thus a person who can write the bucket, or who has a Cloudflare

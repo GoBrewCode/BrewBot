@@ -73,17 +73,17 @@ and to its clients. Decided by the developer on 2026-11-29.
 
 `AccountLive`, `HostState`, `ApnsProviderToken`, `TruthCounterSink` and `HostCopySink` run in a separate small Worker,
 `<main Worker name>-objects` (`openbot-auth-api-objects`, `openbot-auth-api-test-objects`). Its
-entry is `src/objects-entry.ts`. `scripts/auth-api-objects-worker.ts` makes its config from the
+entry is `src/objects-entry.ts`. `scripts/hosting/auth-api-objects-worker.ts` makes its config from the
 built main config, and the main Worker binds the objects with `script_name`. Measured on
 2026-12-03: an object in the 51 MB main Worker started in 1-2 s; in the 1 MB objects Worker it
 starts in about 50 ms. A deploy of the main Worker does not close the live sockets.
 
 - **Deploy order.** The objects Worker deploys first, then the main Worker. CI ("Deploy objects
-  Worker") and `scripts/deploy-auth-api.ts` both do this.
+  Worker") and `scripts/hosting/deploy-auth-api.ts` both do this.
 - **Size.** The objects bundle must stay under 3 MB. Do not import the translation catalogs or
   other large packages into object code.
 - **Secrets.** The objects Worker gets only the secrets that the objects read
-  (`objectSecrets` in `scripts/auth-api-objects-worker.ts`). A new secret that object code reads
+  (`objectSecrets` in `scripts/hosting/auth-api-objects-worker.ts`). A new secret that object code reads
   must go into that list.
 - **A new class.** Add it to `OBJECT_CLASSES` and to `src/objects-entry.ts`, and add a
   `new_sqlite_classes` migration with a new tag in `objectsWorkerConfig`. Do not add it to the migrations in
@@ -102,8 +102,8 @@ starts in about 50 ms. A deploy of the main Worker does not close the live socke
 
 - **Worker size.** Keep the main Worker modules at or under 57,000,000 bytes. Above about 60 MB, the
   objects failed with `exceededMemory` and the version showed `startup_time_ms` 0.
-  `scripts/auth-api-server-size.ts` checks the limit after each build: in `api:build:check` on a pull
-  request, in the CI deploy job, and in `scripts/deploy-auth-api.ts`.
+  `scripts/hosting/auth-api-server-size.ts` checks the limit after each build: in `api:build:check` on a pull
+  request, in the CI deploy job, and in `scripts/hosting/deploy-auth-api.ts`.
 - **Deploy and rollback.** CI deploys first and verifies after, and it does not roll back. To roll
   back, read `wrangler deployments list` and run `wrangler rollback <version>` after approval. Each
   later push to `main` deploys again, so merge the fix before that.
@@ -111,7 +111,7 @@ starts in about 50 ms. A deploy of the main Worker does not close the live socke
   stays on the live Worker. To retire a var, set it to `""` and merge, or remove it in the Worker
   settings.
 - **Text bindings.** Cloudflare refuses a deploy with more than 128 text bindings (vars and
-  secrets, code 10055). `scripts/auth-api-text-bindings.ts` runs in `api:build:check` and counts the
+  secrets, code 10055). `scripts/hosting/auth-api-text-bindings.ts` runs in `api:build:check` and counts the
   production vars plus the live secrets. Before you add a production var, find a var that has the
   same effect when it is unset. A var removed from `wrangler.jsonc` still counts until it is deleted
   from the live Worker. Change `LIVE_SECRET_BINDINGS` when a secret is added or deleted.

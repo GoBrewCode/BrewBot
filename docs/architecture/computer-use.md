@@ -62,7 +62,7 @@ Stop reading or a second shortcut press cancels pending speech. Editing a shortc
 the current reading active. The app stops reading and checking the selection when the
 computer sleeps or the feature is off. On macOS and Windows it also stops on screen lock.
 
-Run `bun scripts/selection-speech-e2e.ts --allow-mutations` with the development app open.
+Run `bun scripts/e2e/desktop/selection-speech-e2e.ts --allow-mutations` with the development app open.
 If both default shortcuts are free, add `--swap-shortcuts` to exchange the two global
 shortcuts and check Reset all.
 On a Mac with the local speech runtime, add `--mac-selection`.
@@ -143,7 +143,7 @@ The empty file name contains a hash of the accelerator. The system releases the 
 file closes or the process exits. Other apps can still use the same shortcut on macOS.
 
 To test a change, open an agent chat in a development profile and run
-`bun scripts/screen-ask-shortcut-e2e.ts --allow-mutations`. The test restores the preferences.
+`bun scripts/e2e/desktop/screen-ask-shortcut-e2e.ts --allow-mutations`. The test restores the preferences.
 On Mac, add `--menu-bar` to open the selector from the native menu with the shortcut off.
 This check needs the menu bar icon, Accessibility access for the test process and Screen Recording
 access for the app. It cancels the selection without saving or sending the image.
@@ -152,7 +152,7 @@ holds the default and the test client uses a custom shortcut. The test then chec
 Reset keeps the previous shortcut. Reports go to `.brewbot-build/screen-ask-shortcut-<service>/`.
 
 To check the crop and delivery, start `bun run dev:test-client` and select a test agent on the
-local host. Run `bun scripts/screen-ask-e2e.ts --agent=<id> --allow-mutations` for the host.
+local host. Run `bun scripts/e2e/desktop/screen-ask-e2e.ts --agent=<id> --allow-mutations` for the host.
 Add `--service=test-client` to run it from the joined desktop. Each run sends two questions about
 a generated calendar. It checks the dock preview, a drawn arrow, and all covered pixels in the saved image.
 It also checks the cleanup of unused attachments after a retry and a rejected send.
@@ -221,7 +221,7 @@ every provider.
 
 The driver is packaged, not downloaded on demand, so it is pinned in `native-runtime.lock.json` like
 the other native runtimes rather than managed like a provider CLI. The pinned file list is an
-allowlist: `scripts/install-cua-driver.ts` copies only the named paths and checks each digest, so an
+allowlist: `scripts/build/install-cua-driver.ts` copies only the named paths and checks each digest, so an
 upstream layout change fails the build instead of shipping a surprise file. Each installer carries
 only its own target. On macOS `mac.signIgnore` keeps the vendor's Developer ID signature, because
 re-signing under BrewBot's inherited entitlements would drop the Automation entitlement the driver
@@ -316,7 +316,7 @@ driver also does not turn it off at the end, so the hint says how the person can
 computer that has the browser, so an agent on a joined server gets the same hint. Check it with
 `bun run test:computer-use-browser-setup`.
 
-On macOS, run `bun run prepare:cua-driver` and `bun scripts/computer-use-chrome-e2e.ts`.
+On macOS, run `bun run prepare:cua-driver` and `bun scripts/e2e/desktop/computer-use-chrome-e2e.ts`.
 The check opens a temporary Chrome profile with a local test sign-in. It checks refusal, access,
 persistence and revocation. Add `--allow-mutations` to let the driver enable remote debugging
 in the test window. The report is `.brewbot-build/computer-use-chrome/report.json`.
@@ -377,7 +377,7 @@ The highlight controller sends the placements to an overlay when they change, an
 (`RESEND_AFTER_MS`), so an overlay page that loads again gets them. It reads
 `list_windows` every 33 ms while the placements change, and every 100 ms after 1 s with no change. Each
 tool call of an agent wakes it at once, so a click does not wait for the slower poll.
-`scripts/computer-use-cursor-motion-e2e.ts` measures these rules on the `AgentCursorMotion` story,
+`scripts/e2e/desktop/computer-use-cursor-motion-e2e.ts` measures these rules on the `AgentCursorMotion` story,
 with a covering "Mail" window, and writes its report to
 `.brewbot-build/computer-use-cursor-motion-e2e/`.
 
@@ -433,8 +433,8 @@ The pinned driver is 0.78.0. On Windows, drivers before 0.76.1 wait with no limi
 a click on an element. An app that does not answer holds the driver's one input lane, so each later
 click or key also times out after 150 s (#35846). Since trycua/cua#9434 the click waits at most 4 s.
 `invoke_menu` still has no limit (#19136). Do not pin 0.79.3 to 0.84.0 as they are: with them,
-`scripts/computer-use-stop-e2e.ts` finds no "Stop" item for a working agent in the tray, and from
-0.81.1 `scripts/cua-driver-foreground-input-e2e.ts` cannot type into an Electron window on Linux X11
+`scripts/e2e/desktop/computer-use-stop-e2e.ts` finds no "Stop" item for a working agent in the tray, and from
+0.81.1 `scripts/e2e/desktop/cua-driver-foreground-input-e2e.ts` cannot type into an Electron window on Linux X11
 (`foreground_unavailable`). Run both scripts before you pin a newer driver.
 
 On macOS, drivers 0.52.9 to 0.78.0 keep no screenshot frame after a read that ends in
@@ -462,7 +462,7 @@ reads which tools take `delivery_mode` from the tool list, sets `delivery_mode: 
 calls to those tools and on each `run_steps` step that names a mode, and leaves a request line that
 it cannot parse, or that is too long, unchanged. It also removes `parallel_mouse_drag` from the
 tool list, because that tool has no foreground route on X11. The agent instructions on that desktop
-say that the app comes to the front for each action. `scripts/cua-driver-foreground-input-e2e.ts`
+say that the app comes to the front for each action. `scripts/e2e/desktop/cua-driver-foreground-input-e2e.ts`
 runs the real driver behind the tap on Xvfb and checks that typed text reaches an Electron window
 and that no extra master device appears. When a driver release fixes trycua/cua#7930, the rewrite
 can go.
@@ -496,7 +496,7 @@ The runtime restarts the driver 1 s after the answer goes to the agent, in two c
 The new process reads the saved token, so no consent dialog shows while that grant is valid. The
 restart closes active Computer Use connections, as above, so the agent gets Computer Use back after
 the tool refresh, usually in its next turn. The driver does not resend the failed action.
-`scripts/computer-use-wayland-input-restart-e2e.ts` checks these rules with a fake driver. When a
+`scripts/e2e/desktop/computer-use-wayland-input-restart-e2e.ts` checks these rules with a fake driver. When a
 driver release opens a new portal session after a lost one, the restart can go.
 
 iPhone Mirroring (`com.apple.ScreenContinuity`) drops the window routes of drivers 0.52.9 to 0.78.0 on macOS 26,
@@ -666,7 +666,7 @@ state folder. Retry closes the only session, so the runtime stops, and the next 
 writes `encoder = software`. The expiry lets a host go back to the hardware encoder after a false
 alarm, such as a slow link, or after a driver update. With more than one session, the host does not
 change the encoder: another member may see a picture, and Sunshine does not restart for them.
-`scripts/remote-desktop-no-picture-e2e.ts` checks this through the real gateway in a browser. The
+`scripts/e2e/servers/remote-desktop-no-picture-e2e.ts` checks this through the real gateway in a browser. The
 host serves this script also when it has no clipboard writer, but then without
 the paste part.
 

@@ -4,7 +4,7 @@ The free GitHub plan runs at most 20 Linux jobs at the same time, and one CI run
 jobs. When two or more pull requests run CI, jobs wait in the queue. Other workflows, such as
 Contribution policy and CLA, use the same 20 places. To remove the wait, the CI jobs can run on
 self-hosted runners with the label `openbot-ci`. The files are in
-`scripts/ci-runners/`.
+`scripts/build/ci-runners/`.
 
 ## Which job runs where
 
@@ -276,12 +276,12 @@ token in `/etc/openbot-ci/github-token`, which expires on 2026-12-31. No token g
 From a computer with SSH access to the new host and to a runner host that has the App key, run:
 
 ```sh
-scripts/ci-runners/ci-host.sh install <ssh-host> <runner-prefix> <slots> <big-slots> <slice-memory-max> \
+scripts/build/ci-runners/ci-host.sh install <ssh-host> <runner-prefix> <slots> <big-slots> <slice-memory-max> \
   [<apt-mirror> <apt-security-mirror>]
-scripts/ci-runners/ci-host.sh check <ssh-host>
+scripts/build/ci-runners/ci-host.sh check <ssh-host>
 ```
 
-`install` stops when the host has no `/dev/kvm`. It copies `scripts/ci-runners/`, runs `install.sh`,
+`install` stops when the host has no `/dev/kvm`. It copies `scripts/build/ci-runners/`, runs `install.sh`,
 allows only key login over SSH, copies the App key and its IDs from `KEY_FROM` (default
 `openbot-ci-2`; an empty copy never replaces the key), writes the config, runs `net.sh` (taps and
 slice limit for the new `SLOTS`), and builds the image. It then starts slot 1, waits until the host
@@ -296,7 +296,7 @@ change it only with whoever runs that node.
 The manual steps follow. The host needs KVM inside it: bare metal, or a VM with nested virtualization (Contabo VDS has it;
 Contabo Cloud VPS and Leaseweb VPS do not). Check `ls /dev/kvm` and `grep -c svm /proc/cpuinfo`
 first. Allow only key login over SSH (`PasswordAuthentication no` in `/etc/ssh/sshd_config.d/`),
-because the host keeps the App key. Copy `scripts/ci-runners/` to the host and run these commands
+because the host keeps the App key. Copy `scripts/build/ci-runners/` to the host and run these commands
 as root. Set `SLOTS`, `BIG_SLOTS`, `SLICE_MEMORY_MAX` and `RUNNER_PREFIX` in
 `/etc/openbot-ci/config` after `install.sh`, the Ubuntu mirror (`APT_MIRROR`,
 `APT_SECURITY_MIRROR`) when the host is not at Hetzner, and `APP_ID` and

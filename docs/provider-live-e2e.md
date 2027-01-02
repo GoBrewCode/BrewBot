@@ -5,11 +5,11 @@ for the answer of each real model. It shows that a user of the desktop app can g
 provider. The provider fakes and the `Provider CLI canary` do not show this: they use no provider
 account.
 
-The runner is the [e2e](https://e2e.com/docs) framework. The files are in `scripts/provider-live/`.
+The runner is the [e2e](https://e2e.com/docs) framework. The files are in `scripts/e2e/providers/provider-live/`.
 
 ## What a run does
 
-1. `scripts/provider-live-e2e.ts` starts the local account service when this worktree has none,
+1. `scripts/e2e/providers/provider-live-e2e.ts` starts the local account service when this worktree has none,
    builds the desktop app, and runs `e2e run`.
 2. e2e starts one app for each provider (`start-app.ts`), all at the same time. Each app has its own
    profile in `.brewbot-build/provider-live/<provider>/profile` and its own DevTools port.
@@ -19,7 +19,7 @@ The runner is the [e2e](https://e2e.com/docs) framework. The files are in `scrip
    makes an agent on a low-cost model (`LIVE_MODELS` in `targets.ts`), types a message in the chat,
    and waits for the word that only the model can give. Then it deletes the agent.
 
-The report is in `scripts/provider-live/.e2e/`: `report.json`, `summary.md`, `junit.xml`, the log of
+The report is in `scripts/e2e/providers/provider-live/.e2e/`: `report.json`, `summary.md`, `junit.xml`, the log of
 each app, and for each test a `trace.md` with its screenshots.
 
 To check one CLI by hand, with no BrewBot app, see [Provider probes](provider-probes.md).
@@ -107,5 +107,5 @@ provider sign-ins.
 
 ## Add a provider
 
-Add its id to `LIVE_PROVIDERS` and its model to `LIVE_MODELS` in `scripts/provider-live/targets.ts`,
+Add its id to `LIVE_PROVIDERS` and its model to `LIVE_MODELS` in `scripts/e2e/providers/provider-live/targets.ts`,
 and to the `provider` options of the workflow. e2e gets one more target and one more worker.

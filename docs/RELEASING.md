@@ -248,7 +248,7 @@ with it. From the branch:
 gh workflow run remote-desktop-runtime.yml --ref <branch>
 # once Publish and Verify published are green:
 gh release download remote-desktop-runtime-<input-digest> --pattern remote-desktop-runtime-manifest.json
-bun scripts/pin-remote-desktop-runtime.ts remote-desktop-runtime-manifest.json
+bun scripts/build/pin-remote-desktop-runtime.ts remote-desktop-runtime-manifest.json
 ```
 
 To repeat verification after a download or CI setup failure, without replacing the published
@@ -359,9 +359,9 @@ against the GitHub asset digest. Set `assetSha256`, `downloadBytes` and the extr
 1.52.0 copies still pass verification.
 
 Put the five archives and `LICENSE` in one folder. Set `BREWBOT_KIMI_PACKAGES` to its absolute
-path and run `bun scripts/provider-runtime-kimi-e2e.ts`. The script verifies each installation
+path and run `bun scripts/e2e/providers/provider-runtime-kimi-e2e.ts`. The script verifies each installation
 and checks the sign-in command on the current platform. Without that variable, it uses test
-packages. Run `bun scripts/kimi-code-carry-over-e2e.ts` to check the chat upgrade.
+packages. Run `bun scripts/e2e/providers/kimi-code-carry-over-e2e.ts` to check the chat upgrade.
 
 ## Pin the Devin CLI
 
@@ -560,7 +560,7 @@ not public. The merge of this step makes it public (the `Publish the Android APK
 the account service deploys. That workflow fails when the version has no draft
 `android-v<version>`: see [Android APK](../apps/mobile/README.md#android-apk).
 
-`scripts/check-release-notes.ts` stops a release when the section is missing, empty or appears two
+`scripts/checks/check-release-notes.ts` stops a release when the section is missing, empty or appears two
 times, or when it has an unknown group, a group with no items, an item with no text or outside a
 group, a placeholder such as `TODO`, or a heading with no real date. These steps run it:
 
@@ -595,7 +595,7 @@ Do not translate `zh-Hant.json`: `bun run i18n:check --fix` makes it from `zh.js
 ([Traditional Chinese](i18n.md#traditional-chinese)).
 An agent gives these translations to small-model subagents, as the
 [release-upgrade-safety skill](../.agents/skills/release-upgrade-safety/SKILL.md#subagents-and-models) says.
-`bun scripts/whats-new-translations.ts <version>` checks the files; `release:preflight` and the
+`bun scripts/fixtures/whats-new-translations.ts <version>` checks the files; `release:preflight` and the
 tag workflow run it and stop a release that has no translation. A release that a file does not
 have shows in English, so an older release that was never translated keeps its English text.
 
@@ -634,10 +634,10 @@ required upgrade step first. Use the rules of the post-update notes: do not copy
 developer setup, internal paths, credentials, or unpublished plans. Replace the highlights of the
 previous release; the file holds only one version.
 
-`scripts/discord-release-announcement.ts` builds the message: a mention of the `Release Pings`
+`scripts/build/discord-release-announcement.ts` builds the message: a mention of the `Release Pings`
 role, the title `BrewBot vx.y.z is out`, the highlights, and a link to the version on `/changelog`.
 It notifies only that role, not `@everyone` or `@here`. Run
-`bun scripts/discord-release-announcement.ts check x.y.z` to see it. The tag workflow and
+`bun scripts/build/discord-release-announcement.ts check x.y.z` to see it. The tag workflow and
 `bun run release:preflight` stop when the file is not for the release version, has fewer than 3 or
 more than 5 highlights, has a highlight that is empty or has a placeholder, a line break or a
 mention, or makes a message longer than 2000 characters. They also stop when the
@@ -728,7 +728,7 @@ The workflow:
    size limits;
 8. generates SPDX SBOMs and GitHub build-provenance attestations for all three platforms;
 9. publishes one non-draft GitHub Release only after all platform jobs pass. It joins the ARM64 and
-   x64 `latest-mac.yml` files with `scripts/merge-mac-update-manifests.ts`: electron-updater selects
+   x64 `latest-mac.yml` files with `scripts/build/merge-mac-update-manifests.ts`: electron-updater selects
    the ZIP whose name contains `arm64` on Apple silicon and the other ZIP on Intel. Then it writes the
    first rollout percentage into the four update manifests (see [Staged rollout](#staged-rollout)).
 10. builds a Docker image (`docker/Dockerfile`) from each Linux AppImage on a runner of that
@@ -765,7 +765,7 @@ The publish jobs wait for every platform job, so a failed attempt publishes noth
 - The `nix-sources` job opens a `build(nix)` PR and turns on auto-merge. Only some maintainers can
   push to `main`, and GitHub cannot add GitHub Actions to that list, so a maintainer merges the PR
   when its checks pass. First compare its hashes with the `SHA256SUMS*.txt` files of the release.
-- When the release changed the database schema, run `bun scripts/released-schema-fixtures.ts` with
+- When the release changed the database schema, run `bun scripts/e2e/storage/released-schema-fixtures.ts` with
   the tags fetched, and open a PR with `src/backend/released-schemas/releases.json` and the
   `no-changelog` label. Until it merges, the `Released database schemas` job fails on each push to
   `main` and on each PR that changes the database schema. It does not stop `Deploy Cloudflare
@@ -814,7 +814,7 @@ check, download, or restart reports an actionable error and can be retried in pl
 The voice runtime (the sherpa-onnx N-API addon and ONNX Runtime, from the pinned `sherpa-onnx-*`
 npm packages) is part of the macOS, Windows and Linux applications, in `voice/runtime`. The runtime
 also holds the pinned Silero VAD v5 speech detector (`silero_vad_v5.onnx`, 2.3 MB, MIT, notice in
-`NOTICE`), which `scripts/prepare-voice.ts` downloads and checks. Before a Whisper model (local or
+`NOTICE`), which `scripts/build/prepare-voice.ts` downloads and checks. Before a Whisper model (local or
 Groq) transcribes a recording, the transcription host runs the detector, and a recording with no
 speech gives an empty text and is not uploaded. When the file is missing, transcription works as
 before. Each Linux
@@ -873,7 +873,7 @@ later release keeps its stage. No check gets a paused release (0%). A member of 
 not see the rolling-out text, because `host-update-v1` has no field for it. `UpdateService` does this through the `isUserWithinRollout` test of electron-updater.
 
 The publish job writes the percentage into the four manifests before it uploads them, with
-`scripts/update-rollout.ts`. The default is 10. To use a different first percentage, set the
+`scripts/e2e/desktop/update-rollout.ts`. The default is 10. To use a different first percentage, set the
 `RELEASE_STAGING_PERCENTAGE` repository variable to a whole number from 0 to 100 before you push the
 tag. 100 releases to all installs at once. The `Validate release tag` job stops the run when the
 value is not valid. The manifests are not in a `SHA256SUMS` file or in an attestation, so the
@@ -956,7 +956,7 @@ it in Server Settings > Updates. A hosted server also installs it when it is idl
 it, because its automatic update switch is always on. A self-installed server or a container
 installs it when idle only when an owner turns on the switch (it is off by default). The version check is
 `isNewerRelease` in `packages/contracts/src/release-version.ts`, and the `newer()` of the update
-script gives the same result for each X.Y.Z release (`scripts/release-version-comparator-e2e.ts`). The `docker-publish` job moves the Docker `latest` tag when the
+script gives the same result for each X.Y.Z release (`scripts/e2e/storage/release-version-comparator-e2e.ts`). The `docker-publish` job moves the Docker `latest` tag when the
 release is published, and the `hosted-release` job selects the release for new hosted servers. So
 all servers get a new release in about 6 hours, and a pause does not stop them.
 
@@ -1003,7 +1003,7 @@ How the apps use it:
 ## Browser extension
 
 Each release tag also releases the Chrome extension. `.github/workflows/release-extension.yml` runs
-on the tag push, builds the zip from the tag, and `scripts/chrome-web-store-release.ts` uploads it to
+on the tag push, builds the zip from the tag, and `scripts/build/chrome-web-store-release.ts` uploads it to
 the Chrome Web Store and submits it with automatic publish. The store reviews the version, then
 publishes it to all users. Chrome updates each install within a few hours. The extension version is
 the release version.
@@ -1046,7 +1046,7 @@ skill (`.agents/skills/openpanel/SKILL.md`):
 ```sh
 MAIN="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
 GH_TOKEN="$(gh auth token)" ./node_modules/.bin/dotenvx run -q -f apps/auth-api/.env.dev -fk "$MAIN/.env.keys" -- \
-  bun scripts/release-health.ts <version>
+  bun scripts/hosting/release-health.ts <version>
 ```
 
 It prints a table per platform and for servers, and writes `.brewbot-build/release-health/report.json`.
@@ -1162,7 +1162,7 @@ The macOS ZIP must be smaller than 800,000,000 bytes and smaller than the offici
 Do not publish when either size gate fails, the `0.1.21` canary update crashes, or Windows starts NSIS
 during shutdown or sign-out.
 
-Each build job also runs `scripts/release-upgrade-e2e.ts` before `publish`. It installs the previous
+Each build job also runs `scripts/e2e/desktop/release-upgrade-e2e.ts` before `publish`. It installs the previous
 public release, starts it on a new profile, makes two agents with an answered chat, two memories, a
 channel and a custom agent, and quits it. It then installs the new build over it as an update does,
 starts it on the same profile, and checks the version, the schema version, every migration, table and

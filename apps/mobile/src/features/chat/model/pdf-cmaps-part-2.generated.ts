@@ -1,9 +1,9 @@
 /**
  * The CMap files of pdfjs-dist 6.5.438, as base64, for the Android PDF preview.
  *
- * Generated from node_modules/pdfjs-dist/cmaps by scripts/build-pdf-cmaps.ts.
- * Do not edit by hand: run bun scripts/build-pdf-cmaps.ts, or
- * bun scripts/build-pdf-cmaps.ts --check to verify.
+ * Generated from node_modules/pdfjs-dist/cmaps by scripts/build/build-pdf-cmaps.ts.
+ * Do not edit by hand: run bun scripts/build/build-pdf-cmaps.ts, or
+ * bun scripts/build/build-pdf-cmaps.ts --check to verify.
  *
  * Copyright 1990-2009 Adobe Systems Incorporated.
  * All rights reserved.

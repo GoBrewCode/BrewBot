@@ -12,7 +12,7 @@ const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "account-live-worker.ts");
-const CLIENT_PROBE = join(ROOT, "scripts", "account-live-client-probe.ts");
+const CLIENT_PROBE = join(ROOT, "scripts", "e2e", "billing", "account-live-client-probe.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const OUT = join(ROOT, ".brewbot-build", "account-live");

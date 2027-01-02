@@ -350,7 +350,7 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
   ended sessions apply to a resumed socket as to a socket with tickets. A route revoked before the
   move is not delivered.
 
-`scripts/signal-ingress-resume-e2e.ts` tests this with the real `SignalIngress` and two handoffs and a
+`scripts/e2e/messaging/signal-ingress-resume-e2e.ts` tests this with the real `SignalIngress` and two handoffs and a
 cold start. It writes `.brewbot-build/signal-ingress-resume/report.json`.
 
 ## Metrics

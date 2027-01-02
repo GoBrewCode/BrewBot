@@ -49,7 +49,7 @@ databases: the routed handle refuses a batch that mixes apps and main statements
 | `APPS_DB` tables, state, reverse outbox, fences | `apps/auth-api/migrations-apps/0001_apps_tables.sql` |
 | Check script | `apps/auth-api/scripts/apps-d1-check.ts` (`bun run api:apps-d1:check`) |
 | E2E | `apps/auth-api/scripts/apps-d1-dual-write-e2e.ts` (`bun run test:apps-d1-dual-write`) |
-| Truth for scripts that write apps tables | `scripts/apps-d1-truth.ts` |
+| Truth for scripts that write apps tables | `scripts/hosting/apps-d1-truth.ts` |
 
 ## Creator profiles
 
@@ -171,15 +171,15 @@ these steps.
 
 ## Scripts that write apps tables
 
-`scripts/publish-production-catalog.ts`, `scripts/seed-marketplace-skills.ts`,
-`scripts/seed-marketplace-agents.ts`, `scripts/agent-template-page-e2e.ts` and
-`scripts/hosted-site-limits-e2e.ts` read the truth from `apps_d1_state` first. The catalog publish
+`scripts/build/publish-production-catalog.ts`, `scripts/dev/seed-marketplace-skills.ts`,
+`scripts/dev/seed-marketplace-agents.ts`, `scripts/e2e/agents/agent-template-page-e2e.ts` and
+`scripts/e2e/servers/hosted-site-limits-e2e.ts` read the truth from `apps_d1_state` first. The catalog publish
 writes to the truth database. The others stop when the truth is `APPS_DB`.
 
 ## Deploy
 
 CI applies the main migrations (`DB`), then `migrations-billing` (`BILLING_DB`), then
-`migrations-apps` (`APPS_DB`), before the Worker deploys. `scripts/deploy-auth-api.ts` does the
+`migrations-apps` (`APPS_DB`), before the Worker deploys. `scripts/hosting/deploy-auth-api.ts` does the
 same for a manual deploy. The main migration `0103_apps_d1_capture.sql` is additive: it adds the
 capture gate, the outbox, the triggers, the view and `apps_host_changes`. With the gate closed
 (`off`), the triggers write nothing.
