@@ -87,15 +87,18 @@ describe("ChatVisual page requests", () => {
     const onMessage = vi.fn();
     const onContext = vi.fn();
     render(() => (
-      <ChatVisual
-        html="<p>Choice</p>"
-        title="Pick a plan"
-        remoteContent
-        onOpenLink={vi.fn()}
-        onMessage={onMessage}
-        onContext={onContext}
-        isAppShortcut={props.isAppShortcut}
-      />
+      <>
+        <ChatVisual
+          html="<p>Choice</p>"
+          title="Pick a plan"
+          remoteContent
+          onOpenLink={vi.fn()}
+          onMessage={onMessage}
+          onContext={onContext}
+          isAppShortcut={props.isAppShortcut}
+        />
+        <input aria-label="Composer" />
+      </>
     ));
     const frame = screen.getByTitle<HTMLIFrameElement>("Pick a plan");
     await waitFor(() => expect(frame).toHaveAttribute("srcdoc"));
@@ -127,7 +130,7 @@ describe("ChatVisual page requests", () => {
     frame.focus();
     ask();
     userActs(true);
-    frame.blur();
+    screen.getByLabelText("Composer").focus();
     ask();
     expect(onMessage).not.toHaveBeenCalled();
     expect(onContext).not.toHaveBeenCalled();

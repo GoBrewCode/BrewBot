@@ -911,7 +911,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12",
+    "@biomejs/biome": "2.5.13",
     "@brewbot/brand": "workspace:*",
     "@brewbot/charts": "workspace:*",
     "@brewbot/contracts": "workspace:*",
