@@ -32,7 +32,7 @@ A user who does not return to the chat can miss a question.
 
 ## Quality review
 
-Run `bun scripts/feedback-quality.ts YYYY-MM-DD` with a signed-in GitHub CLI.
+Run `bun scripts/e2e/messaging/feedback-quality.ts YYYY-MM-DD` with a signed-in GitHub CLI.
 Use the first UTC date of a seven-day period. The script reads issues with all three labels
 `from-app`, `agent-reported` and `bug`. It saves counts in
 `.brewbot-build/feedback-quality/YYYY-MM-DD.json`. GitHub Search limits a run to 1,000 issues.
@@ -52,5 +52,5 @@ also replay known failures and compare with reports that users filed themselves.
 GitHub cannot show faults that nobody reported.
 
 Run `bun run test:messaging-owner-card` for the local agent and approval flow.
-Run `bun scripts/feedback-github-e2e.ts` for GitHub matching and follow-up checks with
+Run `bun scripts/e2e/messaging/feedback-github-e2e.ts` for GitHub matching and follow-up checks with
 simulated GitHub responses. Neither check publishes an issue.

@@ -52,7 +52,7 @@ role in **Server Settings → Roles**, or installs the app again. Signal asks fo
 | Signal | `DISCORD_APPLICATION_ID` | The application ID. |
 | Signal | `DISCORD_MESSAGE_CONTENT` | Optional. `false` stops Signal asking for the Message Content intent. Not a secret. |
 
-`scripts/deploy-auth-api.ts` (`bun run --cwd apps/auth-api deploy`) sets the Worker secrets when they are in the environment. Without them, the
+`scripts/hosting/deploy-auth-api.ts` (`bun run --cwd apps/auth-api deploy`) sets the Worker secrets when they are in the environment. Without them, the
 Discord routes answer 503 `discord_not_configured`. Without the Signal values, Signal keeps no Gateway
 connection and Discord calls answer 503 `unavailable`; Slack and remote access continue to work.
 

@@ -2,7 +2,7 @@
 
 Triggered by a change to `src/backend/migrations/`, `src/backend/brewbot-database-schema.ts`,
 `src/backend/openbot-database-schema-history.json`, `src/backend/database/`, or to one of the files
-that enforce this gate: `scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts` and the
+that enforce this gate: `scripts/checks/check-frozen-migrations.ts`, `scripts/checks/frozen-migrations.ts` and the
 `check:migrations` step in `.github/workflows/ci.yml`.
 
 Each migration is one frozen file `src/backend/migrations/<4-digit version>-<name>.ts`.
@@ -34,7 +34,7 @@ Because a migration can import only frozen code, a change to live code cannot ch
 migration. You do not have to find the helpers that a migration calls.
 
 **A change to the checker is a change to this gate.** When the range changes
-`scripts/frozen-migrations.ts`, `scripts/check-frozen-migrations.ts`, their test, or the CI step,
+`scripts/checks/frozen-migrations.ts`, `scripts/checks/check-frozen-migrations.ts`, their test, or the CI step,
 read each hunk. Make sure that the check still stops on a changed released file: a weakened check
 stays green, and after the tag every later audit starts from the weakened version.
 

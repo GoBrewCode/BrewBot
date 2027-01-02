@@ -75,16 +75,16 @@ event.
 
 ## Tests
 
-- `scripts/claude-prompt-suggestion-smoke.ts`: two real Claude sessions. One starts with the switch
+- `scripts/e2e/providers/claude/claude-prompt-suggestion-smoke.ts`: two real Claude sessions. One starts with the switch
   off and turns it on, the other starts on and turns it off. It checks that the CLI makes no
   suggestion while the switch is off and that a suggestion comes for the last turn while it is on.
-- `scripts/claude-prompt-suggestion-e2e.ts`: the agent service with a stand-in Claude CLI: masking,
+- `scripts/e2e/providers/claude/claude-prompt-suggestion-e2e.ts`: the agent service with a stand-in Claude CLI: masking,
   the flag changes in a running session, the host drop while off, and no suggestion for a turn from
   another agent.
-- `scripts/pi-prompt-suggestion-e2e.ts`: the agent service with a stand-in Pi: the copy keeps the
+- `scripts/e2e/providers/pi/pi-prompt-suggestion-e2e.ts`: the agent service with a stand-in Pi: the copy keeps the
   session ID and the live arguments, a reply with no words is dropped, a new turn stops a slow copy,
   no copy starts while the switch is off, and each copy folder is deleted.
-- `scripts/acp-prompt-suggestion-e2e.ts`: the agent service with a stand-in OpenCode: the capability
+- `scripts/e2e/providers/acp-prompt-suggestion-e2e.ts`: the agent service with a stand-in OpenCode: the capability
   follows the switch, a suggestion before and after the prompt answer, the first text-only
   suggestion, and the host drop while off.
-- `scripts/team-api-routes-e2e.ts`: the admin routes and the capability.
+- `scripts/e2e/servers/team-api-routes-e2e.ts`: the admin routes and the capability.

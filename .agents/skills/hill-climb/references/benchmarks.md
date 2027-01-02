@@ -47,7 +47,7 @@ jq '{hostWarnings, budgetFailures, rows: [.results[] | {
 | Tool output | `bun run bench:tool-result-size` | Save `.brewbot-build/tool-result-size/report.json` after each run. Check `status`, `failed` and `measurements.partsJoinToValue`. Character counts do not measure tokens. |
 | Joined server connection | `bun run perf:remote --clients=web --runs=5 --label=hc-base` | Use the setup below. Compare `web.ttiMs`, first conversation time, failed requests and bytes. Check that the workspace-ready mark exists. |
 | Desktop startup | `env -u ELECTRON_RUN_AS_NODE bun run dev:bench --scenario=s1-cold-empty --runs=3 --label=hc-base` | This measures the built app in `out/`. Use only when a current bundle for each version is available. Compare the same `startup.*` mark. |
-| Mobile agent list | `perf:mobile-agent-load` in `scripts/mobile-agent-load-perf-e2e.ts` | Follow `apps/mobile/AGENTS.md` and device permissions. Match device, build mode, agent count and workload. Check `bootToListMs` or the same storm's `blockedMs`. |
+| Mobile agent list | `perf:mobile-agent-load` in `scripts/e2e/mobile/mobile-agent-load-perf-e2e.ts` | Follow `apps/mobile/AGENTS.md` and device permissions. Match device, build mode, agent count and workload. Check `bootToListMs` or the same storm's `blockedMs`. |
 
 For remote connection tests, follow [remote connect measurement](../../../../docs/architecture/servers.md#remote-connect-measurement).
 Use this worktree's test client with `BREWBOT_DEV_SYNC_PROFILE=1` and the reported API

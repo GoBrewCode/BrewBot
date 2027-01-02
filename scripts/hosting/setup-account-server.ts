@@ -7,8 +7,8 @@ import { parseArgs } from "node:util";
 import { createBrewBotLogger, toLogValue } from "@brewbot/logging";
 import { set as dotenvSet } from "@dotenvx/dotenvx";
 import { z } from "zod";
-import { loadSharedDevelopmentEnvironment } from "../development-environment";
-import { bootstrapStripe } from "../stripe-bootstrap";
+import { loadSharedDevelopmentEnvironment } from "../dev/development-environment";
+import { bootstrapStripe } from "./stripe-bootstrap";
 
 const logger = createBrewBotLogger("hosting-setup");
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");

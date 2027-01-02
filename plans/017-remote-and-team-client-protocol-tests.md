@@ -22,7 +22,7 @@ The Remote API and team client carry authentication, framing, reconnect, relay, 
 - `remote/api/package.json` exposes `dev`, `start`, `typecheck`, and `check`, with no test script.
 - `packages/team-client/package.json` exposes typecheck but no test script.
 - `remote/api/src/app.ts` and `remote/api/src/discord-gateway.ts` contain HTTP/WebSocket and gateway behavior.
-- Existing real E2E entry points are `scripts/signal-security-e2e.ts` and `scripts/team-api-routes-e2e.ts`, with root scripts `test:signal` and `test:team-api-routes`.
+- Existing real E2E entry points are `scripts/e2e/messaging/signal-security-e2e.ts` and `scripts/e2e/servers/team-api-routes-e2e.ts`, with root scripts `test:signal` and `test:team-api-routes`.
 - `remote/api/AGENTS.md` requires real HTTP/WebSocket security checks and says CI runs `bun run test:signal` when `remote/` changes.
 
 ## Commands you will need

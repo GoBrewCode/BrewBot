@@ -21,7 +21,7 @@ import {
   type UpdateScope,
   type UpdateStore,
   verifySignature,
-} from "../../../scripts/mobile-ota-lib";
+} from "../../../scripts/build/mobile-ota-lib";
 import { type MobileUpdatesRuntime, routeRequest, type UpdateObject } from "../src/index";
 import { pointerKey, updateKey } from "../src/protocol";
 
@@ -487,7 +487,15 @@ try {
   const guard = async (platform: string) => {
     const result = await run(
       "bun",
-      [join(ROOT, "scripts", "mobile-ota.ts"), "publish", "--platform", platform, "--message", "guard", "--dry-run"],
+      [
+        join(ROOT, "scripts", "build", "mobile-ota.ts"),
+        "publish",
+        "--platform",
+        platform,
+        "--message",
+        "guard",
+        "--dry-run",
+      ],
       {
         cwd: ROOT,
         env: {

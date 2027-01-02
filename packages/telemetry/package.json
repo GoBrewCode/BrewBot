@@ -11,7 +11,7 @@
     "./node": "./src/node.ts"
   },
   "scripts": {
-    "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
+    "typecheck": "bun ../../scripts/checks/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@brewbot/contracts": "workspace:*",

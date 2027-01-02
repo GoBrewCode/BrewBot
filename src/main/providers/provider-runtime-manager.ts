@@ -45,7 +45,7 @@ import { matchingSourceKeys, sourceText } from "@brewbot/i18n/source";
 import { createBrewBotLogger, type LogValue, redactText, toLogValue } from "@brewbot/logging";
 import { Deferred, Effect, Exit, Fiber, Result, Schedule, Scope, Stream } from "effect";
 import lockValue from "../../../native-runtime.lock.json";
-import { type AgentRuntimeLock, parseAgentRuntimeLock } from "../../../scripts/agent-runtime-lock";
+import { type AgentRuntimeLock, parseAgentRuntimeLock } from "../../../scripts/build/agent-runtime-lock";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { type McpToolRuntimes, NO_MCP_TOOL_RUNTIMES } from "../../backend/mcp/mcp-provider-shapes";
 import { limitProcessOutputDrain, type ProcessLaunch } from "../../backend/processes/process-launch";

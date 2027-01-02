@@ -86,13 +86,13 @@ Every statement on the two tables, also SQL built at run time:
 
 Test scripts that write to the main tables with mode `off`: `auth-retention-e2e.ts`,
 `d1-write-cuts-e2e.ts`, `billing-object-e2e.ts`, `session-truth-shadow-e2e.ts`,
-`activity-truth-e2e.ts` and `scripts/owner-transfer-e2e.ts`.
+`activity-truth-e2e.ts` and `scripts/e2e/servers/owner-transfer-e2e.ts`.
 
 ## Migrations
 
 The production deploy job in `.github/workflows/ci.yml` applies `migrations-signin` to
 `openbot-signin` ("Apply production sign-in D1 migrations"), after the billing D1 step.
-`scripts/deploy-auth-api.ts` applies them to `openbot-signin-test` for `env.test` and
+`scripts/hosting/deploy-auth-api.ts` applies them to `openbot-signin-test` for `env.test` and
 `env.preview`. The main D1 gets no new migration.
 
 ## Runbook

@@ -503,7 +503,7 @@ All WebRTC frames of protocols 1 to 10 use one framing (`webrtc-framing.ts`; the
 `V2` spelling, and `v2.ts` only re-exports it). The bodyless request frame of protocols 4 to 10 (a
 GET, a DELETE, the routine test POST and the remote viewer routes) is in
 `webrtc-bodyless-requests.ts`. Both are current code: deleting an old protocol does not delete them.
-`scripts/team-webrtc-wire-parity-e2e.ts --before=<ref>` compares their bytes with a base commit. On
+`scripts/e2e/servers/team-webrtc-wire-parity-e2e.ts --before=<ref>` compares their bytes with a base commit. On
 WebRTC, the host reads the protocol of an `http.request` from the capability markers. A request
 with no marker comes from a release before v0.7.0, and the host refuses it with status 426 and
 `client_update_required`, as the HTTP gate refuses a request with no protocol header.
@@ -528,7 +528,7 @@ the host declares it, and mobile sends neither.
 The host sends no file bytes inline in binary frames (`inline-file-binary-v1` is not used): deflate
 removes most of the base64 overhead of an inline file. The direct WebSocket of `/v1/events`
 negotiates permessage-deflate (`src/main/team-api/websocket-compression.ts`: messages of 1024 bytes
-or more, level 3, 10 parallel jobs). `scripts/wire-bwr-bench.ts` measures the saved bytes and writes
+or more, level 3, 10 parallel jobs). `scripts/bench/wire-bwr-bench.ts` measures the saved bytes and writes
 `.brewbot-build/wire-bwr-bench/report.json`.
 
 ### Server safe mode
@@ -551,7 +551,7 @@ The normal `TeamApiServer` never serves `server-safe-mode-v1`. A client that rea
 reason once and shows it with a translated sentence: the desktop as the `server_safe_mode` issue on
 `RemoteCompatibilityScreen`, the web client on its incompatible-host screen, and mobile as the
 connection error. There is no action: a newer release fixes it, through the normal update path of
-the server. `scripts/server-safe-mode-e2e.ts` checks the routes, the roles, the WebRTC peer, the
+the server. `scripts/e2e/servers/server-safe-mode-e2e.ts` checks the routes, the roles, the WebRTC peer, the
 refusal of protocols 1-9 and that no file of the profile changes.
 
 Capabilities describe additive behavior. The client sends its capability list when it sets the event scope. The host sends optional events only when the client declared the related capability. A missing capability disables only that feature. An unknown optional event is ignored. A malformed known event closes the connection as `protocol_error` because the client cannot safely apply it.
@@ -690,7 +690,7 @@ whole text. The desktop and the web client keep the whole text of a shown questi
 comes (`keepWholePrompts` and `withWholePromptText` in `packages/team-client/src/runtime-attention.ts`),
 and the card takes its text from the saved chat message of the same turn and request. A text replaces
 the cut one only when it starts with it. Before, a long question card stopped in the middle of a word
-(#17555). `scripts/question-steer-order-e2e.ts` checks it with a stand-in Claude CLI.
+(#17555). `scripts/e2e/agents/question-steer-order-e2e.ts` checks it with a stand-in Claude CLI.
 
 The optional `phone-feedback-v1` capability (protocol 9 only) adds
 `POST /v1/agent-approvals/send-phone-feedback` (`requestId`, `phone`). `phone` is what only the phone

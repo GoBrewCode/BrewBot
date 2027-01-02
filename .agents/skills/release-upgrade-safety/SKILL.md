@@ -44,7 +44,7 @@ the `Agent` call. In a harness that has no model choice, use a lower reasoning e
 
 - **Translations:** give each small-tier subagent a few locales, the English entry, and the
   [i18n.md terms](../../../docs/i18n.md#terms). Skip `zh-Hant`: after `zh` is done, run
-  `bun scripts/i18n-hant.ts`, which makes `zh-Hant.json` from `zh.json`. Then run `bun scripts/whats-new-translations.ts <version>`
+  `bun scripts/checks/i18n-hant.ts`, which makes `zh-Hant.json` from `zh.json`. Then run `bun scripts/fixtures/whats-new-translations.ts <version>`
   once. It checks only the version, the date and the counts of notices and items, not the wording.
   Then give all locales to one medium-tier subagent. It compares the terms, the tone, the screen
   names and the headline endings with the i18n terms, and corrects them. Accept a translation only
@@ -67,10 +67,10 @@ git diff --name-status <tag>..HEAD
 
 **Stop if the tree is not clean.** The audit is over the commit range, not the working tree, and
 that is only sound if the working tree is empty — otherwise the range you audit and the range that
-ships are different sets. Nothing upstream of you enforces this: `scripts/prepare-release.ts` writes
+ships are different sets. Nothing upstream of you enforces this: `scripts/build/prepare-release.ts` writes
 the version bump without looking at `git status`, and its closing instruction is "Review, commit,
 push, run preflight, then tag it", so following it sweeps whatever was uncommitted into the release.
-`scripts/release-preflight.ts` does check `git status --porcelain`, but it runs *after* that commit,
+`scripts/build/release-preflight.ts` does check `git status --porcelain`, but it runs *after* that commit,
 by which point the tree is clean and the unaudited work is inside the tag. Commit or stash first.
 
 State the tag and the changed-file count up front, and run every gate's `git diff` over that same
@@ -99,7 +99,7 @@ audit delegates a check to can be dismissed by the bucket its file lives in.**
 - **The tests a gate relies on.** "Not in the shipped app" is true of every test and irrelevant for
   these, because a gate that delegates its check to a test inherits that test's weakening.
   `brewbot-database-schema-parity.test.ts` is the whole mechanical half of gate A's DDL rule,
-  and `scripts/frozen-migrations.ts` (`bun run check:migrations`) is the whole frozen-file rule;
+  and `scripts/checks/frozen-migrations.ts` (`bun run check:migrations`) is the whole frozen-file rule;
   `brewbot-database.test.ts` carries the downgrade guard; `ipc-channel-coverage.test.ts` is gate D's
   only static link between main and preload. Gates C and F have no test; they use a manual check.
   A change that makes one of those assertions vacuous passes every later gate, and once it is tagged the weakening is behind the
@@ -129,7 +129,7 @@ a gate can be selected without opening anything:
 - **A. SQLite schema** → [gate-a-sqlite.md](references/gate-a-sqlite.md)
   `src/backend/migrations/`, `src/backend/brewbot-database-schema.ts`,
   `src/backend/openbot-database-schema-history.json`, `src/backend/database/`, and the frozen
-  migration check (`scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts`).
+  migration check (`scripts/checks/check-frozen-migrations.ts`, `scripts/checks/frozen-migrations.ts`).
 - **B. On-disk state outside SQLite** → [gate-b-on-disk-state.md](references/gate-b-on-disk-state.md)
   `src/main/index.ts`, `src/backend/workspace-paths.ts`, `src/main/remote-desktop/sunshine-moonlight-runtime.ts`,
   `electron-builder.yml`, **any file that decodes a versioned payload**, and **any file that reads
@@ -147,11 +147,11 @@ a gate can be selected without opening anything:
   handler or an `invoke` breaks a live channel without touching the list at all.
 - **E. Account Worker** → [gate-e-account-worker.md](references/gate-e-account-worker.md)
   any change under `apps/auth-api/migrations/`, any non-UI file under `apps/auth-api/src/`, and the
-  five files that decide deploy order: `.github/workflows/ci.yml`, `scripts/deploy-auth-api.ts`,
-  `scripts/auth-api-objects-worker.ts`, `apps/auth-api/package.json`, `apps/auth-api/wrangler.jsonc`.
+  five files that decide deploy order: `.github/workflows/ci.yml`, `scripts/hosting/deploy-auth-api.ts`,
+  `scripts/hosting/auth-api-objects-worker.ts`, `apps/auth-api/package.json`, `apps/auth-api/wrangler.jsonc`.
 - **F. The updater itself** → [gate-f-updater.md](references/gate-f-updater.md)
   `electron-builder.yml`, `src/main/updates/update-service.ts`, `package.json` (including its dependencies),
-  and the two files that enforce the gate at release time: `scripts/verify-update-artifacts.ts` and
+  and the two files that enforce the gate at release time: `scripts/build/verify-update-artifacts.ts` and
   `.github/workflows/release.yml`. Weakening a size limit or a manifest check lives only in those
   two, so omitting them makes the weakening read as "not triggered".
 - **G. Reverse states and the changelog** → [gate-g-reverse-states.md](references/gate-g-reverse-states.md)

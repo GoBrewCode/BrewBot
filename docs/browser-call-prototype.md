@@ -101,25 +101,25 @@ After you leave a call, use **Reconnect** on its transcript. If the original inv
 ## Check the meeting thread
 
 Run `bun run storybook --no-open` and use the local URL that it reports.
-Run `bun scripts/meet-thread-e2e.ts --storybook=<url>` in a second terminal.
+Run `bun scripts/e2e/browser/meet-thread-e2e.ts --storybook=<url>` in a second terminal.
 The test uses sample meetings in the desktop renderer. It does not join a call or share files.
 It checks live thread protection, Retry, the archive, file previews, search and replies. It checks that the transcript has no file controls.
 The result is in `.brewbot-build/meet-thread-e2e/report.json`.
 
 ## Check a slow Meet page
 
-Run `bun scripts/meet-slow-page-e2e.ts`. On Linux without a display, put `xvfb-run -a` before the command.
+Run `bun scripts/e2e/browser/meet-slow-page-e2e.ts`. On Linux without a display, put `xvfb-run -a` before the command.
 The test uses a local page instead of Google Meet. It needs no Google account or network and takes about 2.5 minutes.
 It checks pages that load for 50 and 130 seconds, a slow form and request, a loaded page without a guest form, and a slow Meet start page.
 The result is in `.brewbot-build/meet-slow-page/report.json`.
 
 ## Check speech models without a Google account
 
-Run `bun scripts/browser-call-e2e.ts --models` on macOS with the local Parakeet model.
+Run `bun scripts/e2e/browser/browser-call-e2e.ts --models` on macOS with the local Parakeet model.
 The test uses real local speech recognition and simulated provider connections. It sends no speech to a cloud provider.
 It checks the audio format, removal of keys, changes to the voice server, stream cancellation and simultaneous dictation.
 Read `.brewbot-build/browser-call/local/models/report.json` for the result.
-Run `bun scripts/browser-call-e2e.ts --corrections` to check the host default and a model change during a local call.
+Run `bun scripts/e2e/browser/browser-call-e2e.ts --corrections` to check the host default and a model change during a local call.
 The test also checks remote access, speech in the queue, local recovery and reconnects.
 
 ## Run the automated test
@@ -133,7 +133,7 @@ The organizer uses the macOS Samantha voice for test speech.
 The live test needs the Google test session in `~/.config/openbot/test-google-account.storage.json`.
 
 ```sh
-bun scripts/browser-call-e2e.ts --live
+bun scripts/e2e/browser/browser-call-e2e.ts --live
 ```
 
 Omit `--live` for a local WebRTC call. The local test does not need a Google account.
@@ -230,7 +230,7 @@ The thread keeps the original words and the change. BrewBot cannot recall a sent
 
 ### Test changes in a local call
 
-Run `bun scripts/browser-call-e2e.ts --corrections` on macOS with the local speech model.
+Run `bun scripts/e2e/browser/browser-call-e2e.ts --corrections` on macOS with the local speech model.
 The test uses the BrewBot browser, a local meeting page, real audio transcription and a scripted provider.
 It does not sign in to Google or send a search to the web.
 With Meet off, it checks that local messages, queued messages and Team API requests reach the model as normal chat.
@@ -242,7 +242,7 @@ It checks changes during research, file creation and reconnect. It also checks r
 Sign in to the Codex CLI. This test uses the model for several replies, a public search and a workbook. It uses a temporary copy of the Codex login.
 
 ```sh
-bun scripts/browser-call-e2e.ts --live --meet-chat
+bun scripts/e2e/browser/browser-call-e2e.ts --live --meet-chat
 ```
 
 The organizer invites the guest with the link followed by `Dołącz do rozmowy`.
@@ -261,7 +261,7 @@ It does not delete test messages, change accounts or use the physical microphone
 
 ```sh
 bun run dev:automation instances
-bun scripts/browser-call-e2e.ts --live --desktop-instance=<id> --allow-mutations
+bun scripts/e2e/browser/browser-call-e2e.ts --live --desktop-instance=<id> --allow-mutations
 ```
 
 Use the app instance ID for this worktree. The organizer creates a new private meeting.

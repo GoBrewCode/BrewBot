@@ -303,7 +303,7 @@ Unknown values run as `off`. `bun run test:host-d1-dual-write` (`apps/auth-api/s
 #### Why `TRUTH_ADD_BACK_CUTS`
 
 Production has 77 text variables and 51 secrets, which is 128, the text binding limit (#24682,
-`scripts/auth-api-text-bindings.ts`). A new variable, for example `HOST_D1_MODE`, makes each
+`scripts/hosting/auth-api-text-bindings.ts`). A new variable, for example `HOST_D1_MODE`, makes each
 production deploy fail (Cloudflare code 10055). CI deploys with `--keep-vars`, so a variable that is
 removed from `wrangler.jsonc` stays on the live Worker and does not free a binding. A delete of a
 live variable needs the developer's approval.

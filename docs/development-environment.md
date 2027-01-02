@@ -13,7 +13,7 @@ the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
   development branch of `src/main/index.ts` for the test only, and do not commit it. The saved account
   sessions then cannot be decrypted, so sign in again.
 - **A Chromium switch has no effect.** `ELECTRON_CLI_ARGS` does not reach the dev app: the
-  `electron-vite` CLI replaces it with the arguments after `--`, and `scripts/dev-services.ts`
+  `electron-vite` CLI replaces it with the arguments after `--`, and `scripts/dev/dev-services.ts`
   removes `ELECTRON_EXTRA_LAUNCH_ARGS`. Add a temporary switch in the main process code.
 - **An Electron script never gets `ready`.** In an ESM main script, do not `await app.whenReady()`
   at the top level. Electron sends `ready` only after the entry module has loaded, so the await waits
@@ -42,14 +42,14 @@ the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
   first: `sysctl vm.swapusage` and the compressor lines of `vm_stat`. A full swap makes
   `kernel_task` compress and swap all the time. Dev stacks that nobody uses keep 1 to 4 GB each:
   `bun run dev:status` lists them. Each dev service and Storybook has a guard process
-  (`scripts/dev-automation/supervisor-guard.ts`) that stops its process group within about 7
+  (`scripts/dev/dev-automation/supervisor-guard.ts`) that stops its process group within about 7
   seconds after its supervisor dies, also after `SIGKILL`. A dev profile does not use the Chromium
   HTTP disk cache, because the renderer loads thousands of Vite modules and each cache write
   causes file events that `fseventsd` and Spotlight must process.
 
 ## Linux probes in Docker
 
-The Linux E2E scripts (`scripts/linux-*-e2e.ts`) run only on Linux. On a Mac, run them in a Linux
+The Linux E2E scripts (`scripts/e2e/**/linux-*-e2e.ts`) run only on Linux. On a Mac, run them in a Linux
 container:
 
 - Docker Desktop has no DRM device. GPU driver failures cannot occur there, and compositors that need

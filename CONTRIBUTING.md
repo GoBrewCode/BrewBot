@@ -199,19 +199,19 @@ not load the pull request's rules, skills, hooks, plugins or MCP servers.
 
 ### Check NorbiAI review quality
 
-Run `bun scripts/norbiai-review-e2e.ts` to check the workflow. Run
-`bun scripts/norbiai-review-bench.ts` to verify the [20 benchmark cases](scripts/norbiai-review-cases.ts)
+Run `bun scripts/e2e/skills/norbiai-review-e2e.ts` to check the workflow. Run
+`bun scripts/bench/norbiai-review-bench.ts` to verify the [20 benchmark cases](scripts/build/norbiai-review-cases.ts)
 and the scoring rules with scripted replies. Neither command needs a model or writes to GitHub.
 Use a checkout with the recorded Git history.
 
-The [benchmark](scripts/norbiai-review-bench.ts) copies the full tree of the first parent of each
+The [benchmark](scripts/bench/norbiai-review-bench.ts) copies the full tree of the first parent of each
 fix, so the reviewer can read callers as it does in CI. The broken review is a small pull request:
 its base does not have the code unit that holds the bug, and its change adds that unit back. A
 unit is the declaration, class member, switch case or object property around the target lines. If
 one unit is 150 lines or more, the benchmark goes into its outermost block that holds the target
 lines. The result file gives the added lines in `added`. The fixed review gets the real fix as its
 change, with the real title and body of the fix pull request from
-[`norbiai-review-case-prs.json`](scripts/norbiai-review-case-prs.json), as CI sends them. A blocker
+[`norbiai-review-case-prs.json`](scripts/build/norbiai-review-case-prs.json), as CI sends them. A blocker
 after the fix is then a possible false alarm. The broken review gets a neutral title and no body,
 because the real text describes the bug. Each run has a separate temporary repository with no
 original commit messages, prior findings or expected answers.
@@ -240,7 +240,7 @@ Preserve the following boundaries, and their tests where they exist:
 - The browser tabs' page preload (`src/preload/browser-page.ts`) and service worker preload
   (`src/preload/browser-service-worker.ts`): they only change page values in the page world. They
   have no IPC and expose no world, so a page gets no `window.brewbot` and no path to main.
-  `scripts/verify-preload-bundle.ts` checks this.
+  `scripts/build/verify-preload-bundle.ts` checks this.
 - Secret redaction and agent child-process cleanup.
 
 Full agent access is intentional today, but new privileges or network surfaces still require an

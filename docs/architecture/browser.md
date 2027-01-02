@@ -198,7 +198,7 @@ those of a Raspberry Pi GPU, so that they agree with the architecture hint. The 
 page function the host CPU (`process.arch`) as its argument. The rendering, the limits and the
 extensions stay those of SwiftShader. The preload does not run in a
 worker, so WebGL on an `OffscreenCanvas` in a worker still names SwiftShader. A computer with a GPU
-keeps its real names. The check is `bun scripts/browser-fingerprint-e2e.ts`; on Linux it uses the server GPU
+keeps its real names. The check is `bun scripts/e2e/browser/browser-fingerprint-e2e.ts`; on Linux it uses the server GPU
 switches, so CI checks the SwiftShader case. It also builds a copy of the preload with `process.arch`
 set to `arm64` and checks the ARM64 names. Its report is
 `.brewbot-build/browser-fingerprint-e2e/report.json`.
@@ -271,8 +271,8 @@ agent with the `site` field, so later snapshots of the site show it, also in a r
 deletes the memory, the card shows again. The card does not show in a routine run, for an agent with
 BrewBot memory off, or after a try. A decline counts for the current turn. The approval opens no
 permission: it only tells the model what the user decided.
-`bun scripts/browser-check-approval-e2e.ts` and
-`bun scripts/browser-takeover-deadline-e2e.ts` cover it. The `next` texts tell the agent not to reload
+`bun scripts/e2e/browser/browser-check-approval-e2e.ts` and
+`bun scripts/e2e/browser/browser-takeover-deadline-e2e.ts` cover it. The `next` texts tell the agent not to reload
 the check, and the needs-user text also forbids a solver service, so the guidance needs no separate
 rule.
 
@@ -337,7 +337,7 @@ agent reads all of them in a `<user_browsing>` block, with secrets redacted, and
 that it read after its result decodes. A step that no review read goes after 30 days (at start and at
 each change). Turning the setting off deletes the file, and deleting an agent deletes its steps. Only
 the review reads the steps; the agent has no tool to search them. Browsing alone does not start a
-review: the steps wait for the next review of that chat. `bun scripts/browser-user-control-e2e.ts`
+review: the steps wait for the next review of that chat. `bun scripts/e2e/browser/browser-user-control-e2e.ts`
 covers the capture rules in Electron, and `bun run test:memory-review` covers the review.
 
 "Teach a task" (composer `+` menu, `browser-teach-v1`) uses the same step recorder for a task that a
@@ -359,7 +359,7 @@ to the thread where the person opened it, also when a different thread is open a
 that thread and puts the steps in its draft as text. A change of agent before "Start recording"
 sends the steps to the main chat of the new agent. The host stores no step. The
 menu item is not in a channel and not on mobile: a task of many steps on a web page does not fit a
-phone. `bun scripts/browser-user-control-e2e.ts` covers the recording, and
+phone. `bun scripts/e2e/browser/browser-user-control-e2e.ts` covers the recording, and
 `bun run test:team-api-routes` covers the routes.
 
 When the first read of a snapshot finds a loading marker that a person can see (`aria-busy="true"`,
@@ -484,7 +484,7 @@ each element line and the page text that it sent. It sends a full snapshot when:
 The text diff is a word-level Myers diff with at most 600 changes. Above that, the snapshot has the
 full text.
 
-`bun scripts/browser-snapshot-diff-bench.ts --label=<name>` drives 32 measured steps on 4 local pages (a form,
+`bun scripts/bench/browser-snapshot-diff-bench.ts --label=<name>` drives 32 measured steps on 4 local pages (a form,
 a catalog of 240 rows, a panel with tabs and a long article) through the real host and engine in
 Electron, with no model. It builds the page that the agent saw from each result, asserts that each
 element the flow acts on came in a received result, that each navigation gives a full snapshot, and
@@ -593,7 +593,7 @@ Cancellation stops further edits. The deadline can end the response before the w
 The queue still waits for input already sent and its confirmation, including any external
 debugger command that the host cannot cancel.
 
-Run `bun scripts/browser-fill-fields-e2e.ts` locally. It compiles only the native fixture and
+Run `bun scripts/e2e/browser/browser-fill-fields-e2e.ts` locally. It compiles only the native fixture and
 starts a hidden Electron process with a temporary profile and test forms on the loopback interface.
 The test must pass without showing a window or requesting OS focus. CI does not run it.
 On Linux, put `xvfb-run -a` before the command.
@@ -732,7 +732,7 @@ The address bar offers "Switch to tab" only for tabs in the profile of the curre
 (`browserTabsInProfile`). A page that is open only in another profile shows as a normal page, and opens
 in the current tab. "Only this agent" tabs all have the same empty name, so they must also have the same
 owner agent. With no current tab, the profile is not known, so the address bar offers no open tabs. The
-tab bar still shows the tabs of all profiles. `bun scripts/browser-address-profiles-e2e.ts` checks this
+tab bar still shows the tabs of all profiles. `bun scripts/e2e/browser/browser-address-profiles-e2e.ts` checks this
 in Chromium; `--browser-executable=<path>` selects the browser.
 
 A named profile can use a saved proxy (migration 56: `browser_proxies` and `browser_profile_proxies`).
@@ -950,7 +950,7 @@ agent gets a dialog only when the engine owns the debugger and Electron has a `-
 listener. Otherwise, for example under an external debugger, the result says that a person must answer.
 For a page's own `alert` with no watch, the engine calls the reply callback of Electron's internal
 `-run-dialog` event with OK, then emits `-cancel-dialogs`, so it needs no debugger.
-`scripts/browser-dialogs-e2e.ts` fails if an Electron upgrade changes these internal events.
+`scripts/e2e/browser/browser-dialogs-e2e.ts` fails if an Electron upgrade changes these internal events.
 
 | Event | Dialog |
 | --- | --- |

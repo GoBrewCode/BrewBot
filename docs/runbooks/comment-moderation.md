@@ -11,7 +11,7 @@ The workflow runs on each new or edited comment on an issue, a pull request or a
 job starts only when the author is not a bot and GitHub marks the author as `NONE`,
 `FIRST_TIME_CONTRIBUTOR` or `FIRST_TIMER`. Other comments make a skipped run that uses no runner.
 
-`scripts/comment-moderation.ts` then:
+`scripts/e2e/messaging/comment-moderation.ts` then:
 
 1. Looks for lures in the comment text: PowerShell download and run (`iex`, `irm`, `iwr`,
    `Invoke-Expression`), encoded PowerShell, a download piped to a shell, `mshta` and other system
@@ -52,10 +52,10 @@ author was not blocked.
 2. Find the `Deleted comment body:` line in the log of the workflow run, and post the text again,
    or ask the author to post it again.
 3. Add the host of the command to `TRUSTED_HOSTS`, or change the rule, and add the case to
-   `scripts/comment-moderation-e2e.ts`.
+   `scripts/e2e/messaging/comment-moderation-e2e.ts`.
 
 A useful comment from a new account is hidden as off-topic. To show it, select **Unhide** on the
 comment. The next edit of the comment hides it again until the account is 60 days old.
 
 To test a rule change on real comments, save comments as JSON lines with `login`, `html_url` and
-`body`, then run `bun scripts/comment-moderation.ts scan <file.jsonl>`. It makes no GitHub call.
+`body`, then run `bun scripts/e2e/messaging/comment-moderation.ts scan <file.jsonl>`. It makes no GitHub call.

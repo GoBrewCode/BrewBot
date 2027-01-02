@@ -55,5 +55,5 @@ both and plug in OpenBot's clean-room Signal module (`../../src/signal`, see `..
 5. Check that `Types/Signal.ts` (`SignalRepository`) did not change. If it did, update
    `src/signal-repository.ts`.
 6. Run `bun run --cwd packages/whatsapp vendor:types`, `bun run --cwd packages/whatsapp typecheck`
-   and `bun scripts/whatsapp-signal-e2e.ts`.
+   and `bun scripts/e2e/messaging/whatsapp-signal-e2e.ts`.
 7. Update the tag and commit at the top of this file.

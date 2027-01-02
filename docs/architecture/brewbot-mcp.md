@@ -212,10 +212,10 @@ other side can read, submit a review, recover the answer after disconnecting and
 access without copying a token. If both only need to start a fixed routine, compare that
 flow with the existing webhook before expanding the catalog.
 
-The existing checks for [agent access](../../scripts/agent-message-access-e2e.ts),
-[local automation](../../scripts/automation-cli-e2e.ts) and
-[MCP cancellation](../../scripts/mcp-question-cancel-e2e.ts) passed on this checkout.
-The [MCP task check](../../scripts/brewbot-mcp-e2e.ts) runs in the agent access check. It uses
+The existing checks for [agent access](../../scripts/e2e/agents/agent-message-access-e2e.ts),
+[local automation](../../scripts/build/automation-cli-e2e.ts) and
+[MCP cancellation](../../scripts/e2e/mcp/mcp-question-cancel-e2e.ts) passed on this checkout.
+The [MCP task check](../../scripts/e2e/mcp/brewbot-mcp-e2e.ts) runs in the agent access check. It uses
 the BrewBot MCP client, a real task service and a simulated provider. A public OAuth endpoint,
 the management screens and native host pairing are future work. A live two-host exchange and
 other clients remain unverified.

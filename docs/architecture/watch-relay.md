@@ -271,7 +271,7 @@ app, and it works when the phone app is closed.
 - Server choice: the Tile follows the server chosen in the app. Its server chip changes the Tile
   server only, until the app choice changes. Each complication has its own server choice in its
   settings screen. The default follows the app. Sign-out deletes these choices.
-- `scripts/wear-crypto-interop-e2e.ts` (`bun run test:wear-crypto-interop`) checks that the Kotlin
+- `scripts/e2e/mobile/wear-crypto-interop-e2e.ts` (`bun run test:wear-crypto-interop`) checks that the Kotlin
   crypto and the host give the same bytes.
 
 ## Exact algorithms

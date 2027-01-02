@@ -237,7 +237,7 @@ does.
 - `bun run test:signal-ingress-any-home` checks that a worker on the entry machine is never the
   entry, refuses a ticket of the entry, takes webhooks that the entry forwards, and never calls
   Discord. It also checks that the entry refuses a ticket of the worker.
-- `bun scripts/signal-capacity-report-smoke.ts` checks the worker metrics of the capacity report
+- `bun scripts/hosting/signal-capacity-report-smoke.ts` checks the worker metrics of the capacity report
   and the nginx blocks of `signal-workers-nginx.sh`.
 
 ## Other risks

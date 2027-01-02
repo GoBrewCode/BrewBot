@@ -155,7 +155,7 @@ const standardRate = Effect.fn("BillingTax.standardRate")(function* (
 ): Effect.fn.Return<string, BillingError | BillingOperationError> {
   const rateId = yield* stripeCall(() => stripe.findTaxRate(VAT_TAX_RATE.metadataKey, VAT_TAX_RATE.metadataValue));
   if (rateId) return rateId;
-  console.error("billing: the standard VAT Tax Rate is missing; run scripts/stripe-bootstrap.ts");
+  console.error("billing: the standard VAT Tax Rate is missing; run scripts/hosting/stripe-bootstrap.ts");
   return yield* new BillingError(503, "vat_unavailable", sourceText("error.billing.vatUnavailable"));
 });
 

@@ -30,9 +30,9 @@ renderer-to-main trust boundary. [Main-process rules](../main/AGENTS.md#trust-bo
 - Keep the sandbox and context isolation. The browser tabs' preloads (`browser-page.ts`,
   `browser-service-worker.ts`) have no IPC and expose no world: a tab page gets no
   `window.brewbot`. Each only runs one function in the page world, and
-  `scripts/verify-preload-bundle.ts` checks both.
+  `scripts/build/verify-preload-bundle.ts` checks both.
 
-- `scripts/verify-preload-bundle.ts` runs the built bundle and compares `window.brewbot` with
+- `scripts/build/verify-preload-bundle.ts` runs the built bundle and compares `window.brewbot` with
   `IPC_ENDPOINTS` at the places that `IPC_GROUP_PATHS` gives. A method written by hand needs an
   entry in `HAND_WRITTEN_METHODS`. CI runs it after the build in `check:desktop:static`.
 

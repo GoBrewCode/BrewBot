@@ -95,7 +95,7 @@ session through the core tools, a subagent, a skill, a deferred tool, and a comm
 "Use my Claude Code setup" (`settingSources` in `claude-client.ts`) is off by default, also after an
 upgrade. The user's agents, skills and plugins make each request of each agent larger, and a user
 with many agents pays for that on each turn. Do not turn the default on again.
-`scripts/home-agent-skills-e2e.ts` tests the setup on.
+`scripts/e2e/agents/home-agent-skills-e2e.ts` tests the setup on.
 
 When the user sets `ENABLE_TOOL_SEARCH=auto` and Claude uses the first-party API, BrewBot sends
 `true`. Below its token threshold, `auto` turns tool search off, and each request then carries all
@@ -108,7 +108,7 @@ that is only behind `tool_call`. To check, count the `ToolSearch` calls in the b
 
 A toolless Claude call (`generateTextWithoutTools`) sends a plain system prompt and no tools in place
 of the `claude_code` preset. It also works with a subscription sign-in. Background calls use the
-lowest effort of the model above `none` (`withBackgroundEffort`). `scripts/background-call-bench.ts` measures the toolless
+lowest effort of the model above `none` (`withBackgroundEffort`). `scripts/bench/background-call-bench.ts` measures the toolless
 calls of Claude and Codex.
 
 Pi adds its own system prompt, tools, and skill listing to each request of the Pi-based providers
@@ -150,7 +150,7 @@ own web search, and a commit, and writes `.brewbot-build/codex-agent-smoke/repor
 Codex `thread/resume` ignores `developerInstructions`, and `thread/inject_items` only adds items. So
 the context that can change during a session, such as memories and section teammates, goes with each
 turn (`turnContext` in `app-server-client.ts`). A resume also sends `CODEX_FEATURES_CONFIG`: without
-it, the goal tools come back and the cached prompt prefix changes. `scripts/codex-turn-context-e2e.ts`
+it, the goal tools come back and the cached prompt prefix changes. `scripts/e2e/providers/codex/codex-turn-context-e2e.ts`
 tests this with a fake model.
 
 Codex keeps its own inline web search (`web__run`, about 2,450 tokens in each request). Agents on a
@@ -219,7 +219,7 @@ If there is no match or the lookup fails, the turn continues with the usual sear
 
 ### API coding benchmark
 
-Run `bun scripts/codex-api-bench.ts` to check the task fixtures offline. Add `--live` to run
+Run `bun scripts/bench/codex-api-bench.ts` to check the task fixtures offline. Add `--live` to run
 the 20 tasks through the BrewBot agent service. Each task uses a new agent and database.
 The default provider is Codex with GPT-6 Luna, low reasoning effort and live web search.
 The benchmark disables the shell and browser for Codex. By default the agent service
@@ -228,7 +228,7 @@ Use `--live --native` to let the agent choose when to search without the automat
 
 Use `--provider=claude`, `--provider=grok` or `--provider=antigravity` with a local sign-in
 to run the same checks with Claude Haiku 5.5, Grok 4.7 Build Fast or Gemini 4 Neon.
-For example, run `bun scripts/codex-api-bench.ts --live --holdout --provider=grok`.
+For example, run `bun scripts/bench/codex-api-bench.ts --live --holdout --provider=grok`.
 These runs use the model's default reasoning effort. The benchmark declines requests for
 interactive approval. It limits Grok's built-in tools to web search and fetch. It permits
 Grok to read the public npm registry, unpkg, jsDelivr and raw GitHub files. If a declined
@@ -240,19 +240,19 @@ Compare the scores for tasks with and without a reference separately. The two gr
 contain different tasks. To measure the effect of the lookup, run the same provider
 and task set again with `--native`.
 
-The [20 tasks](../../scripts/codex-api-tasks.ts) use the published types for
+The [20 tasks](../../scripts/e2e/providers/codex/codex-api-tasks.ts) use the published types for
 [`openai@7.74.1`](https://www.npmjs.com/package/openai/v/7.74.1),
 [`@anthropic-ai/sdk@1.21.0`](https://www.npmjs.com/package/@anthropic-ai/sdk/v/1.21.0),
 [`stripe@23.3.0`](https://www.npmjs.com/package/stripe/v/23.3.0) and
 [Telegram Bot API 10.5](https://core.telegram.org/bots/api-changelog#november-22-2026).
 Use `--unseen` to select 16 tasks from eight other SDKs. To compare the two search modes,
-run `bun scripts/codex-api-bench.ts --live --unseen` and then
-`bun scripts/codex-api-bench.ts --live --unseen --native`. The two runs use the same
+run `bun scripts/bench/codex-api-bench.ts --live --unseen` and then
+`bun scripts/bench/codex-api-bench.ts --live --unseen --native`. The two runs use the same
 prompts, model, input pairs and checks. Each task starts with a new agent. No task installs a
 package or calls the target API. The first run uses automatic retrieval where available.
 Both runs allow the agent to search. A task counts in the total even if no excerpt was available.
 
-The [second set](../../scripts/codex-api-tasks.ts) has two tasks per package. It covers
+The [second set](../../scripts/e2e/providers/codex/codex-api-tasks.ts) has two tasks per package. It covers
 [`@slack/web-api@8.8.0`](https://www.npmjs.com/package/@slack/web-api/v/8.8.0),
 [`discord.js@14.28.1`](https://www.npmjs.com/package/discord.js/v/14.28.1),
 [`@supabase/supabase-js@2.120.0`](https://www.npmjs.com/package/@supabase/supabase-js/v/2.120.0),
@@ -274,9 +274,9 @@ In a direct run, a retrieval status of `failed` means the agent received no exce
 This includes skipped requests. A status of `used` means the agent received an excerpt.
 It does not tell you if the excerpt contained the needed fields.
 
-Use `--holdout` for the [third set of 16 tasks](../../scripts/codex-api-tasks.ts).
-Run `bun scripts/codex-api-bench.ts --live --holdout` and then
-`bun scripts/codex-api-bench.ts --live --holdout --native`. Compare the two groups separately.
+Use `--holdout` for the [third set of 16 tasks](../../scripts/e2e/providers/codex/codex-api-tasks.ts).
+Run `bun scripts/bench/codex-api-bench.ts --live --holdout` and then
+`bun scripts/bench/codex-api-bench.ts --live --holdout --native`. Compare the two groups separately.
 
 - The odd-numbered tasks use eight packages outside the automatic lookup list. The packages are
   [Notion](https://www.npmjs.com/package/@notionhq/client/v/5.35.2),
@@ -585,7 +585,7 @@ BrewBot unloads a session that has no turn, keeps its identity, and resumes it a
 - A message to a provider CLI that stopped for idleness is stored at once
   (`ProviderRuntime.wakesAfterIdleStop`), and the drain starts the CLI again, so the chat shows the
   agent working during the start. After a failed start, or after any other stop, a send waits for
-  the start and returns its error (#26012). `scripts/opencode-idle-wake-send-e2e.ts` checks both.
+  the start and returns its error (#26012). `scripts/e2e/providers/opencode/opencode-idle-wake-send-e2e.ts` checks both.
 - When the memory of a server is critical, `MemoryHold` releases every idle session of each kind at once.
 - A routine session is ephemeral and is not released.
 - Outside Windows, the Claude, Codex and Pi CLIs start as the leaders of their own process groups
@@ -595,7 +595,7 @@ BrewBot unloads a session that has no turn, keeps its identity, and resumes it a
   running. Windows stops the tree with `taskkill /T`.
 
 `bun run test:codex-idle-thread-release` checks the Codex release with a fake app server.
-`scripts/provider-session-reuse-e2e.ts` checks that the group ends with the Claude and Codex CLIs.
+`scripts/e2e/providers/provider-session-reuse-e2e.ts` checks that the group ends with the Claude and Codex CLIs.
 ACP agents get no group: some leave their shell commands in the agent's group, and the group stop
 would end a server that the user started from the agent.
 
@@ -609,7 +609,7 @@ both launch paths and the last Pi response when another process holds the pipes 
 ## Local turn measurements
 
 The host writes one `[provider-turn]` line per finished trace at log level `info`.
-Run `bun scripts/provider-turn-report.ts <path-to-providers.log>` to group the lines by provider,
+Run `bun scripts/e2e/providers/provider-turn-report.ts <path-to-providers.log>` to group the lines by provider,
 host operating system and end status. To include the previous log, add its path as a second argument.
 Use the `logs/providers` folder in the host's BrewBot data directory. Each optional total includes
 the number of turns that supplied a value. A zero count means the value is unknown.
@@ -1044,7 +1044,7 @@ unload without the config server's tool. 2.4.3 adds them again on `location.shut
 `OPENCODE_CONFIG` file, so a value in the project's `opencode.json` wins. The driver adds no value when
 a global config file sets one, also `false`, or when the user sets `OPENCODE_CONFIG`. An
 organization's remote config comes before that file, so BrewBot's value replaces a value set there.
-`bun scripts/opencode-idle-folder-mcp-e2e.ts` (add `--user-timeout` for the user's own value) runs
+`bun scripts/e2e/providers/opencode/opencode-idle-folder-mcp-e2e.ts` (add `--user-timeout` for the user's own value) runs
 the real driver and CLI with a stdio MCP server in the global config, and writes
 `.brewbot-build/opencode-idle-folder-mcp/<case>-<version>.json`.
 
@@ -1217,7 +1217,7 @@ key of `auth.json` with no self-hosted `metadata.server` (#16230). OpenCode 1 ke
 there; OpenCode 2 copies it into the `credential` table once. A 401 or 403 tries the next key, and Go
 answers 403 for a key with no Go subscription. The
 database is opened read-only with a 100 ms busy timeout, because Effect cannot interrupt a blocked
-SQLite call. `scripts/opencode-go-usage-e2e.ts` covers it.
+SQLite call. `scripts/e2e/providers/opencode/opencode-go-usage-e2e.ts` covers it.
 
 `PREFERRED_MODEL_ORDER` (in the same file) reorders that catalog, because a provider with no
 `defaultProviderModel` runs the first model of its list and OpenCode reports the third-party
@@ -1491,7 +1491,7 @@ shared launch start of all providers, waits for the same delay again and does no
 or a sign-out from BrewBot, resets this, so
 a user who is really signed out gets one series and no more. A sign-in that the user starts and that
 fails ends the series too, so a recheck does not replace the reason of the failure (#36017); a
-cancelled sign-in keeps it. `scripts/antigravity-launch-sign-in-recheck-e2e.ts` proves the recovery, the
+cancelled sign-in keeps it. `scripts/e2e/providers/antigravity/antigravity-launch-sign-in-recheck-e2e.ts` proves the recovery, the
 end of the series and the reason that stays.
 On Ubuntu 24.04, install a desktop browser and `xdg-utils` before sign-in. The Google
 callback uses `127.0.0.1` on the host, so complete sign-in in a desktop session on that same
@@ -1612,7 +1612,7 @@ the weekly one the secondary. A disabled bucket is left out. A reset before 2000
 kept for 60 s for each token file, its inode and its change time, so a new sign-in reads again, and
 a window that resets in that time reads again too. If an answer has `num_turns` above 0 or a `conversation_id`, the CLI
 ran `/usage` as a billed prompt: BrewBot stops reading usage with that executable until it restarts.
-`scripts/antigravity-usage-e2e.ts` checks these cases with a fake CLI.
+`scripts/e2e/providers/antigravity/antigravity-usage-e2e.ts` checks these cases with a fake CLI.
 
 An idle account, and an idle default provider, start no agent process to read their usage
 (`usageLeavesSession`): they keep the reading of their last process until a window of it resets. Then
@@ -1767,12 +1767,12 @@ does not. That merged total is the Grok plan quota, so the reading sets `sharedQ
 (not sent on the Team API): the page rail then shows the Grok ring alone when Grok has one. Its
 hover card lists the Cursor reading too, and the ring draws the reading with the least left. A failed `GetPlanInfo` keeps the split. No token, a 401 or 403, or no percentage gives no reading. The dock poll calls
 `readCursorUsage` directly, as it does for OpenCode, so it does not start the CLI for a reading.
-`scripts/cursor-usage-e2e.ts` covers it.
+`scripts/e2e/providers/cursor/cursor-usage-e2e.ts` covers it.
 
 The Grok reading comes from `_x.ai/billing`, the personal billing of the signed-in account. When
 `_x.ai/auth/info` gives a `teamName`, the team sets the limits and that billing does not apply, so the
 Grok client gives no reading, as the Grok CLI shows no usage for a team account.
-`scripts/grok-team-usage-e2e.ts` covers it.
+`scripts/e2e/providers/grok/grok-team-usage-e2e.ts` covers it.
 
 Team API v1–v5 do not know `cursor`. The host hides Cursor agents, models, status, and sign-in
 state from peers on those versions, and the `providers-v1` to `providers-v3` routes omit it. A route
@@ -2102,7 +2102,7 @@ skills, sign-ins and `SOUL.md` apply. `hermesStatePaths` lets a confined process
 and protects the Hermes code, `config.yaml`, `.env`, `SOUL.md`, skills, hooks, cron, plugins and
 profiles in it. On a server, that is the Hermes of the service user (`/var/lib/openbot`, or `/data` in
 Docker); the server packages include `libatomic1`, which the Node.js of the Hermes installer needs.
-`scripts/hermes-server-e2e.ts` installs Hermes in the release image with `HermesInstaller` and runs a
+`scripts/e2e/providers/hermes-server-e2e.ts` installs Hermes in the release image with `HermesInstaller` and runs a
 turn on a mock model.
 
 Sign in runs `hermes auth add nous --type oauth`, the Nous Portal device-code login. Its first
@@ -2418,7 +2418,7 @@ account after the first also counts as a read.
 The values follow t3code (one refresh in five minutes for each host, one at a time) and openusage (5
 minutes, doubling up to an hour). CodexBar and openusage first wait for `Retry-After`; the Claude Agent
 SDK and the Codex app-server do not give BrewBot that header, so the gate uses only the doubling.
-`scripts/usage-read-pacing-e2e.ts` checks the gate with a fake Codex.
+`scripts/e2e/billing/usage-read-pacing-e2e.ts` checks the gate with a fake Codex.
 
 ### Usage reset credits
 
@@ -2711,7 +2711,7 @@ for the standard speed, a model with no tiers, or a model that is not in the lis
 `service-tier` file in the key extension folder of the thread, or removes the file for `null`. The
 OpenRouter key extension reads that file in `before_provider_request` for each request and adds
 `service_tier`, also for compaction and subagent requests of that thread. Pi 1.10.0 has no tier
-support of its own. `scripts/openrouter-speed-e2e.ts` checks the list, the picker fields and the
+support of its own. `scripts/e2e/providers/openrouter-speed-e2e.ts` checks the list, the picker fields and the
 request body with a fake Pi and a fake endpoint list (`.brewbot-build/openrouter-speed-e2e/`).
 
 ## Muse

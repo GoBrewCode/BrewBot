@@ -22,7 +22,7 @@ value in both modes.
 
 ## Method
 
-`scripts/session-truth-load-e2e.ts` drives the test Worker `openbot-auth-api-test` (D1
+`scripts/e2e/servers/session-truth-load-e2e.ts` drives the test Worker `openbot-auth-api-test` (D1
 `openbot-auth-test`). It makes synthetic accounts with the prefix `load-<run>-`, then deletes them.
 
 1. It sets `SESSION_TRUTH_MODE` on the test Worker only, first `compare`, then `read`. At the end it
@@ -52,11 +52,11 @@ Commands:
 ```sh
 cd apps/auth-api
 bunx dotenvx run -q -f .env.production -fk <main checkout>/.env.keys -- \
-  bun ../../scripts/session-truth-load-e2e.ts run
+  bun ../../scripts/e2e/servers/session-truth-load-e2e.ts run
 bunx dotenvx run -q -f .env.production -fk <main checkout>/.env.keys -- \
-  bun ../../scripts/session-truth-load-e2e.ts run --only-cold --cold=3000
+  bun ../../scripts/e2e/servers/session-truth-load-e2e.ts run --only-cold --cold=3000
 bunx dotenvx run -q -f .env.production -fk <main checkout>/.env.keys -- \
-  bun ../../scripts/session-truth-load-e2e.ts cleanup
+  bun ../../scripts/e2e/servers/session-truth-load-e2e.ts cleanup
 ```
 
 The name is not `signal-load-e2e.ts`, because the test does not use Signal. It loads the account

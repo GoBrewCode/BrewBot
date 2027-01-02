@@ -7,7 +7,7 @@ Each run uses synthetic data. It does not open a user's database or send message
 ## Trace the statements
 
 ```sh
-node --require ./scripts/sqlite-profile.ts --import tsx scripts/sqlite-operations-e2e.ts
+node --require ./scripts/build/sqlite-profile.ts --import tsx scripts/e2e/storage/sqlite-operations-e2e.ts
 ```
 
 The preload measures the worker connections. The script measures the main connection.
@@ -30,7 +30,7 @@ inside a worker. Fixture entries include synthetic data setup and verification.
 ## Compare operations
 
 ```sh
-node --import tsx scripts/sqlite-operations-e2e.ts --benchmark
+node --import tsx scripts/e2e/storage/sqlite-operations-e2e.ts --benchmark
 ```
 
 This command disables the trace. Use the same script and Node version on both revisions.

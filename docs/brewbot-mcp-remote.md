@@ -128,7 +128,7 @@ Revoke the grants too if access must stay off when you restore the origin.
 Run `bun run test:openbot-mcp-public-address` to check the Cloud address with two local Signal homes. It
 writes `.brewbot-build/openbot-mcp-public-address/report.json`.
 
-Run `bun scripts/brewbot-mcp-remote-e2e.ts` with Node.js and OpenSSL installed. The check
+Run `bun scripts/e2e/mcp/brewbot-mcp-remote-e2e.ts` with Node.js and OpenSSL installed. The check
 uses a temporary TLS certificate on loopback. It writes the results to
 `.brewbot-build/brewbot-mcp-remote-e2e/report.json`. Check the actual proxy and the
 client separately before sharing a real grant.

@@ -28,7 +28,7 @@
     "./charts.css": "./src/charts.css"
   },
   "scripts": {
-    "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
+    "typecheck": "bun ../../scripts/checks/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",

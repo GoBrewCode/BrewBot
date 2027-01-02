@@ -88,7 +88,7 @@ message tags the account with `@<row name>`.
 | Catalog | `isPluginAppConfig` gives the catalog app each row on the listing URL and each row with an account fragment, whatever its name. A row with no fragment on another address (an earlier URL or a user link) needs the catalog name, so it has no Rename. The phone app and the host (`catalogPluginSlug`, for app suggestions and analytics) use the same rule. A custom server that the user added on the listing URL is also an account of the app, because it shares the sign-in of that address. A client before this rule does not find a renamed first account and shows it as a separate server. Both were decided by the developer on 2026-12-21. Disconnect removes all accounts of the app. |
 | Joined server | The client offers Add account only when the host sends `mcp-accounts-v1`. An older host keys sign-ins by the address without the fragment, so two accounts would share one sign-in. |
 
-Run `bun scripts/mcp-oauth-store-e2e.ts` to check that two accounts keep separate sign-ins, and
+Run `bun scripts/e2e/providers/mcp-oauth-store-e2e.ts` to check that two accounts keep separate sign-ins, and
 `bun run test:mcp-own-sign-in` to check that a new row on a used address gets its own account.
 
 ### Members and the MCP servers of a joined server
@@ -340,7 +340,7 @@ other places.
    `src/backend/processes/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
    `src/backend/agent/provider-diagnostics.ts`.
 4. **Managed runtime** (when BrewBot installs the CLI): `native-runtime.lock.json`,
-   `scripts/agent-runtime-lock.ts`, and `src/main/providers/provider-runtime-descriptors.ts`,
+   `scripts/build/agent-runtime-lock.ts`, and `src/main/providers/provider-runtime-descriptors.ts`,
    `provider-runtime-releases.ts` and `provider-runtime-manager.ts`.
 5. **Contracts and preload.** The `AgentAuthState` arm in `ipc-agent-status.ts`, then
    `src/preload/agent-decoding.ts`. A managed runtime also needs its line in
@@ -394,7 +394,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
 1. Add `marketplace/plugin-catalog/plugins/<slug>/plugin.json`, and add the slug to `order` in
    `catalog.json`. The fields are `slug`, `name`, `tagline`, `description`, `category`,
    `creatorName`, `iconUrl`, `version`, `prompts`, `apps`, `skills` (`[]` for now) and the policy
-   URLs. The types are in [`scripts/build-plugin-catalog.ts`](../../scripts/build-plugin-catalog.ts).
+   URLs. The types are in [`scripts/build/build-plugin-catalog.ts`](../../scripts/build/build-plugin-catalog.ts).
 2. Each app has a `server`: `http` with a `url`, or `stdio` with a `command` and `args`. Its `auth`
    names how the user connects:
    - `link`: a browser sign-in. BrewBot is the OAuth client (`McpOAuth` in
@@ -421,7 +421,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
    `resources/plugin-catalog/`. Do not edit them by hand. The mobile copy states its own types and
    leaves out the vendor icon addresses: the phone loads icons from `/plugins/icon/<slug>?app=<id>`.
 5. For an `http` server, run `bun run test:mcp-catalog`
-   ([`mcp-catalog-smoke.ts`](../../scripts/mcp-catalog-smoke.ts)). It connects to the live servers
+   ([`mcp-catalog-smoke.ts`](../../scripts/e2e/mcp/mcp-catalog-smoke.ts)). It connects to the live servers
    with no account and writes `.brewbot-build/mcp-catalog-smoke/report.json`. It needs the network,
    so it is a manual run and not a CI gate.
 
@@ -492,7 +492,7 @@ one, and gives the agent the
 their own sign-in app. A needed scope that an older version stored goes through the same rule when
 the record is read, so a scope outside the list, and an app scope that the sign-in already holds,
 do not ask for a sign-in. An account with its own sign-in app keeps the usual new sign-in.
-`bun scripts/mcp-google-scope-refusal-e2e.ts` checks both refusal paths.
+`bun scripts/e2e/mcp/mcp-google-scope-refusal-e2e.ts` checks both refusal paths.
 
 All accounts that use the BrewBot app share the daily quota of that project, and Google bills each
 call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/mcp/google-mcp-usage.ts) gives each
@@ -1122,7 +1122,7 @@ There are three parts:
   closes after 10 minutes with no work. Two panels in two windows still take the session from each
   other.
 
-The E2E (`scripts/browser-extension-e2e.ts`, step 7) uses a local copy of an X post page whose reply
+The E2E (`scripts/e2e/browser/browser-extension-e2e.ts`, step 7) uses a local copy of an X post page whose reply
 button has a test id that only the served selectors know, then a local page in the markup of the new X
 web app that only the new selectors find.
 
@@ -1202,7 +1202,7 @@ window.
   agent to ask the person to answer it in Chrome, says whether it opened while the command ran, then
   gives the tab title and the dialog type and text (at most 500 characters). The tab stays attached
   until the dialog closes or the top frame navigates. The host redacts the failure text before the
-  agent gets it. `scripts/browser-extension-dialog-e2e.ts` checks this in Chromium.
+  agent gets it. `scripts/e2e/browser/browser-extension-dialog-e2e.ts` checks this in Chromium.
   While a command runs, a bar at the bottom of the page shows the agent label and "Take over". A
   trusted click on the page (not on the bar, and not the click that the agent sends) or "Take over"
   gives the tab to the person. Only the top frame listens: a click inside an embedded frame does not
@@ -1217,7 +1217,7 @@ window.
   answers the same way and does not run: the agent planned it before it saw the changes of the person.
   When no command waits on the tab for 2 minutes, the bar fades, and the executor detaches and ends
   the control of the person. A navigation shows the bar again.
-  `scripts/browser-extension-take-control-e2e.ts` checks this in Chromium.
+  `scripts/e2e/browser/browser-extension-take-control-e2e.ts` checks this in Chromium.
   After `open`, `navigate`, `click`, `press` and `type` with `submit`, the executor does not wait for
   the full `load` (images, ads) or a fixed time. It watches the tab with `Network.enable` (no bodies
   kept) only while the command runs, and answers when the page is calm: no document, XHR or fetch
@@ -1266,7 +1266,7 @@ page's CSP and Trusted Types allow. It is removed when the debugger detaches, an
 36 s after the last command (2 minutes while the person controls the tab), also when Chrome's Cancel
 bar detached the debugger first.
 
-The extension E2E (`scripts/browser-extension-e2e.ts`, step 6b) shares a local page and lets the agent
+The extension E2E (`scripts/e2e/browser/browser-extension-e2e.ts`, step 6b) shares a local page and lets the agent
 click its button through the card.
 
 Chrome Web Store permission notes (for the store listing):
@@ -1279,7 +1279,7 @@ Chrome Web Store permission notes (for the store listing):
 | `scripting` | After an install or update, loads the X reply script into the x.com and twitter.com tabs that are already open, so a mention works there without a page reload. Chrome shows no warning for it, and x.com and twitter.com in `host_permissions` are the hosts of the content script, so Chrome shows no new host warning. |
 | `downloads` | Holds a download that starts on a site where the user's agent works until the user allows it in the side panel, and cancels it when the user denies it. The extension does not read, open or list the user's files. |
 
-The Team API E2E (`scripts/team-api-routes-e2e.ts`, "A member's shared Chrome tabs") checks the
+The Team API E2E (`scripts/e2e/servers/team-api-routes-e2e.ts`, "A member's shared Chrome tabs") checks the
 capability, presence, delivery to one session, foreign and late answers, denial, timeout, refusals,
 the snapshot after `open` and `navigate`, a failed read after a click, `run_script` steps, and the end
 of a presence.
@@ -1407,13 +1407,13 @@ A message that the member sends from them can still use a computer that the same
 from the desktop app. When no computer is shared, the agent tells the person to turn on the setting in
 the desktop app.
 
-`scripts/team-api-routes-e2e.ts` checks the capability, presence decoding, delivery to one session,
+`scripts/e2e/servers/team-api-routes-e2e.ts` checks the capability, presence decoding, delivery to one session,
 foreign and late answers, denial, a missing file, a timeout, refusals and the end of a presence through
-the Team API. `scripts/client-computer-e2e.ts` (`bun run test:client-computer`) connects a real hub to a
+the Team API. `scripts/e2e/desktop/client-computer-e2e.ts` (`bun run test:client-computer`) connects a real hub to a
 real client with the real shell and disk in a temporary folder, and checks the approval answers, file
 actions, the end of a process group at its deadline, full access, and the end of sharing during an
 open question. It writes `.brewbot-build/client-computer-e2e/report.json`.
-`scripts/client-computer-use-e2e.ts` connects a real hub and client to the real `cua-driver` daemon
+`scripts/e2e/desktop/client-computer-use-e2e.ts` connects a real hub and client to the real `cua-driver` daemon
 and tap, and checks the presence flag, the tool list, a call through the agent tap session, the tray
 name and Stop, and the approval after a Stop. It writes
 `.brewbot-build/client-computer-use-e2e/report.json`.

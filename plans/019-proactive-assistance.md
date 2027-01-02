@@ -105,7 +105,7 @@ numbers 184, 187, 190 and so on through 217 as the first number of each group. I
 review use the message `Maya approved quote Q-184. I still need to book the venue.` with
 the corresponding first number. Use the same timestamp for isolated measurements.
 
-The [regular Codex agent fixture](../scripts/agent-context-budget.ts) has 4,001 tokens in
+The [regular Codex agent fixture](../scripts/e2e/agents/agent-context-budget.ts) has 4,001 tokens in
 `instructions("codex")` alone with the same tokenizer. This is a separate measurement.
 The tool-free reviewer does not include that template. Keep ordinary checks on the short
 path. Starting a full chat for every change can use more tokens than the work itself.
@@ -372,7 +372,7 @@ their current Proactivity settings until they choose a primary agent and confirm
 
 - Compare the current branch with the base commit for the files above. Run the existing
   follow-up scripts below one at a time. Record results with a fixed clock and synthetic data.
-- Fix the reply fixture in [follow-up-sources-e2e.ts](../scripts/follow-up-sources-e2e.ts).
+- Fix the reply fixture in [follow-up-sources-e2e.ts](../scripts/e2e/agents/follow-up-sources-e2e.ts).
   Its IMAP search returns a matching UID, but the reply has no parent header.
   [findReplies](../src/main/email/email-read.ts) now verifies the header. Supply an exact
   `In-Reply-To` or `References` value when the test requests headers. Add an unrelated reply
@@ -470,12 +470,12 @@ user's spending controls. Do not run a second reviewer for comparison. Let each 
 
 Run these commands separately when the corresponding code changes.
 
-- `bun scripts/proactive-follow-ups-e2e.ts`
-- `bun scripts/proactive-messages-e2e.ts`
-- `bun scripts/follow-up-sources-e2e.ts`
-- `bun scripts/proactive-assistance-e2e.ts` for the queue, delivery, feedback and cost checks
-- `bun scripts/memory-review-e2e.ts` for the agent service and test provider
-- `bun scripts/web-multi-host-sync-e2e.ts` for selection and changes on separate web hosts
+- `bun scripts/e2e/channels/proactive-follow-ups-e2e.ts`
+- `bun scripts/e2e/channels/proactive-messages-e2e.ts`
+- `bun scripts/e2e/agents/follow-up-sources-e2e.ts`
+- `bun scripts/e2e/channels/proactive-assistance-e2e.ts` for the queue, delivery, feedback and cost checks
+- `bun scripts/e2e/agents/memory-review-e2e.ts` for the agent service and test provider
+- `bun scripts/e2e/servers/web-multi-host-sync-e2e.ts` for selection and changes on separate web hosts
 - `bun run test:team-api-routes`, `bun run test:team-protocol-v10` and `bun run test:team-legacy-clients`
   for the host and mixed-version cases
 

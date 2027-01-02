@@ -16,7 +16,7 @@ import { isOneOf } from "@brewbot/contracts/runtime-values";
 import { createBrewBotLogger, redactText, toLogValue } from "@brewbot/logging";
 import { z } from "zod";
 import { BACKEND_TEAM_ROLE_ID } from "../../apps/auth-api/src/server/hosted-pool-alert";
-import { cloudflareAccessHeaders } from "../cloudflare-access-headers";
+import { cloudflareAccessHeaders } from "./cloudflare-access-headers";
 import {
   CONTABO_LOCATION_OF_REGION,
   CONTABO_OWNER_NAME,

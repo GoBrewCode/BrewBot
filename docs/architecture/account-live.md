@@ -32,7 +32,7 @@ socket, a change shows in about 1 s, and the timers run once an hour as a fallba
 | Presence router (known host, `online` spread) | `packages/team-client/src/account-live-presence.ts` |
 | Presence in the clients | `src/main/remote-servers/remote-server-manager.ts`, `src/main/remote-servers/remote-server-event-stream.ts`, `web-host-connections.ts`, `packages/team-client/src/remote-recovery.ts`, `apps/mobile/src/features/workspace/context/mobile-workspace-context.tsx` |
 | Session truth copy (shadow, off in production) | [session-truth.md](session-truth.md) |
-| E2E | `apps/auth-api/scripts/account-live-e2e.ts` (`bun run test:account-live`), `scripts/account-live-presence-client-e2e.ts` (`bun run test:account-live-presence-client`) |
+| E2E | `apps/auth-api/scripts/account-live-e2e.ts` (`bun run test:account-live`), `scripts/e2e/billing/account-live-presence-client-e2e.ts` (`bun run test:account-live-presence-client`) |
 
 ## Flow
 
@@ -235,7 +235,7 @@ Clients:
   `decodeRemoteSessionTicket` refuses, or a missing feature gives `null`, and the client sends the
   same request to the HTTP route. So an error keeps the HTTP meaning, for example a 403 that makes
   `createBootstrap` start a new session.
-- `scripts/account-live-client-probe.ts` drives the real client in `bun run test:account-live`.
+- `scripts/e2e/billing/account-live-client-probe.ts` drives the real client in `bun run test:account-live`.
 
 Cost: a ticket request is a WebSocket message, billed at 1/20 of a request, and writes no object
 row (E2E write-budget check). With the object source, the session check reads the objects, as the
@@ -339,7 +339,7 @@ Browser extension:
   recovery can start a connection at once. Other temporary errors keep the short retries.
 - The side panel does not read this copy. Each time it opens or lists again, it loads the list,
   so a new server shows at once, and it saves the new list for the offscreen document.
-- `scripts/browser-extension-retry-e2e.ts` checks it: the side panel sends 1 list request, 6 send
+- `scripts/e2e/browser/browser-extension-retry-e2e.ts` checks it: the side panel sends 1 list request, 6 send
   cycles inside the 15 minutes send 0, and 1 after the 15 minutes end.
 
 ## Host list copy
@@ -524,12 +524,12 @@ Known gaps: a silent network loss on the host is found only by the missing `pong
 40 s. The server side has the gap in [Host presence](#host-presence). Three closes in sequence, each
 less than 30 s after its open, can wait more than 3 s and send a false `offline`.
 
-`bun run test:host-live-client` (`scripts/host-live-client-e2e.ts`) drives the real service against
+`bun run test:host-live-client` (`scripts/e2e/servers/host-live-client-e2e.ts`) drives the real service against
 a local Bun WebSocket server and writes `.brewbot-build/host-live-client/report.json`. It checks the
 path and the bearer, the reconnect delay after a server close, ping and pong, the backoff after
 failed opens, 404, 401, 403, a new credential, sign-out and shutdown. It is a manual check.
 
-`node --import tsx scripts/live-connection-recovery-e2e.ts` checks the desktop account and host
+`node --import tsx scripts/e2e/servers/live-connection-recovery-e2e.ts` checks the desktop account and host
 clients with a local HTTP proxy and WebSocket server. It writes the results to
 `.brewbot-build/live-connection-recovery/report.json`. The local Worker test
 (`bun run test:host-live`) also checks slow and failed credential reads, expiry during setup,
@@ -556,7 +556,7 @@ random delay of 0 to 1 s, so that the members of one host do not all connect at 
 - There is no host capability gate: an old host never opens the host socket, so its members get no
   presence, and an old client does not send the cap, so it gets none.
 
-`bun run test:account-live-presence-client` (`scripts/account-live-presence-client-e2e.ts`) drives
+`bun run test:account-live-presence-client` (`scripts/e2e/billing/account-live-presence-client-e2e.ts`) drives
 the shared client, the desktop account live connection and `RemoteServerManager` against a local Bun
 server, and the shared recovery and router directly. It writes
 `.brewbot-build/account-live-presence-client/report.json`. It checks the cap, an older `at`, offline

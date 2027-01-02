@@ -2,7 +2,7 @@
 
 > **Executor instructions**: Follow this plan step by step. If a STOP condition occurs, stop and report.
 >
-> **Drift check**: `git diff --stat 20d1cd63d9..HEAD -- scripts/build-plugin-catalog.ts package.json .github/workflows/ci.yml marketplace/plugin-catalog`.
+> **Drift check**: `git diff --stat 20d1cd63d9..HEAD -- scripts/build/build-plugin-catalog.ts package.json .github/workflows/ci.yml marketplace/plugin-catalog`.
 
 ## Status
 
@@ -19,7 +19,7 @@ The plugin catalog source generates renderer, Worker, mobile, and offline snapsh
 
 ## Current state
 
-- `scripts/build-plugin-catalog.ts:634-636` tells contributors to run `bun run marketplace:build:plugins -- --check`.
+- `scripts/build/build-plugin-catalog.ts:634-636` tells contributors to run `bun run marketplace:build:plugins -- --check`.
 - `package.json:528` defines `marketplace:build:plugins`.
 - `docs/plugin-distribution.md:470-473` records that catalog freshness has no CI check.
 - `.github/workflows/ci.yml` static checks include asset, links, migrations, translations, and type options, but no plugin-catalog check.

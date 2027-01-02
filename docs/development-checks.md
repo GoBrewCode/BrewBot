@@ -18,7 +18,7 @@ and was omitted. It now has `typecheck:mobile`; the old name remains an alias fo
 `@brewbot/brand`, `@brewbot/contracts`, and `@brewbot/team-client`. Its Expo and Uniwind generation
 writes ignored files before TypeScript runs.
 
-Each `typecheck` script starts `scripts/type-checker.ts`, not a bare `tsc`. The script runs tsrs, the
+Each `typecheck` script starts `scripts/checks/type-checker.ts`, not a bare `tsc`. The script runs tsrs, the
 Rust port of TypeScript, when tsrs has a binary for the computer: macOS arm64 and Linux, so CI too.
 On Windows and Intel Macs it runs `node_modules/typescript/bin/tsc`. tsrs checked the 14 projects in
 about 2.6 seconds and 1 GB per large project; `tsc` took about 13 seconds and 2.5 GB (M4 Pro,
@@ -77,7 +77,7 @@ CI does not build that image. When you change workspace dependencies, make sure 
 manifests cover the workspace dependency graph.
 
 `check:assets` reads `git ls-files` and fails on an image or video file outside the directories
-listed in `scripts/check-image-assets.ts`. `AGENTS.md` does not permit pull request screenshots in
+listed in `scripts/checks/check-image-assets.ts`. `AGENTS.md` does not permit pull request screenshots in
 the repository, and a screenshot committed for a review stays in the history of `main`. The check
 reads the whole tree, not only the pull request diff, so it gives the same result locally and in CI.
 
@@ -87,11 +87,11 @@ anchors the way GitHub does. It does not check web links or links to other file 
 a section to another file, such as one in `docs/architecture/`, update each link to its anchor.
 
 The pre-commit hook in `.githooks/pre-commit` runs `check:staged`, then `check:ui` and
-`scripts/staged-typecheck.ts`. The last two run only when the commit stages code, style, GritQL,
+`scripts/checks/staged-typecheck.ts`. The last two run only when the commit stages code, style, GritQL,
 `tsconfig*.json`, `package.json`, `biome.json`, `biome.full.json`, `apps/mobile/app.json` or `bun.lock` files, so a commit
 of only text or data JSON is fast.
 
-`scripts/staged-typecheck.ts` reads the root `typecheck:*` scripts and selects each project that can
+`scripts/checks/staged-typecheck.ts` reads the root `typecheck:*` scripts and selects each project that can
 see a staged file: the file is under a fixed part of the project's tsconfig `include`, in its
 workspace package, in a workspace package that it depends on (also through other workspace
 packages), or in a folder that it imports through a relative path. That last list is in the script:
@@ -104,7 +104,7 @@ fails. `--dry-run` prints each selected script with the path that selected it; p
 replace the index. A JSON file that a module imports, such as a Team API fixture, does not start a
 type check in the hook; CI checks it.
 
-`apps/mobile` `typecheck` calls `scripts/mobile-codegen.ts`. It runs `codegen` only when a hash of
+`apps/mobile` `typecheck` calls `scripts/build/mobile-codegen.ts`. It runs `codegen` only when a hash of
 the codegen inputs and of the route file names differs from `.expo/codegen-inputs.sha256`, or when
 an output is missing. File times do not decide: a checkout changes them, and Uniwind does not write a
 file whose content is the same.
@@ -169,7 +169,7 @@ change; removing the restore also requires fresh package downloads on a new runn
 The Electron download is
 deliberately not cached: `install-electron` takes 2.6s on a runner, and a measured cache hit
 restored 123 MB in 4.4s and left `bun install` at 29.9s against 29.0s with no cache at all.
-`scripts/install-electron.ts` runs `install-electron` in the root `postinstall`. It tries again,
+`scripts/build/install-electron.ts` runs `install-electron` in the root `postinstall`. It tries again,
 two times at most, only when the download fails with HTTP 429 or 5xx or a lost connection, because
 `@electron/get` has no retry. Each attempt checks the archive against the package checksums.
 
@@ -211,11 +211,11 @@ on the broken code proves nothing. For example, Chrome's `--disable-smooth-scrol
 ### Dashboard and chart checks
 
 Run `bun run test:dashboard-number-forms` to check saved data and updates from agents and refresh commands.
-Run `bun scripts/chart-generation-e2e.ts` to check the chart instructions and the Team API responses for
+Run `bun scripts/e2e/workflows/chart-generation-e2e.ts` to check the chart instructions and the Team API responses for
 current and earlier clients. These two checks use local fixtures.
 
 To check the interactive cards, start `bun run storybook --no-open --ci` with no other stack in this worktree.
-Run `bun scripts/dashboard-sparkline-e2e.ts --storybook=<url>` with the address that Storybook reports.
+Run `bun scripts/e2e/channels/dashboard-sparkline-e2e.ts --storybook=<url>` with the address that Storybook reports.
 The test checks 14 dates, keyboard and touch input, the three chart variants, card controls, and a grid
 of 200 charts. It writes the results to `.brewbot-build/dashboard-sparkline-e2e/`. Stop that stack
 before you start a desktop benchmark.
@@ -227,13 +227,13 @@ number of runs the same for each comparison. Run these commands in one shell.
 export BREWBOT_DEV_INSTANCE_ID="wt-$(openssl rand -hex 32)"
 printf '%s\n' "$BREWBOT_DEV_INSTANCE_ID"
 env -u ELECTRON_RUN_AS_NODE bun run dev:seed --if-missing
-bun scripts/dashboard-chart-perf-e2e.ts --seed --instance="$BREWBOT_DEV_INSTANCE_ID" --allow-mutations
+bun scripts/e2e/channels/dashboard-chart-perf-e2e.ts --seed --instance="$BREWBOT_DEV_INSTANCE_ID" --allow-mutations
 env -u ELECTRON_RUN_AS_NODE bun run dev:test-client
 ```
 
 The seed adds a report and 32 cards, including five charts with 600 rows each. Use English and select Cards in
 the Dashboard. In another shell, set `BREWBOT_DEV_INSTANCE_ID` to the same ID. Run
-`bun scripts/dashboard-chart-perf-e2e.ts --instance="$BREWBOT_DEV_INSTANCE_ID" --allow-mutations --runs=7 --label=first --fixture`.
+`bun scripts/e2e/channels/dashboard-chart-perf-e2e.ts --instance="$BREWBOT_DEV_INSTANCE_ID" --allow-mutations --runs=7 --label=first --fixture`.
 Add `--service=test-client` for the joined client. The script opens the Dashboard once before it
 measures first display and the jump to the last chart. It checks that Cards opens at the top
 and that the timeline does not move the page when it comes into view. At a window width of
@@ -244,14 +244,14 @@ chart range and returns to Cards. It restores the window width. The reports go t
 Use a different label for each run. Stop the test stack with `env -u ELECTRON_RUN_AS_NODE bun run dev:stop`.
 
 To test chart generation with the signed-in ChatGPT account, run
-`bun scripts/chat-chart-agent-bench.ts --skill --provider=codex --concurrency=1`.
+`bun scripts/bench/chat-chart-agent-bench.ts --skill --provider=codex --concurrency=1`.
 This sends four separate requests with the BrewBot chart skill to the default GPT model.
 Use `--model` to select a model or `--only=balance,latency` to limit the requests.
 With no provider or model, the benchmark uses Claude Haiku. Live tests can use paid credits.
 
 The script writes the replies and scores to `.brewbot-build/chat-chart-agent-bench/`.
 To check a saved report without a model call, run
-`bun scripts/chat-chart-agent-bench.ts --skill --replay=report.json`. The JSON report needs
+`bun scripts/bench/chat-chart-agent-bench.ts --skill --replay=report.json`. The JSON report needs
 a `results` array with an `id` and a `reply` for each prompt. The check compares the data,
 marks, gaps, events and forecast dates with the requests.
 
@@ -356,7 +356,7 @@ a valid example without changing the failure count in the first tree.
 The shared UI Biome override also runs `tools/ui-foundation/no-desktop-preload.grit`.
 It rejects direct `window.brewbot` and `globalThis.brewbot` access, including optional and
 literal indexed forms. Browser APIs, comments, and string documentation remain valid.
-Its positive and negative fixtures run in `scripts/ui-foundation-check.test.ts`.
+Its positive and negative fixtures run in `scripts/checks/ui-foundation-check.test.ts`.
 
 ### Promise rules
 
@@ -386,14 +386,14 @@ with `[<name>]`. A new GritQL rule must start with no findings.
 ### Type debt ratchet
 
 `bun run types:ratchet` holds TypeScript options that are not on yet to a baseline. For each option
-in `tools/typescript/type-baseline.json`, it runs `scripts/type-checker.ts` with the option on for
-every project that extends `tsconfig.base.json` (listed in `scripts/type-ratchet.ts`), and compares
+in `tools/typescript/type-baseline.json`, it runs `scripts/checks/type-checker.ts` with the option on for
+every project that extends `tsconfig.base.json` (listed in `scripts/checks/type-ratchet.ts`), and compares
 the errors of each file to the baseline. An error that two projects report counts once.
 `apps/mobile` extends the Expo base config, so the ratchet does not check it. A higher count fails,
 so an option stops new debt before the old debt is fixed. A lower count also fails until `--write`
 lowers the baseline: this keeps the baseline tight. The script never raises a count; a higher count
 is a hand edit that a reviewer sees. `--add=<option>` starts an option at its current counts.
-`scripts/debt-ratchet.ts` holds these rules. The run takes about 2 seconds with tsrs and 4 with
+`scripts/checks/debt-ratchet.ts` holds these rules. The run takes about 2 seconds with tsrs and 4 with
 `tsc`. When an option has no errors left, turn it on in `tsconfig.base.json` and remove it from the
 baseline. Do not name the script `typecheck:*`:
 `bun run typecheck` runs every script that matches that pattern.
@@ -408,7 +408,7 @@ or forward a function such as `() => props.onSelect?.()`. Do not raise the basel
 
 `bun run check:agent-context` holds the text that BrewBot adds to an agent's context to the byte
 counts in `tools/agent-context/budget.json`. It uses the same rules as the type debt ratchet
-(`scripts/debt-ratchet.ts`): more bytes fail, and fewer bytes fail until `--write` lowers the
+(`scripts/checks/debt-ratchet.ts`): more bytes fail, and fewer bytes fail until `--write` lowers the
 baseline. A raise is a hand edit that a reviewer sees. The fixture agent has no memories, teammates,
 skills, or connected vault, so the counts measure only BrewBot's own text:
 
@@ -433,7 +433,7 @@ option to `linux`, so it measures the same sizes as CI on each computer.
 CI checks out one commit and no tags, so the script fetches only that tag commit (`--depth=1`).
 `--tag <tag>` compares with another tag. The rules and the fix for a released bug are in
 [src/backend/AGENTS.md](../src/backend/AGENTS.md#frozen-migrations); the rule fixtures are in
-`scripts/check-frozen-migrations.test.ts`. A tag from before the folder (v0.72.0 and earlier) has
+`scripts/checks/check-frozen-migrations.test.ts`. A tag from before the folder (v0.72.0 and earlier) has
 no frozen files, so only the rules on the current folder apply.
 
 ### Plugin cost

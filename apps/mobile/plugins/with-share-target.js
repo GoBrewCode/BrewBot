@@ -15,7 +15,7 @@ const withAndroidFreshShareIntent = require("./with-android-fresh-share-intent")
 // options from app.json. Then it makes the iOS extension send a share by itself, without the app:
 // - The Swift files in `share-extension/` take the place of expo-sharing's controller. They show the
 //   agents, and send through `share-sender.html`, a page with the app's Team client that
-//   `scripts/mobile-share-sender.ts` builds here. When the extension cannot send, it opens the app with
+//   `scripts/e2e/mobile/mobile-share-sender.ts` builds here. When the extension cannot send, it opens the app with
 //   the share, as expo-sharing does.
 // - The app and the extension share one keychain group, so the extension can read the session that
 //   the app gives it (`modules/share-extension`). The app's own group stays first, so the app's
@@ -30,7 +30,7 @@ const SOURCE_DIRECTORY = path.join(__dirname, "share-extension");
 const CONTROLLER = "ShareIntoViewController.swift";
 const ADDED_SOURCES = ["ShareExtensionData.swift", "ShareInput.swift", "ShareSender.swift", "ShareView.swift"];
 const PAGE = "share-sender.html";
-const PAGE_BUILD = path.resolve(__dirname, "../../../scripts/mobile-share-sender.ts");
+const PAGE_BUILD = path.resolve(__dirname, "../../../scripts/e2e/mobile/mobile-share-sender.ts");
 const SEND_MESSAGE_INTENT = "INSendMessageIntent";
 
 /** @param {string} bundleIdentifier */

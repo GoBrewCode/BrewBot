@@ -89,7 +89,7 @@ gets no skill file:
 stand-in CLI: the plugin argument and the list it resolves to, the ordinary chat of the same bot, disable and
 enable through the product call, a restart, the launch settings, git status of the worktrees, a bot without
 skills, and the Codex `thread/start` input (a stand-in client, not a Codex process).
-`scripts/project-skills-e2e.ts` checks two bots on one project, two threads of one bot and an unusual skill name.
+`scripts/e2e/skills/project-skills-e2e.ts` checks two bots on one project, two threads of one bot and an unusual skill name.
 
 MCP servers do not use folders. `projection_mcp_servers` in SQLite is the source of truth for the
 whole computer. No shared MCP file format exists: Claude Code reads `.mcp.json` and
