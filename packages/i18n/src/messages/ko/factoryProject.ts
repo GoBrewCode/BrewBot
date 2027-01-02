@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "새 목표",
   "factoryProject.header.moreAdd": "작업을 추가하는 다른 방법",
   "factoryProject.autoAccept.hint": "계획 승인만 건너뜁니다. 각 푸시는 여전히 사용자의 승인을 기다립니다.",
+  "factoryProject.autopilot.label": "나 없이 작업",
+  "factoryProject.autopilot.hint":
+    "시간이 끝날 때까지 계획이 승인 없이 시작되고, 멈춘 작업은 최대 3번 다시 시도됩니다. 푸시는 계속 승인을 기다립니다. BrewBot을 열어 두세요.",
+  "factoryProject.autopilot.hours": "{count}시간",
+  "factoryProject.autopilot.on": "{time}까지 스스로 작업합니다. 푸시는 계속 승인을 기다립니다.",
+  "factoryProject.autopilot.stop": "중지",
   "factoryProject.header.schedule": "일정",
   "factoryProject.header.threads": "스레드 {value}",
   "factoryProject.menu.label": "프로젝트 섹션",

@@ -69,6 +69,7 @@ export interface SlpcProjectRoute {
   planned(channelId: string): ReadonlySet<string>;
   route(channelId: string, itemId: string): void;
   stopItem(channelId: string, itemId: string): Promise<void>;
+  returnUnstarted?(channelId: string): void;
 }
 
 export interface SlpcFlowDependencies {

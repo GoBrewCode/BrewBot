@@ -234,6 +234,24 @@ async function run(): Promise<void> {
 
     await scenario(
       browser,
+      "settings: Work without me shows its end on the page and Stop ends it",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Settings").click();
+        await page.getByRole("group", { name: "Work without me" }).getByRole("button", { name: "2 h" }).click();
+        const banner = page.getByRole("status").filter({ hasText: "Works on its own until" });
+        await banner.waitFor();
+        await shot("autopilot-on");
+        await section(page, "Work").click();
+        await banner.getByRole("button", { name: "Stop" }).click();
+        await banner.waitFor({ state: "detached" });
+        return "the end time shows in every section and Stop removes it";
+      },
+    );
+
+    await scenario(
+      browser,
       "review: Remember for the whole project is off, then a tick prefills the rule from the reason",
       PLAYGROUND,
       async (page, shot) => {

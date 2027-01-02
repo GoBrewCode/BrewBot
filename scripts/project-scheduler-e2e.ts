@@ -1813,6 +1813,57 @@ scenarios.push([
 ]);
 
 scenarios.push([
+  "37b after the time without a person nothing starts; only a task that stopped by itself counts as stalled",
+  async () => {
+    const channel = "chan-autopilot";
+    project(channel, ["bot"]);
+    board.byChannel.set(channel, [item(4150, "Overnight", {})]);
+    store.setPlan(channel, "4150", "light", [], []);
+    let open = false;
+    const core = projectGit({ launch, dataRoot: join(root, "project-tasks") });
+    const scheduler = createProjectScheduler({
+      store,
+      git: core,
+      agent,
+      board,
+      confine: (target) => target,
+      scratchFolder: () => root,
+      channelRules: () => "",
+      mayStart: () => open,
+    });
+    await scheduler.tick(channel);
+    assert.equal(store.latestRun(channel, "4150"), null, "nothing starts after the end");
+    open = true;
+    agent.holdTitles.add("Overnight");
+    await scheduler.tick(channel);
+    const run = runOf(channel, "4150");
+    assert.equal(run.state, "running");
+    await scheduler.stop(run.runId);
+    assert.equal(stateOf(channel, "4150"), "waiting");
+    assert.deepEqual(scheduler.stalledRuns(channel), [], "a task a person stopped is left alone");
+    const add = db.prepare(
+      `INSERT INTO slpc_work_items(id, type, title, state, channel_id, approved_at, approved_by, created_at, updated_at)
+       VALUES (?, 'Task', 'Task', ?, ?, 'then', ?, 'then', 'then')`,
+    );
+    add.run(4150, "Active", channel, "BrewBot");
+    add.run(4151, "Accepted", channel, "BrewBot");
+    add.run(4152, "Accepted", channel, "you");
+    add.run(4153, "Closed", channel, "BrewBot");
+    add.run(4154, "Accepted", "chan-moved-head", "BrewBot");
+    store.returnUnstarted(channel, "BrewBot");
+    assert.deepEqual(
+      db
+        .prepare("SELECT id FROM slpc_work_items WHERE approved_at IS NULL AND id BETWEEN 4150 AND 4154")
+        .all()
+        .map((entry) => entry.id),
+      [4151],
+      "only a task that BrewBot approved and that never started waits for approval again",
+    );
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
   "38 stop aborts the running test; a test still held by a stop does not start a review after resume",
   async () => {
     const channel = "chan-stop-abort";

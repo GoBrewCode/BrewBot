@@ -10,6 +10,7 @@ import {
   type SlpcItemDetail,
   type SlpcItemUsage,
   type SlpcNewGoalInput,
+  slpcAutopilotActive,
 } from "@brewbot/contracts/ipc";
 import { Context, Effect, Exit, Layer, ManagedRuntime } from "effect";
 import type { BrewBotDatabase } from "../brewbot-database";
@@ -68,12 +69,15 @@ class SlpcBoard extends Context.Service<
         const now = () => (dependencies.now ?? (() => new Date()))().toISOString();
         const store = new SlpcStore(dependencies.database.connection, now);
         const settings = dependencies.settings ?? memorySettings();
+        const accepts = (current: SlpcBoardSettings, channelId: string): boolean =>
+          current.autoAcceptChannels?.includes(channelId) === true ||
+          slpcAutopilotActive(current, channelId, Date.parse(now()));
         const flow: SlpcFlow = createSlpcFlow({
           db: dependencies.database.connection,
           store,
           port: dependencies.group ?? null,
           enabled: () => settings.get().enabled,
-          autoAccept: (channelId) => settings.get().autoAcceptChannels?.includes(channelId) === true,
+          autoAccept: (channelId) => accepts(settings.get(), channelId),
           runningLimit: (channelId) => settings.get().runningLimits?.[channelId] ?? null,
           changed: () => dependencies.changed(),
           onError: dependencies.onError ?? (() => {}),
@@ -169,8 +173,23 @@ class SlpcBoard extends Context.Service<
           settings: () => Effect.sync(() => settings.get()),
           setSettings: Effect.fn("SlpcBoard.setSettings")(function* (input) {
             const before = settings.get();
+            const acceptedBefore = new Set(
+              [...(before.autoAcceptChannels ?? []), ...Object.keys(before.autopilotUntil ?? {})].filter((id) =>
+                accepts(before, id),
+              ),
+            );
             const next = yield* settings.set({ ...before, ...input });
-            const accepting = (next.autoAcceptChannels ?? []).filter((id) => !before.autoAcceptChannels?.includes(id));
+            const channels = (from: SlpcBoardSettings) => [
+              ...(from.autoAcceptChannels ?? []),
+              ...Object.keys(from.autopilotUntil ?? {}),
+            ];
+            const accepting = channels(next).filter((id) => accepts(next, id) && !acceptedBefore.has(id));
+            const ended = Object.keys(before.autopilotUntil ?? {}).filter(
+              (id) => next.autopilotUntil?.[id] === undefined && !accepts(next, id),
+            );
+            yield* attempt(() => {
+              for (const channelId of ended) dependencies.projects?.returnUnstarted?.(channelId);
+            });
             const widened = Object.keys(before.runningLimits ?? {}).filter(
               (id) => (next.runningLimits?.[id] ?? Number.POSITIVE_INFINITY) > (before.runningLimits?.[id] ?? 0),
             );

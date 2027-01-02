@@ -97,6 +97,7 @@ export interface ProjectSchedulerDeps {
   journal?: ProjectJournal | undefined;
   report?: (error: unknown) => void;
   isArchived?: (channelId: string) => boolean;
+  mayStart?: (channelId: string) => boolean;
   now?: () => string;
   newId?: () => string;
 }
@@ -148,6 +149,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
   const notes = new Map<string, string>();
   const reviewAttempts = new Map<string, number>();
   const blocked = new Map<string, string>();
+  const stalled = new Map<string, string | null>();
   const keyOf = (channelId: string, itemId: string): string => `${channelId}:${itemId}`;
   let disposed = false;
   const testRuns = new Map<string, AbortController>();
@@ -190,6 +192,8 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
   function waitWith(run: ProjectRunRow, reason: string): void {
     run.state = "waiting";
     run.error = cut(reason);
+    if (reason === sourceText("error.projects.runStopped")) stalled.delete(run.runId);
+    else stalled.set(run.runId, run.error);
     save(run);
     note(run.channelId, run.itemId, sourceText("error.projects.needsYou", { reason }));
   }
@@ -470,6 +474,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         report(error);
       }
     }
+    if (deps.mayStart?.(channelId) === false) return;
     const planOf = store.planOf(channelId);
     const runs = store.runsInState(channelId, ALL_STATES);
     const latest = new Map<string, ProjectRunRow>();
@@ -960,6 +965,11 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         });
       }
       for (const channelId of channels) await tick(channelId);
+    },
+    stalledRuns(channelId: string): ProjectRunRow[] {
+      return store
+        .runsInState(channelId, ["waiting"])
+        .filter((run) => run.error !== null && stalled.get(run.runId) === run.error);
     },
     stopTask(channelId: string, itemId: string): Promise<void> {
       const latest = store.latestRun(channelId, itemId);

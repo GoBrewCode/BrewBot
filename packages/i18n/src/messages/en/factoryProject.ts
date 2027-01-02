@@ -6,6 +6,12 @@ export const messages = defineMessages("factoryProject", {
   "factoryProject.header.newGoal": "New goal",
   "factoryProject.header.moreAdd": "More ways to add work",
   "factoryProject.autoAccept.hint": "Skips the plan approval only. Each push still waits for your approval.",
+  "factoryProject.autopilot.label": "Work without me",
+  "factoryProject.autopilot.hint":
+    "Until the time is up, plans start without your approval and a stopped task is tried again up to 3 times. Each push still waits for you. Keep BrewBot open.",
+  "factoryProject.autopilot.hours": "{count} h",
+  "factoryProject.autopilot.on": "Works on its own until {time}. Each push still waits for you.",
+  "factoryProject.autopilot.stop": "Stop",
   "factoryProject.header.schedule": "Schedule",
   "factoryProject.header.threads": "Threads {value}",
   "factoryProject.menu.label": "Project sections",

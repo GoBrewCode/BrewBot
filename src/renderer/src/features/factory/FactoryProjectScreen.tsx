@@ -19,7 +19,7 @@ import { SlpcSheet } from "@brewbot/ui/features/slpc-board/SlpcSheet";
 import { EMPTY_SLPC_FILTER, type SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { currentText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
-import { createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { useNavigation } from "../../navigation";
 import { useChannels } from "../channels/channels-context";
 import { createSlpcAutoAccept } from "../slpc-board/slpc-auto-accept";
@@ -34,6 +34,7 @@ import { RulesSectionHost } from "./harness/RulesSectionHost";
 import { TeamSectionHost } from "./harness/TeamSectionHost";
 import { projectCheck } from "./project-check";
 
+const AUTOPILOT_HOURS = [1, 2, 4, 8] as const;
 const OPEN_LAYERS = ["dialog", "alertdialog", "menu"].map((role) => `[role=${role}]`).join(", ");
 
 export interface FactoryProjectScreenProps {
@@ -60,7 +61,7 @@ export interface FactoryProjectScreenProps {
 }
 
 export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
-  const { errorMessage, t } = currentText();
+  const { errorMessage, format, t } = currentText();
   const channelId = props.channelId;
   const autoAccept = createSlpcAutoAccept(desktopSlpcBoardHost(props.serverId), () => props.channelId);
   const board = createSlpcBoardController(
@@ -228,6 +229,24 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
                   label={t("slpcBoard.autoAccept.label")}
                   description={t("factoryProject.autoAccept.hint")}
                 />
+                <fieldset class="fp-autopilot">
+                  <legend>{t("factoryProject.autopilot.label")}</legend>
+                  <p>{t("factoryProject.autopilot.hint")}</p>
+                  <div class="fp-autopilot-hours">
+                    <For each={AUTOPILOT_HOURS}>
+                      {(hours) => (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={setting().busy}
+                          onClick={() => setting().onAutopilot(hours)}
+                        >
+                          {t("factoryProject.autopilot.hours", { count: hours })}
+                        </Button>
+                      )}
+                    </For>
+                  </div>
+                </fieldset>
                 <Show when={setting().error}>
                   {(error) => (
                     <p class="slpc-sheet-error" role="alert">
@@ -287,8 +306,26 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
             sections={sections()}
             checkRunning={projectCheck(channelId).busy()}
             notice={
-              props.notice !== undefined || props.suggestion ? (
+              props.notice !== undefined || props.suggestion || autoAccept()?.autopilotUntil ? (
                 <>
+                  <Show when={autoAccept()?.autopilotUntil}>
+                    {(until) => (
+                      <div class="factory-check-suggestion" role="status">
+                        <span>
+                          {t("factoryProject.autopilot.on", {
+                            time: format.date(new Date(until()), {
+                              weekday: "short",
+                              hour: "numeric",
+                              minute: "2-digit",
+                            }),
+                          })}
+                        </span>
+                        <Button size="xs" disabled={autoAccept()?.busy} onClick={() => autoAccept()?.onAutopilot(null)}>
+                          {t("factoryProject.autopilot.stop")}
+                        </Button>
+                      </div>
+                    )}
+                  </Show>
                   <Show when={props.notice}>
                     {(message) => (
                       <p class="factory-notice" role="alert">

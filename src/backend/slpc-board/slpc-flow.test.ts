@@ -2037,7 +2037,7 @@ describe("auto accept of a channel", () => {
   const turnOn = (board: SlpcBoardHandle) =>
     Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
 
-  const openProjectBoard = async (routed: string[], planned: string[] = []) => {
+  const openProjectBoard = async (routed: string[], planned: string[] = [], returned: string[] = []) => {
     const board = await Effect.runPromise(
       createSlpcBoard({
         database: { connection: db },
@@ -2051,6 +2051,9 @@ describe("auto accept of a channel", () => {
             routed.push(itemId);
           },
           stopItem: async () => {},
+          returnUnstarted: (channelId) => {
+            returned.push(channelId);
+          },
         },
         onError: (error) => {
           throw error;
@@ -2062,6 +2065,25 @@ describe("auto accept of a channel", () => {
     await withRoles(board);
     return board;
   };
+
+  it("a time without a person approves planned tasks until it ends, then returns the ones not started", async () => {
+    const planned: string[] = [];
+    const returned: string[] = [];
+    const board = await openProjectBoard([], planned, returned);
+    const plan = await create(board, "Planned task", bot("bot-lead"));
+    planned.push(String(plan.itemId));
+    const autopilot = (until: Record<string, string>) =>
+      Effect.runPromise(board.setSettings({ enabled: true, autopilotUntil: until }));
+
+    await autopilot({ [GROUP]: "2026-12-23T11:00:00.000Z" });
+    expect((await itemOf(board, plan.itemId ?? 0)).approvedAt).toBeNull();
+    await autopilot({ [GROUP]: "2026-12-23T20:00:00.000Z" });
+    expect((await itemOf(board, plan.itemId ?? 0)).approvedAt).not.toBeNull();
+    expect(returned).toEqual([]);
+    await autopilot({});
+    expect(returned).toEqual([GROUP]);
+  });
+
   it("in a project channel, a task a bot creates is not approved with the switch on", async () => {
     const routed: string[] = [];
     const board = await openProjectBoard(routed);

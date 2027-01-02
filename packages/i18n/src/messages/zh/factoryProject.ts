@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "新目标",
   "factoryProject.header.moreAdd": "更多添加工作的方式",
   "factoryProject.autoAccept.hint": "只跳过计划审批，每次推送仍需要你审批。",
+  "factoryProject.autopilot.label": "无需我在场工作",
+  "factoryProject.autopilot.hint":
+    "在时间结束之前，计划无需你批准即可开始，停止的任务最多重试 3 次。每次推送仍需等待你批准。请保持 BrewBot 打开。",
+  "factoryProject.autopilot.hours": "{count} 小时",
+  "factoryProject.autopilot.on": "自动工作至 {time}。每次推送仍需等待你批准。",
+  "factoryProject.autopilot.stop": "停止",
   "factoryProject.header.schedule": "计划",
   "factoryProject.header.threads": "话题 {value}",
   "factoryProject.menu.label": "项目分区",

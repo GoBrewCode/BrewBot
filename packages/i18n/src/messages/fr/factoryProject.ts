@@ -8,6 +8,12 @@ export const messages = {
   "factoryProject.header.moreAdd": "Autres façons d’ajouter du travail",
   "factoryProject.autoAccept.hint":
     "Ignore uniquement l’approbation du plan. Chaque push attend toujours ton approbation.",
+  "factoryProject.autopilot.label": "Travailler sans moi",
+  "factoryProject.autopilot.hint":
+    "Jusqu’à la fin du délai, les plans démarrent sans votre approbation et une tâche arrêtée est réessayée jusqu’à 3 fois. Chaque push vous attend toujours. Gardez BrewBot ouvert.",
+  "factoryProject.autopilot.hours": "{count} h",
+  "factoryProject.autopilot.on": "Travaille seul jusqu’à {time}. Chaque push vous attend toujours.",
+  "factoryProject.autopilot.stop": "Arrêter",
   "factoryProject.header.schedule": "Planning",
   "factoryProject.header.threads": "Fils {value}",
   "factoryProject.menu.label": "Sections du projet",

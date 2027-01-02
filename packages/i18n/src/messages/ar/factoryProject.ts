@@ -7,6 +7,12 @@ export const messages = {
   "factoryProject.header.newGoal": "هدف جديد",
   "factoryProject.header.moreAdd": "طرق أخرى لإضافة عمل",
   "factoryProject.autoAccept.hint": "يتخطى موافقة الخطة فقط. كل دفع (push) ما زال ينتظر موافقتك.",
+  "factoryProject.autopilot.label": "العمل بدوني",
+  "factoryProject.autopilot.hint":
+    "حتى انتهاء الوقت، تبدأ الخطط دون موافقتك وتُعاد محاولة المهمة المتوقفة حتى 3 مرات. يبقى كل دفع بانتظارك. أبقِ BrewBot مفتوحًا.",
+  "factoryProject.autopilot.hours": "{count} س",
+  "factoryProject.autopilot.on": "يعمل بمفرده حتى {time}. يبقى كل دفع بانتظارك.",
+  "factoryProject.autopilot.stop": "إيقاف",
   "factoryProject.header.schedule": "الجدول",
   "factoryProject.header.threads": "السلاسل {value}",
   "factoryProject.menu.label": "أقسام المشروع",
