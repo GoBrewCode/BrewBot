@@ -153,8 +153,10 @@ export function projectLoad(store: ProjectStore, channelId: string, members: rea
     tasks.push(task);
     const agentId = run?.agentId ?? item.assigneeAgentId;
     owner.set(item.id, agentId);
-    if (task.column === "needsYou")
-      needs.push({ itemId: item.id, title: item.title, agentId, step: task.step, reviewable: task.reviewable });
+    if (task.column === "needsYou") {
+      const { step, reason, reviewable } = task;
+      needs.push({ itemId: item.id, title: item.title, agentId, step, reason, reviewable });
+    }
     if (slpcAwaitsApproval(item)) planItems.push({ itemId: item.id, title: item.title, updatedAt: item.updatedAt });
   }
   const agents = members.map((agentId) => ({ agentId, running: 0, needsYou: 0 }));

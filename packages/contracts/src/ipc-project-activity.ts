@@ -54,6 +54,7 @@ export interface ProjectNeed {
   title: string;
   agentId: string | null;
   step: ProjectTaskStep;
+  reason: string | null;
   reviewable: boolean;
 }
 
@@ -232,6 +233,7 @@ function isProjectNeed(value: unknown): value is ProjectNeed {
     isString(value.title) &&
     isText(value.agentId) &&
     isOneOf(PROJECT_TASK_STEPS, value.step) &&
+    isText(value.reason) &&
     isFlag(value.reviewable)
   );
 }

@@ -214,7 +214,7 @@ try {
   results.push("overview: two projects, agents, lead, doing, commitsToday=1, needsYou=1, criteria null");
   assert.deepEqual(
     ops.needs,
-    [{ itemId: 1, title: "Add export", agentId: "builder", step: "ready", reviewable: true }],
+    [{ itemId: 1, title: "Add export", agentId: "builder", step: "ready", reason: null, reviewable: true }],
     "needs lists the waiting task with its owner and step",
   );
   assert.deepEqual(
@@ -328,6 +328,7 @@ try {
       worktreePath: join(base, "none"),
       branch: "task/15-x",
       headSha: null,
+      error: "Not started: no bot can run it",
       endedAt: null,
     }),
   );
@@ -351,6 +352,11 @@ try {
   assert.equal(tasksNow.tasks.filter((task) => task.column === "needsYou").length, expectedNeedsYou);
   assert.equal(after?.doing, "Add export");
   assert.equal(after?.needs.length, expectedNeedsYou, "needs has one row per needsYou task");
+  assert.equal(
+    after?.needs.find((need) => need.itemId === 15)?.reason,
+    "Not started: no bot can run it",
+    "a blocked need carries the reason of its run",
+  );
   assert.ok(!after?.planItems.some((plan) => plan.itemId === 7), "a goal never appears in planItems");
   results.push(`needsYou: ${expectedNeedsYou} waiting run, agents sum to overview, tasks[] column agrees`);
 

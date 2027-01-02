@@ -23,8 +23,23 @@ export function mockProjectActivity() {
       running: 2,
       needsYou: 2,
       needs: [
-        { itemId: 101, title: "Add the export button", agentId: "chief", step: "ready", reviewable: true },
-        { itemId: 102, title: "Sync settings", agentId: "research", step: "stopped", reviewable: false },
+        {
+          itemId: 101,
+          title: "Add the export button",
+          agentId: "chief",
+          step: "ready",
+          reason: null,
+          reviewable: true,
+        },
+        {
+          itemId: 102,
+          title: "Sync settings",
+          agentId: "research",
+          step: "blocked",
+          reason:
+            "Not started: OpenCode cannot block git push from a project task, so BrewBot does not run it here. Claude and Codex can do it.",
+          reviewable: false,
+        },
       ],
       planItems: [
         { itemId: 11, title: "Add the export menu item", updatedAt: "2026-12-23T09:00:00.000Z" },
