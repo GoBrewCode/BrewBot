@@ -2,7 +2,7 @@ import { toast } from "@brewbot/ui";
 import { WhatsNewDialog } from "@brewbot/ui/features/updates/WhatsNewDialog";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, untrack } from "solid-js";
-import { appPort } from "../../app-port";
+import { appPort } from "../../app/app-port";
 import { useWhatsNew } from "./whats-new-context";
 
 export function WhatsNewOverlay(props: { ready: boolean }) {

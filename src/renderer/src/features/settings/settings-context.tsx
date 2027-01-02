@@ -13,20 +13,24 @@ import type { AppTextKey } from "@brewbot/i18n";
 import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, flush, onSettled } from "solid-js";
-import { isActionSoundEnabled, readActionSoundTheme, setActionSoundChoice } from "../../action-sounds";
-import { actionToast } from "../../action-toast";
-import { readShowAgentSteps, setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preference";
-import { desktopAnalytics } from "../../analytics";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { isActionSoundEnabled, readActionSoundTheme, setActionSoundChoice } from "../../preferences/action-sounds";
+import { readShowAgentSteps, setShowAgentSteps, useShowAgentSteps } from "../../preferences/agent-steps-preference";
 import {
   readCompactMessageActions,
   setCompactMessageActions,
   useCompactMessageActions,
-} from "../../compact-message-actions-preference";
-import { playSoundChoice, readTaskSound, setTaskSound } from "../../completion-sound";
-import { usePlatform } from "../../platform";
-import { readRestoreLastWorkspace, writeRestoreLastWorkspace } from "../../restore-workspace-preference";
-import { readSendShortcutMode, setSendShortcutMode, useSendShortcutMode } from "../../send-shortcut-preference";
-import { createSimpleContext } from "../../simple-context";
+} from "../../preferences/compact-message-actions-preference";
+import { playSoundChoice, readTaskSound, setTaskSound } from "../../preferences/completion-sound";
+import { readRestoreLastWorkspace, writeRestoreLastWorkspace } from "../../preferences/restore-workspace-preference";
+import {
+  readSendShortcutMode,
+  setSendShortcutMode,
+  useSendShortcutMode,
+} from "../../preferences/send-shortcut-preference";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAuth } from "../account/account-context";
 import { useSetup } from "../onboarding/onboarding-context";
 import { mcpSignInRecord } from "../servers/mcp-servers";

@@ -18,8 +18,8 @@ import {
 } from "@brewbot/ui/features/provider-updates/provider-update";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, flush, onSettled } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { FALLBACK_PROVIDER_RUNTIMES } from "../../app-defaults";
+import { desktopAnalytics } from "../../app/analytics";
+import { FALLBACK_PROVIDER_RUNTIMES } from "../../app/app-defaults";
 import {
   dismissProviderUpdateToast,
   hideProviderUpdateToast,

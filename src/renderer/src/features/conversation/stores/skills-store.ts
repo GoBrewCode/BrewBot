@@ -1,11 +1,11 @@
 import { type InstalledSkill, parsePluginSkillId } from "@brewbot/contracts/ipc";
 import { SKILLS_EVENTS_CAPABILITY } from "@brewbot/contracts/team-protocol/skills-events-v1";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
-import { agentSkillCalls } from "../../../skills-port";
 import { desktopPluginsHost } from "../../plugins/plugins-port";
 import { conversationRuntime } from "../conversation-runtime";
 import type { ConversationProps } from "../conversation-types";
 import { installedSkillsRequestKey } from "../installed-skills-source";
+import { agentSkillCalls } from "../skills-port";
 
 const SKILL_AGENT_ID_SEPARATOR = "\u0001";
 

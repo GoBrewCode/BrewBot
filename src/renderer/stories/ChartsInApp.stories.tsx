@@ -1,7 +1,7 @@
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { App } from "../src/App";
-import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
+import { App } from "../src/app/App";
+import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/app/layout-constants";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import { forecastSnapshots, usageSnapshots } from "./chart-fixtures";
 

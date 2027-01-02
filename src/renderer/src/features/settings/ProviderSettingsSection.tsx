@@ -65,9 +65,9 @@ import {
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, Show, untrack } from "solid-js";
+import { useLayout } from "../../app/layout";
 import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
 import type { ProviderConnectionApi } from "../../components/provider-connection-api";
-import { useLayout } from "../../layout";
 import { createCustomProviderHostState } from "../custom-providers/custom-provider-host-state";
 import { createProviderClaudeUserSetup, type ProviderClaudeUserSetupSource } from "./provider-claude-user-setup";
 import {

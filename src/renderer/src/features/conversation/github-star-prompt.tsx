@@ -1,7 +1,7 @@
 import { toast } from "@brewbot/ui";
 import { GitHubStarToast } from "@brewbot/ui/features/github-star/GitHubStarToast";
 import { createSignal } from "solid-js";
-import { appPort } from "../../app-port";
+import { appPort } from "../../app/app-port";
 
 const STORAGE_KEY = "openbot:github-star-prompt";
 const PROMPTED = "shown";

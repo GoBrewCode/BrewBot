@@ -1,9 +1,9 @@
 import type { RemoteDesktopConnectResult, RemoteDesktopErrorCode, RemoteDesktopSession } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, onSettled } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { usePlatform } from "../../platform";
-import { createSimpleContext } from "../../simple-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import { remoteDesktopPort } from "./remote-desktop-port";

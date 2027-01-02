@@ -43,16 +43,23 @@ import { TalkKeyRecorder } from "@brewbot/ui/features/settings/TalkKeyRecorder";
 import { TextStyleRows } from "@brewbot/ui/features/settings/TextStyleRows";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
-import { setShowAcpNotes, useShowAcpNotes } from "../../acp-notes-preference";
-import { readActionSoundChoice, setActionSoundChoice } from "../../action-sounds";
-import { setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preference";
-import { setChatBubbleStyle, useChatBubbleStyle } from "../../chat-bubble-style-preference";
-import { setCompactMessageActions, useCompactMessageActions } from "../../compact-message-actions-preference";
-import { playSoundChoice, readTaskSound, setTaskSound } from "../../completion-sound";
-import { webReportsEnabled } from "../../error-reports";
-import { useLayout } from "../../layout";
-import { currentDevicePlatform, setSendShortcutMode, useSendShortcutMode } from "../../send-shortcut-preference";
-import { setTextStyle, useTextStyle } from "../../text-style-preference";
+import { webReportsEnabled } from "../../app/error-reports";
+import { useLayout } from "../../app/layout";
+import { setShowAcpNotes, useShowAcpNotes } from "../../preferences/acp-notes-preference";
+import { readActionSoundChoice, setActionSoundChoice } from "../../preferences/action-sounds";
+import { setShowAgentSteps, useShowAgentSteps } from "../../preferences/agent-steps-preference";
+import { setChatBubbleStyle, useChatBubbleStyle } from "../../preferences/chat-bubble-style-preference";
+import {
+  setCompactMessageActions,
+  useCompactMessageActions,
+} from "../../preferences/compact-message-actions-preference";
+import { playSoundChoice, readTaskSound, setTaskSound } from "../../preferences/completion-sound";
+import {
+  currentDevicePlatform,
+  setSendShortcutMode,
+  useSendShortcutMode,
+} from "../../preferences/send-shortcut-preference";
+import { setTextStyle, useTextStyle } from "../../preferences/text-style-preference";
 import { setVoiceTalkKey, useVoiceTalkKey } from "../conversation/voice-talk-key";
 import { ChatBackdropSetting } from "../settings/ChatBackdropSetting";
 import { type LiveVoiceAccountChoice, LiveVoiceAccountRow } from "../settings/LiveVoiceAccountRow";

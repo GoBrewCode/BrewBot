@@ -55,11 +55,11 @@ import {
 } from "@brewbot/ui/features/workflows/workflow-run-view";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onSettled, untrack } from "solid-js";
-import { agentAskedHere } from "../../agent-requests";
-import type { DesktopAnalyticsScope, WorkflowAnalyticsAction } from "../../analytics";
-import { webhookFailureCode } from "../../webhook-failure-code";
+import type { DesktopAnalyticsScope, WorkflowAnalyticsAction } from "../../app/analytics";
+import { agentAskedHere } from "../agents/agent-requests";
 import { createGitHubConnector } from "../connectors/github-connector";
 import { unavailableGitHubConnectorPort } from "../connectors/github-connector-port";
+import { webhookFailureCode } from "./webhook-failure-code";
 import { workflowCache as cache, type StoredWorkflow } from "./workflow-cache";
 import type { WorkflowHost } from "./workflows-port";
 

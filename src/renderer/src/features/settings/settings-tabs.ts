@@ -19,7 +19,7 @@ import {
   UserRound,
 } from "@brewbot/ui";
 import { SHORTCUT_COMMANDS, SHORTCUT_TITLES } from "@brewbot/ui/features/settings/keyboard-shortcuts";
-import { screenShortcut, selectionShortcut } from "../../global-shortcut-preference";
+import { screenShortcut, selectionShortcut } from "../../preferences/global-shortcut-preference";
 
 export type SettingsTab =
   | "general"

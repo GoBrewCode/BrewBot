@@ -11,8 +11,8 @@ import {
   SkillsPage,
   SlpcBoardPage,
   WorkflowsPage,
-} from "../../lazy-views";
-import { SkillsMarketplace } from "../../WorkspaceOverlays";
+} from "../../app/lazy-views";
+import { SkillsMarketplace } from "../../app/WorkspaceOverlays";
 import type { FollowUpSearch } from "../follow-ups/FollowUps";
 import { openFactoryAvailable } from "../openfactory/openfactory-access";
 import { SchedulePanel } from "../schedule/SchedulePanel";

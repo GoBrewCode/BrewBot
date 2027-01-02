@@ -1,10 +1,10 @@
 import type { UpdateStatus } from "@brewbot/contracts/ipc";
 import { needsManualDownload } from "@brewbot/ui/features/updates/update-status";
 import { createSignal, flush, onSettled } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { FALLBACK_UPDATE_STATUS } from "../../app-defaults";
-import { appPort } from "../../app-port";
-import { createSimpleContext } from "../../simple-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { FALLBACK_UPDATE_STATUS } from "../../app/app-defaults";
+import { appPort } from "../../app/app-port";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useSettings } from "../settings/settings-context";
 import { createIdleRestartToast } from "./idle-restart-toast";
 import { createScheduledUpdateToast } from "./scheduled-update-toast";

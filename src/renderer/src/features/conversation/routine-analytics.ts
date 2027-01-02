@@ -1,6 +1,6 @@
 import type { RoutineSchedule } from "@brewbot/contracts/ipc";
-import type { DesktopAnalyticsScope } from "../../analytics";
-import { webhookFailureCode } from "../../webhook-failure-code";
+import type { DesktopAnalyticsScope } from "../../app/analytics";
+import { webhookFailureCode } from "../workflows/webhook-failure-code";
 
 export function trackRoutineAction(
   analytics: DesktopAnalyticsScope,

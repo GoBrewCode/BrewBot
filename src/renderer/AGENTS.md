@@ -82,10 +82,11 @@ while every ubuntu job stays green, so the suffix is uniform rather than applied
 happens to exist today.
 
 **Outside a feature:** `@brewbot/ui` (the shared patched-Kobalte layer), the app shell and its
-wiring (`App.tsx`, `AppView.tsx`, `app-providers.tsx`, `app-bootstrap.tsx`, `WorkspaceShell.tsx`,
-`WorkspaceOverlays.tsx`, `WorkspaceOverlayViews.tsx`, `lazy-views.ts`), the cross-domain modules every feature reads and none
-owns (`navigation.tsx`, `layout.tsx`, `turns.tsx`, `providers.tsx`,
-`simple-context.tsx`, `scope-lifetime.ts`), `preview/` — whose mocks are the second implementation
+wiring in `app/` (`App.tsx`, `AppView.tsx`, `app-providers.tsx`, `app-bootstrap.tsx`, `WorkspaceShell.tsx`,
+`WorkspaceOverlays.tsx`, `WorkspaceOverlayViews.tsx`, `lazy-views.ts`, `layout.tsx`), the cross-domain
+contexts and ports in `providers/` that every feature reads and none owns (`navigation.tsx`,
+`turns.tsx`, `providers.tsx`, `simple-context.tsx`, `scope-lifetime.ts`), the choices the user stores
+in `preferences/`, `preview/` — whose mocks are the second implementation
 of the IPC surface and belong beside `mock-brewbot.ts` — and the base stylesheets in `styles/`
 (`base.css`, `transitions.css`; `action-menu.css` and `sliding-tabs.css` are now in
 `packages/ui/src/styles/`, and `otp-input.css` is in `packages/ui/src/features/account/`) —
@@ -105,7 +106,7 @@ together are one record — a saved-and-draft form pair, a `data`/`loaded`/`load
 phase plus the numbers only one phase uses, several `Record`s keyed by the same `agentId`. Declare the
 shape up front, so replacing one field re-renders only what read that field;
 `packages/ui/src/features/custom-providers/CustomProviderDialog.tsx` is the form version. Keep the setter private
-behind named mutations where the store *is* a module's or a hook's exported surface, as `app-stored-values.ts` does. Inside a
+behind named mutations where the store *is* a module's or a hook's exported surface, as `app/app-stored-values.ts` does. Inside a
 component, write the field where it changes — `setPanels((state) => { state.x = value; })` at the
 call site, as `ServerGeneralSection.tsx` does — and let a named mutation there earn its name: more than one
 field, a guard or a side effect, or enough call sites that the name deduplicates something. A

@@ -63,7 +63,7 @@ const { MailboxStore } = await import("../../../../src/backend/mailbox/mailbox-s
 const { BrewBotDatabase } = await import("../../../../src/backend/brewbot-database");
 const { isAnswer } = await import("../../../../src/backend/messaging/messaging-threads");
 const { projectChatMessages } = await import("../../../../apps/mobile/src/features/chat/model/chat-messages");
-const DESKTOP_PROJECTION_MODULE = "../../../../src/renderer/src/app-message-projection";
+const DESKTOP_PROJECTION_MODULE = "../../../../src/renderer/src/app/app-message-projection";
 const DESKTOP_NARRATION_MODULE = "../../../../src/renderer/src/features/conversation/narration-rows";
 
 interface DesktopRow {

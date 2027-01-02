@@ -30,7 +30,7 @@ import { KIND_LABEL } from "@brewbot/ui/features/workflows/WorkflowAddMenu";
 import { customStepName } from "@brewbot/ui/features/workflows/workflow-board";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
-import { toAgentMessages } from "../../app-message-projection";
+import { toAgentMessages } from "../../app/app-message-projection";
 import type { TaskEvent } from "../tasks/tasks-port";
 import {
   type BuilderChangeItem,

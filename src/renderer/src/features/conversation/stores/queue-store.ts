@@ -2,9 +2,9 @@ import type { QueueDelivery } from "@brewbot/contracts/ipc";
 import { awaitingReplyEnded } from "@brewbot/ui/features/conversation/AwaitingReplies";
 import { agentActivityExitDuration } from "@brewbot/ui/features/conversation/activity-timing";
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
-import { agentAwaitingReplies } from "../../../awaiting-replies";
-import { activeQueueDeliveries, presentQueueDeliveries, queuedDeliveriesInOrder } from "../../../queue-reconciliation";
+import { agentAwaitingReplies } from "../awaiting-replies";
 import type { ConversationProps } from "../conversation-types";
+import { activeQueueDeliveries, presentQueueDeliveries, queuedDeliveriesInOrder } from "../queue-reconciliation";
 import { currentConversationTarget } from "./composer-store";
 
 export interface QueueStoreDeps {

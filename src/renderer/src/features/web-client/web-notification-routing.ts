@@ -25,8 +25,8 @@ import {
 } from "@brewbot/team-client/notification-rules";
 import type { TextValue } from "@brewbot/ui/text";
 import { createSignal, onCleanup, untrack } from "solid-js";
-import { startActionSounds } from "../../action-sounds";
-import { playCompletionSoundForAgentEvent, unlockCompletionSound } from "../../completion-sound";
+import { startActionSounds } from "../../preferences/action-sounds";
+import { playCompletionSoundForAgentEvent, unlockCompletionSound } from "../../preferences/completion-sound";
 import { createAgentEventSounds } from "../agents/agent-event-sounds";
 import type { WebWorkspace } from "./web-client-context";
 import { webHostNotice } from "./web-host-connections";

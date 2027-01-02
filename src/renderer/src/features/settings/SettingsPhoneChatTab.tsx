@@ -19,7 +19,7 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { appPort } from "../../app-port";
+import { appPort } from "../../app/app-port";
 import "./settings-phone-chat.css";
 
 type PhoneChatConfirm = "newCode" | "turnOff";

@@ -6,7 +6,7 @@ import { WHATSAPP_AGENT_CONNECTOR_CAPABILITY } from "@brewbot/contracts/team-pro
 import { WHATSAPP_CONNECTOR_CAPABILITY } from "@brewbot/contracts/team-protocol/whatsapp-connector-v1";
 import { resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation-model";
 import { createMemo } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAgents } from "../agents/agents-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
 import { useCustomProviders } from "../custom-providers/custom-providers-context";

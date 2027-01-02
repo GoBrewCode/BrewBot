@@ -13,11 +13,11 @@ import { isAgentTaskListed } from "@brewbot/team-client/agent-tasks";
 import { retryOperationIds } from "@brewbot/team-client/retry-operation-id";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createStore, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
-import { isQuietSteerRefusal } from "../../quiet-steer-refusal";
-import { createScopeGuard } from "../../scope-lifetime";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { createScopeGuard } from "../../providers/scope-lifetime";
 import type { AgentTasksPort } from "./agent-tasks-port";
+import { isQuietSteerRefusal } from "./quiet-steer-refusal";
 
 export type AgentTaskEvent = Extract<
   AgentEvent,

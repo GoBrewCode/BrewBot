@@ -10,7 +10,7 @@ import type {
 } from "@brewbot/ui/features/conversation/AgentSettingsPanel";
 import { useText } from "@brewbot/ui/text";
 import { createSignal } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { resolveAgentProfileModel } from "../agents/agent-profile-model";
 import { agentProfileNotes } from "../agents/agent-profile-notes";
 

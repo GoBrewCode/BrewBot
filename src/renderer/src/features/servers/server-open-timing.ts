@@ -1,5 +1,5 @@
 import type { ServerSummary } from "@brewbot/contracts/ipc";
-import { type DesktopAnalyticsScope, desktopAnalytics } from "../../analytics";
+import { type DesktopAnalyticsScope, desktopAnalytics } from "../../app/analytics";
 
 type OpenedContent = "saved" | "live";
 

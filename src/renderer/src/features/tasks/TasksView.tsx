@@ -51,13 +51,13 @@ import {
   Show,
   untrack,
 } from "solid-js";
-import { useShowAcpNotes } from "../../acp-notes-preference";
-import { actionToast } from "../../action-toast";
-import { useShowAgentSteps } from "../../agent-steps-preference";
-import { toAgentMessages } from "../../app-message-projection";
-import { useChatBubbleStyle } from "../../chat-bubble-style-preference";
+import { actionToast } from "../../app/action-toast";
+import { toAgentMessages } from "../../app/app-message-projection";
 import { readPanelWidth, savePanelWidth } from "../../components/panel-width-storage";
-import { usePlatform } from "../../platform";
+import { useShowAcpNotes } from "../../preferences/acp-notes-preference";
+import { useShowAgentSteps } from "../../preferences/agent-steps-preference";
+import { useChatBubbleStyle } from "../../preferences/chat-bubble-style-preference";
+import { usePlatform } from "../../providers/platform";
 import type { AgentTasks } from "../agent-tasks/agent-tasks-state";
 import { readAgentSelection, writeAgentSelection } from "../agents/agent-selection";
 import { rowAttachments } from "../conversation/composer-draft";

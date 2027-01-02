@@ -25,7 +25,7 @@ import {
 } from "@brewbot/ui/features/conversation/ComposerEditor";
 import { composerFilePreview } from "@brewbot/ui/features/conversation/composer-file-preview";
 import { currentText } from "@brewbot/ui/text";
-import { playActionSound } from "../../../action-sounds";
+import { playActionSound } from "../../../preferences/action-sounds";
 import { claimDictatedSend, forgetDictatedMessage } from "../../speech/speech-replies";
 import { rememberAttachmentKinds } from "../attachment-analytics";
 import { type PastedComposerCopy, rememberComposerFile } from "../composer-clipboard";

@@ -3,8 +3,8 @@ import { classifyFailure } from "@brewbot/telemetry";
 import { AgentTemplateInstallDialog } from "@brewbot/ui/features/agents/AgentTemplateInstallDialog";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
 import { type AgentTemplateInstallCalls, agentTemplatesPort } from "./agent-templates-port";
 
 interface InstallState {

@@ -1,8 +1,8 @@
 import type { AgentTemplatePreview, AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
 import { type AvatarStyle, avatarSeedForFace, type SupportedAvatarSilhouetteId } from "@brewbot/ui/bloub-avatar";
 import type { ExpressionId } from "@norbert_bodziony/bloub";
-import { loadImage } from "../src/avatar-canvas";
 import { renderAgentTemplateCard } from "../src/features/agent-templates/agent-template-card";
+import { loadImage } from "../src/features/agent-templates/avatar-canvas";
 
 export interface AgentTemplateCardRequest {
   agentId: string;

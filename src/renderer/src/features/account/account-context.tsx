@@ -10,8 +10,8 @@ import {
 } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { createMemo, createSignal, createStore, flush, onCleanup, onSettled } from "solid-js";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
-import { createSimpleContext } from "../../simple-context";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
+import { createSimpleContext } from "../../providers/simple-context";
 import { accountPort } from "./account-port";
 
 type MobileConnectAction = DesktopAnalyticsProperties<"mobile_connect_action">["action"];

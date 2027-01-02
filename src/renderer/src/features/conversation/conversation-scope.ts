@@ -46,10 +46,10 @@ import {
   untrack,
   useContext,
 } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { createShortcut, insideOverlay, popupOpenIn } from "../../keyboard-shortcut-preference";
-import { holdNativeBrowserPage, reserveNativeBrowserPageInset } from "../../native-browser-page";
-import { createScopeGuard } from "../../scope-lifetime";
+import { actionToast } from "../../app/action-toast";
+import { createShortcut, insideOverlay, popupOpenIn } from "../../preferences/keyboard-shortcut-preference";
+import { createScopeGuard } from "../../providers/scope-lifetime";
+import { holdNativeBrowserPage, reserveNativeBrowserPageInset } from "../browser/native-browser-page";
 import { openEmailLink } from "../email/email-link-requests";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { codexLiveAccess } from "../speech/codex-live-access";

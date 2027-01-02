@@ -3,7 +3,7 @@ import type {
   RoutineCalendarCreate,
   RoutineCalendarNewRoutine,
 } from "@brewbot/ui/features/conversation/RoutineCalendarCreateCard";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import type { ConversationRuntime } from "../conversation/conversation-runtime";
 import { trackRoutineAction } from "../conversation/routine-analytics";
 import { desktopChatEventRoutinesApi } from "../conversation/routine-webhooks-api";

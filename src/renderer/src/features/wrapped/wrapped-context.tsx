@@ -1,8 +1,8 @@
 import { SERVER_RECAP_EDITION } from "@brewbot/contracts/ipc";
 import { SERVER_RECAP_CAPABILITY } from "@brewbot/contracts/team-protocol/server-recap-v1";
 import { untrack } from "solid-js";
-import { usePlatform } from "../../platform";
-import { createSimpleContext } from "../../simple-context";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useServers } from "../servers/servers-context";
 import { createWrappedController } from "./wrapped-controller";
 import { wrappedPort } from "./wrapped-port";

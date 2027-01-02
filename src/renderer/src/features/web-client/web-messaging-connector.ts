@@ -33,7 +33,7 @@ import type { TeamApiRequest } from "@brewbot/team-client/team-api-requests";
 import { classifyFailure } from "@brewbot/telemetry";
 import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type { HostMessagingApi } from "../connectors/host-messaging-port";
 
 function withStorage(action: (storage: Storage) => void): boolean {

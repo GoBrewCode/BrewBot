@@ -2,8 +2,8 @@ import type { SelectionSpeechRequest, SelectionSpeechResult } from "@brewbot/con
 import { toast } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, onSettled } from "solid-js";
-import { selectionShortcut } from "../../global-shortcut-preference";
-import { usePlatform } from "../../platform";
+import { selectionShortcut } from "../../preferences/global-shortcut-preference";
+import { usePlatform } from "../../providers/platform";
 import { selectionSpeechControls } from "./selection-speech-preference";
 import { readAloud, setSelectionPlaybackRate, stopSelectionSpeech } from "./speech-playback";
 import { speechPort } from "./speech-port";

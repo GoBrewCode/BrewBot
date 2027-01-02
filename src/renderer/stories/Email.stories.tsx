@@ -8,7 +8,6 @@ import { EmailScreen } from "../src/features/email/EmailScreen";
 import { createEmailController } from "../src/features/email/email-controller";
 import { desktopEmailHost, type EmailLinkTarget } from "../src/features/email/email-port";
 import { createRemoteChatContent, RemoteChatContentProvider } from "../src/features/servers/remote-chat-content";
-import { PlatformProvider } from "../src/platform";
 import { STORY_MODELS } from "../src/preview/fixtures";
 import {
   type MockEmailMessage,
@@ -17,6 +16,7 @@ import {
   mockEmailTwoAccounts,
   mockEmailWithoutNames,
 } from "../src/preview/mock-email";
+import { PlatformProvider } from "../src/providers/platform";
 import { createMockBrewBot } from "./mock-brewbot";
 
 const MEMBER_AVATAR = `data:image/svg+xml,${encodeURIComponent(

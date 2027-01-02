@@ -10,12 +10,12 @@ the browser connection; its desktop default is the preload API. The desktop `Wor
 web client draw the same `WorkspaceFrame` under `LayoutProvider`, so the rail geometry, the sidebar
 resizer and compact modes, the compatibility screen, and the usage report slot are the same on both.
 The overlays that both clients raise - join, marketplace, shared agent, server settings, global
-search and channel creation - are prop-driven views in `WorkspaceOverlayViews.tsx`.
+search and channel creation - are prop-driven views in `app/WorkspaceOverlayViews.tsx`.
 `WorkspaceOverlays` fills them from the desktop contexts, and the web client fills them from its
 host connection, so what an overlay decides from its server is decided in one place.
 An open overlay hides the page of a local tab, because that page is a native view above the window.
 A toast does not hide the page. While the full view shows the page of a local tab, the toasts are
-hidden (`native-browser-page.ts`), so the page does not cut them. A toast that stays until the user
+hidden (`features/browser/native-browser-page.ts`), so the page does not cut them. A toast that stays until the user
 closes it shows again when the page is hidden; a toast with a timer can end while it is hidden, and
 it is then not reported as shown. A host's tab shows in the window, under the toasts.
 The web client gives `PlatformProvider` a fixed `appInfo` in place of the main-process answer.

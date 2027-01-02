@@ -11,7 +11,7 @@ import {
 import type { ProviderPickerOption } from "@brewbot/ui/components/ProviderPicker";
 import { providerDiagnosticsText } from "@brewbot/ui/features/provider-diagnostics/provider-diagnostics";
 import { createMemo } from "solid-js";
-import { useI18n } from "../../../i18n-context";
+import { useI18n } from "../../../providers/i18n-context";
 
 interface GeneralStoreProps {
   agentStatus?: AgentStatus;

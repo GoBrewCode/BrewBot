@@ -20,8 +20,8 @@ import { NotificationMatrix, NotificationScopeTitle } from "@brewbot/ui/features
 import { NotificationRules } from "@brewbot/ui/features/settings/NotificationRules";
 import { SoundChoiceSelect } from "@brewbot/ui/features/settings/SoundChoiceSelect";
 import { Show } from "solid-js";
-import { playSoundChoice } from "../../completion-sound";
-import { useI18n } from "../../i18n-context";
+import { playSoundChoice } from "../../preferences/completion-sound";
+import { useI18n } from "../../providers/i18n-context";
 import type { NotificationLevelsStore } from "./notification-levels-store";
 import type { NotificationRulesStore } from "./notification-rules-store";
 

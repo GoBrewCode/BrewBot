@@ -5,7 +5,7 @@ import { resolveCreationModel } from "@brewbot/ui/features/agents/agent-creation
 import { FIRST_AGENT_SUGGESTIONS, FirstAgentSetup } from "@brewbot/ui/features/agents/FirstAgentSetup";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo } from "solid-js";
-import { useProviders } from "../../providers";
+import { useProviders } from "../../providers/providers";
 import { useAuth } from "../account/account-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";
 import { useSetup } from "../onboarding/onboarding-context";

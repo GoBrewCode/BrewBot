@@ -9,11 +9,11 @@ import type {
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { onSettled } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
-import { appPort } from "../../app-port";
-import { usePlatform } from "../../platform";
-import { createSimpleContext } from "../../simple-context";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { appPort } from "../../app/app-port";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAgents } from "../agents/agents-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
 import { useDirectMessages } from "../conversation/direct-messages-context";

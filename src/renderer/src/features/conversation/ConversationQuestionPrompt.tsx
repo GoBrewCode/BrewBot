@@ -2,7 +2,7 @@ import { UI_BLOCK_PREVIEW_EDIT_CAPABILITY } from "@brewbot/contracts/team-protoc
 import { withWholePromptText } from "@brewbot/team-client/runtime-attention";
 import type { QuestionPromptComposerAnswer } from "@brewbot/ui/components/QuestionPromptBubble";
 import { createMemo, Loading, Show } from "solid-js";
-import { deviceSendShortcut } from "../../send-shortcut-preference";
+import { deviceSendShortcut } from "../../preferences/send-shortcut-preference";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { QuestionPromptBubble, UiBlockPrompt } from "./conversation-cards";
 import { useConversationViewScope } from "./conversation-scope";

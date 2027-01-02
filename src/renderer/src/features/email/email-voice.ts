@@ -16,7 +16,7 @@ import type {
 import { useText } from "@brewbot/ui/text";
 import { appendVoiceTranscript } from "@brewbot/ui/voice-recording";
 import { createMemo, createSignal, onCleanup } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { EMPTY_DRAFT } from "../conversation/composer-draft";
 import { composerDraftKey } from "../conversation/conversation-keys";
 import type { ConversationRuntime } from "../conversation/conversation-runtime";

@@ -17,8 +17,8 @@ import {
 } from "@brewbot/contracts/team-protocol/sync-logs";
 import { parseSyncName } from "@brewbot/contracts/team-protocol/sync-v1";
 import { createContext, onSettled, type ParentProps, untrack, useContext } from "solid-js";
-import { noteAgentRequest } from "../../agent-requests";
 import { useAuth } from "../account/account-context";
+import { noteAgentRequest } from "../agents/agent-requests";
 import { useAgents } from "../agents/agents-context";
 import { useDirectMessages } from "../conversation/direct-messages-context";
 import { saveRemoteFrameChannels } from "../servers/remote-workspace-frame";

@@ -19,8 +19,8 @@ import { unloadedHistory } from "@brewbot/ui/features/conversation/ChatScrollRai
 import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
-import { agentMessagesEqual } from "../../app-message-projection";
-import { channelAwaitingReplies } from "../../awaiting-replies";
+import { agentMessagesEqual } from "../../app/app-message-projection";
+import { channelAwaitingReplies } from "../conversation/awaiting-replies";
 import type {
   AgentSettingsRequest,
   ConversationChannelSource,

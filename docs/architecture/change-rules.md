@@ -52,11 +52,11 @@ safe to replay. Keep domain retry and recovery rules at their existing owners.
 7. Put renderer state in a domain context module inside that domain's feature directory,
    `src/renderer/src/features/<domain>/<domain>-context.tsx`, beside the logic, views and tests that
    read it, and place it by lifetime: state that belongs to one team server goes inside the keyed scope in
-   `app-providers.tsx`, everything else above it. A server switch discards and rebuilds that scope,
+   `app/app-providers.tsx`, everything else above it. A server switch discards and rebuilds that scope,
    so it is the only per-server teardown there is - a signal on the wrong side of that boundary
    either survives a switch it should not or dies in one it should not, and no list of setters can
    fix it. A context reaches another one with `use*()` only downwards, in the nesting order of
-   `app-providers.tsx`, or through a provider prop; a command that writes to several domains lives
+   `app/app-providers.tsx`, or through a provider prop; a command that writes to several domains lives
    in a leaf context or a bridge component mounted under all of them. Views, contexts and stores
    do not read `window.brewbot`. They call a `<domain>-port.ts` module, which lists the bridge calls
    its domain makes, or a narrow API object that a caller can replace (`conversation-runtime.ts`,

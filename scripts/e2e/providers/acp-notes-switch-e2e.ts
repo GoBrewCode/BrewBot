@@ -41,7 +41,7 @@ const { BrewBotDatabase } = await import("../../../src/backend/brewbot-database"
 const { requireProviderDriver } = await import("../../../src/backend/providers/provider-drivers");
 const { projectChatMessages } = await import("../../../apps/mobile/src/features/chat/model/chat-messages");
 
-const DESKTOP_PROJECTION_MODULE = "../../../src/renderer/src/app-message-projection";
+const DESKTOP_PROJECTION_MODULE = "../../../src/renderer/src/app/app-message-projection";
 const DESKTOP_NARRATION_MODULE = "../../../src/renderer/src/features/conversation/narration-rows";
 
 interface DesktopRow {

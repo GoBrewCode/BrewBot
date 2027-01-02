@@ -3,12 +3,16 @@ import { ChatBackdrop } from "@brewbot/ui/features/conversation/ChatBackdrop";
 import { CustomBackdrop, type CustomBackdropSource } from "@brewbot/ui/features/conversation/CustomBackdrop";
 import { customBackdropId, isChatBackdropScene } from "@brewbot/ui/features/conversation/chat-backdrop";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
-import { useChatBackdrop } from "../../chat-backdrop-preference";
-import { hideChatBackgroundForBackdrop } from "../../chat-background";
-import { readCustomBackdrop, type CustomBackdrop as SavedBackdrop, useCustomBackdrops } from "../../custom-backdrops";
-import { setWindowGlass } from "../../window-glass";
+import { useChatBackdrop } from "../../preferences/chat-backdrop-preference";
+import { hideChatBackgroundForBackdrop } from "../../preferences/chat-background";
+import {
+  readCustomBackdrop,
+  type CustomBackdrop as SavedBackdrop,
+  useCustomBackdrops,
+} from "../../preferences/custom-backdrops";
 import { conversationPort, releaseFilePreviewPage } from "../conversation/conversation-port";
 import { setShownBackdropBubbles } from "./backdrop-bubbles";
+import { setWindowGlass } from "./window-glass";
 
 function dataUrl(backdrop: SavedBackdrop): Promise<string> {
   return new Promise((resolve, reject) => {

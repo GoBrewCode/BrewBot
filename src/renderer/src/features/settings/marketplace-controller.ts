@@ -79,11 +79,11 @@ import type { PluginUninstallPlan } from "@brewbot/ui/features/settings/PluginUn
 import { currentText, useText } from "@brewbot/ui/text";
 import { errorReference } from "@brewbot/user-errors";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
-import { writeClipboardText } from "../../clipboard";
-import type { AgentSkillCalls } from "../../skills-port";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { writeClipboardText } from "../../app/clipboard";
 import type { ConnectorRegistry } from "../connectors/connector-registry";
+import type { AgentSkillCalls } from "../conversation/skills-port";
 import type { McpServerSignIn, McpServerTools } from "../servers/mcp-server-tools";
 import { mcpSignInRecord } from "../servers/mcp-servers";
 import { desktopMarketplaceCalls, type MarketplaceCalls, type MarketplaceSignInRelay } from "./marketplace-calls";

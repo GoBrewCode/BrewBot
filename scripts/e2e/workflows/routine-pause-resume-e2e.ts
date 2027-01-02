@@ -24,7 +24,7 @@ const OUT = join(ROOT, ".brewbot-build", "routine-pause-resume-e2e");
 const STEP_DEADLINE_MS = 15_000;
 const DAY = "2031-03-03";
 const at = (time: string) => new Date(`${DAY}T${time}:00.000Z`);
-const DESKTOP_PROJECTION_MODULE = "../../../src/renderer/src/app-message-projection";
+const DESKTOP_PROJECTION_MODULE = "../../../src/renderer/src/app/app-message-projection";
 const {
   toAgentMessages,
 }: {

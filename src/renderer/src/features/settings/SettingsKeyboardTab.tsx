@@ -4,8 +4,12 @@ import { KeyboardShortcutsSettings } from "@brewbot/ui/features/settings/Keyboar
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, onSettled } from "solid-js";
-import { resetKeyboardShortcuts, screenShortcut, selectionShortcut } from "../../global-shortcut-preference";
-import { setShortcut, shortcutEnvironment, useShortcutOverrides } from "../../keyboard-shortcut-preference";
+import {
+  resetKeyboardShortcuts,
+  screenShortcut,
+  selectionShortcut,
+} from "../../preferences/global-shortcut-preference";
+import { setShortcut, shortcutEnvironment, useShortcutOverrides } from "../../preferences/keyboard-shortcut-preference";
 import { saveSelectionSpeechControls, selectionSpeechControls } from "../speech/selection-speech-preference";
 import { SpeechSettingsRows } from "./SpeechSettingsRows";
 import { voicePort } from "./voice-port";

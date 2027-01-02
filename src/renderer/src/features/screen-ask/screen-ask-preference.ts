@@ -1,4 +1,4 @@
-import { screenShortcut } from "../../global-shortcut-preference";
+import { screenShortcut } from "../../preferences/global-shortcut-preference";
 import { screenAskPort } from "./screen-ask-port";
 
 export const screenAskAvailable = screenShortcut.available;

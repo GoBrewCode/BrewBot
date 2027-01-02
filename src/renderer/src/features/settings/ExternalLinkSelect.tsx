@@ -7,7 +7,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@brewbot/ui";
 import { createMemo, createSignal, createStore, onSettled, Show } from "solid-js";
-import { useI18n } from "../../i18n-context";
+import { useI18n } from "../../providers/i18n-context";
 import { settingsPort } from "./settings-port";
 
 const OTHER = "other";

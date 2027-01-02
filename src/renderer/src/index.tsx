@@ -1,17 +1,17 @@
 import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
 import "katex/contrib/copy-tex";
-import "./selection-copy";
-import { App } from "./App";
-import { startActionSounds } from "./action-sounds";
-import { syncAppearance } from "./appearance-choice";
-import "./dev-worktree";
+import "./app/selection-copy";
+import { App } from "./app/App";
+import { startActionSounds } from "./preferences/action-sounds";
+import { syncAppearance } from "./preferences/appearance-choice";
+import "./app/dev-worktree";
+import { startRendererTiming } from "./app/renderer-timing";
 import { createRemoteChatContent, RemoteChatContentProvider } from "./features/servers/remote-chat-content";
 import { WindowBackdropBubbles } from "./features/window/backdrop-bubbles";
 import { readChatWindowTarget, readDashboardWindowTarget, readEmailWindowTarget } from "./features/window/chat-window";
-import { syncWindowButtonsScale } from "./interface-size";
-import { syncLogoColor } from "./logo-color";
-import { startRendererTiming } from "./renderer-timing";
+import { syncWindowButtonsScale } from "./preferences/interface-size";
+import { syncLogoColor } from "./preferences/logo-color";
 import "./styles.css";
 
 const root = document.getElementById("root");
@@ -22,7 +22,7 @@ if (!root) {
 
 performance.mark("openbot:renderer-start");
 if (__BREWBOT_PERF_PROBES__) {
-  const { installRendererPerfProbes } = await import("./perf-probes");
+  const { installRendererPerfProbes } = await import("./app/perf-probes");
   installRendererPerfProbes();
 }
 installPointerFocusGuard();

@@ -88,9 +88,9 @@ import { composerFilePreview } from "@brewbot/ui/features/conversation/composer-
 import { currentText } from "@brewbot/ui/text";
 import { Effect } from "effect";
 import { onCleanup } from "solid-js";
-import type { SkillCatalogCalls } from "../../skills-port";
 import type { AgentEmailSendCalls, ConversationRuntime } from "../conversation/conversation-runtime";
 import { webEventRoutinesApi } from "../conversation/routine-webhooks-api";
+import type { SkillCatalogCalls } from "../conversation/skills-port";
 import type { FilesPort } from "../files/files-port";
 import {
   webAgentFoldersApi,

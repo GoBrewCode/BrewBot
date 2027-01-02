@@ -6,7 +6,7 @@ import type {
   ConversationSnapshot,
   StartAgentTaskInput,
 } from "@brewbot/contracts/ipc";
-import { noteAgentRequest } from "../../agent-requests";
+import { noteAgentRequest } from "../agents/agent-requests";
 
 export type TaskEvent = Extract<
   AgentEvent,

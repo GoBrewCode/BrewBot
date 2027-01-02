@@ -13,8 +13,8 @@ import type {
 import { accountRestartsServer } from "@brewbot/ui/features/servers/ServerActionItems";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, onCleanup } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { createSimpleContext } from "../../simple-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAuth } from "../account/account-context";
 import { FALLBACK_SERVER_NAME } from "./hosted-server-name";
 import type { ServerSettingsSection } from "./ServerSettingsModal";

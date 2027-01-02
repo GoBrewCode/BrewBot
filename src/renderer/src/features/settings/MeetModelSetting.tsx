@@ -27,7 +27,7 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type { SettingsVoiceStore } from "./settings-voice-store";
 
 export type MeetModelCall = BrewBotDesktopApi["agent"]["meetModelSettings"];

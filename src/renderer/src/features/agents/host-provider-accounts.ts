@@ -10,7 +10,7 @@ import type { ProviderAccountsReload } from "@brewbot/contracts/team-protocol/pr
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@brewbot/contracts/team-protocol/provider-accounts-v1";
 import type { AgentProfile } from "@brewbot/ui/data";
 import { type Accessor, createEffect, createSignal, onCleanup, untrack } from "solid-js";
-import { createScopeGuard } from "../../scope-lifetime";
+import { createScopeGuard } from "../../providers/scope-lifetime";
 import { remoteAdminServer } from "../servers/server-capabilities";
 import { createAccountReloads } from "./host-account-reloads";
 

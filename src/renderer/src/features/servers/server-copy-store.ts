@@ -7,7 +7,7 @@ import type {
 import type { TransferUploadState } from "@brewbot/ui/features/transfer/InstanceTransferView";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 
 export type ServerCopyCalls = Pick<BrewBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
   Partial<Pick<BrewBotDesktopApi["instanceTransfer"], "onUploadProgress">>;

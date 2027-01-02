@@ -11,8 +11,8 @@ import { BrewBotDynamicIsland } from "@brewbot/ui/features/dynamic-island/BrewBo
 import { useText } from "@brewbot/ui/text";
 import { errorReference, type UserErrorDetails } from "@brewbot/user-errors";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
-import { currentDevicePlatform } from "../../send-shortcut-preference";
-import { windowShape } from "../../window-shape";
+import { currentDevicePlatform } from "../../preferences/send-shortcut-preference";
+import { windowShape } from "../window/window-shape";
 import { dynamicIslandPort } from "./dynamic-island-port";
 
 const DEFAULT_NOTCH_WIDTH = 192;

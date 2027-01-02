@@ -1,5 +1,5 @@
 import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
-import { useTurns } from "../../turns";
+import { useTurns } from "../../providers/turns";
 import { useAgents } from "../agents/agents-context";
 import { useServers } from "../servers/servers-context";
 import { trackedMediaApproval } from "./credits-card-analytics";

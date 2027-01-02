@@ -13,7 +13,7 @@ import {
 } from "@brewbot/ui/features/conversation/ComposerEditor";
 import { DRAFT_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { currentText } from "@brewbot/ui/text";
-import { actionToast } from "../../../action-toast";
+import { actionToast } from "../../../app/action-toast";
 import { EMPTY_DRAFT } from "../composer-draft";
 import { threadDraftKey } from "../conversation-keys";
 import { conversationRuntime } from "../conversation-runtime";

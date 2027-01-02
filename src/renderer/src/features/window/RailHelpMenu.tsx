@@ -1,8 +1,8 @@
 import { HelpMenu, type HelpMenuNews } from "@brewbot/ui/features/updates/HelpMenu";
 import { whatsNewEntry } from "@brewbot/ui/features/updates/whats-new";
 import { createSignal } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { useI18n } from "../../i18n-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { useI18n } from "../../providers/i18n-context";
 import { compareReleaseVersions } from "../updates/whats-new-history";
 import { loadWhatsNewReleases } from "../updates/whats-new-releases";
 

@@ -1,6 +1,6 @@
 import type { CreditsHoldControls } from "@brewbot/ui/features/conversation/CreditsHoldCard";
 import type { MediaApprovalControls } from "@brewbot/ui/features/conversation/MediaApprovalCard";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
 
 type CreditsCardEvent = DesktopAnalyticsProperties<"credits_card_action">;
 type CreditsCardServerKind = CreditsCardEvent["server_kind"];

@@ -10,7 +10,7 @@ import type { RoutineRunCardControls, RoutineRunMarkerModel } from "@brewbot/ui/
 import { threadLists } from "@brewbot/ui/features/conversation/threads/thread-items";
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { createMemo, createSignal, onSettled } from "solid-js";
-import { toAgentMessage } from "../src/app-message-projection";
+import { toAgentMessage } from "../src/app/app-message-projection";
 import type { ConversationThreads } from "../src/features/conversation/conversation-types";
 import { StoryConversation } from "./conversation-story-support";
 import { requireFixture, STORY_AGENTS, STORY_SERVERS } from "./fixtures";

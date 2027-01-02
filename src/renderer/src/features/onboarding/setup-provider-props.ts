@@ -1,4 +1,4 @@
-import { useProviders } from "../../providers";
+import { useProviders } from "../../providers/providers";
 import { useAgents } from "../agents/agents-context";
 import { useCustomProviders } from "../custom-providers/custom-providers-context";
 import { useProviderDetection } from "../custom-providers/provider-detection-context";

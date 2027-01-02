@@ -1,7 +1,7 @@
 import { SwitchField } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { setMotionEffect, useMotionEffect } from "../../motion-preference";
-import { setStartupAnimation, useStartupAnimation } from "../../startup-animation-preference";
+import { setMotionEffect, useMotionEffect } from "../../preferences/motion-preference";
+import { setStartupAnimation, useStartupAnimation } from "../../preferences/startup-animation-preference";
 
 export function MotionSwitches() {
   const { t } = useText();

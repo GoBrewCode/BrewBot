@@ -28,7 +28,7 @@ import {
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { idleRestartTarget } from "../updates/updates-port";
 import { computerUsePort } from "./computer-use-port";
 

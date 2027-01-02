@@ -12,7 +12,7 @@ import type {
   CrmSourceInput,
 } from "@brewbot/contracts/ipc";
 import { CRM_CUSTOMERS_SYNC_COLLECTION } from "@brewbot/contracts/team-protocol/sync-collections";
-import { appPort } from "../../app-port";
+import { appPort } from "../../app/app-port";
 
 export type CrmChangeCause = "change" | "resync";
 

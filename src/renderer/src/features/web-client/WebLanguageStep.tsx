@@ -3,7 +3,7 @@ import type { AppVariant } from "@brewbot/contracts/ipc";
 import { formatLocale, resolveLocale, type TranslatedLocale } from "@brewbot/i18n";
 import { LanguageWheel } from "@brewbot/ui/features/account/LanguageWheel";
 import { createSignal } from "solid-js";
-import { StaticI18nProvider } from "../../i18n-context";
+import { StaticI18nProvider } from "../../providers/i18n-context";
 
 export function WebLanguageStep(props: {
   variant: AppVariant;

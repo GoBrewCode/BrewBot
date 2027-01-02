@@ -1,7 +1,7 @@
 import type { TeamPresenceSnapshot } from "@brewbot/contracts/ipc";
 import { createMemo, createSignal, flush, onSettled } from "solid-js";
-import { EMPTY_TEAM_PRESENCE } from "../../app-defaults";
-import { createSimpleContext } from "../../simple-context";
+import { EMPTY_TEAM_PRESENCE } from "../../app/app-defaults";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAuth } from "../account/account-context";
 import { useServers } from "../servers/servers-context";
 import { teamPort } from "./team-port";

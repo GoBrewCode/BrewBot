@@ -31,7 +31,7 @@ import {
 import { restartReasonKey } from "@brewbot/ui/features/updates/restart-reasons";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { openServerUpdate, serverUpdateStatus } from "./server-update-flow";
 
 export type HostUpdateCalls = Pick<

@@ -1,7 +1,7 @@
 import { AppLogo } from "@brewbot/brand";
 import { Button, ErrorReference } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { usePlatform } from "../../platform";
+import { usePlatform } from "../../providers/platform";
 import { useSetup } from "./onboarding-context";
 
 const PRODUCT_NAME = "BrewBot";

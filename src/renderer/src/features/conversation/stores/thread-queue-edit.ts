@@ -5,7 +5,7 @@ import { isQueueEditRejected } from "@brewbot/contracts/team-protocol/queue-edit
 import type { AgentThreadQueue } from "@brewbot/ui/features/conversation/threads/AgentThreadView";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal } from "solid-js";
-import { actionToast } from "../../../action-toast";
+import { actionToast } from "../../../app/action-toast";
 import {
   clearStoredThreadQueueEdit,
   copyComposerDraft,

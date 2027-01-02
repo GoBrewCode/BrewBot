@@ -179,7 +179,7 @@ answer with any number, so a schema with bounds decodes the answer. A window tha
 another debugger session or does not answer gives the sample no window heap figures, because a part of the
 sum would be too low. The renderer needs no channel or preload change.
 
-App windows (`src/renderer/src/renderer-timing.ts`) count long tasks and input delays with
+App windows (`src/renderer/src/app/renderer-timing.ts`) count long tasks and input delays with
 `PerformanceObserver` and send the counts at most once a minute over `app:report-renderer-timing`.
 The main handler decodes bounded counts only; `ResourceMonitor` buffers them and adds them to the day
 at the next sample. The same channel carries the main window's `workspaceReady` flag:

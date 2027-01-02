@@ -1,6 +1,6 @@
 import type { DynamicIslandAction } from "@brewbot/contracts/ipc";
 import { createSignal } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { createServerOpenTiming } from "./server-open-timing";
 
 type ServerScopedIslandAction = Extract<DynamicIslandAction, { serverId: string }>;

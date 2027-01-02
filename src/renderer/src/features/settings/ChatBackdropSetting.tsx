@@ -2,15 +2,15 @@ import { customBackdropChoice, customBackdropId } from "@brewbot/ui/features/con
 import { ChatBackdropSelect } from "@brewbot/ui/features/settings/ChatBackdropSelect";
 import { useText } from "@brewbot/ui/text";
 import { createSignal } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { setChatBackdrop, useChatBackdrop } from "../../chat-backdrop-preference";
+import { actionToast } from "../../app/action-toast";
+import { setChatBackdrop, useChatBackdrop } from "../../preferences/chat-backdrop-preference";
 import {
   addCustomBackdrop,
   CUSTOM_BACKDROP_UPLOAD_TYPES,
   customBackdropKind,
   removeCustomBackdrop,
   useCustomBackdrops,
-} from "../../custom-backdrops";
+} from "../../preferences/custom-backdrops";
 
 export function ChatBackdropSetting(props: { mount?: HTMLElement | undefined }) {
   const { t } = useText();

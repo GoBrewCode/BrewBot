@@ -14,7 +14,7 @@ import type { VoicePhase } from "@brewbot/ui/features/conversation/VoicePill";
 import { currentText } from "@brewbot/ui/text";
 import { encodePcm16, isDigitallySilent, recordingToSamples, recordingToWav } from "@brewbot/ui/voice-recording";
 import { createEffect, createStore, onCleanup } from "solid-js";
-import { desktopAnalytics } from "../../../analytics";
+import { desktopAnalytics } from "../../../app/analytics";
 import { holdSpeech, releaseSpeech, SPEECH_LEVEL_COUNT, speechReading } from "../../speech/speech-playback";
 import { speechPort } from "../../speech/speech-port";
 import {

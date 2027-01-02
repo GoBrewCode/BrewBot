@@ -13,7 +13,7 @@ import type { ConversationReaction, InstalledSkill, MessageReaction } from "@bre
 import type { AgentMessage } from "@brewbot/ui/data";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
-import { desktopAnalytics } from "../../../analytics";
+import { desktopAnalytics } from "../../../app/analytics";
 import { copiedFileRead, copyChatMessage } from "../composer-clipboard";
 import type { StoredQueueEdit } from "../composer-draft";
 import { conversationRuntime } from "../conversation-runtime";

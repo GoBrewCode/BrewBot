@@ -1,6 +1,6 @@
 import { classifyFailure } from "@brewbot/telemetry";
 import { currentText } from "@brewbot/ui/text";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { conversationPort } from "./conversation-port";
 
 export function openBrowserTabInMainWindow(page: { serverId: string; agentId: string; tabId: string }): void {

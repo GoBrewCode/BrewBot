@@ -31,7 +31,7 @@ const { HostAnalytics } = await import("../../../src/main/analytics/analytics");
 const { agentWebhookRoutineWriter, HostEventsService } = await import(
   "../../../src/main/host-events/host-events-service"
 );
-const { webhookFailureCode } = await import("../../../src/renderer/src/webhook-failure-code");
+const { webhookFailureCode } = await import("../../../src/renderer/src/features/workflows/webhook-failure-code");
 
 const RELAY_ORIGIN = "https://signal.example.test";
 const ROUTINE_NAME = "Failed builds webhook";

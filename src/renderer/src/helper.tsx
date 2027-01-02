@@ -1,7 +1,8 @@
 import { installPointerFocusGuard } from "@brewbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
-import { syncAppearance, syncAppFonts } from "./appearance-choice";
-import "./dev-worktree";
+import { syncAppearance, syncAppFonts } from "./preferences/appearance-choice";
+import "./app/dev-worktree";
+import { markSoftwareRendering } from "./app/software-rendering";
 import { AgentDockSurface } from "./features/agent-dock/AgentDockSurface";
 import { BrowserDockSurface } from "./features/browser/BrowserDockSurface";
 import { ComputerUseHighlightSurface } from "./features/computer-use/ComputerUseHighlightSurface";
@@ -11,9 +12,8 @@ import { ChatChartProvider } from "./features/conversation/chat-chart";
 import { DynamicIslandSurface } from "./features/dynamic-island/DynamicIslandSurface";
 import { ScreenAskSurface } from "./features/screen-ask/ScreenAskSurface";
 import { SelectionSpeechPopup } from "./features/speech/SelectionSpeechPopup";
-import { I18nProvider } from "./i18n-context";
-import { syncLogoColor } from "./logo-color";
-import { markSoftwareRendering } from "./software-rendering";
+import { syncLogoColor } from "./preferences/logo-color";
+import { I18nProvider } from "./providers/i18n-context";
 import "./styles.css";
 
 const root = document.getElementById("root");

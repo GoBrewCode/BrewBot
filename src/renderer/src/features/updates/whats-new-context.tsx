@@ -1,9 +1,9 @@
 import type { TranslatedLocale } from "@brewbot/i18n";
 import { summarizeWhatsNew, type WhatsNewNotes, type WhatsNewRelease } from "@brewbot/ui/features/updates/whats-new";
 import { createEffect, createStore, onSettled } from "solid-js";
-import { useI18n } from "../../i18n-context";
-import { usePlatform } from "../../platform";
-import { createSimpleContext } from "../../simple-context";
+import { useI18n } from "../../providers/i18n-context";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import {
   claimWhatsNewVersion,
   compareReleaseVersions,

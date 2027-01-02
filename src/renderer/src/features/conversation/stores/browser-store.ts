@@ -9,8 +9,8 @@ import { BROWSER_NEW_TAB_URL, browserAddressUrl } from "@brewbot/ui/features/bro
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
-import { actionToast } from "../../../action-toast";
-import { desktopAnalytics } from "../../../analytics";
+import { actionToast } from "../../../app/action-toast";
+import { desktopAnalytics } from "../../../app/analytics";
 import {
   newestBrowserControlSession,
   ownsBrowserTab,
