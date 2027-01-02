@@ -10,7 +10,7 @@
   border-radius: var(--brewbot-radius-card);
 }
 
-.app-window > .app-frame-edge-layout:has(.factory-stage)::before {
+.app-window > .app-frame-edge-layout:has(:is(.factory-stage, .skills-page))::before {
   border-inline-start-color: transparent;
 }
 

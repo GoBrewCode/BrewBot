@@ -108,6 +108,10 @@
   content: "";
 }
 
+.window-rail[data-wide] .window-rail-server-slot::before {
+  width: 100%;
+}
+
 .window-rail-button.window-rail-server > .server-menu-mark {
   width: var(--brewbot-space-6);
   height: var(--brewbot-space-6);
