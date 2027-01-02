@@ -3,7 +3,7 @@ import { HostedServerUpsellDialog } from "@brewbot/ui/features/servers/HostedSer
 import { HostedServerUpsellNotice } from "@brewbot/ui/features/servers/HostedServerUpsellNotice";
 import type { HostedUpsellHost } from "@brewbot/ui/features/servers/hosted-server-upsell-host";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
-import { usePlatform } from "../../platform";
+import { usePlatform } from "../../providers/platform";
 import {
   type HostedUpsellState,
   modalAllowed,

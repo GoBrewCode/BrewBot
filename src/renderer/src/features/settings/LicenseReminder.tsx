@@ -7,7 +7,7 @@ import { LicenseReminderDialog } from "@brewbot/ui/features/billing/LicenseRemin
 import { BuyLicenseDialog } from "@brewbot/ui/features/billing/LicenseSection";
 import { createLicenseStore } from "@brewbot/ui/features/billing/license-store";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
 import { trackLicenseEvent } from "./license-analytics";
 import { claimLicenseReminder, licenseReminderDue, prepareLicenseReminder } from "./license-reminder";
 

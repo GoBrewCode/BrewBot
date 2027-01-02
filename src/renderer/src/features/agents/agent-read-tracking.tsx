@@ -1,4 +1,4 @@
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import type { AgentAutoReadEntry } from "../conversation/conversation-read-state";
 
 const AgentReadTracking = createSimpleContext({

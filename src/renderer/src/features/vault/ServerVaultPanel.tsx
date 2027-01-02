@@ -3,7 +3,7 @@ import type { NearWalletAgent } from "@brewbot/ui/features/vault/VaultNearWallet
 import { type VaultAgentChoice, VaultPanel } from "@brewbot/ui/features/vault/VaultPanel";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type { LinkAccountStore } from "./stores/link-account-store";
 import type { NearWalletStore } from "./stores/near-wallet-store";
 import type { VaultStore } from "./stores/vault-store";

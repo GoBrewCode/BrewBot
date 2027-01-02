@@ -2,7 +2,7 @@ import { DISCONNECTED_ONEPASSWORD_CONNECTOR, type OnePasswordConnectorStatus } f
 import { classifyFailure } from "@brewbot/telemetry";
 import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup, onSettled } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import {
   type ConnectorAnalyticsAction,
   type ConnectorController,

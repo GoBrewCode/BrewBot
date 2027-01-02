@@ -190,7 +190,7 @@ a malformed message (close 1003).
   The barrier makes sure that the confirmed row is in the copy before the overlay goes, so the row
   does not flash back to the old value.
 - The desktop and web clients do not call `mutate`. Their optimistic overlays stay in the renderer
-  (`src/renderer/src/queue-optimistic.ts`, `src/renderer/src/features/crm/crm-optimistic.ts`,
+  (`src/renderer/src/features/conversation/queue-optimistic.ts`, `src/renderer/src/features/crm/crm-optimistic.ts`,
   and the reaction and read-state overlays), because one overlay serves this computer, a joined
   server and the web client. Use `mutate` only in a client that owns its overlay.
 - A row that does not decode, or a key that does not match its row, sets the handle to

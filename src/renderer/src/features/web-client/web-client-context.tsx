@@ -87,14 +87,7 @@ import { duplicateSection as duplicateSectionWith } from "@brewbot/ui/features/s
 import { currentText } from "@brewbot/ui/text";
 import { errorReference, type UserErrorDetails } from "@brewbot/user-errors";
 import { createEffect, createMemo, createSignal, createStore, onSettled, snapshot } from "solid-js";
-import { toAgentProfile } from "../../app-message-projection";
-import {
-  cancelQueueEdit,
-  patchQueueDeliveries,
-  type QueueEdit,
-  reorderQueueEdit,
-  steerQueueEdit,
-} from "../../queue-optimistic";
+import { toAgentProfile } from "../../app/app-message-projection";
 import { backgroundWorkKey } from "../conversation/background-work-key";
 import { messagePromptRequestKey, promptRequestKey } from "../conversation/conversation-keys";
 import {
@@ -112,6 +105,13 @@ import {
   sameReadState,
 } from "../conversation/conversation-read-state";
 import type { PromptAnswerOptions } from "../conversation/conversation-types";
+import {
+  cancelQueueEdit,
+  patchQueueDeliveries,
+  type QueueEdit,
+  reorderQueueEdit,
+  steerQueueEdit,
+} from "../conversation/queue-optimistic";
 import { appendTurnStepLine, type TurnStepLines } from "../conversation/turn-step-lines";
 import { forgetLoadedSchedules, keepLoadedSchedules } from "../schedule/schedule-cache";
 import {

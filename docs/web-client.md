@@ -67,7 +67,7 @@ mock. The separate web preview implements the browser runtime with that same moc
   (with Sign out), Preferences (the interface language and the completion sound), and a Billing
   button below the tabs. The server menu opens the Server settings page of the connected host.
   This browser keeps both preferences, also before sign-in (`web-language-preference.ts`,
-  `completion-sound.ts`). A browser session is listed as Desktop, and it can disconnect any other
+  `preferences/completion-sound.ts`). A browser session is listed as Desktop, and it can disconnect any other
   session of the account, as the desktop app can. Providers & permissions and app updates stay
   desktop only.
 - Sign-in credentials are cookie-only. The browser receives a short connection ticket for the
@@ -111,7 +111,7 @@ mock. The separate web preview implements the browser runtime with that same moc
   serves `agent-publish-v1`; the host publishes with its own account. A plugin app
   that needs a browser sign-in is installed on the host computer, as for a desktop remote admin.
 - Join, marketplace, shared agent, server settings, global search and channel creation use the
-  shared views in `src/renderer/src/WorkspaceOverlayViews.tsx`, as desktop does. An open overlay
+  shared views in `src/renderer/src/app/WorkspaceOverlayViews.tsx`, as desktop does. An open overlay
   suspends the browser view, as on desktop. A toast does not.
 - `/app` accepts three links: `?agent=<id>` from a shared agent page, the four invitation fields from
   the `/join` page, and `?plugin=<slug>` from a plugin page. The client removes the fields after it

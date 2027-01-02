@@ -35,7 +35,7 @@ import {
 import { currentText, useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, onSettled, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { MeetModelSetting } from "../settings/MeetModelSetting";
 import {
   agentModelTargetName,

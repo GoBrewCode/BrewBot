@@ -27,8 +27,8 @@ import type { ComposerAgent } from "@brewbot/ui/data";
 import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
-import { useI18n } from "../../i18n-context";
-import { usePlatform } from "../../platform";
+import { useI18n } from "../../providers/i18n-context";
+import { usePlatform } from "../../providers/platform";
 import { agentDockPort } from "../agent-dock/agent-dock-port";
 import {
   type AgentDockPlacement,

@@ -381,7 +381,7 @@ file, so a share page stays readable for a reader who has no app.
 
 The link raises and focuses the window, and then opens the Marketplace on the Apps tab, at that
 app's page. The transport copies the invite mechanism: an event `plugins:open-listing` and a
-request `plugins:take-pending-listing`, read in `src/renderer/src/app-bootstrap.tsx`. The pending
+request `plugins:take-pending-listing`, read in `src/renderer/src/app/app-bootstrap.tsx`. The pending
 value is necessary, because a message to a window that still loads is lost.
 
 **The link never installs.** No path from the router reaches the install action. The user must press

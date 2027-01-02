@@ -1,5 +1,5 @@
-import { appPort } from "../../app-port";
-import { useNavigation } from "../../navigation";
+import { appPort } from "../../app/app-port";
+import { useNavigation } from "../../providers/navigation";
 import { desktopAgentLevels } from "../conversation/message-delete-access";
 import { useServers } from "../servers/servers-context";
 import { filesPort } from "./files-port";

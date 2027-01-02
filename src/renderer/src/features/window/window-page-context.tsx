@@ -3,8 +3,8 @@ import type { SettingsPageBack, SettingsPagePlacement } from "@brewbot/ui/featur
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import type { PageGroupPage } from "@brewbot/ui/features/window/page-groups";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
-import { useLayout } from "../../layout";
-import { createSimpleContext } from "../../simple-context";
+import { useLayout } from "../../app/layout";
+import { createSimpleContext } from "../../providers/simple-context";
 import { serverHasDashboard } from "../dashboard/dashboard-access";
 import { serverHasStorage } from "../files/storage-usage";
 import { serverSupportsCapability } from "../servers/server-capabilities";

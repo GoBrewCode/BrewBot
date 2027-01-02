@@ -14,7 +14,7 @@ import type {
 } from "@brewbot/ui/features/transfer/InstanceTransferView";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, flush, onCleanup } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 
 export type ServerTransferCalls = Omit<
   BrewBotDesktopApi["instanceTransfer"],

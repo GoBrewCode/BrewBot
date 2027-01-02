@@ -26,7 +26,7 @@ import { ServerPlushLogo } from "@brewbot/ui/server-plush-logo";
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { ServerComputerAccessSetting } from "./ServerComputerAccessSetting";
 import { ServerRemoteChatContentSetting } from "./ServerRemoteChatContentSetting";
 import { ServerSignalHomeSetting } from "./ServerSignalHomeSetting";

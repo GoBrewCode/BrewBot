@@ -1,7 +1,7 @@
 import type { ChannelDraft } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
-import { useNavigation } from "../../navigation";
+import { useNavigation } from "../../providers/navigation";
 import { createAgentActivity } from "../agents/agent-activity";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";

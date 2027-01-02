@@ -21,12 +21,12 @@ import type { ProviderKeyApi } from "@brewbot/ui/features/settings/OpenCodeKeyDi
 import { createSignal, onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { LayoutProvider } from "../src/app/layout";
 import { createProviderRuntimeStore } from "../src/features/provider-updates/provider-runtime-store";
 import { ServerSettingsModal } from "../src/features/servers/ServerSettingsModal";
 import type { HostProviderSettings } from "../src/features/settings/ProviderSettingsSection";
-import { LayoutProvider } from "../src/layout";
-import { PlatformProvider } from "../src/platform";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
+import { PlatformProvider } from "../src/providers/platform";
 import { createStoryDetection, STORY_DETECTED_PROVIDERS } from "./detected-providers-fixture";
 import { createMockBrewBot } from "./mock-brewbot";
 import { createFakeConnection } from "./provider-connection-fixture";

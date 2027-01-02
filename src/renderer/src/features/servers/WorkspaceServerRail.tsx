@@ -1,8 +1,8 @@
 import { ServerRail } from "@brewbot/ui/features/servers/ServerRail";
 import { Show } from "solid-js";
-import { playActionSound } from "../../action-sounds";
-import { useLayout } from "../../layout";
-import { usePlatform } from "../../platform";
+import { useLayout } from "../../app/layout";
+import { playActionSound } from "../../preferences/action-sounds";
+import { usePlatform } from "../../providers/platform";
 import { createNumberedShortcuts } from "../window/workspace-shortcuts";
 import { useServerActions } from "./server-actions";
 

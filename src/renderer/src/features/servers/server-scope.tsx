@@ -19,9 +19,9 @@ import {
   onSettled,
   untrack,
 } from "solid-js";
-import { createShortcut } from "../../keyboard-shortcut-preference";
-import { useNavigation } from "../../navigation";
-import { createSimpleContext } from "../../simple-context";
+import { createShortcut } from "../../preferences/keyboard-shortcut-preference";
+import { useNavigation } from "../../providers/navigation";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAuth } from "../account/account-context";
 import { useAgentThreads } from "../agent-threads/agent-threads-context";
 import { useAgents } from "../agents/agents-context";

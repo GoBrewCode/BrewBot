@@ -15,8 +15,8 @@ import { SlpcWinners } from "@brewbot/ui/features/slpc-team/SlpcWinners";
 import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/app/layout-constants";
 import { ChatChartProvider } from "../src/features/conversation/chat-chart";
-import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import {
   MOCK_DASHBOARD,

@@ -1,6 +1,6 @@
 import type { VoiceTalkMode } from "@brewbot/ui/features/conversation/VoicePill";
 import { createEffect, createSignal } from "solid-js";
-import { createModePreference } from "../../send-shortcut-preference";
+import { createModePreference } from "../../preferences/send-shortcut-preference";
 
 const talk = createModePreference<VoiceTalkMode>("openbot:voice-talk-mode", (stored) =>
   stored === "open" ? "open" : "push",

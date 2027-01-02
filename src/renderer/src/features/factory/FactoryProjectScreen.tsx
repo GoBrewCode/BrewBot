@@ -20,7 +20,7 @@ import { EMPTY_SLPC_FILTER, type SlpcBoardAgent } from "@brewbot/ui/features/slp
 import { currentText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
-import { useNavigation } from "../../navigation";
+import { useNavigation } from "../../providers/navigation";
 import { useChannels } from "../channels/channels-context";
 import { createSlpcAutoAccept } from "../slpc-board/slpc-auto-accept";
 import { createSlpcBoardController } from "../slpc-board/slpc-board-controller";

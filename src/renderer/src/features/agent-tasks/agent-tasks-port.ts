@@ -1,5 +1,5 @@
 import type { AgentTaskInput, BrewBotDesktopApi } from "@brewbot/contracts/ipc";
-import { noteAgentRequest } from "../../agent-requests";
+import { noteAgentRequest } from "../agents/agent-requests";
 
 export interface AgentTasksPort
   extends Pick<

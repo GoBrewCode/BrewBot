@@ -13,7 +13,7 @@ import {
 } from "@brewbot/contracts/ipc";
 import type { AgentMessage, AgentProfile } from "@brewbot/ui/data";
 import type { ChannelWorker } from "@brewbot/ui/features/channels/ChannelActivityIndicator";
-import { toAgentMessage, toAgentMessages } from "../../app-message-projection";
+import { toAgentMessage, toAgentMessages } from "../../app/app-message-projection";
 import { workThreadRow } from "./channel-work-threads";
 
 export function channelMessageHasContent(entry: ChannelMessage): boolean {

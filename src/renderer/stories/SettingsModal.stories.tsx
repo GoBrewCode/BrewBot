@@ -11,14 +11,14 @@ import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui
 import { createSignal, onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { LayoutProvider } from "../src/app/layout";
 import { SettingsModal } from "../src/features/settings/SettingsModal";
 import type { SettingsTab } from "../src/features/settings/settings-tabs";
 import type { CodexLiveAccess } from "../src/features/speech/codex-live-access";
-import { LayoutProvider } from "../src/layout";
-import { PlatformProvider } from "../src/platform";
 import { STORY_AGENTS, STORY_SERVERS } from "../src/preview/fixtures";
 import { createMockBilling } from "../src/preview/mock-billing";
 import type { MockVoiceOptions } from "../src/preview/mock-voice";
+import { PlatformProvider } from "../src/providers/platform";
 import { createMockBrewBot } from "./mock-brewbot";
 import { SettingsPageStory } from "./settings-page-story";
 import { previewStorySoundSettings } from "./sound-feedback-fixture";

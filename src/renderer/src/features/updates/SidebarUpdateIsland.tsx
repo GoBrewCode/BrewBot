@@ -4,8 +4,8 @@ import { AccountUpdateIsland } from "@brewbot/ui/features/account/AccountUpdateI
 import { needsManualDownload } from "@brewbot/ui/features/updates/update-status";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { beam, prepareBeam } from "../../theme-sweep";
+import { actionToast } from "../../app/action-toast";
+import { beam, prepareBeam } from "../../preferences/theme-sweep";
 import { useUpdates } from "./updates-context";
 
 const RESTART_HOLD_MS = 600;

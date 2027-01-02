@@ -26,10 +26,10 @@ import {
 import { DRAFT_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
-import { currentDevicePlatform } from "../../send-shortcut-preference";
-import { windowExtent, windowShape } from "../../window-shape";
+import { currentDevicePlatform } from "../../preferences/send-shortcut-preference";
 import { importPastedFiles } from "../conversation/stores/composer-actions";
 import { openScreenAsk } from "../screen-ask/screen-ask-preference";
+import { windowExtent, windowShape } from "../window/window-shape";
 import {
   AGENT_DOCK_STRIP_FEEL,
   AGENT_DOCK_STRIP_REST,

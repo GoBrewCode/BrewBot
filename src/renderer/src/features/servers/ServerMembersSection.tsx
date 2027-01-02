@@ -59,7 +59,7 @@ import { useText } from "@brewbot/ui/text";
 import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { ServerInvitesEmpty } from "./ServerInvitesEmpty";
 import type { ServerRolesSection } from "./ServerRolesSection";
 import { serverRoleCanAdminister, serverSupportsCapability } from "./server-capabilities";

@@ -80,9 +80,9 @@ import {
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
-import { writeClipboardText } from "../../clipboard";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { writeClipboardText } from "../../app/clipboard";
 import { HostedUpsellRoutinesNotice, hostedUpsellRoutineCreated } from "../servers/hosted-server-upsell-controller";
 import { trackRoutineAction } from "./routine-analytics";
 import {

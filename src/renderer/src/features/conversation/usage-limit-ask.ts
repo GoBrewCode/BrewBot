@@ -16,8 +16,8 @@ import {
   usageLimitAskOptions,
 } from "@brewbot/ui/features/conversation/BackupModels";
 import { type Accessor, createEffect } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { useTurns } from "../../turns";
+import { desktopAnalytics } from "../../app/analytics";
+import { useTurns } from "../../providers/turns";
 import { useAgents } from "../agents/agents-context";
 import { useServers } from "../servers/servers-context";
 

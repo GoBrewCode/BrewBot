@@ -35,14 +35,14 @@ import { SkillLibraryToolbar } from "@brewbot/ui/features/conversation/SkillLibr
 import { AgentPluginSkillRows } from "@brewbot/ui/features/plugins/AgentPluginSkillRows";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { SkillPreview } from "../../components/SkillPreview";
-import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPort } from "../../skills-port";
 import { useChannels } from "../channels/channels-context";
 import { AgentPluginsPanel } from "../plugins/AgentPluginsPanel";
 import { desktopPluginsHost } from "../plugins/plugins-port";
 import { useWindowPage } from "../window/window-page-context";
 import { LocalSkillsLibrary } from "./LocalSkillsLibrary";
+import { type AgentSkillCalls, agentSkillCalls, type SkillCatalogCalls, skillsPort } from "./skills-port";
 
 function mountedChannels() {
   try {

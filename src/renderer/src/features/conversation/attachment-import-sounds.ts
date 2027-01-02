@@ -1,4 +1,4 @@
-import { playActionSound } from "../../action-sounds";
+import { playActionSound } from "../../preferences/action-sounds";
 
 const SLOW_IMPORT_MS = 400;
 const REPEAT_CUE_MS = 250;

@@ -25,7 +25,7 @@ import {
 import { currentText } from "@brewbot/ui/text";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, createMemo, createSignal, mapArray, onCleanup, untrack } from "solid-js";
-import { useShowAcpNotes } from "../../../acp-notes-preference";
+import { useShowAcpNotes } from "../../../preferences/acp-notes-preference";
 import { foldActivityRows } from "../activity-group-timeline";
 import {
   groupAgentMessageMarkers,

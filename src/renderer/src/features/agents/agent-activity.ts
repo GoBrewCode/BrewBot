@@ -3,7 +3,7 @@ import { computeAgentAvatarMoods } from "@brewbot/ui/features/agents/agent-avata
 import { computeSidebarAgentStates } from "@brewbot/ui/features/sidebar/sidebar-agent-states";
 import type { SidebarAgentState } from "@brewbot/ui/features/sidebar/sidebar-types";
 import { createMemo } from "solid-js";
-import { useTurns } from "../../turns";
+import { useTurns } from "../../providers/turns";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { useConversation } from "../conversation/conversation-context";
 import { useServers } from "../servers/servers-context";

@@ -1,7 +1,7 @@
 import type { AvatarColor, AvatarHue } from "@brewbot/contracts/ipc";
 import { type BloubAvatarProfile, createStaticAvatarSvg } from "@brewbot/ui/bloub-avatar";
 import brewBotMark from "../../assets/felt-card/brewbot-mark.svg?url";
-import { loadSvg } from "../../avatar-canvas";
+import { loadSvg } from "./avatar-canvas";
 import { CARD_PLACEMENTS, type CardArt, cardShadowColor, loadCardImage } from "./card-art";
 
 const WORLDS = import.meta.glob<string>("../../assets/flat-card/world/*.webp", {

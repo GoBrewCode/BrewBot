@@ -4,7 +4,7 @@ import { type AttachmentSummary, LOCAL_SERVER_ID } from "@brewbot/contracts/ipc"
 import type { AgentMessage } from "@brewbot/ui/data";
 import { ChatVisual } from "@brewbot/ui/features/conversation/ChatVisual";
 import { createSignal, onCleanup, untrack } from "solid-js";
-import { deviceQuoteShortcut } from "../../send-shortcut-preference";
+import { deviceQuoteShortcut } from "../../preferences/send-shortcut-preference";
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import { isChatVisualAppShortcut } from "./chat-visual-shortcuts";
 import { chatVisualPageUrl } from "./chat-visual-url";

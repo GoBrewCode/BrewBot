@@ -12,8 +12,8 @@ import type { SlpcBoardAgent } from "@brewbot/ui/features/slpc-board/slpc-board-
 import type { SlpcOrgPoint } from "@brewbot/ui/features/slpc-board/slpc-org-drag";
 import { useText } from "@brewbot/ui/text";
 import { createSignal, Match, onCleanup, onSettled, Show, Switch } from "solid-js";
-import { agentSkillCalls } from "../../../skills-port";
 import { AgentSkillsModal } from "../../conversation/AgentSkillsModal";
+import { agentSkillCalls } from "../../conversation/skills-port";
 import { desktopPluginsHost } from "../../plugins/plugins-port";
 
 const countSkills = async (agentId: string) =>

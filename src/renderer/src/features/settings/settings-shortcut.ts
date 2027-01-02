@@ -1,5 +1,5 @@
 import { createHotkey, matchesKeyboardEvent } from "@tanstack/solid-hotkeys";
-import { insideOverlay } from "../../keyboard-shortcut-preference";
+import { insideOverlay } from "../../preferences/keyboard-shortcut-preference";
 
 const SETTINGS_KEYS = ["Control+,", "Meta+,", "Control+Meta+,"] as const;
 

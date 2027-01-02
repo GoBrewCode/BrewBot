@@ -64,10 +64,10 @@ import { teamMemberName } from "@brewbot/ui/features/team/TeamPersonAvatar";
 import { NearPaymentRecordCard } from "@brewbot/ui/features/vault/NearPaymentRecordCard";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, Loading, onSettled, Show, untrack } from "solid-js";
-import { useShowAgentSteps } from "../../agent-steps-preference";
-import { planItems, planTitle, replacedPlanIds } from "../../app-message-projection";
-import { useChatBubbleStyle } from "../../chat-bubble-style-preference";
-import { useCompactMessageActions } from "../../compact-message-actions-preference";
+import { planItems, planTitle, replacedPlanIds } from "../../app/app-message-projection";
+import { useShowAgentSteps } from "../../preferences/agent-steps-preference";
+import { useChatBubbleStyle } from "../../preferences/chat-bubble-style-preference";
+import { useCompactMessageActions } from "../../preferences/compact-message-actions-preference";
 import { useRemoteChatContent } from "../servers/remote-chat-content";
 import {
   remoteRoutineRecovery,

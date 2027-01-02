@@ -12,8 +12,8 @@ import {
 } from "@brewbot/ui/features/conversation/RoutineCalendar";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, onSettled, Show } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { useNavigation } from "../../navigation";
+import { actionToast } from "../../app/action-toast";
+import { useNavigation } from "../../providers/navigation";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import type { RoutinesPort } from "../conversation/routines-port";

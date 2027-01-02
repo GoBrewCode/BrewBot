@@ -9,7 +9,7 @@ import {
   type TalkKeyPlatform,
 } from "@brewbot/ui/features/conversation/talk-key";
 import { createSignal } from "solid-js";
-import { createShortcutPreference, currentDevicePlatform } from "../../send-shortcut-preference";
+import { createShortcutPreference, currentDevicePlatform } from "../../preferences/send-shortcut-preference";
 
 const preference = createShortcutPreference(
   "openbot:voice-talk-key",

@@ -1,5 +1,5 @@
 import { Show } from "solid-js";
-import { devWorktree } from "../../dev-worktree";
+import { devWorktree } from "../../app/dev-worktree";
 
 export function DevWorktreeLabel() {
   return (

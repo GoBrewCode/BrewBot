@@ -1,9 +1,9 @@
 import type { BrowserControlState, BrowserDisplayState, BrowserTab, ServerSummary } from "@brewbot/contracts/ipc";
 import { createSignal } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { usePlatform } from "../../platform";
-import { createScopeGuard } from "../../scope-lifetime";
-import { createSimpleContext } from "../../simple-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { usePlatform } from "../../providers/platform";
+import { createScopeGuard } from "../../providers/scope-lifetime";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { useServerSwitch } from "../servers/server-switch";

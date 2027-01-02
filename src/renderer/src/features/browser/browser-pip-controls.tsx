@@ -3,9 +3,9 @@ import { useText } from "@brewbot/ui/text";
 import { render } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import "../../styles.css";
-import { syncAppearance } from "../../appearance-choice";
-import { I18nProvider } from "../../i18n-context";
-import { markSoftwareRendering } from "../../software-rendering";
+import { markSoftwareRendering } from "../../app/software-rendering";
+import { syncAppearance } from "../../preferences/appearance-choice";
+import { I18nProvider } from "../../providers/i18n-context";
 import { browserPort } from "./browser-port";
 
 function BrowserPictureInPictureControls() {

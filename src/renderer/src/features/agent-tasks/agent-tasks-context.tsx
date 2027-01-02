@@ -5,7 +5,7 @@ import { MESSAGE_DELETE_CAPABILITY } from "@brewbot/contracts/team-protocol/mess
 import { MESSAGE_PINS_CAPABILITY } from "@brewbot/contracts/team-protocol/message-pins-v1";
 import { ROUTINE_CARDS_CAPABILITY } from "@brewbot/contracts/team-protocol/routine-cards-v1";
 import { untrack } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAgents } from "../agents/agents-context";
 import { useServers } from "../servers/servers-context";
 import { agentTasksPort } from "./agent-tasks-port";

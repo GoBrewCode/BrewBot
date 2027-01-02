@@ -4,8 +4,8 @@ import type { ConnectorDetail } from "@brewbot/ui/features/connectors/ConnectorD
 import type { ConnectorId } from "@brewbot/ui/features/connectors/connectors";
 import { currentText } from "@brewbot/ui/text";
 import { createSignal, onCleanup } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
+import { actionToast } from "../../app/action-toast";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
 
 export type ConnectorAnalyticsAction = DesktopAnalyticsProperties<"connector_action">["action"];
 

@@ -15,8 +15,7 @@ import { createVisibleMessageSearch } from "@brewbot/team-client/conversation-vi
 import type { AgentMessage, ComposerThreadMessageMatch } from "@brewbot/ui/data";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createStore, onCleanup, untrack } from "solid-js";
-import { noteAgentRequest } from "../../agent-requests";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import {
   agentMessagesEqual,
   collectThreadMessageMatches,
@@ -24,17 +23,18 @@ import {
   retainThinkingMessages,
   toAgentMessage,
   toAgentMessages,
-} from "../../app-message-projection";
-import { createStoredMessage, updateStored } from "../../app-stored-values";
-import { rendererPerfCount } from "../../perf-count";
-import { usePlatform } from "../../platform";
-import { createScopeGuard } from "../../scope-lifetime";
-import { createSimpleContext } from "../../simple-context";
-import { useTurns } from "../../turns";
-import { isConnectionDrop, useUiErrors } from "../../ui-errors";
+} from "../../app/app-message-projection";
+import { createStoredMessage, updateStored } from "../../app/app-stored-values";
+import { rendererPerfCount } from "../../app/perf-count";
+import { isConnectionDrop, useUiErrors } from "../../app/ui-errors";
+import { usePlatform } from "../../providers/platform";
+import { createScopeGuard } from "../../providers/scope-lifetime";
+import { createSimpleContext } from "../../providers/simple-context";
+import { useTurns } from "../../providers/turns";
 import { useAuth } from "../account/account-context";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { useAgentReadTracking } from "../agents/agent-read-tracking";
+import { noteAgentRequest } from "../agents/agent-requests";
 import { attentionKey } from "../agents/agent-runtime-snapshot";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";

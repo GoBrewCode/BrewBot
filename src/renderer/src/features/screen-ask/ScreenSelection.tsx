@@ -3,7 +3,7 @@ import { IconButton, Scan, X } from "@brewbot/ui";
 import { avatarHeadColor } from "@brewbot/ui/bloub-avatar";
 import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
-import { agentPointerImage } from "../../agent-pointer";
+import { agentPointerImage } from "../computer-use/agent-pointer";
 import { ScreenShortcutWelcome } from "./ScreenShortcutWelcome";
 import { type ScreenPoint, selectionBetween } from "./screen-targets";
 

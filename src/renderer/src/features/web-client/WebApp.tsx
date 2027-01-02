@@ -31,7 +31,7 @@ import { AppLoadingScreen } from "@brewbot/ui/features/account/AppLoadingScreen"
 import { currentText } from "@brewbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, flush, onSettled, Show } from "solid-js";
-import type { DesktopAnalyticsProperties } from "../../analytics";
+import type { DesktopAnalyticsProperties } from "../../app/analytics";
 import {
   configureWebReports,
   reportNotification,
@@ -42,10 +42,10 @@ import {
   webKeepsOff,
   webReportsAgreed,
   webReportsEnabled,
-} from "../../error-reports";
-import { StaticI18nProvider } from "../../i18n-context";
-import { startupLoadingScene } from "../../startup-animation-preference";
-import { syncTextStyle } from "../../text-style-preference";
+} from "../../app/error-reports";
+import { startupLoadingScene } from "../../preferences/startup-animation-preference";
+import { syncTextStyle } from "../../preferences/text-style-preference";
+import { StaticI18nProvider } from "../../providers/i18n-context";
 import { ChatChartProvider } from "../conversation/chat-chart";
 import { clearStoredQueueEdit, clearStoredThreadQueueEdit } from "../conversation/composer-draft";
 import { clearStoredComposerDrafts } from "../conversation/composer-draft-storage";

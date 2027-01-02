@@ -1,10 +1,10 @@
 import { BREWBOT_AGENT_TEMPLATE_ORIGIN } from "@brewbot/contracts/agent-template-links";
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { Show } from "solid-js";
-import { appPort } from "../../app-port";
-import { writeClipboardText } from "../../clipboard";
-import { usePlatform } from "../../platform";
-import { deviceSendShortcut } from "../../send-shortcut-preference";
+import { appPort } from "../../app/app-port";
+import { writeClipboardText } from "../../app/clipboard";
+import { deviceSendShortcut } from "../../preferences/send-shortcut-preference";
+import { usePlatform } from "../../providers/platform";
 import { useAgents } from "../agents/agents-context";
 import { useServers } from "../servers/servers-context";
 import { usePresence } from "../team/team-context";

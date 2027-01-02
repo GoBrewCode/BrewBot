@@ -2,7 +2,7 @@ import type { AboveAppsSupport } from "@brewbot/contracts/ipc";
 import type { AppTextKey } from "@brewbot/i18n";
 import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@brewbot/ui";
 import { createSignal, Show } from "solid-js";
-import { useI18n } from "../../i18n-context";
+import { useI18n } from "../../providers/i18n-context";
 
 interface RowText {
   title: AppTextKey;

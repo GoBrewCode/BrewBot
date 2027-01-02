@@ -5,10 +5,10 @@ import type { AgentMessage } from "@brewbot/ui/data";
 import { customBackdropChoice, messageHtmlBackdropPage } from "@brewbot/ui/features/conversation/chat-backdrop";
 import { useText } from "@brewbot/ui/text";
 import { createEffect } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { agentBackdropPages, showNewAgentBackdrop } from "../../agent-backdrops";
-import { setChatBackdrop, useChatBackdrop } from "../../chat-backdrop-preference";
-import { addCustomBackdrop, customBackdropKind, removeCustomBackdrop } from "../../custom-backdrops";
+import { actionToast } from "../../app/action-toast";
+import { agentBackdropPages, showNewAgentBackdrop } from "../../preferences/agent-backdrops";
+import { setChatBackdrop, useChatBackdrop } from "../../preferences/chat-backdrop-preference";
+import { addCustomBackdrop, customBackdropKind, removeCustomBackdrop } from "../../preferences/custom-backdrops";
 import type { ConversationRuntime } from "./conversation-runtime";
 import { PENDING_SEND_ID_PREFIX } from "./stores/pending-send-store";
 

@@ -31,8 +31,8 @@ import { ServerMark, serverStatusLabels } from "@brewbot/ui/features/servers/Ser
 import type { GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
-import { useI18n } from "../../i18n-context";
-import { usePlatform } from "../../platform";
+import { useI18n } from "../../providers/i18n-context";
+import { usePlatform } from "../../providers/platform";
 import { settingsPort } from "./settings-port";
 import { XWaylandRestartRow } from "./XWaylandRestartRow";
 

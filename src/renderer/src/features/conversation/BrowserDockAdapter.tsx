@@ -20,7 +20,7 @@ import { BrowserDock, type BrowserIslandContent } from "@brewbot/ui/features/bro
 import { browserActionLabel } from "@brewbot/ui/features/browser/browser-action-labels";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Show, snapshot, untrack } from "solid-js";
-import { deviceSendShortcut } from "../../send-shortcut-preference";
+import { deviceSendShortcut } from "../../preferences/send-shortcut-preference";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { browserElementNotesMessage } from "./browser-element-notes-message";
 import { browserSecretVault } from "./browser-secret-vault";

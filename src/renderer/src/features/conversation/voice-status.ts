@@ -2,7 +2,7 @@ import { type AppTextKey, matchingSourceKeys } from "@brewbot/i18n";
 import { currentText } from "@brewbot/ui/text";
 import { isDigitallySilent } from "@brewbot/ui/voice-recording";
 import { normalizeMessage } from "@brewbot/user-errors/reference";
-import { currentDevicePlatform } from "../../send-shortcut-preference";
+import { currentDevicePlatform } from "../../preferences/send-shortcut-preference";
 
 export type VoiceStopNotice = "limit" | "microphone";
 

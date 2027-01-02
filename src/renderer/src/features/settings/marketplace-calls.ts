@@ -8,8 +8,8 @@ import type {
 } from "@brewbot/contracts/ipc";
 import type { PluginCatalog } from "@brewbot/contracts/plugin-catalog";
 import type { T3CodeFound } from "@brewbot/ui/features/marketplace/T3CodeConnect";
-import { appPort } from "../../app-port";
-import { type AgentSkillCalls, agentSkillCalls, type SkillsPort, skillsPort } from "../../skills-port";
+import { appPort } from "../../app/app-port";
+import { type AgentSkillCalls, agentSkillCalls, type SkillsPort, skillsPort } from "../conversation/skills-port";
 
 export interface MarketplaceCalls {
   skills: Pick<SkillsPort["skills"], "get" | "getBySlug" | "list">;

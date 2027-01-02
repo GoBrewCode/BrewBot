@@ -1,6 +1,6 @@
 import { type AppAppearance, DEFAULT_APP_APPEARANCE, isAppAppearance } from "@brewbot/contracts/app-appearance";
 import { createEffect, createSignal, onCleanup } from "solid-js";
-import { syncColorScheme } from "../../color-scheme";
+import { syncColorScheme } from "../../preferences/color-scheme";
 import { WEB_APPEARANCE_STORAGE_KEY as STORAGE_KEY } from "./web-appearance-boot";
 
 type AppearanceStorage = Pick<Storage, "getItem" | "setItem">;

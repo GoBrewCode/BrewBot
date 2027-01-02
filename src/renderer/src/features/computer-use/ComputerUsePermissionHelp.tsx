@@ -3,7 +3,7 @@ import type { AppTextKey } from "@brewbot/i18n";
 import { Button, Check, GripVertical, IconButton, Monitor, MousePointer2, Settings, X } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, onSettled, Show } from "solid-js";
-import { shortcutLabel } from "../../keyboard-shortcut-preference";
+import { shortcutLabel } from "../../preferences/keyboard-shortcut-preference";
 import { computerUsePort } from "./computer-use-port";
 
 const PERMISSION_HELP: Record<MacPermissionId, { title: AppTextKey; pane: AppTextKey; icon: typeof Monitor }> = {

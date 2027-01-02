@@ -4,9 +4,9 @@ import { toast } from "@brewbot/ui";
 import { PublishAgentDialog } from "@brewbot/ui/features/agents/PublishAgentDialog";
 import { currentText } from "@brewbot/ui/text";
 import { createStore } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
-import { writeClipboardText } from "../../clipboard";
+import { actionToast } from "../../app/action-toast";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
+import { writeClipboardText } from "../../app/clipboard";
 import { renderAgentTemplateCard } from "./agent-template-card";
 import { type AgentTemplatePublishCalls, agentTemplatesPort } from "./agent-templates-port";
 

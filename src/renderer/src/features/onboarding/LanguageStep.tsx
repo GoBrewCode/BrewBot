@@ -3,8 +3,8 @@ import { type AppLanguage, formatLocale, type TranslatedLocale } from "@brewbot/
 import { LanguageWheel } from "@brewbot/ui/features/account/LanguageWheel";
 import { TextProvider } from "@brewbot/ui/text";
 import { createSignal, onSettled } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { useI18n } from "../../i18n-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { useI18n } from "../../providers/i18n-context";
 
 export function LanguageStep(props: { variant: AppVariant; reopened: boolean; onDone: () => void }) {
   const i18n = useI18n();

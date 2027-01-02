@@ -1,7 +1,7 @@
 import { LOCAL_SERVER_ID } from "@brewbot/contracts/ipc";
 import { SkillsView } from "@brewbot/ui/features/skills/SkillsView";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
-import { useNavigation } from "../../navigation";
+import { useNavigation } from "../../providers/navigation";
 import { useAgents } from "../agents/agents-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
 import { serverCanAdminister } from "../servers/server-capabilities";

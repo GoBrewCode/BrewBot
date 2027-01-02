@@ -9,8 +9,8 @@ import { AGENT_DELETE_UNDO_MS } from "@brewbot/ui/features/agents/AgentDeleteUnd
 import { AgentMemoriesView } from "@brewbot/ui/features/conversation/AgentMemoriesView";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
 import type { MemoriesPort } from "./memories-port";
 
 interface AgentMemoriesSettingsProps {

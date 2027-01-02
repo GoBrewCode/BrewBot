@@ -10,7 +10,7 @@ import {
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
 import { z } from "zod";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 
 const REMINDER_STORAGE_KEY = "openbot:server-plan-reminders";
 const REMINDER_INTERVAL_MS = 24 * 60 * 60_000;

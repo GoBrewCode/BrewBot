@@ -30,7 +30,7 @@ import {
 } from "@brewbot/ui/features/workflows/workflow-start";
 import { currentText, useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { WorkflowBuilder } from "./WorkflowBuilder";
 import { mediaServiceAccountName, noteMediaStepEnded } from "./workflow-media-credits";
 import { createWorkflowsController, type WorkflowRequest } from "./workflows-controller";

@@ -1,6 +1,6 @@
 import type { PageHeaderFrame } from "@brewbot/ui/features/window/PageHeader";
 import type { Accessor } from "solid-js";
-import { usePlatform } from "../../platform";
+import { usePlatform } from "../../providers/platform";
 import { createNarrowWindow } from "./narrow-window";
 
 export function createPageHeaderFrame(): Accessor<PageHeaderFrame | undefined> {

@@ -34,7 +34,7 @@ import { useText } from "@brewbot/ui/text";
 import { errorReference } from "@brewbot/user-errors";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, onSettled, Show, snapshot } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { createPageHeaderFrame } from "../window/page-header-frame";
 import { createBackgroundRefresh } from "./background-refresh";
 import {

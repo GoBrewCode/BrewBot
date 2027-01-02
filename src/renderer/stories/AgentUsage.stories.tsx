@@ -10,8 +10,8 @@ import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { AgentUsagePanel } from "../src/features/usage/AgentUsagePanel";
 import { forgetUsageReports } from "../src/features/usage/usage-report-cache";
-import { PlatformProvider } from "../src/platform";
 import { mockHostAnalytics } from "../src/preview/mock-agent-analytics";
+import { PlatformProvider } from "../src/providers/platform";
 import { createMockBrewBot } from "./mock-brewbot";
 
 type UsageStoryState =

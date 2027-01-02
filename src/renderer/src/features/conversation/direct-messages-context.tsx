@@ -8,10 +8,10 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, onSettled } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
-import { usePlatform } from "../../platform";
-import { createScopeGuard } from "../../scope-lifetime";
-import { createSimpleContext } from "../../simple-context";
+import { desktopAnalytics } from "../../app/analytics";
+import { usePlatform } from "../../providers/platform";
+import { createScopeGuard } from "../../providers/scope-lifetime";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useServers } from "../servers/servers-context";
 import { usePresence } from "../team/team-context";
 import { useWindowPage } from "../window/window-page-context";

@@ -5,7 +5,7 @@ import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { TasksView } from "../src/features/tasks/TasksView";
 import { desktopTasksSource } from "../src/features/tasks/tasks-port";
-import { PlatformProvider } from "../src/platform";
+import { PlatformProvider } from "../src/providers/platform";
 import { requireFixture, STORY_AGENTS } from "./fixtures";
 import { createMockBrewBot } from "./mock-brewbot";
 

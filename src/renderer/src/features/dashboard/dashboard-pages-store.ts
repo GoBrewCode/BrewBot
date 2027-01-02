@@ -8,8 +8,8 @@ import type {
 import { classifyFailure } from "@brewbot/telemetry";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { writeClipboardText } from "../../clipboard";
+import { actionToast } from "../../app/action-toast";
+import { writeClipboardText } from "../../app/clipboard";
 import { type DashboardPort, dashboardPort } from "./dashboard-port";
 
 const NO_PAGES: readonly DashboardPageSummary[] = [];

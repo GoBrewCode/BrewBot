@@ -9,7 +9,7 @@ import {
   insideOverlay,
   matchesShortcut,
   shortcutEnvironment,
-} from "../../keyboard-shortcut-preference";
+} from "../../preferences/keyboard-shortcut-preference";
 
 interface WorkspaceShortcutActions {
   canCreateAgent: () => boolean;

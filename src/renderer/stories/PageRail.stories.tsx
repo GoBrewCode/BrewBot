@@ -16,7 +16,7 @@ import { useText } from "@brewbot/ui/text";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { railPinnedPages } from "../src/rail-pins";
+import { railPinnedPages } from "../src/features/window/rail-pins";
 import { STORY_SERVERS } from "./fixtures";
 
 const nowSeconds = Math.floor(Date.now() / 1_000);
