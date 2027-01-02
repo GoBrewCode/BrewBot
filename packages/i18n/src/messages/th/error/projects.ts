@@ -27,6 +27,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "งานนี้ไม่ได้รอการอนุมัติจากคุณ",
   "error.projects.approveStale": "มีคอมมิตใหม่ในงานหลังจากที่คุณตรวจแล้ว ให้ตรวจอีกครั้ง",
   "error.projects.reasonInvalid": "เขียนเหตุผลที่ส่งงานกลับ ไม่เกิน 2000 ตัวอักษร",
+  "error.projects.rulesFull": "กฎของโปรเจ็กต์เต็มแล้ว ลดกฎในส่วนกฎ แล้วส่งงานกลับอีกครั้ง",
   "error.projects.worktreeBusy": "งานยังทำงานอยู่ ให้รอจนจบก่อนลบสำเนาการทำงาน",
   "error.projects.fileOutside": "ไฟล์นี้ไม่ได้อยู่ในสำเนาการทำงานของงาน",
   "error.projects.copyKept": "BrewBot เก็บสำเนาการทำงานของงานนี้ไว้แล้ว",

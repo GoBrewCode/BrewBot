@@ -34,6 +34,8 @@ export const messages = {
   "error.projects.approveStale":
     "あなたが確認してから、タスクに新しいコミットが追加されました。もう一度確認してください。",
   "error.projects.reasonInvalid": "タスクを差し戻す理由を、2000 文字以内で書いてください。",
+  "error.projects.rulesFull":
+    "プロジェクトのルールがいっぱいです。ルールで短くしてから、もう一度タスクを差し戻してください。",
   "error.projects.worktreeBusy": "タスクはまだ実行中です。作業コピーを削除する前に終了するのを待ってください。",
   "error.projects.fileOutside": "このファイルはタスクの作業コピーの中にありません。",
   "error.projects.copyKept": "BrewBot はこのタスクの作業コピーを残しました。",

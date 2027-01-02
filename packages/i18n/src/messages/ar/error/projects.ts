@@ -27,6 +27,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "هذه المهمة لا تنتظر موافقتك.",
   "error.projects.approveStale": "أُضيفت إيداعات جديدة إلى المهمة بعد مراجعتك. راجعها مرة أخرى.",
   "error.projects.reasonInvalid": "اكتب سبب إعادة المهمة، بحد أقصى 2000 حرف.",
+  "error.projects.rulesFull": "قواعد المشروع ممتلئة. اختصر القواعد في «القواعد»، ثم أعد إرسال المهمة.",
   "error.projects.worktreeBusy": "المهمة ما زالت قيد التشغيل. انتظر حتى تنتهي قبل حذف نسخة عملها.",
   "error.projects.fileOutside": "هذا الملف ليس داخل نسخة عمل المهمة.",
   "error.projects.copyKept": "احتفظ BrewBot بنسخة العمل الخاصة بهذه المهمة.",

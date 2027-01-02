@@ -31,6 +31,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Bu görev sizin onayınızı beklemiyor.",
   "error.projects.approveStale": "Siz inceledikten sonra göreve yeni commit'ler eklendi. Yeniden inceleyin.",
   "error.projects.reasonInvalid": "Görevi geri göndermenin nedenini yazın, en fazla 2000 karakter.",
+  "error.projects.rulesFull":
+    "Proje kuralları dolu. Kuralları Kurallar bölümünde kısaltın, sonra görevi yeniden geri gönderin.",
   "error.projects.worktreeBusy": "Görev hâlâ çalışıyor. Çalışma kopyasını kaldırmadan önce bitmesini bekleyin.",
   "error.projects.fileOutside": "Bu dosya görevin çalışma kopyasının içinde değil.",
   "error.projects.copyKept": "BrewBot bu görevin çalışma kopyasını sakladı.",

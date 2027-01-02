@@ -53,6 +53,11 @@ export const messages = {
   "factoryReview.sendBack.reason": "Raison",
   "factoryReview.sendBack.required": "Écrivez une raison avant de renvoyer la tâche.",
   "factoryReview.sendBack.confirm": "Renvoyer",
+  "factoryReview.sendBack.remember": "Retenir pour tout le projet",
+  "factoryReview.sendBack.ruleLabel": "Règle à retenir",
+  "factoryReview.sendBack.ruleRequired": "Écrivez la règle ou décochez la case.",
+  "factoryReview.sendBack.ruleTooLong":
+    "Raccourcissez la règle à {limit} caractères. Elle n'est pas coupée automatiquement.",
   "factoryReview.approve.pushButton": "Approuver et envoyer",
   "factoryReview.approve.mergeButton": "Approuver et fusionner",
   "factoryReview.approve.markDoneButton": "Marquer comme terminée",

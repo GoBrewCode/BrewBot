@@ -29,6 +29,7 @@ export const messages = defineMessages("error.projects", {
   "error.projects.approveNotWaiting": "This task is not waiting for your approval.",
   "error.projects.approveStale": "The task has new commits since you reviewed it. Review it again.",
   "error.projects.reasonInvalid": "Write the reason for sending the task back, up to 2000 characters.",
+  "error.projects.rulesFull": "The project rules are full. Shorten the rules in Rules, then send the task back again.",
   "error.projects.worktreeBusy": "The task is still running. Wait until it ends before you remove its work copy.",
   "error.projects.fileOutside": "This file is not inside the work copy of the task.",
   "error.projects.copyKept": "BrewBot kept the work copy of this task.",

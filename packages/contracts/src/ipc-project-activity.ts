@@ -192,6 +192,7 @@ export type ProjectTaskActionInput = ProjectReviewInput;
 
 export interface ProjectSendBackInput extends ProjectReviewInput {
   reason: string;
+  rule?: string;
 }
 
 export interface ProjectFileInput extends ProjectReviewInput {

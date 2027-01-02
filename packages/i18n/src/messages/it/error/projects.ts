@@ -33,6 +33,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Questa attività non è in attesa della tua approvazione.",
   "error.projects.approveStale": "L'attività ha nuovi commit da quando l'hai controllata. Ricontrollala.",
   "error.projects.reasonInvalid": "Scrivi il motivo per rimandare l'attività indietro, fino a 2000 caratteri.",
+  "error.projects.rulesFull":
+    "Le regole del progetto sono piene. Accorciale in Regole, poi rimanda indietro l'attività.",
   "error.projects.worktreeBusy":
     "L'attività è ancora in esecuzione. Attendi che finisca prima di rimuovere la sua copia di lavoro.",
   "error.projects.fileOutside": "Questo file non si trova nella copia di lavoro dell'attività.",

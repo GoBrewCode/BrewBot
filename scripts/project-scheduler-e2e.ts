@@ -448,6 +448,7 @@ async function conflictFixture(channel: string, schedulerGit: ProjectGit) {
     store,
     git: projectGit({ launch, dataRoot: join(root, "project-tasks") }),
     bot: scheduler,
+    rules: { instructions: () => "", save: async () => undefined },
     changed: () => undefined,
   });
   await scheduler.tick(channel);
@@ -1300,6 +1301,29 @@ scenarios.push([
 ]);
 
 scenarios.push([
+  "43 a rule changed while the task runs reaches the review thread at its next turn",
+  async () => {
+    const channel = "chan-review-rules";
+    project(channel, ["bot", "reviewer"]);
+    board.byChannel.set(channel, [item(320, "Review rules")]);
+    store.setPlan(channel, "320", "light", [], []);
+    rulesByChannel.set(channel, "Old review rule");
+    agent.holdTitles.add("Review rules");
+    const scheduler = makeScheduler();
+    await scheduler.tick(channel);
+    await until(() => agent.opened.some((thread) => thread.title === "Review rules"), "task thread running");
+    rulesByChannel.set(channel, "New review rule");
+    agent.release();
+    await until(() => stateOf(channel, "320") === "waiting", "review judged");
+    const review = agent.opened.find((thread) => thread.title === "Review: Review rules");
+    assert.ok(review?.text.includes("New review rule"), "the review thread gets the new rule");
+    assert.ok(!review?.text.includes("Old review rule"), "the old rule is gone from the review");
+    rulesByChannel.delete(channel);
+    scheduler.dispose();
+  },
+]);
+
+scenarios.push([
   "27 a planned task that is not approved does not start",
   async () => {
     const channel = "chan-not-approved";
@@ -1330,7 +1354,14 @@ scenarios.push([
     const service = createProjectService({
       store,
       tasks: scheduler,
-      approval: createProjectApproval({ database: db, store, git: core, bot: scheduler, changed: () => undefined }),
+      approval: createProjectApproval({
+        database: db,
+        store,
+        git: core,
+        bot: scheduler,
+        rules: { instructions: () => "", save: async () => undefined },
+        changed: () => undefined,
+      }),
       git: projectGitInspector(core),
       reviewGit: projectReviewGit(core),
       channels: {
@@ -1472,6 +1503,7 @@ scenarios.push([
       store,
       git: core,
       bot: scheduler,
+      rules: { instructions: () => "", save: async () => undefined },
       changed: () => undefined,
     });
     const row = store.get(channel);

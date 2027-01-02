@@ -30,6 +30,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "이 작업은 사용자의 승인을 기다리고 있지 않습니다.",
   "error.projects.approveStale": "사용자가 검토한 뒤 작업에 새 커밋이 추가되었습니다. 다시 검토하세요.",
   "error.projects.reasonInvalid": "작업을 돌려보내는 이유를 2000자 이하로 입력하세요.",
+  "error.projects.rulesFull": "프로젝트 규칙이 가득 찼습니다. 규칙에서 줄인 뒤 작업을 다시 돌려보내세요.",
   "error.projects.worktreeBusy": "작업이 아직 실행 중입니다. 작업 복사본을 삭제하기 전에 끝날 때까지 기다리세요.",
   "error.projects.fileOutside": "이 파일은 작업의 작업 복사본 안에 있지 않습니다.",
   "error.projects.copyKept": "BrewBot이 이 작업의 작업 복사본을 유지했습니다.",

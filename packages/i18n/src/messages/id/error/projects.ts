@@ -31,6 +31,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "Tugas ini tidak sedang menunggu persetujuan Anda.",
   "error.projects.approveStale": "Tugas ini punya commit baru sejak Anda meninjaunya. Tinjau ulang.",
   "error.projects.reasonInvalid": "Tulis alasan mengembalikan tugas, hingga 2000 karakter.",
+  "error.projects.rulesFull": "Aturan proyek sudah penuh. Persingkat aturan di Aturan, lalu kembalikan tugas lagi.",
   "error.projects.worktreeBusy": "Tugas masih berjalan. Tunggu sampai selesai sebelum menghapus salinan kerjanya.",
   "error.projects.fileOutside": "File ini tidak berada di dalam salinan kerja tugas.",
   "error.projects.copyKept": "BrewBot menyimpan salinan kerja tugas ini.",

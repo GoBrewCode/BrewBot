@@ -31,6 +31,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "Эта задача не ждёт вашего одобрения.",
   "error.projects.approveStale": "После вашей проверки в задаче появились новые коммиты. Проверьте её снова.",
   "error.projects.reasonInvalid": "Напишите причину возврата задачи, не более 2000 символов.",
+  "error.projects.rulesFull": "Правила проекта заполнены. Сократите их в разделе «Правила» и снова верните задачу.",
   "error.projects.worktreeBusy": "Задача ещё выполняется. Дождитесь завершения, прежде чем удалять её рабочую копию.",
   "error.projects.fileOutside": "Этот файл находится не в рабочей копии задачи.",
   "error.projects.copyKept": "BrewBot сохранил рабочую копию этой задачи.",

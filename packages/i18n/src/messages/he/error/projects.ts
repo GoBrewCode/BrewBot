@@ -27,6 +27,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "המשימה הזו לא מחכה לאישור שלכם.",
   "error.projects.approveStale": "למשימה יש commits חדשים מאז שבדקתם אותה. בדקו אותה שוב.",
   "error.projects.reasonInvalid": "כתבו את הסיבה להחזרת המשימה, עד 2000 תווים.",
+  "error.projects.rulesFull": "כללי הפרויקט מלאים. קצרו אותם בכללים ושלחו את המשימה שוב.",
   "error.projects.worktreeBusy": "המשימה עדיין רצה. המתינו לסיומה לפני שמסירים את עותק העבודה שלה.",
   "error.projects.fileOutside": "הקובץ הזה לא נמצא בתוך עותק העבודה של המשימה.",
   "error.projects.copyKept": "BrewBot שמר את עותק העבודה של המשימה הזו.",

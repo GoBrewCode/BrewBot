@@ -8,6 +8,7 @@ import type { ProjectGit, ProjectGitTask } from "../project-git/project-git";
 import type { ProjectGitError } from "../project-git/project-git-errors";
 import { SlpcStore } from "../slpc-board/slpc-store";
 import type { ProjectJournal } from "./project-journal";
+import { appendProjectRule, type ProjectRulesStore } from "./project-rules";
 import type { ProjectRow, ProjectRunRow, ProjectStore } from "./project-store";
 
 const ACTOR = "BrewBot";
@@ -23,6 +24,7 @@ export interface ProjectApprovalDependencies {
   store: ProjectStore;
   git: ProjectGit;
   bot: ProjectBotPort;
+  rules: ProjectRulesStore;
   changed: () => void;
   journal?: ProjectJournal | undefined;
   now?: () => string;
@@ -155,6 +157,7 @@ export function createProjectApproval(deps: ProjectApprovalDependencies) {
     if (reason === "" || reason.length > REASON_LIMIT) fail(sourceText("error.projects.reasonInvalid"));
     await exclusive(project.channelId, async () => {
       const run = waiting(project, input.itemId);
+      if (input.rule !== undefined) await appendProjectRule(deps.rules, project.channelId, input.rule);
       const itemId = Number(run.itemId);
       const previous = board.getItem(itemId)?.item.state;
       moveItem(itemId, "Active");

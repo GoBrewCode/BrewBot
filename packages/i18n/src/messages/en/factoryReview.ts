@@ -59,6 +59,10 @@ export const messages = defineMessages("factoryReview", {
   "factoryReview.sendBack.reason": "Reason",
   "factoryReview.sendBack.required": "Write a reason before sending the task back.",
   "factoryReview.sendBack.confirm": "Send back",
+  "factoryReview.sendBack.remember": "Remember for the whole project",
+  "factoryReview.sendBack.ruleLabel": "Rule to remember",
+  "factoryReview.sendBack.ruleRequired": "Write the rule, or untick the box.",
+  "factoryReview.sendBack.ruleTooLong": "Shorten the rule to {limit} characters. It is not cut for you.",
 
   "factoryReview.approve.pushButton": "Approve & push",
   "factoryReview.approve.mergeButton": "Approve & merge",

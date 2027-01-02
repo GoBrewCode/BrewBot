@@ -31,6 +31,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Deze taak wacht niet op jouw goedkeuring.",
   "error.projects.approveStale": "De taak heeft nieuwe commits sinds je hem hebt bekeken. Bekijk hem opnieuw.",
   "error.projects.reasonInvalid": "Schrijf de reden om de taak terug te sturen, maximaal 2000 tekens.",
+  "error.projects.rulesFull":
+    "De projectregels zitten vol. Maak ze korter bij Regels en stuur de taak daarna opnieuw terug.",
   "error.projects.worktreeBusy": "De taak loopt nog. Wacht tot hij klaar is voordat je de werkkopie verwijdert.",
   "error.projects.fileOutside": "Dit bestand staat niet in de werkkopie van de taak.",
   "error.projects.copyKept": "BrewBot heeft de werkkopie van deze taak bewaard.",
