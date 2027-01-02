@@ -147,6 +147,7 @@ export * from "./ipc-workflow-slack";
 export * from "./ipc-workflow-telegram";
 export * from "./ipc-workflow-trigger-fields";
 export * from "./ipc-workflows";
+export * from "./ipc-workspace-import";
 export * from "./marketplace-suggestion-events";
 export * from "./mcp-sign-in-events";
 export * from "./message-link-source";

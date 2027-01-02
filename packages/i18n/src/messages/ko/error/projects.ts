@@ -87,4 +87,15 @@ export const messages = {
   "error.projects.runNotResumable": "응답을 받을 수 있는 작업은 대기 중이거나 실행 중인 작업뿐입니다.",
   "error.projects.runResumeRefused": "이 작업은 검토할 준비가 되었습니다. 대신 승인하거나 돌려보내세요.",
   "error.projects.planFolderInside": "계획은 프로젝트 폴더 밖에서 실행되어야 합니다.",
+  "error.projects.importNotWorkspace":
+    "이 폴더는 BrewBot 작업 공간이 아닙니다. projects 폴더나 harness 데이터베이스가 필요합니다.",
+  "error.projects.importNothing": "가져올 프로젝트나 미배정 작업을 하나 이상 고르세요.",
+  "error.projects.importFailed": "가져오기에 실패했습니다. 아무것도 바뀌지 않았습니다.",
+  "error.projects.documentPath": "이 문서 경로는 허용되지 않습니다. 프로젝트 문서 안의 파일을 고르세요.",
+  "error.projects.documentMissing": "이 문서는 더 이상 없습니다.",
+  "error.projects.documentExcluded": "이 파일은 추가할 수 없습니다. 비밀 정보나 생성된 폴더로 보입니다.",
+  "error.projects.documentNotFile": "일반 파일을 고르세요. 링크와 폴더는 쓸 수 없습니다.",
+  "error.projects.documentTooLarge": "1 MB를 넘는 문서는 추가할 수 없습니다.",
+  "error.projects.documentExists": "같은 이름의 문서가 이미 있습니다. 먼저 삭제하세요.",
+  "error.projects.documentSection": "섹션으로 docs, plans, map 중 하나를 고르세요.",
 } as const satisfies PartialTranslation<typeof source>;

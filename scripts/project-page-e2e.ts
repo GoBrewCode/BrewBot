@@ -393,7 +393,7 @@ async function run(): Promise<void> {
 
     await scenario(
       browser,
-      "flow: cards, project, seven sections, task, Back, Diagram, Schedule chip, search",
+      "flow: cards, project, eight sections, task, Back, Diagram, Schedule chip, search",
       PLAYGROUND,
       async (page, shot) => {
         await page.getByRole("button", { name: "Agent factory" }).first().click();
@@ -410,6 +410,7 @@ async function run(): Promise<void> {
           ["Plan", "Plan"],
           ["Checks", "Checks"],
           ["Rules", "Rules"],
+          ["Docs", "Docs"],
           ["Team", "Team"],
           ["History", "History"],
           ["Settings", "Settings"],
@@ -463,7 +464,7 @@ async function run(): Promise<void> {
         await page.getByRole("region", { name: "Needs you" }).locator('[data-task-id="202"]').click();
         await page.getByRole("button", { name: "Close", exact: true }).waitFor();
         await shot("searched-task");
-        return "cards, project, seven sections, Esc returned focus to #201, Back, Diagram, Schedule chip cleared, search opened #202";
+        return "cards, project, eight sections, Esc returned focus to #201, Back, Diagram, Schedule chip cleared, search opened #202";
       },
     );
 
@@ -586,6 +587,233 @@ async function run(): Promise<void> {
         await planRow.waitFor({ state: "detached" });
         await shot("approved");
         return "#101 is listed with Review; Review opens the review dialog; Approve is off until expanded, then removes the plan row";
+      },
+    );
+
+    await scenario(
+      browser,
+      "docs: the list is grouped, and the name filter narrows it",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByRole("button", { name: "Open guide.md" }).waitFor();
+        assert.equal(await docs.getByRole("button", { name: "Open cart.reqs.md" }).count(), 1);
+        await shot("list");
+        const filter = docs.getByRole("searchbox", { name: "Filter by name" });
+        await filter.fill("cart");
+        await docs.getByRole("button", { name: "Open cart.reqs.md" }).waitFor();
+        assert.equal(await docs.getByRole("button", { name: "Open guide.md" }).count(), 0, "the filter hides guide.md");
+        await filter.fill("nothing-here");
+        await docs.getByText("No file matches this name.").waitFor();
+        await filter.fill("");
+        await docs.getByRole("button", { name: "Open guide.md" }).waitFor();
+        return "four files grouped by folder; the filter narrows the list and shows an empty match";
+      },
+    );
+
+    await scenario(
+      browser,
+      "docs: add puts a file in the list; remove asks first, Cancel keeps it, Move to Trash removes it",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByRole("button", { name: "Open guide.md" }).waitFor();
+        await docs.getByRole("button", { name: "Add files" }).click();
+        await docs.getByRole("button", { name: "Open added-1.md" }).waitFor();
+        await docs.getByRole("button", { name: "Remove guide.md" }).click();
+        const dialog = page.getByRole("alertdialog").filter({ hasText: "Remove guide.md?" });
+        await dialog.waitFor();
+        assert.equal(await dialog.getByText("The file goes to the Trash.", { exact: false }).count(), 1);
+        await shot("remove-asks");
+        await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+        await dialog.waitFor({ state: "detached" });
+        assert.equal(await docs.getByRole("button", { name: "Open guide.md" }).count(), 1, "Cancel keeps guide.md");
+        await docs.getByRole("button", { name: "Remove guide.md" }).click();
+        await page
+          .getByRole("alertdialog")
+          .filter({ hasText: "Remove guide.md?" })
+          .getByRole("button", { name: "Move to Trash" })
+          .click();
+        await docs.getByRole("button", { name: "Open guide.md" }).waitFor({ state: "detached" });
+        return "Add files lists added-1.md; Cancel keeps guide.md; Move to Trash removes it";
+      },
+    );
+
+    await scenario(
+      browser,
+      "docs: a load error shows its message, and Retry loads the list",
+      "app--playground-docs-load-fails",
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByRole("alert").filter({ hasText: "The document service is offline." }).waitFor();
+        await shot("load-error");
+        await docs.getByRole("button", { name: "Retry", exact: true }).click();
+        await docs.getByRole("button", { name: "Open guide.md" }).waitFor();
+        return "the error names the cause; Retry shows the four files";
+      },
+    );
+
+    await scenario(
+      browser,
+      "docs: a long list is collapsed by folder and the filter still finds a file",
+      "app--playground-docs-many",
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByText("topic-00").waitFor();
+        assert.equal(
+          await docs.getByRole("button", { name: "Open note-1.md" }).isVisible(),
+          false,
+          "folders start closed",
+        );
+        await shot("many");
+        await docs.getByRole("searchbox", { name: "Filter by name" }).fill("note-1199");
+        await docs.getByRole("button", { name: "Open note-1199.md" }).waitFor();
+        return "1,200 files: folders start closed, and the filter opens the one that matches";
+      },
+    );
+
+    await scenario(
+      browser,
+      "import: nothing ticked disables Import; ticking a project gives the result; Done returns focus to the button",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        const open = docs.getByRole("button", { name: "Import from an old workspace" });
+        await open.click();
+        const dialog = page.getByRole("dialog").filter({ hasText: "Import from an old workspace" });
+        await dialog.waitFor();
+        const run = dialog.getByRole("button", { name: "Import", exact: true });
+        assert.equal(await run.isDisabled(), true, "Import is disabled with nothing ticked");
+        assert.equal(
+          await dialog.getByRole("checkbox", { name: /old-billing/ }).isDisabled(),
+          true,
+          "zero counts are disabled",
+        );
+        await shot("dialog");
+        await dialog.getByRole("checkbox", { name: /old-shop/ }).check();
+        assert.equal(await run.isDisabled(), false, "Import is enabled after a tick");
+        await run.click();
+        const result = page.getByRole("dialog").filter({ hasText: "Import finished" });
+        await result.waitFor();
+        await result.getByText("Added: 5").first().waitFor();
+        await shot("result");
+        await result.getByRole("button", { name: "Done", exact: true }).click();
+        await result.waitFor({ state: "detached" });
+        await docs.getByRole("button", { name: "Open imported-1.md" }).waitFor();
+        const focused = await page.evaluate(() => document.activeElement?.textContent ?? "");
+        assert.equal(focused, "Import from an old workspace", "focus returns to the import button");
+        return "Import stays disabled until a tick, the result lists the counts, the list refreshes, focus returns";
+      },
+    );
+
+    await scenario(
+      browser,
+      "import: a failed import keeps the ticks and shows the message; a second try works",
+      "app--playground-workspace-import-fails",
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByRole("button", { name: "Import from an old workspace" }).click();
+        const dialog = page.getByRole("dialog").filter({ hasText: "Import from an old workspace" });
+        await dialog.waitFor();
+        await dialog.getByRole("checkbox", { name: /old-shop/ }).check();
+        await dialog.getByRole("button", { name: "Import", exact: true }).click();
+        await dialog.getByRole("alert").filter({ hasText: "The import failed. Nothing was changed." }).waitFor();
+        assert.equal(await dialog.getByRole("checkbox", { name: /old-shop/ }).isChecked(), true, "the tick is kept");
+        await shot("import-error");
+        await dialog.getByRole("button", { name: "Import", exact: true }).click();
+        await page.getByRole("dialog").filter({ hasText: "Import finished" }).waitFor();
+        return "the error keeps the tick; the second run finishes";
+      },
+    );
+
+    await scenario(
+      browser,
+      "import: conflicts are listed after the result and the choose step can be cancelled",
+      "app--playground-workspace-import-conflicts",
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await docs.getByRole("button", { name: "Import from an old workspace" }).click();
+        const dialog = page.getByRole("dialog").filter({ hasText: "Import from an old workspace" });
+        await dialog.waitFor();
+        await dialog.getByRole("checkbox", { name: /old-shop/ }).check();
+        await dialog.getByRole("button", { name: "Import", exact: true }).click();
+        const result = page.getByRole("dialog").filter({ hasText: "Import finished" });
+        await result.getByText("Name conflicts (1)").click();
+        await result.getByText("old-shop/docs/guide.md").waitFor();
+        await shot("conflicts");
+        await result.getByRole("button", { name: "Done", exact: true }).click();
+        await result.waitFor({ state: "detached" });
+        return "the conflict is listed with its path; the copy in BrewBot is kept";
+      },
+    );
+
+    await scenario(
+      browser,
+      "import: cancel in the folder picker does nothing; an expired folder choice asks for the folder again",
+      PLAYGROUND,
+      async (page) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        await page.evaluate("window.brewbot.projects.workspaceChoose = async () => null");
+        await docs.getByRole("button", { name: "Import from an old workspace" }).click();
+        await docs.getByRole("button", { name: "Import from an old workspace" }).waitFor();
+        assert.equal(await page.getByRole("dialog").count(), 0, "cancel opens no dialog");
+        await page.evaluate(
+          "window.brewbot.projects.workspaceChoose = async () => ({ token: 't', projects: [{ name: 'old-shop', items: 1, documents: 0 }], unassignedItems: 0, interventions: 0, harness: { status: 'read', reason: null, missingTables: [], missingColumns: [] }, adjustments: [], largeFiles: 0, truncated: false })",
+        );
+        await page.evaluate(
+          "window.brewbot.projects.workspaceRun = async () => { throw new Error('The folder choice expired. Choose the folder again.'); }",
+        );
+        await docs.getByRole("button", { name: "Import from an old workspace" }).click();
+        const dialog = page.getByRole("dialog").filter({ hasText: "Import from an old workspace" });
+        await dialog.waitFor();
+        await dialog.getByRole("checkbox", { name: /old-shop/ }).check();
+        await dialog.getByRole("button", { name: "Import", exact: true }).click();
+        await dialog.getByRole("alert").filter({ hasText: "Choose the folder again." }).waitFor();
+        return "a cancelled folder picker opens nothing; an expired choice says to choose the folder again";
+      },
+    );
+
+    await scenario(
+      browser,
+      "import: the whole dialog works by keyboard and returns focus to the button",
+      PLAYGROUND,
+      async (page) => {
+        await openProject(page, "sample-project");
+        await section(page, "Docs").click();
+        const docs = page.getByRole("region", { name: "Docs" });
+        const open = docs.getByRole("button", { name: "Import from an old workspace" });
+        await open.focus();
+        await page.keyboard.press("Enter");
+        const dialog = page.getByRole("dialog").filter({ hasText: "Import from an old workspace" });
+        await dialog.waitFor();
+        await dialog.getByRole("checkbox", { name: /old-shop/ }).focus();
+        await page.keyboard.press("Space");
+        await dialog.getByRole("button", { name: "Import", exact: true }).focus();
+        await page.keyboard.press("Enter");
+        const result = page.getByRole("dialog").filter({ hasText: "Import finished" });
+        await result.waitFor();
+        await result.getByRole("button", { name: "Done", exact: true }).focus();
+        await page.keyboard.press("Enter");
+        await result.waitFor({ state: "detached" });
+        const focused = await page.evaluate(() => document.activeElement?.textContent ?? "");
+        assert.equal(focused, "Import from an old workspace", "focus returns to the import button");
+        return "Enter opens, Space ticks, Enter runs, Enter closes, focus returns";
       },
     );
   } finally {

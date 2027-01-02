@@ -90,4 +90,15 @@ export const messages = {
   "error.projects.runNotResumable": "Odpowiedź może dostać tylko zadanie oczekujące lub uruchomione.",
   "error.projects.runResumeRefused": "To zadanie jest gotowe do recenzji. Zatwierdź je albo odeślij.",
   "error.projects.planFolderInside": "Planowanie musi działać poza folderem projektu.",
+  "error.projects.importNotWorkspace":
+    "Ten folder nie jest przestrzenią roboczą BrewBot. Potrzebuje folderu projects albo bazy danych harness.",
+  "error.projects.importNothing": "Wybierz co najmniej jeden projekt albo pracę bez projektu do importu.",
+  "error.projects.importFailed": "Import się nie powiódł. Nic nie zostało zmienione.",
+  "error.projects.documentPath": "Ta ścieżka dokumentu jest niedozwolona. Wybierz plik w dokumentach projektu.",
+  "error.projects.documentMissing": "Ten dokument już nie istnieje.",
+  "error.projects.documentExcluded": "Tego pliku nie można dodać. Wygląda na sekret albo wygenerowany folder.",
+  "error.projects.documentNotFile": "Wybierz zwykły plik. Linków i folderów nie można użyć.",
+  "error.projects.documentTooLarge": "Nie można dodać dokumentów większych niż 1 MB.",
+  "error.projects.documentExists": "Dokument o tej nazwie już istnieje. Najpierw go usuń.",
+  "error.projects.documentSection": "Wybierz docs, plans albo map jako sekcję.",
 } as const satisfies PartialTranslation<typeof source>;

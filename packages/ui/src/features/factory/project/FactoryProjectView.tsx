@@ -27,7 +27,7 @@ import { FactoryProjectTasks } from "./FactoryProjectTasks";
 
 export { columnOf } from "./factory-project-model";
 
-export const PROJECT_SECTIONS = ["work", "plan", "checks", "rules", "team", "history", "settings"] as const;
+export const PROJECT_SECTIONS = ["work", "plan", "checks", "rules", "docs", "team", "history", "settings"] as const;
 export type ProjectSection = (typeof PROJECT_SECTIONS)[number];
 
 export const SECTION_KEY = {
@@ -35,6 +35,7 @@ export const SECTION_KEY = {
   plan: "factoryProject.section.plan",
   checks: "factoryProject.section.checks",
   rules: "factoryProject.section.rules",
+  docs: "factoryProject.section.docs",
   team: "factoryProject.section.team",
   history: "factoryProject.section.history",
   settings: "factoryProject.section.settings",

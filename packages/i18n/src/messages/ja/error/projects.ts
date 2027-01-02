@@ -93,4 +93,16 @@ export const messages = {
   "error.projects.runNotResumable": "返信を受け取れるのは、待機中または実行中のタスクだけです。",
   "error.projects.runResumeRefused": "このタスクは確認の準備ができています。承認するか、差し戻してください。",
   "error.projects.planFolderInside": "計画はプロジェクトのフォルダーの外で実行する必要があります。",
+  "error.projects.importNotWorkspace":
+    "このフォルダーは BrewBot のワークスペースではありません。projects フォルダーか harness データベースが必要です。",
+  "error.projects.importNothing": "取り込むプロジェクトか、未割り当ての作業を少なくとも 1 つ選んでください。",
+  "error.projects.importFailed": "取り込みに失敗しました。何も変更されていません。",
+  "error.projects.documentPath":
+    "このドキュメントのパスは使えません。プロジェクトのドキュメント内のファイルを選んでください。",
+  "error.projects.documentMissing": "このドキュメントはもうありません。",
+  "error.projects.documentExcluded": "このファイルは追加できません。秘密情報か生成されたフォルダーのようです。",
+  "error.projects.documentNotFile": "通常のファイルを選んでください。リンクやフォルダーは使えません。",
+  "error.projects.documentTooLarge": "1 MB を超えるドキュメントは追加できません。",
+  "error.projects.documentExists": "同じ名前のドキュメントがあります。先に削除してください。",
+  "error.projects.documentSection": "セクションには docs、plans、map のいずれかを選んでください。",
 } as const satisfies PartialTranslation<typeof source>;

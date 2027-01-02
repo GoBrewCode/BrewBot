@@ -91,4 +91,17 @@ export const messages = {
   "error.projects.runNotResumable": "Alleen een wachtende of lopende taak kan een antwoord krijgen.",
   "error.projects.runResumeRefused": "Deze taak is klaar voor beoordeling. Keur hem goed of stuur hem terug.",
   "error.projects.planFolderInside": "De planning moet buiten de projectmap draaien.",
+  "error.projects.importNotWorkspace":
+    "Deze map is geen BrewBot-werkruimte. Er is een projects-map of een harness-database nodig.",
+  "error.projects.importNothing": "Kies minstens één project of het niet-toegewezen werk om te importeren.",
+  "error.projects.importFailed": "De import is mislukt. Er is niets gewijzigd.",
+  "error.projects.documentPath":
+    "Dit documentpad is niet toegestaan. Kies een bestand in de documenten van het project.",
+  "error.projects.documentMissing": "Dit document bestaat niet meer.",
+  "error.projects.documentExcluded":
+    "Dit bestand kan niet worden toegevoegd. Het lijkt een geheim of een gegenereerde map.",
+  "error.projects.documentNotFile": "Kies een gewoon bestand. Links en mappen kunnen niet worden gebruikt.",
+  "error.projects.documentTooLarge": "Documenten van meer dan 1 MB kunnen niet worden toegevoegd.",
+  "error.projects.documentExists": "Er bestaat al een document met deze naam. Verwijder het eerst.",
+  "error.projects.documentSection": "Kies docs, plans of map als onderdeel.",
 } as const satisfies PartialTranslation<typeof source>;

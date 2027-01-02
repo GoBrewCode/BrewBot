@@ -1,5 +1,6 @@
 import {
   isProjectActivity,
+  isProjectDocumentList,
   isProjectFileList,
   isProjectFileText,
   isProjectFolderChoice,
@@ -9,7 +10,10 @@ import {
   isProjectSummaryList,
   isProjectUnassignedWorkList,
   isProjectWorktreeSize,
+  isWorkspaceImportPreview,
+  isWorkspaceImportReport,
   type ProjectFolderChoice,
+  type WorkspaceImportPreview,
 } from "@brewbot/contracts/ipc";
 import { guardedDecoder } from "@brewbot/contracts/ipc-decoding";
 
@@ -30,3 +34,8 @@ export const decodeProjectReview = guardedDecoder(isProjectReview, "project revi
 export const decodeProjectFileList = guardedDecoder(isProjectFileList, "project file list response");
 export const decodeProjectFileText = guardedDecoder(isProjectFileText, "project file response");
 export const decodeProjectWorktreeSize = guardedDecoder(isProjectWorktreeSize, "project worktree size response");
+export const decodeWorkspaceImportPreviewOrNull = (value: unknown): WorkspaceImportPreview | null =>
+  value === null ? null : decodeWorkspaceImportPreview(value);
+export const decodeWorkspaceImportPreview = guardedDecoder(isWorkspaceImportPreview, "workspace preview response");
+export const decodeWorkspaceImportReport = guardedDecoder(isWorkspaceImportReport, "workspace import response");
+export const decodeProjectDocumentList = guardedDecoder(isProjectDocumentList, "project documents response");

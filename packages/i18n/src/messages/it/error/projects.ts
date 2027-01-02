@@ -94,4 +94,16 @@ export const messages = {
   "error.projects.runNotResumable": "Solo un'attività in attesa o in esecuzione può ricevere una risposta.",
   "error.projects.runResumeRefused": "Questa attività è pronta per la revisione. Approvala o rimandala indietro.",
   "error.projects.planFolderInside": "La pianificazione deve essere eseguita fuori dalla cartella del progetto.",
+  "error.projects.importNotWorkspace":
+    "Questa cartella non è uno spazio di lavoro BrewBot. Serve una cartella projects o un database harness.",
+  "error.projects.importNothing": "Scegli almeno un progetto o il lavoro senza progetto da importare.",
+  "error.projects.importFailed": "Importazione non riuscita. Non è cambiato nulla.",
+  "error.projects.documentPath":
+    "Questo percorso di documento non è consentito. Scegli un file nei documenti del progetto.",
+  "error.projects.documentMissing": "Questo documento non esiste più.",
+  "error.projects.documentExcluded": "Questo file non può essere aggiunto. Sembra un segreto o una cartella generata.",
+  "error.projects.documentNotFile": "Scegli un file normale. Collegamenti e cartelle non sono consentiti.",
+  "error.projects.documentTooLarge": "Non si possono aggiungere documenti oltre 1 MB.",
+  "error.projects.documentExists": "Esiste già un documento con questo nome. Rimuovilo prima.",
+  "error.projects.documentSection": "Scegli docs, plans o map come sezione.",
 } as const satisfies PartialTranslation<typeof source>;

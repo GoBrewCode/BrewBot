@@ -94,6 +94,10 @@ export interface ProjectSchedulerDeps {
   confine: ConfineTest;
   scratchFolder(channelId: string): string;
   channelRules(channelId: string): string;
+  /** The table of contents of the project documents for one item. Empty without documents. */
+  documents(channelId: string, itemId: string): string[];
+  /** The folder of the project documents. Every project thread may read it, never write it. */
+  documentsFolder(channelId: string): string;
   journal?: ProjectJournal | undefined;
   report?: (error: unknown) => void;
   isArchived?: (channelId: string) => boolean;
@@ -244,9 +248,10 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
           rules: deps.channelRules(run.channelId),
           dependencies: dependenciesOf(run, items, planOf),
           history,
+          documents: deps.documents(run.channelId, run.itemId),
         }),
         workspacePath: run.worktreePath,
-        blockedFolders: [rootPath],
+        blockedFolders: [rootPath, deps.documentsFolder(run.channelId)],
         model: choice.model,
       });
       run.threadTaskId = taskId;
@@ -269,6 +274,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
       branch: run.branch,
       mainBranch: store.get(run.channelId)?.mainBranch ?? "main",
       rules: deps.channelRules(run.channelId),
+      documents: deps.documents(run.channelId, run.itemId),
     });
   }
 
@@ -286,7 +292,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         title: `Review: ${item?.title ?? run.itemId}`,
         text: reviewText(run, items),
         workspacePath: run.worktreePath,
-        blockedFolders: [rootPath],
+        blockedFolders: [rootPath, deps.documentsFolder(run.channelId)],
         model: null,
       });
       run.reviewThreadId = taskId;
@@ -314,7 +320,13 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
     run.error = null;
     save(run);
     note(run.channelId, run.itemId, sourceText("error.projects.runRound", { round: run.round, max: SLPC_MAX_ROUNDS }));
-    const rework = reworkPrompt(reason, run.round, SLPC_MAX_ROUNDS, deps.channelRules(run.channelId));
+    const rework = reworkPrompt(
+      reason,
+      run.round,
+      SLPC_MAX_ROUNDS,
+      deps.channelRules(run.channelId),
+      deps.documents(run.channelId, run.itemId),
+    );
     const text = `${await personEdits(run, rootPath)}${rework}`;
     if (run.threadTaskId === null || !agent.threadExists(run.agentId, run.threadTaskId)) {
       await openWork(run, items, rootPath, models, planOf, text);
@@ -808,9 +820,10 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
             rules: deps.channelRules(channelId),
             doneWhen: row.doneWhen,
             message,
+            documents: deps.documents(channelId, goalId),
           }),
           workspacePath: folder,
-          blockedFolders: [row.rootPath],
+          blockedFolders: [row.rootPath, deps.documentsFolder(channelId)],
           model: null,
         });
         store.clearPlanFailure(channelId, goalId);
@@ -848,7 +861,8 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
         const items = itemsOf(fresh.channelId);
         const planOf = store.planOf(fresh.channelId);
         const rules = deps.channelRules(fresh.channelId);
-        let text = reason.trim() === "" ? continuePrompt(rules) : resumePrompt(reason, rules);
+        const documents = deps.documents(fresh.channelId, fresh.itemId);
+        let text = reason.trim() === "" ? continuePrompt(rules, documents) : resumePrompt(reason, rules, documents);
         if (conflictFilesOf(fresh.error) !== null) {
           const merged = await git(
             deps.git.mergeMain(taskOf(fresh, row.rootPath), { root: row.rootPath, mainBranch: row.mainBranch }),
@@ -868,7 +882,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
           }
           if (merged.value.status === "conflict") {
             deps.journal?.(Number(fresh.itemId), "conflict", merged.value.files.join(", "));
-            text = conflictPrompt(merged.value.files, reason, rules);
+            text = conflictPrompt(merged.value.files, reason, rules, documents);
           }
         }
         text = `${await personEdits(fresh, row.rootPath)}${text}`;
@@ -957,7 +971,7 @@ export function createProjectScheduler(deps: ProjectSchedulerDeps) {
               agentId: fresh.agentId,
               taskId: fresh.threadTaskId,
               itemId: fresh.itemId,
-              text: continuePrompt(deps.channelRules(fresh.channelId)),
+              text: continuePrompt(deps.channelRules(fresh.channelId), deps.documents(fresh.channelId, fresh.itemId)),
             });
           } catch (error) {
             waitWith(fresh, describe(error));

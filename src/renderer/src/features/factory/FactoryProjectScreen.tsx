@@ -28,6 +28,7 @@ import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
 import { openGroupTask } from "../slpc-board/slpc-open-task";
 import { useWindowPage } from "../window/window-page-context";
 import type { FactoryHost } from "./factory-port";
+import { DocsSectionHost } from "./harness/DocsSectionHost";
 import { HistorySectionHost } from "./harness/HistorySectionHost";
 import { PlanSectionHost } from "./harness/PlanSectionHost";
 import { RulesSectionHost } from "./harness/RulesSectionHost";
@@ -205,6 +206,7 @@ export function FactoryProjectScreen(props: FactoryProjectScreenProps) {
       rules: (
         <RulesSectionHost serverId={props.serverId} project={project} onOpenTask={(itemId) => board.select(itemId)} />
       ),
+      docs: <DocsSectionHost project={project} onImported={refresh} />,
       team: (
         <TeamSectionHost
           serverId={props.serverId}

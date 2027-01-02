@@ -82,4 +82,15 @@ export const messages = {
   "error.projects.runNotResumable": "רק משימה ממתינה או פעילה יכולה לקבל תשובה.",
   "error.projects.runResumeRefused": "המשימה הזו מוכנה לבדיקה. אשרו אותה או החזירו אותה במקום זאת.",
   "error.projects.planFolderInside": "התכנון חייב לרוץ מחוץ לתיקיית הפרויקט.",
+  "error.projects.importNotWorkspace":
+    "התיקייה הזו אינה סביבת עבודה של BrewBot. היא צריכה תיקיית projects או מסד נתונים של harness.",
+  "error.projects.importNothing": "בחרו לפחות פרויקט אחד או עבודה ללא פרויקט לייבוא.",
+  "error.projects.importFailed": "הייבוא נכשל. לא שונה דבר.",
+  "error.projects.documentPath": "נתיב המסמך אינו מורשה. בחרו קובץ בתוך מסמכי הפרויקט.",
+  "error.projects.documentMissing": "המסמך הזה כבר לא קיים.",
+  "error.projects.documentExcluded": "אי אפשר להוסיף את הקובץ הזה. הוא נראה כמו סוד או תיקייה שנוצרה אוטומטית.",
+  "error.projects.documentNotFile": "בחרו קובץ רגיל. קישורים ותיקיות אינם נתמכים.",
+  "error.projects.documentTooLarge": "אי אפשר להוסיף מסמכים הגדולים מ-1 MB.",
+  "error.projects.documentExists": "כבר קיים מסמך בשם הזה. הסירו אותו קודם.",
+  "error.projects.documentSection": "בחרו docs, plans או map כקטע.",
 } as const satisfies PartialTranslation<typeof source>;

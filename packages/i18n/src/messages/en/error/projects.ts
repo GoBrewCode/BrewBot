@@ -85,4 +85,15 @@ export const messages = defineMessages("error.projects", {
   "error.projects.runNotResumable": "Only a waiting or running task can get a reply.",
   "error.projects.runResumeRefused": "This task is ready for review. Approve it or send it back instead.",
   "error.projects.planFolderInside": "Planning must run outside the project folder.",
+  "error.projects.importNotWorkspace":
+    "This folder is not a BrewBot workspace. It needs a projects folder or a harness database.",
+  "error.projects.importNothing": "Choose at least one project or the unassigned work to import.",
+  "error.projects.importFailed": "The import failed. Nothing was changed.",
+  "error.projects.documentPath": "That document path is not allowed. Choose a file inside the project documents.",
+  "error.projects.documentMissing": "This document no longer exists.",
+  "error.projects.documentExcluded": "This file cannot be added. It looks like a secret or a generated folder.",
+  "error.projects.documentNotFile": "Choose a regular file. Links and folders cannot be used.",
+  "error.projects.documentTooLarge": "Documents over 1 MB cannot be added.",
+  "error.projects.documentExists": "A document with this name already exists. Remove it first.",
+  "error.projects.documentSection": "Choose docs, plans or map as the section.",
 });

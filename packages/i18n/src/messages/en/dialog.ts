@@ -29,4 +29,6 @@ export const messages = defineMessages("dialog", {
   "dialog.filter.workflow": "BrewBot workflow files",
   "dialog.chooseExternalLinkApp": "Choose a browser",
   "dialog.filter.applications": "Applications",
+  "dialog.chooseWorkspaceFolder": "Choose an old workspace folder to import",
+  "dialog.chooseProjectDocuments": "Choose documents to add",
 });

@@ -50,6 +50,36 @@ export const PlaygroundChannelSaveFails: Story = {
   render: () => <BrewBotPlayground options={{ channels: sampleProjectChannels(), channelsFailSave: true }} />,
 };
 
+export const PlaygroundDocsEmpty: Story = {
+  render: () => (
+    <BrewBotPlayground options={{ channels: sampleProjectChannels(), projectsOptions: { documentsEmpty: true } }} />
+  ),
+};
+
+export const PlaygroundDocsLoadFails: Story = {
+  render: () => (
+    <BrewBotPlayground options={{ channels: sampleProjectChannels(), projectsOptions: { documentsFailLoads: 1 } }} />
+  ),
+};
+
+export const PlaygroundDocsMany: Story = {
+  render: () => (
+    <BrewBotPlayground options={{ channels: sampleProjectChannels(), projectsOptions: { documentsMany: true } }} />
+  ),
+};
+
+export const PlaygroundWorkspaceImportConflicts: Story = {
+  render: () => (
+    <BrewBotPlayground options={{ channels: sampleProjectChannels(), projectsOptions: { workspaceConflicts: true } }} />
+  ),
+};
+
+export const PlaygroundWorkspaceImportFails: Story = {
+  render: () => (
+    <BrewBotPlayground options={{ channels: sampleProjectChannels(), projectsOptions: { workspaceRunFails: 1 } }} />
+  ),
+};
+
 export const ExpandedSidebar: Story = {
   render: () => <SidebarStatePlayground compact={false} />,
 };

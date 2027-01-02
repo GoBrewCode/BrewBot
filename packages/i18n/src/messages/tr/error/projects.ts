@@ -90,4 +90,15 @@ export const messages = {
   "error.projects.runNotResumable": "Yanıt yalnızca bekleyen veya çalışan bir görevde alınabilir.",
   "error.projects.runResumeRefused": "Bu görev inceleme için hazır. Onaylayın veya bunun yerine geri gönderin.",
   "error.projects.planFolderInside": "Planlama proje klasörünün dışında çalışmalı.",
+  "error.projects.importNotWorkspace":
+    "Bu klasör bir BrewBot çalışma alanı değil. projects klasörü veya harness veritabanı gerekiyor.",
+  "error.projects.importNothing": "İçe aktarmak için en az bir proje ya da projesiz işi seçin.",
+  "error.projects.importFailed": "İçe aktarma başarısız oldu. Hiçbir şey değişmedi.",
+  "error.projects.documentPath": "Bu belge yoluna izin verilmiyor. Projenin belgeleri içindeki bir dosyayı seçin.",
+  "error.projects.documentMissing": "Bu belge artık yok.",
+  "error.projects.documentExcluded": "Bu dosya eklenemez. Gizli bilgi ya da oluşturulmuş bir klasöre benziyor.",
+  "error.projects.documentNotFile": "Normal bir dosya seçin. Bağlantılar ve klasörler kullanılamaz.",
+  "error.projects.documentTooLarge": "1 MB'dan büyük belgeler eklenemez.",
+  "error.projects.documentExists": "Bu adla bir belge zaten var. Önce onu kaldırın.",
+  "error.projects.documentSection": "Bölüm olarak docs, plans veya map seçin.",
 } as const satisfies PartialTranslation<typeof source>;

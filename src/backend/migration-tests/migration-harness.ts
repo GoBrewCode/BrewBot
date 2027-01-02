@@ -9,6 +9,7 @@ import { migrateBrewBotDatabase } from "../brewbot-database-schema";
 export const HARNESS_APPLIED_AT = "2026-11-01T09:00:00.000Z";
 
 export const LATER_EMPTY_PROJECT_TABLES = {
+  workspace_import_sources: [],
   project_plan_failures: [],
   project_plan_threads: [],
   project_task_holds: [],

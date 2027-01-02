@@ -8,11 +8,15 @@ import {
   parseProjectArchiveInput,
   parseProjectAttachInput,
   parseProjectCreateInput,
+  parseProjectDocumentAddInput,
+  parseProjectDocumentInput,
+  parseProjectDocumentListInput,
   parseProjectFileInput,
   parseProjectInitInput,
   parseProjectSaveFilesInput,
   parseProjectSendBackInput,
   parseProjectUpdateInput,
+  parseWorkspaceImportRunInput,
 } from "./project-inputs";
 
 const create = {
@@ -225,5 +229,37 @@ describe("project file opening", () => {
     for (const path of [...documents, ...runnable]) await openProjectFile(path, shell);
     expect(opened).toEqual(documents);
     expect(revealed).toEqual(runnable);
+  });
+});
+
+describe("workspace import and project document inputs", () => {
+  const run = { token: "token-1", channelId: "chan-1", projectNames: ["shop-web"], includeUnassigned: false };
+
+  it("accepts a valid import run and refuses a bad shape or a name over the limit", () => {
+    expect(parseWorkspaceImportRunInput(run)).toEqual(run);
+    expect(() => parseWorkspaceImportRunInput({ ...run, projectNames: "shop-web" })).toThrow();
+    expect(() => parseWorkspaceImportRunInput({ ...run, projectNames: Array(501).fill("a") })).toThrow();
+    expect(() => parseWorkspaceImportRunInput({ ...run, projectNames: ["a".repeat(256)] })).toThrow();
+    expect(() => parseWorkspaceImportRunInput({ ...run, includeUnassigned: "yes" })).toThrow();
+    expect(() => parseWorkspaceImportRunInput(null)).toThrow();
+  });
+
+  it("accepts only the three document sections", () => {
+    expect(parseProjectDocumentAddInput({ channelId: "chan-1", section: "plans" })).toEqual({
+      channelId: "chan-1",
+      section: "plans",
+    });
+    expect(() => parseProjectDocumentAddInput({ channelId: "chan-1", section: "other" })).toThrow();
+    expect(() => parseProjectDocumentAddInput({ channelId: "chan-1" })).toThrow();
+  });
+
+  it("refuses a document path over the limit and a missing channel", () => {
+    expect(parseProjectDocumentInput({ channelId: "chan-1", path: "docs/a.md" })).toEqual({
+      channelId: "chan-1",
+      path: "docs/a.md",
+    });
+    expect(() => parseProjectDocumentInput({ channelId: "chan-1", path: "a".repeat(1001) })).toThrow();
+    expect(() => parseProjectDocumentListInput({})).toThrow();
+    expect(parseProjectDocumentListInput({ channelId: "chan-1" })).toEqual({ channelId: "chan-1" });
   });
 });
