@@ -9,7 +9,6 @@ import { type PhoneChatAttempt, PhoneConversation } from "./PhoneConversation";
 import { PhoneWork } from "./PhoneWork";
 import { createPoll } from "./phone-chat-poll";
 import { type PhoneChatFailure, readChats, showTokenInAddress, takePairingToken } from "./phone-chat-port";
-import "./phone-chat.css";
 
 const PRODUCT_NAME = "BrewBot";
 const LOGO = import.meta.env.DEV ? "dev" : "production";

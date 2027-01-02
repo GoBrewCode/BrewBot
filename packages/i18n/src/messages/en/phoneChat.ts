@@ -11,6 +11,9 @@ export const messages = defineMessages("phoneChat", {
   "phoneChat.settings.scan": "Scan this code with the camera of your phone",
   "phoneChat.settings.networkLocal": "Same Wi-Fi",
   "phoneChat.settings.networkTailscale": "Tailscale",
+  "phoneChat.settings.networkName": "Computer name",
+  "phoneChat.settings.networkNameNote":
+    "Works on most iPhones and Macs; some Android phones and routers do not find it. It survives an address change, so no new scan is needed then.",
   "phoneChat.settings.linkLabel": "Phone chat link",
   "phoneChat.settings.copy": "Copy link",
   "phoneChat.settings.copyFailed": "Could not copy the link.",
@@ -19,6 +22,7 @@ export const messages = defineMessages("phoneChat", {
   "phoneChat.settings.awake": "This computer must be on, awake and running BrewBot.",
   "phoneChat.settings.noNetwork": "This computer is not on a network that a phone can reach.",
   "phoneChat.settings.checkAgain": "Check again",
+  "phoneChat.settings.portMoved": "The chat moved to a new port. Scan the code again on your phone.",
   "phoneChat.settings.newCode": "New code",
   "phoneChat.settings.newCodeTitle": "Make a new code?",
   "phoneChat.settings.newCodeDescription": "All connected phones lose access until they scan the new code.",
