@@ -76,7 +76,7 @@ import {
   isPlanLimitDiagnostic,
   isSpentBalanceDiagnostic,
 } from "../../agent/provider-diagnostics";
-import { ROUTINE_NO_UPDATE_TOOL } from "../../agent/routine-quiet-runs";
+import { isNoResponseRequestedText, ROUTINE_NO_UPDATE_TOOL } from "../../agent/routine-quiet-runs";
 import {
   endSubagentTurn,
   foldClaudeSubagentCall,
@@ -188,7 +188,6 @@ import {
 import type { ReadProviderHistory } from "../provider-history";
 import { claudeContextCategories } from "./claude-context-categories";
 import {
-  CLAUDE_NO_RESPONSE_TEXT,
   type ClaudeHistoryOptions,
   claudeHistoryFromMessages,
   claudeHistoryReader,
@@ -4085,7 +4084,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
           : null;
       if (completed) {
         if (structured !== null) this.#bufferText(runtime, structured);
-        else if (!turn.seenText && fallback && fallback !== CLAUDE_NO_RESPONSE_TEXT)
+        else if (!turn.seenText && fallback && !isNoResponseRequestedText(fallback))
           this.#bufferText(runtime, fallback);
       }
     }

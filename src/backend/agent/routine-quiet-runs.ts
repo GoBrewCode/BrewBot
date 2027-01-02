@@ -104,6 +104,17 @@ export function mayBecomeRoutineNoUpdateLookalike(text: string): boolean {
   return BRACKETS_ONLY.test(answer) || NO_UPDATE_LOOKALIKE_PHRASES.some((lookalike) => lookalike.startsWith(phrase));
 }
 
+const CLAUDE_PLACEHOLDER = "no response requested.";
+
+export function isNoResponseRequestedText(text: string): boolean {
+  const answer = text.trim().toLowerCase();
+  return answer === CLAUDE_PLACEHOLDER || `${answer}.` === CLAUDE_PLACEHOLDER;
+}
+
+function mayBecomeNoResponseRequestedText(text: string): boolean {
+  return CLAUDE_PLACEHOLDER.startsWith(text.trim().toLowerCase());
+}
+
 function lookalikePhrase(answer: string): string {
   return answer
     .replace(LOOKALIKE_EDGES, "")
@@ -203,7 +214,14 @@ export function settleQuietChannelTurn(snapshot: ConversationSnapshot, turnId: s
 export function isNoUpdateMarkerText(message: ConversationMessage): boolean {
   if (message.author !== "assistant" || !isTextAnswer(message)) return false;
   const text = message.text.trim();
-  return message.status === "streaming" ? text !== "" && mayBecomeNoUpdateAnswer(text) : isNoUpdateAnswer(text);
+  if (message.status === "streaming")
+    return (
+      text !== "" &&
+      (mayBecomeNoUpdateAnswer(text) ||
+        mayBecomeRoutineNoUpdateLookalike(text) ||
+        mayBecomeNoResponseRequestedText(text))
+    );
+  return isNoUpdateAnswer(text) || isRoutineNoUpdateLookalike(text) || isNoResponseRequestedText(text);
 }
 
 export function dropNoUpdateAnswers(snapshot: ConversationSnapshot, turnId: string): boolean {
@@ -211,7 +229,12 @@ export function dropNoUpdateAnswers(snapshot: ConversationSnapshot, turnId: stri
   const before = snapshot.messages.length;
   for (let index = snapshot.messages.length - 1; index >= 0; index -= 1) {
     const message = snapshot.messages[index];
-    if (message && ownAnswer(message) && isTextAnswer(message) && isNoUpdateAnswer(message.text))
+    if (
+      message &&
+      ownAnswer(message) &&
+      isTextAnswer(message) &&
+      (isNoUpdateAnswer(message.text) || isNoResponseRequestedText(message.text))
+    )
       snapshot.messages.splice(index, 1);
   }
   return (
@@ -231,7 +254,12 @@ export function writesNoAnswer(snapshot: ConversationSnapshot, turnId: string): 
 }
 
 export function keptQuietAnswer(message: ConversationMessage): boolean {
-  return isTextAnswer(message) && message.text.trim() !== "" && !isNoUpdateAnswer(message.text);
+  return (
+    isTextAnswer(message) &&
+    message.text.trim() !== "" &&
+    !isNoUpdateAnswer(message.text) &&
+    !isNoResponseRequestedText(message.text)
+  );
 }
 
 function hasNonTextContent(message: ConversationMessage): boolean {

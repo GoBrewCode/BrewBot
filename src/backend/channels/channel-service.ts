@@ -38,6 +38,7 @@ import {
   mcpSignInEvent,
   type QueueHold,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
+  type RoutineRunSource,
   sameAgentModelChoice,
   settingLinkEvent,
   type UpdateChannelMemoryInput,
@@ -119,6 +120,7 @@ export interface ChannelHooks {
   retry?(agentId: string): void;
   skipAtLimit?(task: ChannelTask): boolean;
   quietRoutineRequest?(requestMessageId: string): boolean;
+  routineRunSource?(requestMessageId: string): RoutineRunSource | null;
   usageLimitBackup?(agentId: string): boolean;
   failedOver?(agentId: string): boolean;
   contextCharacters?(agentId: string, threadId: string): number;
@@ -3150,7 +3152,7 @@ export class ChannelService {
       return (
         request?.author.kind === "member" &&
         request.author.id.startsWith("routine:") &&
-        this.hooks.quietRoutineRequest?.(requestId) !== true
+        this.hooks.routineRunSource?.(requestId) === "test"
       );
     };
     const messages: ChannelMessage[] = [];
