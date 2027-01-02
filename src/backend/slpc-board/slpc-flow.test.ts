@@ -2086,6 +2086,20 @@ describe("auto accept of a channel", () => {
     expect((await itemOf(board, plan.itemId ?? 0)).approvedAt).not.toBeNull();
   });
 
+  it("a project without an SLPC team gives a goal to its main bot, also when it has a chief", async () => {
+    const routed: string[] = [];
+    const board = await openProjectBoard(routed);
+    db.prepare("DELETE FROM slpc_channel_roles WHERE channel_id = ?").run(GROUP);
+    groups.groups.set(GROUP, group(GROUP, "bot-lead", ["bot-lead", "bot-peer"]));
+
+    const first = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "Plain project" }, "you"));
+    await Effect.runPromise(board.setRole({ channelId: GROUP, agentId: "bot-peer", role: "chief" }));
+    const second = await Effect.runPromise(board.newGoal({ channelId: GROUP, title: "With a chief" }, "you"));
+
+    expect([first.item?.assigneeAgentId, second.item?.assigneeAgentId]).toEqual(["bot-lead", "bot-lead"]);
+    expect(routed).toEqual([String(first.itemId), String(second.itemId)]);
+  });
+
   it("in a project channel, an edit does not approve work that an attach cleared", async () => {
     const routed: string[] = [];
     const board = await openProjectBoard(routed);

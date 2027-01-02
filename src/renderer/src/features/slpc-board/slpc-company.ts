@@ -48,6 +48,14 @@ export function defaultChief<T extends { title?: string | undefined }>(agents: r
   return agents.find((agent) => agent.title?.trim().toLowerCase() === title);
 }
 
+/** The bot to show as chief before a person saves one. Never used to write a role. */
+export function shownChief<T extends { name: string; title?: string | undefined }>(
+  agents: readonly T[],
+): T | undefined {
+  const names = ["chief", COMPANY_BOTS.chief.name.toLowerCase()];
+  return defaultChief(agents) ?? agents.find((agent) => names.includes(agent.name.trim().toLowerCase()));
+}
+
 export function companyBotInput(role: SlpcRole, teamName = ""): CreateAgentInput {
   const bot = COMPANY_BOTS[role];
   const name =

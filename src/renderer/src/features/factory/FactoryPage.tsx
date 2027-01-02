@@ -27,7 +27,7 @@ import { desktopPluginsHost } from "../plugins/plugins-port";
 import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { desktopSlpcBoardHost } from "../slpc-board/slpc-board-port";
-import { defaultChief } from "../slpc-board/slpc-company";
+import { appointCompanyRole, shownChief } from "../slpc-board/slpc-company";
 import { createSlpcOrgChart } from "../slpc-board/slpc-org-chart";
 import { readOrgLayout, writeOrgLayout } from "../slpc-board/slpc-org-layout";
 import { useWindowPage } from "../window/window-page-context";
@@ -198,6 +198,21 @@ export function FactoryPage(props: FactoryPageProps) {
       return true;
     },
     createBot: (role) => desktopPluginsHost(props.serverId).createCompanyBot(role),
+    appointElsewhere: (role, agentId) => {
+      const host = desktopSlpcBoardHost(props.serverId);
+      return appointCompanyRole({
+        agentId,
+        role,
+        channels: channels.state.channels,
+        exceptChannelId: "",
+        roles: (channelId) => host.roles(channelId),
+        setRole: (channelId, holder, company) => host.setRole({ channelId, agentId: holder, role: company }),
+        save: async (channelId, draft) => {
+          await channels.command({ type: "save", operationId: crypto.randomUUID(), channelId, draft, update: true });
+          return true;
+        },
+      });
+    },
   });
   const [layout, setLayout] = createSignal(readOrgLayout());
   const supervisorIds = createMemo(() => {
@@ -224,7 +239,7 @@ export function FactoryPage(props: FactoryPageProps) {
       projects={factory.projects()}
       overviews={overviewsNow()}
       bots={agentsOf()}
-      chiefId={slpcCompanyHolder(org.departments(), "chief") ?? defaultChief(agentsOf())?.id ?? null}
+      chiefId={slpcCompanyHolder(org.departments(), "chief") ?? shownChief(agentsOf())?.id ?? null}
       supervisorIds={supervisorIds()}
       positions={layout()}
       onPositions={(positions) => {

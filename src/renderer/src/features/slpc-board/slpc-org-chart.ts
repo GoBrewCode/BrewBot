@@ -16,6 +16,8 @@ export function createSlpcOrgChart(input: {
   active: () => boolean;
   join: (channelId: string, agentId: string, member?: boolean) => Promise<boolean>;
   createBot: (role: SlpcCompanyRole) => Promise<string>;
+  /** Puts the bot in the channels outside `groups` that hold the role. Without it the role cannot move. */
+  appointElsewhere?: (role: SlpcCompanyRole, agentId: string) => Promise<boolean>;
 }) {
   const known = untrack(() => {
     const ids = new Set(input.groups().map((group) => group.id));
@@ -104,6 +106,7 @@ export function createSlpcOrgChart(input: {
   }
 
   async function appoint(role: SlpcCompanyRole, agentId: string, targets: readonly SlpcDepartment[]): Promise<void> {
+    if ((await input.appointElsewhere?.(role, agentId)) === false) throw new Error("error.slpc.supervisor");
     for (const department of targets) {
       if (department.memberIds.includes(agentId)) continue;
       if (!(await input.join(department.id, agentId))) throw new Error("error.slpc.supervisor");

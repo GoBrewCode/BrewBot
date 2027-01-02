@@ -25,7 +25,8 @@ before anything lands on the main branch. The page shows only on the local serve
    fails shows its error and the bot stays in the team.
 6. **Schedule** on a project card, or the **Schedule for <project>** button, opens the routines of that
    project, with a chip that shows the filter; its × clears the filter.
-7. **Diagram** shows the team as an organisation chart. Drag a bot from the panel to move it. Press Esc
+7. **Diagram** shows the team as an organisation chart. The chief of staff stands above all projects: the bot you
+   chose, or else a bot titled or named Chief of staff. A chief you choose joins every project. Drag a bot from the panel to move it. Press Esc
    during a drag to cancel it. Removing a bot from the chart asks first.
 8. **Auto accept** in **Settings** skips your approval of a plan: the tasks of a plan start by themselves.
    Other tasks still wait for you, and every landing needs **Approve**.
