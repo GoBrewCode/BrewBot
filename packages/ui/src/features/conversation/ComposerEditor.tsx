@@ -6,7 +6,7 @@ import {
   serializeChatTagReference,
 } from "@brewbot/contracts/chat-tag-references";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
-import type { DraftAttachment } from "@brewbot/contracts/ipc";
+import { type DraftAttachment, isUserAssignedSkill } from "@brewbot/contracts/ipc";
 import { AppWindow, ArrowRightToLine, Badge, Blocks, Button, Listbox, Puzzle, Split, UsersRound } from "@brewbot/ui";
 import { usesTouchLayout } from "@brewbot/ui/utils";
 import { Dynamic, type JSX, Portal } from "@solidjs/web";
@@ -254,7 +254,11 @@ export function ComposerEditor(props: ComposerEditorProps) {
   });
   const usableSkills = createMemo(() =>
     (props.skills ?? []).filter(
-      (skill) => skill.state !== "needs-repair" && skill.enabled !== false && skill.problem === undefined,
+      (skill) =>
+        isUserAssignedSkill(skill) &&
+        skill.state !== "needs-repair" &&
+        skill.enabled !== false &&
+        skill.problem === undefined,
     ),
   );
   const skillProblems = createMemo(() => {
@@ -262,7 +266,10 @@ export function ComposerEditor(props: ComposerEditorProps) {
     if (!context || context.trigger === "@") return [];
     const query = context.query.trim().toLocaleLowerCase();
     return (props.skills ?? []).flatMap(({ problem, ...skill }) =>
-      problem !== undefined && skill.enabled !== false && skillMatchRank(skill, query, context.trigger) !== null
+      isUserAssignedSkill(skill) &&
+      problem !== undefined &&
+      skill.enabled !== false &&
+      skillMatchRank(skill, query, context.trigger) !== null
         ? [{ name: skill.name, problem }]
         : [],
     );

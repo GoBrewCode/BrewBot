@@ -126,7 +126,7 @@ export interface InstalledSkill {
   problem?: string;
 }
 
-export function isBuiltInSkill(skill: InstalledSkill): boolean {
+export function isBuiltInSkill(skill: Pick<InstalledSkill, "origin" | "slug" | "skillId">): boolean {
   return (
     skill.origin === "managed" || skill.slug === "brewbot-site-hosting" || skill.skillId === "brewbot-site-hosting"
   );
@@ -144,7 +144,7 @@ export function isRemovableSkill(skill: InstalledSkill): boolean {
   return !isBuiltInSkill(skill) && !isFolderSkill(skill) && !isHomeSkillId(skill.skillId);
 }
 
-export function isUserAssignedSkill(skill: InstalledSkill): boolean {
+export function isUserAssignedSkill(skill: Pick<InstalledSkill, "origin" | "slug" | "skillId">): boolean {
   return !isBuiltInSkill(skill) && !isHomeSkillId(skill.skillId);
 }
 

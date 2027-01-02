@@ -91,6 +91,15 @@ const installedSkills: InstalledSkill[] = [
     origin: "marketplace",
     description: "Port and sync shadcn-style React components, blocks and examples onto Zaidan.",
   },
+  {
+    skillId: "home:meeting-notes",
+    slug: "meeting-notes",
+    name: "meeting-notes",
+    installedVersion: 1,
+    availableVersion: 1,
+    state: "installed",
+    origin: "workspace",
+  },
 ];
 
 const longDescriptionSkill: InstalledSkill = {
