@@ -1,13 +1,17 @@
+import { execFileSync } from "node:child_process";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile, rm } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { networkInterfaces } from "node:os";
+import { hostname, networkInterfaces } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
+import { isDirectHostName } from "@brewbot/contracts/invite-links";
 import { isSlpcApproveInput, type SlpcApproveInput } from "@brewbot/contracts/ipc";
 import {
   isPhoneChatKind,
   PHONE_CHAT_ROUTES,
+  type PhoneChatLink,
   type PhoneChatStatus,
   type PhoneChatTarget,
 } from "@brewbot/contracts/phone-chat";
@@ -30,6 +34,27 @@ const ASSET_PATH = /^\/assets\/([\w-]+(?:\.[\w-]+)*\.[a-z0-9]+)$/u;
 const BEARER = /^Bearer ([A-Za-z0-9_-]+)$/u;
 const CHANNEL_POSITION = /^\d{1,15}$/u;
 const MAX_BODY_BYTES = INPUT_LIMITS.messageText * 4 + 4096;
+const COMPRESS_LIMIT_BYTES = 1_024;
+const COMPRESS_CACHE_BYTES = 32 * 1_024 * 1_024;
+const COMPRESSIBLE = /^(text\/(html|javascript|css));/u;
+
+let cachedHostName: string | null = null;
+
+function computerHostName(): string {
+  if (cachedHostName) return cachedHostName;
+  const found =
+    process.platform === "darwin"
+      ? (() => {
+          try {
+            return execFileSync("scutil", ["--get", "LocalHostName"], { encoding: "utf8" }).trim();
+          } catch {
+            return hostname();
+          }
+        })()
+      : hostname();
+  cachedHostName = found || hostname();
+  return cachedHostName;
+}
 
 const SECURITY_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" };
 const PAGE_POLICY = [
@@ -73,6 +98,8 @@ export interface PhoneChatServerOptions {
   rendererRoot: string;
   data: PhoneChatData;
   addresses?: () => PhoneChatAddress[];
+  occupiedPorts?: ReadonlySet<number>;
+  hostName?: () => string;
 }
 
 interface Answer {
@@ -83,9 +110,12 @@ interface Answer {
 export class PhoneChatServer {
   readonly #options: PhoneChatServerOptions;
   readonly #lock = Semaphore.makeUnsafe(1);
+  readonly #compressed = new Map<string, Buffer>();
+  #compressedBytes = 0;
   #server: Server | null = null;
   #port = 0;
   #token: Buffer = Buffer.alloc(0);
+  #portMoved = false;
 
   constructor(options: PhoneChatServerOptions) {
     this.#options = options;
@@ -96,8 +126,12 @@ export class PhoneChatServer {
       Effect.gen({ self: this }, function* () {
         const stored = yield* this.#read();
         if (!stored) return;
+        this.#portMoved = stored.port !== this.#port && this.#port !== 0;
         yield* this.#open(stored.token, stored.port);
-        if (this.#port !== stored.port) yield* this.#write(stored.token);
+        if (this.#port !== stored.port) {
+          this.#portMoved = true;
+          yield* this.#write(stored.token);
+        }
       }).pipe(
         Effect.catch((failure) =>
           Effect.sync(() => logger.warn("The phone chat did not start. It stays off.", failure.cause)),
@@ -125,6 +159,7 @@ export class PhoneChatServer {
               : this.#close(),
           ),
         );
+        this.#portMoved = false;
         logger.info("The phone chat has a new link.");
         return this.#status();
       }).pipe(Effect.uninterruptible),
@@ -134,6 +169,7 @@ export class PhoneChatServer {
   readonly remove = Effect.fn("PhoneChatServer.remove")(function* (this: PhoneChatServer) {
     return yield* this.#lock.withPermit(
       Effect.gen({ self: this }, function* () {
+        this.#portMoved = false;
         yield* phoneChatIO(() => rm(this.#options.path, { force: true }));
         yield* this.#close();
         logger.info("The phone chat is off.");
@@ -147,15 +183,19 @@ export class PhoneChatServer {
   }).bind(this);
 
   #status(): PhoneChatStatus {
-    if (!this.#server) return { on: false, links: [] };
+    if (!this.#server) return { on: false, links: [], portMoved: false };
     const addresses = this.#options.addresses?.() ?? phoneChatAddresses(networkInterfaces());
-    return {
-      on: true,
-      links: addresses.map(({ address, network }) => ({
-        url: `http://${address}:${this.#port}/#${this.#token.toString()}`,
-        network,
-      })),
-    };
+    const links: PhoneChatLink[] = addresses.map(({ address, network }) => ({
+      url: `http://${address}:${this.#port}/#${this.#token.toString()}`,
+      network,
+    }));
+    if (addresses.some(({ network }) => network === "local")) {
+      const name = `${(this.#options.hostName?.() ?? computerHostName()).replace(/\..*$/u, "")}.local`;
+      if (isDirectHostName(name)) {
+        links.push({ url: `http://${name}:${this.#port}/#${this.#token.toString()}`, network: "name" });
+      }
+    }
+    return { on: true, links, portMoved: this.#portMoved };
   }
 
   #read(): Effect.Effect<{ token: string; port: number } | null, PhoneChatFailed> {
@@ -188,7 +228,7 @@ export class PhoneChatServer {
       registerSecretValue(token);
       if (!this.#server) {
         const server = createServer((request, response) => void this.#handle(request, response));
-        const bound = yield* Effect.result(listen(server, port));
+        const bound = yield* Effect.result(listen(server, port, this.#options.occupiedPorts));
         if (Result.isFailure(bound)) {
           if (port === 0) return yield* bound.failure;
           logger.warn(`Port ${port} of the phone chat is not free. The phone chat gets a new link.`);
@@ -278,6 +318,25 @@ export class PhoneChatServer {
     }
   }
 
+  #compressedFor(file: string, body: Buffer): Buffer {
+    const hit = this.#compressed.get(file);
+    if (hit) {
+      this.#compressed.delete(file);
+      this.#compressed.set(file, hit);
+      return hit;
+    }
+    const data = gzipSync(body);
+    this.#compressed.set(file, data);
+    this.#compressedBytes += data.length;
+    while (this.#compressedBytes > COMPRESS_CACHE_BYTES && this.#compressed.size > 1) {
+      const oldest = this.#compressed.keys().next().value;
+      if (oldest === undefined) break;
+      this.#compressedBytes -= this.#compressed.get(oldest)?.length ?? 0;
+      this.#compressed.delete(oldest);
+    }
+    return data;
+  }
+
   async #sendPage(request: IncomingMessage, response: ServerResponse, path: string): Promise<void> {
     const asset = ASSET_PATH.exec(path)?.[1];
     if (request.method !== "GET" || (path !== "/" && !asset)) return sendJson(response, NOT_FOUND);
@@ -291,7 +350,19 @@ export class PhoneChatServer {
     const cache = asset
       ? { "cache-control": "public, max-age=31536000, immutable" }
       : { "cache-control": "no-store", "content-security-policy": PAGE_POLICY };
-    response.writeHead(200, { ...SECURITY_HEADERS, ...cache, "content-type": applicationContentType(file) }).end(body);
+    const acceptsGzip = /\bgzip\b/u.test(request.headers["accept-encoding"] ?? "");
+    const compressible = COMPRESSIBLE.test(applicationContentType(file));
+    const headers = {
+      ...SECURITY_HEADERS,
+      ...cache,
+      "content-type": applicationContentType(file),
+      vary: "Accept-Encoding",
+    };
+    if (acceptsGzip && compressible && body.length >= COMPRESS_LIMIT_BYTES) {
+      response.writeHead(200, { ...headers, "content-encoding": "gzip" }).end(this.#compressedFor(file, body));
+      return;
+    }
+    response.writeHead(200, { ...headers, "content-length": body.length }).end(body);
   }
 
   #authorized(request: IncomingMessage): boolean {
@@ -331,10 +402,14 @@ function phoneChatIO<A>(operation: () => Promise<A>): Effect.Effect<A, PhoneChat
   return Effect.tryPromise({ try: operation, catch: (cause) => new PhoneChatFailed({ cause }) });
 }
 
-function listen(server: Server, port: number): Effect.Effect<void, PhoneChatFailed> {
+function listen(server: Server, port: number, occupied?: ReadonlySet<number>): Effect.Effect<void, PhoneChatFailed> {
   return phoneChatIO(
     () =>
       new Promise<void>((resolve, reject) => {
+        if (occupied?.has(port)) {
+          reject(new Error("the port is busy"));
+          return;
+        }
         server.once("error", reject);
         server.listen(port, "0.0.0.0", () => {
           server.off("error", reject);

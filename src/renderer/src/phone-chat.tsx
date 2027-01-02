@@ -4,7 +4,12 @@ import { render } from "@solidjs/web";
 import { syncColorScheme } from "./color-scheme";
 import { PhoneChatScreen } from "./features/phone-chat/PhoneChatScreen";
 import { StaticI18nProvider } from "./i18n-context";
-import "./styles.css";
+
+const loading = document.getElementById("phone-chat-loading");
+
+await import("./phone-chat-styles.css");
+
+loading?.remove();
 
 const root = document.getElementById("root");
 

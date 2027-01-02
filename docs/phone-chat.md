@@ -15,10 +15,17 @@ server and no phone app. It is off until a person turns it on in **Settings > Ph
    connection is HTTP.
 
 - **Same Wi-Fi** works when the phone and the computer are on one network.
+- **Computer name** uses the name of the computer, like `macbook-pro.local`. The numbered address
+  can change when the router gives a new one; the name stays, so the page keeps working without a
+  new scan. iPhones resolve the name well. Some Android phones and some routers do not resolve it,
+  so the numbered codes stay in the list.
 - **Tailscale** works from any place, when both devices are in the same tailnet.
 - The computer must be on, awake and running BrewBot. A firewall can ask to allow incoming connections.
-- When the address of the computer changes or you make a new code, scan the code again. Then remove the
-  home screen icon and add it again. The page says when a code it has is no longer valid.
+- When you make a new code, scan the code again. Then remove the home screen icon and add it again.
+  With a numbered code, scan again after the address changed too; the computer name survives an
+  address change, and on macOS it comes from the Bonjour name (LocalHostName) so it stays stable.
+  Windows and Linux use `hostname()`, which can follow a router-assigned name.
+- The page says when a code it has is no longer valid.
 - The page keeps the chat list and the text a person writes only in its memory while it is open. It
   stores no chat content on the phone.
 

@@ -56,16 +56,22 @@ export interface PhoneChatPage {
 
 export interface PhoneChatLink {
   url: string;
-  network: "local" | "tailscale";
+  network: "local" | "tailscale" | "name";
 }
 
 export interface PhoneChatStatus {
   on: boolean;
   links: PhoneChatLink[];
+  portMoved: boolean;
 }
 
 export function isPhoneChatStatus(value: unknown): value is PhoneChatStatus {
-  return isDynamicRecord(value) && isBoolean(value.on) && isListOf(value.links, isPhoneChatLink);
+  return (
+    isDynamicRecord(value) &&
+    isBoolean(value.on) &&
+    isListOf(value.links, isPhoneChatLink) &&
+    isBoolean(value.portMoved)
+  );
 }
 
 export function isPhoneChatSummaries(value: unknown): value is PhoneChatSummary[] {
@@ -95,7 +101,11 @@ export function isPhoneChatKind(value: unknown): value is PhoneChatKind {
 }
 
 function isPhoneChatLink(value: unknown): value is PhoneChatLink {
-  return isDynamicRecord(value) && isString(value.url) && (value.network === "local" || value.network === "tailscale");
+  return (
+    isDynamicRecord(value) &&
+    isString(value.url) &&
+    (value.network === "local" || value.network === "tailscale" || value.network === "name")
+  );
 }
 
 function isPhoneChatSummary(value: unknown): value is PhoneChatSummary {

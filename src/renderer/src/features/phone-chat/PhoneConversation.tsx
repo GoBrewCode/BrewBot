@@ -4,7 +4,7 @@ import { ArrowUp, Badge, Bubble, BubbleContent, Button, ChevronLeft, IconButton,
 import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
 import { useText } from "@brewbot/ui/text";
 import { type Accessor, createEffect, createSignal, For, flush, onSettled, Show } from "solid-js";
-import { withLatestMessages } from "./phone-chat-messages";
+import { reconcileMessages } from "./phone-chat-messages";
 import { createPoll } from "./phone-chat-poll";
 import { markRead, newMessageId, type PhoneChatFailure, readPage, sendText } from "./phone-chat-port";
 
@@ -72,9 +72,17 @@ export function PhoneConversation(props: PhoneConversationProps) {
     if (!current()) return;
     if (!answer.ok) return fail(answer.failure);
     const latest = answer.value;
-    const next = withLatestMessages(shown, latest.messages);
-    if (next.length === latest.messages.length) setOlderCursor(latest.olderCursor);
-    show(next);
+    const joined = await reconcileMessages(
+      async (before) => {
+        const page = await readPage(props.token, props.target, before);
+        return page.ok ? page.value : latest;
+      },
+      shown,
+      latest,
+    );
+    if (!current()) return;
+    if (page() === null || joined.restart) setOlderCursor(joined.olderCursor);
+    show(joined.messages);
     setPage(latest);
     setFailure(null);
     if (latest.readThrough === null || latest.readThrough === readThrough) return;
