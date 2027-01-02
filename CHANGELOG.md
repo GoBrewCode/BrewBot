@@ -6,6 +6,53 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.114.0] - 2027-01-02
+
+### Added
+
+- Each project in the Agent factory has a **Docs** section, next to Rules. Add files to its docs, plans or map folder, open them, or remove them (the file goes to the Trash). The bots of the project can read these files and get a short list of them. A long list folds by folder and has a name filter.
+- **Import from an old workspace** in the Docs section copies the tasks, interventions and documents of an older BrewBot workspace into the project you choose. Pick the projects or the tasks that have no project, then import. The old workspace is not changed. Imported open tasks come in as New and wait for your approval, so no bot starts. Importing again adds nothing that is already here.
+- The import result lists what was added, what was already there, any values that were changed to fit BrewBot, any name conflicts (BrewBot's copy is kept), and anything that was skipped, such as a note with no task.
+- Phone chat: a code with the name of the computer keeps working when the router gives the computer a
+  new address.
+
+### Changed
+
+- The skill list of the message box shows only the skills that a person gave the bot. The built-in
+  skills and the skills of the `~/.agents/skills` folder are not in the list. The bot still uses them.
+
+### Fixed
+
+- Bots no longer post internal text such as `[[no-update]]` or "No response requested." in a chat or
+  channel. A turn with nothing to say now stays silent. Short real answers, such as "No updates.",
+  still show.
+- Phone chat: a slow, late answer no longer hides messages that arrived after it was asked.
+- Phone chat: the chat list stays while the computer is offline, with a banner that says the page
+  cannot reach it.
+- Phone chat: the page reads again right away when the phone comes back online or the page is shown
+  again.
+- Phone chat: the text a person is writing stays when they leave a chat and come back, and when a
+  message fails to send.
+- Phone chat: a scanned code that no longer works now says so on the connect screen.
+- Phone chat: tapping a second bot name replaces the whole first name, even when names have spaces
+  and brackets, and keeps the text after it.
+- Phone chat: the copy buttons of code blocks and tables work on plain HTTP pages, and say so when
+  copying is not possible.
+- Phone chat: messages of different days have a day divider, an empty chat greets with guidance, and
+  a button jumps back to the newest message after reading older ones.
+- Phone chat: the composer grows with its text also in browsers without `field-sizing`, every touch
+  target is at least 44 by 44, and the home screen note has separate steps for iPhone and Android.
+- Harness board: a bug that quality control creates names the failing check instead of quoting the
+  first line of the review, never cuts mid-word or mid-thought, and hides computer paths. Bugs that
+  already exist get their clear title back the next time the board refreshes, while a title that a
+  person wrote stays untouched.
+- Phone chat: many hidden progress lines no longer leave a chat empty or hide messages that were
+  already on the page.
+- Phone chat: the page loads less data, shows that it loads, and says what to do when it takes long.
+- Phone chat: the codes no longer include VPN and link-local addresses that a phone cannot reach.
+- Phone chat: Settings shows the new code when the address of the computer changes, and says when the
+  port moved and phones must scan again.
+
 ## [0.113.0] - 2027-01-02
 
 ### Added
