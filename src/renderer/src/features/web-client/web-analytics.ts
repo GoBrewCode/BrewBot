@@ -1,6 +1,6 @@
 import type { CentralAuthUser } from "@brewbot/contracts/ipc";
 import { version } from "../../../../../package.json";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
 import {
   setWebAccountPending,
   setWebReportsEnabled,
@@ -8,7 +8,7 @@ import {
   webAccountPending,
   webKeepsOff,
   webReportsEnabled,
-} from "../../error-reports";
+} from "../../app/error-reports";
 import type { WebAccountCalls } from "./web-account";
 
 export function configureWebAnalytics(account: CentralAuthUser | null): void {

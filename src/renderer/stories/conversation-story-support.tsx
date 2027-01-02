@@ -11,7 +11,7 @@ import { SetupProvider } from "../src/features/onboarding/onboarding-context";
 import { ServersProvider } from "../src/features/servers/servers-context";
 import { SettingsProvider } from "../src/features/settings/settings-context";
 import { UsageProvider } from "../src/features/usage/usage-context";
-import { PlatformProvider } from "../src/platform";
+import { PlatformProvider } from "../src/providers/platform";
 import {
   requireFixture,
   STORY_AGENT_STATUS,

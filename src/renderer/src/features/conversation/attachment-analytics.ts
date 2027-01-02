@@ -1,5 +1,5 @@
 import { type DraftAttachment, filePreviewKindForFile } from "@brewbot/contracts/ipc";
-import type { DesktopAnalyticsProperties } from "../../analytics";
+import type { DesktopAnalyticsProperties } from "../../app/analytics";
 
 type AttachmentKind = NonNullable<DesktopAnalyticsProperties<"message_send">["attachment_kinds"]>[number];
 

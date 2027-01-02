@@ -3,7 +3,7 @@ import type { AgentModelId, AgentProviderId, AppSetupState, DesktopPlatform } fr
 import { Button, ErrorReference } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal, createStore, createUniqueId, For, Match, Show, Switch, untrack } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { FirstRunChoice, FirstRunTeam } from "./FirstRunChoice";
 import { FirstRunExistingServers, type FirstRunServer } from "./FirstRunExistingServers";

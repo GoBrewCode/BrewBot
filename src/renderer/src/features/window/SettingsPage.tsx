@@ -4,8 +4,8 @@ import { CONNECTOR_LISTINGS } from "@brewbot/ui/features/connectors/connector-ca
 import type { ConnectorId } from "@brewbot/ui/features/connectors/connectors";
 import { waitForSettingRow } from "@brewbot/ui/features/conversation/agent-setting-links";
 import { createEffect, createSignal, For, flush, onCleanup, Show } from "solid-js";
-import { useI18n } from "../../i18n-context";
-import { usePlatform } from "../../platform";
+import { useI18n } from "../../providers/i18n-context";
+import { usePlatform } from "../../providers/platform";
 import { useAuth } from "../account/account-context";
 import { useConnectors } from "../connectors/connectors-context";
 import { canManageStorage, serverHasBackgroundProcesses } from "../files/storage-usage";

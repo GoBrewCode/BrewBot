@@ -10,7 +10,7 @@ import { APPROVAL_REQUEST_SCOPE_CAPABILITY } from "@brewbot/contracts/team-proto
 import { withWholePromptText } from "@brewbot/team-client/runtime-attention";
 import type { AgentMessage } from "@brewbot/ui/data";
 import { createEffect, createMemo, createProjection, createSignal, mapArray } from "solid-js";
-import { findPromptMessage, toAgentMessage, toAgentMessages } from "../../app-message-projection";
+import { findPromptMessage, toAgentMessage, toAgentMessages } from "../../app/app-message-projection";
 import type { createRemoteAgentAdmin } from "../agents/remote-agent-admin";
 import type { PromptAnswer } from "../conversation/conversation-types";
 import type { WebWorkspace } from "./web-client-context";

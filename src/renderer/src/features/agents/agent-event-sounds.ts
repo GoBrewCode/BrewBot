@@ -1,5 +1,5 @@
 import type { AgentEvent, TeamRealtimeEvent } from "@brewbot/contracts/ipc";
-import { playActionSound } from "../../action-sounds";
+import { playActionSound } from "../../preferences/action-sounds";
 
 export function createAgentEventSounds(
   notifies: (agentId: string) => boolean,

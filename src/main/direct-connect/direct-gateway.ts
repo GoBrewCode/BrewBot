@@ -9,7 +9,7 @@ import { sourceText } from "@brewbot/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { z } from "zod";
 import { isMissingFileError } from "../../backend/storage/file-errors";
-import { isPrivateAddress, phoneChatAddresses } from "../phone-chat/phone-chat-network";
+import { gatewayAddresses, isPrivateAddress } from "../phone-chat/phone-chat-network";
 import { readPreferenceFile, writePreferenceFile } from "../preferences/preference-file";
 import type { TokenCipher } from "../remote-servers/remote-server-store";
 import { RemoteWorkflowError, remoteCall, remoteDecode } from "../remote-servers/remote-service-effects";
@@ -44,7 +44,7 @@ export class DirectGateway {
 
   host(): DirectHost {
     if (!this.#server) throw new Error(sourceText("error.host.publishBeforeInvite"));
-    const addresses = phoneChatAddresses(networkInterfaces());
+    const addresses = gatewayAddresses(networkInterfaces());
     const name = `${hostname().replace(/\..*$/u, "")}.local`;
     const hosts = [
       ...addresses.filter(({ network }) => network === "local").map(({ address }) => address),

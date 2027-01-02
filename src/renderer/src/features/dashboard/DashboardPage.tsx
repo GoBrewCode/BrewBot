@@ -8,10 +8,10 @@ import { activeDashboardPageId, DASHBOARD_CARDS_VIEW } from "@brewbot/ui/feature
 import { currentText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { appPort } from "../../app-port";
-import { useNavigation } from "../../navigation";
-import { usePlatform } from "../../platform";
+import { actionToast } from "../../app/action-toast";
+import { appPort } from "../../app/app-port";
+import { useNavigation } from "../../providers/navigation";
+import { usePlatform } from "../../providers/platform";
 import { createAgentActivity } from "../agents/agent-activity";
 import { useAgents } from "../agents/agents-context";
 import { useConversationController } from "../conversation/conversation-controller-context";

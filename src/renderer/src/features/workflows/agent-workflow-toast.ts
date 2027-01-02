@@ -2,7 +2,7 @@ import type { ServerSummary } from "@brewbot/contracts/ipc";
 import { toast } from "@brewbot/ui";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, onSettled } from "solid-js";
-import { agentAskedHere } from "../../agent-requests";
+import { agentAskedHere } from "../agents/agent-requests";
 import { desktopWorkflowList, onDesktopWorkflowsChanged } from "./workflows-port";
 
 export interface AgentWorkflowToastHost {

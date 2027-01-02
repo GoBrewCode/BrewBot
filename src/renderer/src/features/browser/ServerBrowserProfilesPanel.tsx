@@ -3,7 +3,7 @@ import { BrowserProfilesPanel } from "@brewbot/ui/features/browser/BrowserProfil
 import type { BrowserProfileProxies } from "@brewbot/ui/features/browser/BrowserProxies";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createSignal } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type { BrowserProfilesStore } from "./stores/browser-profiles-store";
 
 export interface ServerBrowserProfilesOptions {

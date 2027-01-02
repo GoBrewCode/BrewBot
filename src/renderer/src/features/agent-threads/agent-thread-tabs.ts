@@ -4,7 +4,7 @@ import { TOAST_DURATION, toast } from "@brewbot/ui";
 import { DRAFT_THREAD_ID, MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js";
-import { createScopeGuard } from "../../scope-lifetime";
+import { createScopeGuard } from "../../providers/scope-lifetime";
 import type { AgentTasks } from "../agent-tasks/agent-tasks-state";
 import {
   type AgentThreadTabs,

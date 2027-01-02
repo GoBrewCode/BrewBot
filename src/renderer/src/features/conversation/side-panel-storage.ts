@@ -1,7 +1,7 @@
 import { isAttachmentSummary } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isString } from "@brewbot/contracts/runtime-values";
 import { createEffect, type Store } from "solid-js";
-import { readRestoreLastWorkspace } from "../../restore-workspace-preference";
+import { readRestoreLastWorkspace } from "../../preferences/restore-workspace-preference";
 import type { RightPanelMode } from "./conversation-types";
 import { filePreviewKey, type SidePanelFile, type SidePanelState, type SidePanelsState } from "./stores/panels-store";
 

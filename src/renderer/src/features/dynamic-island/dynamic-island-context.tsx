@@ -3,8 +3,8 @@ import { DynamicIslandCoordinator } from "@brewbot/team-client/dynamic-island-co
 import type { DynamicIslandText } from "@brewbot/team-client/dynamic-island-presentation";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, flush, onCleanup, onSettled, untrack } from "solid-js";
-import { usePlatform } from "../../platform";
-import { createSimpleContext } from "../../simple-context";
+import { usePlatform } from "../../providers/platform";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useServers } from "../servers/servers-context";
 import { useSettings } from "../settings/settings-context";
 import { dynamicIslandPort } from "./dynamic-island-port";

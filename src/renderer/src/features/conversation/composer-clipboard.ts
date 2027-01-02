@@ -14,8 +14,8 @@ import {
   expandComposerMentions,
 } from "@brewbot/ui/features/conversation/ComposerEditor";
 import { currentText } from "@brewbot/ui/text";
-import { writeClipboardText } from "../../clipboard";
-import { keptSpaces } from "../../selection-copy";
+import { writeClipboardText } from "../../app/clipboard";
+import { keptSpaces } from "../../app/selection-copy";
 
 type PreviewAttachment = (attachment: AttachmentSummary) => Promise<FilePreview>;
 

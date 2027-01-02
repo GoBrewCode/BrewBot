@@ -68,7 +68,7 @@ import {
 import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { type ServerBrowserProfilesOptions, ServerBrowserProfilesPanel } from "../browser/ServerBrowserProfilesPanel";
 import type { CrmHost } from "../crm/crm-port";
 import { serverHasEmailMultiAccount } from "../email/email-access";

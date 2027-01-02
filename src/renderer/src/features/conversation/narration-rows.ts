@@ -9,7 +9,7 @@ import {
   showsNarration,
 } from "@brewbot/contracts/conversation-narration";
 import type { AgentMessage } from "@brewbot/ui/data";
-import { formatMessageTime } from "../../app-message-projection";
+import { formatMessageTime } from "../../app/app-message-projection";
 import { liftedVisualIds, sameList, type TurnAnswer, type TurnAnswerLookup, turnAnswers } from "./turn-steps";
 
 export type NarrationItemFilter = (

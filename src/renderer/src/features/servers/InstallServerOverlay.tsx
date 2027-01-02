@@ -2,7 +2,7 @@ import type { ServerClaim } from "@brewbot/contracts/hosted-servers";
 import type { ServerSummary } from "@brewbot/contracts/ipc";
 import type { InstallServerStep } from "@brewbot/ui/features/servers/InstallServerDialog";
 import { createMemo, createStore, Loading, onCleanup, onSettled, Show, untrack } from "solid-js";
-import { InstallServerDialog } from "../../lazy-views";
+import { InstallServerDialog } from "../../app/lazy-views";
 import { retryNewServer } from "./new-server-retry";
 
 export interface InstallServerOverlayProps {

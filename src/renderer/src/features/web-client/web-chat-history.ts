@@ -1,6 +1,6 @@
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@brewbot/contracts/runtime-values";
 import { createEffect, onCleanup, untrack } from "solid-js";
-import { createShortcut, useShortcutOverrides } from "../../keyboard-shortcut-preference";
+import { createShortcut, useShortcutOverrides } from "../../preferences/keyboard-shortcut-preference";
 
 export type WebChatHistoryEntry = { hostId: string; kind: "agent" | "channel"; id: string };
 

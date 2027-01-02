@@ -6,7 +6,7 @@ import { useText } from "@brewbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createHotkey, getHotkeyManager, matchesKeyboardEvent } from "@tanstack/solid-hotkeys";
 import { flush, onSettled, Show } from "solid-js";
-import { insideOverlay, popupOpenIn } from "../../keyboard-shortcut-preference";
+import { insideOverlay, popupOpenIn } from "../../preferences/keyboard-shortcut-preference";
 
 export function SettingsPageFrame(props: {
   heading: JSX.Element;

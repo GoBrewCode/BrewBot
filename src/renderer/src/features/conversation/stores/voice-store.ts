@@ -17,9 +17,9 @@ import {
 } from "@brewbot/ui/voice-recording";
 import { joinTranscriptText, liveSegmentEnd } from "@brewbot/ui/voice-segments";
 import { onCleanup } from "solid-js";
-import { desktopAnalytics } from "../../../analytics";
-import { unlockCompletionSound } from "../../../completion-sound";
-import { playVoiceLimitStop, playVoiceLimitWarning } from "../../../voice-limit-sound";
+import { desktopAnalytics } from "../../../app/analytics";
+import { unlockCompletionSound } from "../../../preferences/completion-sound";
+import { playVoiceLimitStop, playVoiceLimitWarning } from "../../../preferences/voice-limit-sound";
 import { forgetDictatedMessage, noteDictatedMessage, stopSpokenReply } from "../../speech/speech-replies";
 import { EMPTY_DRAFT } from "../composer-draft";
 import { composerDraftKey } from "../conversation-keys";

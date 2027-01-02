@@ -8,7 +8,7 @@ import {
   modelOptionOf,
 } from "@brewbot/ui/features/settings/agent-models";
 import { currentText } from "@brewbot/ui/text";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 
 const WRITES_AT_ONCE = 4;
 

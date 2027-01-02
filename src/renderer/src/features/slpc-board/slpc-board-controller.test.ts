@@ -13,7 +13,7 @@ import type {
 import { EMPTY_SLPC_FILTER } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { PAGE_RAIL_PINNABLE_PAGES } from "@brewbot/ui/features/window/PageRail";
 import { describe, expect, it, vi } from "vitest";
-import { railPinnedPages } from "../../rail-pins";
+import { railPinnedPages } from "../window/rail-pins";
 import { createSlpcBoardController, type SlpcBoardPort } from "./slpc-board-controller";
 import { slpcBoardAvailable } from "./slpc-board-rail";
 

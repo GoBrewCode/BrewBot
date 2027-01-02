@@ -1,7 +1,7 @@
 import { appLogoSvg } from "@brewbot/brand";
 import { AGENT_TEMPLATE_CARD, type AgentTemplatePreview } from "@brewbot/contracts/ipc";
 import { avatarStyleForSeed, bloubAvatarProfile } from "@brewbot/ui/bloub-avatar";
-import { loadSvg } from "../../avatar-canvas";
+import { loadSvg } from "./avatar-canvas";
 import type { CardArt } from "./card-art";
 import { loadFeltCardArt } from "./felt-card-art";
 import { loadFlatCardArt } from "./flat-card-art";

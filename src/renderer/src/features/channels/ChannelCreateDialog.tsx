@@ -28,7 +28,7 @@ import { pluginsAfterSlpcSwitch, SLPC_PLUGIN_ID } from "@brewbot/ui/features/plu
 import { ROLE_KEY } from "@brewbot/ui/features/slpc-board/slpc-board-model";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, snapshot } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { setUpNewGroup } from "../plugins/group-plugins-controller";
 import { pluginsPageAvailable } from "../plugins/plugins-access";
 import { desktopPluginsHost } from "../plugins/plugins-port";

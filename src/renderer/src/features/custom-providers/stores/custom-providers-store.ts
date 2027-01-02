@@ -6,7 +6,7 @@ import type {
 } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { createStore } from "solid-js";
-import { desktopAnalytics } from "../../../analytics";
+import { desktopAnalytics } from "../../../app/analytics";
 import type { CustomProvidersEndpointApi } from "../custom-providers-port";
 
 interface CustomProvidersState {

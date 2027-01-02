@@ -69,8 +69,12 @@ import { ComposerVoiceControls } from "@brewbot/ui/features/conversation/VoiceRe
 import { useText } from "@brewbot/ui/text";
 import { usesTouchLayout } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, createStore, For, Loading, lazy, Show, snapshot } from "solid-js";
-import { reportErrorBanner, reportNotification } from "../../error-reports";
-import { deviceSendShortcut, sendShortcutAriaKey, sendShortcutHintKey } from "../../send-shortcut-preference";
+import { reportErrorBanner, reportNotification } from "../../app/error-reports";
+import {
+  deviceSendShortcut,
+  sendShortcutAriaKey,
+  sendShortcutHintKey,
+} from "../../preferences/send-shortcut-preference";
 import { readableAgentError } from "../agents/agent-error-text";
 import { customProviderRestartMessage } from "../custom-providers/custom-provider-restart";
 import { screenAskForChat } from "../screen-ask/screen-ask-preference";

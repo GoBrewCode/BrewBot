@@ -13,7 +13,7 @@ import { classifyFailure } from "@brewbot/telemetry";
 import { findModelOption } from "@brewbot/ui/components/provider-accounts";
 import type { DashboardModelPicker } from "@brewbot/ui/features/dashboard/DashboardView";
 import { currentText } from "@brewbot/ui/text";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 
 type RuntimeAgent = Readonly<{
   id: string;

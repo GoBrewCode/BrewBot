@@ -1,4 +1,4 @@
-import { type DesktopAnalyticsProperties, type DesktopAnalyticsScope, desktopAnalytics } from "../../analytics";
+import { type DesktopAnalyticsProperties, type DesktopAnalyticsScope, desktopAnalytics } from "../../app/analytics";
 
 export function trackLicenseEvent(
   event: DesktopAnalyticsProperties<"license_action">,

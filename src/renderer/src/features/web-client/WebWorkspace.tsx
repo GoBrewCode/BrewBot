@@ -286,21 +286,20 @@ import {
   Switch,
   untrack,
 } from "solid-js";
-import { writeClipboardText } from "../../clipboard";
-import { createGlobalSearchVisibility } from "../../global-search-visibility";
-import { createShortcut } from "../../keyboard-shortcut-preference";
-import { queuedDeliveriesInOrder } from "../../queue-reconciliation";
+import { writeClipboardText } from "../../app/clipboard";
+import { createGlobalSearchVisibility } from "../../app/global-search-visibility";
+import { createShortcut } from "../../preferences/keyboard-shortcut-preference";
 import { backgroundWorkKey } from "../conversation/background-work-key";
+import { queuedDeliveriesInOrder } from "../conversation/queue-reconciliation";
 import { dashboardModelPicker } from "../dashboard/dashboard-model-picker";
 import { createFollowUps } from "../follow-ups/FollowUps";
 import "katex/contrib/copy-tex";
-import "../../selection-copy";
+import "../../app/selection-copy";
 import type { CreationPreference } from "@brewbot/ui/features/agents/agent-creation-model";
-import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
-import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app-message-projection";
-import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
-import { LayoutProvider, useLayout } from "../../layout";
+import { actionToast } from "../../app/action-toast";
+import { desktopAnalytics } from "../../app/analytics";
+import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app/app-message-projection";
+import { LayoutProvider, useLayout } from "../../app/layout";
 import {
   AgentUsagePanel,
   CrmScreen,
@@ -313,11 +312,8 @@ import {
   TasksView,
   WorkflowsCanvas,
   WrappedDialog,
-} from "../../lazy-views";
-import { PlatformProvider } from "../../platform";
-import { deviceSendShortcut } from "../../send-shortcut-preference";
-import { startupLoadingScene } from "../../startup-animation-preference";
-import { WorkspaceFrame } from "../../WorkspaceFrame";
+} from "../../app/lazy-views";
+import { WorkspaceFrame } from "../../app/WorkspaceFrame";
 import {
   ChannelCreateOverlay,
   GlobalSearchOverlay,
@@ -325,8 +321,11 @@ import {
   MarketplaceOverlay,
   ServerSettingsOverlay,
   SharedAgentInstallOverlay,
-} from "../../WorkspaceOverlayViews";
-import { WindowAmbientMotion } from "../../window-ambient-motion";
+} from "../../app/WorkspaceOverlayViews";
+import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
+import { deviceSendShortcut } from "../../preferences/send-shortcut-preference";
+import { startupLoadingScene } from "../../preferences/startup-animation-preference";
+import { PlatformProvider } from "../../providers/platform";
 import { ExtensionSignInPrompt, type ExtensionSignInPromptCalls } from "../account/ExtensionSignInPrompt";
 import { createUsageRefreshPoll } from "../account/usage-refresh-poll";
 import { serverAgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
@@ -471,6 +470,7 @@ import {
   SettingsSearchField,
 } from "../window/SettingsPageFrame";
 import { WindowBackdrop } from "../window/WindowBackdrop";
+import { WindowAmbientMotion } from "../window/window-ambient-motion";
 import type { SettingsKind, WindowPage } from "../window/window-page-context";
 import { createNeighborAgentShortcuts, useWorkspaceShortcuts } from "../window/workspace-shortcuts";
 import { workflowAgentProgress } from "../workflows/workflow-agent-progress";

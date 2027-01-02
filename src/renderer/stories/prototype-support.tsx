@@ -1,7 +1,7 @@
 import { type JSX, Portal } from "@solidjs/web";
 import { createStore, onSettled, Show, untrack } from "solid-js";
-import { App } from "../src/App";
-import { skipStartupSplash } from "../src/AppView";
+import { App } from "../src/app/App";
+import { skipStartupSplash } from "../src/app/AppView";
 import { BrewBotPlayground } from "../src/preview/BrewBotPlayground";
 import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "../src/preview/mock-brewbot";
 

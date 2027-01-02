@@ -3,7 +3,7 @@ import { spentUsageWindow, usageTone } from "@brewbot/team-client/plan-limits";
 import { accountUsageProviderRows, formatUsageReset } from "@brewbot/ui/features/account/account-usage-view";
 import { useText } from "@brewbot/ui/text";
 import { createMemo } from "solid-js";
-import { useTurns } from "../../turns";
+import { useTurns } from "../../providers/turns";
 import { useAuth } from "../account/account-context";
 import { useAgents } from "../agents/agents-context";
 import { withHostAccountUsage } from "../agents/host-provider-accounts";

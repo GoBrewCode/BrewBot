@@ -14,8 +14,8 @@ import type { AppTextKey } from "@brewbot/i18n";
 import type { AgentProfile } from "@brewbot/ui/data";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, flush, onSettled, reconcile, snapshot, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
+import { actionToast } from "../../app/action-toast";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
 
 function takeOlderWindow(target: ChannelPage, source: ChannelPage): void {
   target.olderCursor = source.olderCursor;

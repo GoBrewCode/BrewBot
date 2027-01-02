@@ -25,7 +25,7 @@ import {
 import { toast } from "@brewbot/ui";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore } from "solid-js";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { readAloud, stopSpeech } from "../speech/speech-playback";
 import { changeSpeechSpeed, speechSpeed, updateSpeechSettings } from "../speech/speech-speed";
 import { voicePort } from "./voice-port";

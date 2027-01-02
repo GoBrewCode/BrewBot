@@ -40,8 +40,8 @@ import { ThreadsPane } from "@brewbot/ui/features/conversation/threads/ThreadsPa
 import { VoicePill } from "@brewbot/ui/features/conversation/VoicePill";
 import { McpSignInRelayDialog } from "@brewbot/ui/features/settings/McpSignInPage";
 import { useText } from "@brewbot/ui/text";
-import { actionToast } from "../../action-toast";
-import { useChatBubbleStyle } from "../../chat-bubble-style-preference";
+import { actionToast } from "../../app/action-toast";
+import { reportNotification } from "../../app/error-reports";
 import {
   createSidePanelWidth,
   readSidePanelWidth,
@@ -49,9 +49,9 @@ import {
   SIDE_PANEL_DEFAULT,
   saveSidePanelWidth,
 } from "../../components/side-panel-width";
-import { reportNotification } from "../../error-reports";
-import { usePlatform } from "../../platform";
-import { deviceQuoteShortcut } from "../../send-shortcut-preference";
+import { useChatBubbleStyle } from "../../preferences/chat-bubble-style-preference";
+import { deviceQuoteShortcut } from "../../preferences/send-shortcut-preference";
+import { usePlatform } from "../../providers/platform";
 import { serverAgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
 import { createPublishAgent } from "../agent-templates/PublishAgent";
 import { desktopBrowserProfileCalls } from "../browser/browser-profiles-port";

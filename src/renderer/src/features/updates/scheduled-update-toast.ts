@@ -3,7 +3,7 @@ import { classifyFailure } from "@brewbot/telemetry";
 import { toast } from "@brewbot/ui";
 import { currentText } from "@brewbot/ui/text";
 import { type Accessor, createEffect, onCleanup } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 
 const TOAST_ID = "scheduled-app-update";
 

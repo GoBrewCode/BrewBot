@@ -13,9 +13,58 @@
     <link rel="icon" type="image/png" href="./src/assets/brewbot-touch-icon.png" />
     <link rel="apple-touch-icon" href="./src/assets/brewbot-touch-icon.png" />
     <title>BrewBot</title>
+    <style>
+      #phone-chat-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      #phone-chat-loading::before {
+        content: "";
+        width: 36px;
+        height: 36px;
+        border: 3px solid color-mix(in srgb, currentColor 25%, transparent);
+        border-top-color: currentColor;
+        border-radius: 50%;
+        animation: phone-chat-spin 0.9s linear infinite;
+      }
+      @keyframes phone-chat-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #phone-chat-loading::before {
+          animation: none;
+        }
+      }
+      #phone-chat-slow {
+        visibility: hidden;
+        animation: phone-chat-slow 0.01s 10s both;
+      }
+      @keyframes phone-chat-slow {
+        to {
+          visibility: visible;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="phone-chat-loading" role="status" aria-label="Loading">
+      <p>BrewBot chat is loading.</p>
+      <p id="phone-chat-slow">
+        BrewBot chat is taking longer than usual. Check that your phone is on the same network as your computer, then
+        reload this page from the menu of your browser. Your access code stays in the page address.
+      </p>
+    </div>
     <div id="root"></div>
-    <script type="module" src="/src/phone-chat.tsx"></script>
+    <script type="module" src="/src/features/phone-chat/phone-chat.tsx"></script>
   </body>
 </html>

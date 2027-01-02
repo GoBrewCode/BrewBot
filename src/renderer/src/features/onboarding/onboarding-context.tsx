@@ -1,8 +1,8 @@
 import type { AgentModelId, AgentProviderId, AppSetupState } from "@brewbot/contracts/ipc";
 import { errorReference } from "@brewbot/user-errors";
 import { createSignal, createStore, onSettled } from "solid-js";
-import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";
-import { createSimpleContext } from "../../simple-context";
+import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../app/analytics";
+import { createSimpleContext } from "../../providers/simple-context";
 import { firstRunTransition } from "./first-run-transition";
 import { onboardingPort } from "./onboarding-port";
 

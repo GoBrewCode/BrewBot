@@ -4,11 +4,11 @@ import { Toaster, toast } from "@brewbot/ui";
 import { DEFAULT_GENERAL_SETTINGS, type GeneralSettingsValue } from "@brewbot/ui/features/settings/app-settings";
 import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
+import { LayoutProvider } from "../src/app/layout";
 import { SettingsModal } from "../src/features/settings/SettingsModal";
-import { LayoutProvider } from "../src/layout";
-import { PlatformProvider } from "../src/platform";
 import { requireFixture, STORY_SERVERS } from "../src/preview/fixtures";
 import type { MockChannelSeed } from "../src/preview/mock-channels";
+import { PlatformProvider } from "../src/providers/platform";
 import { createMockBrewBot } from "./mock-brewbot";
 import { SettingsPageStory } from "./settings-page-story";
 

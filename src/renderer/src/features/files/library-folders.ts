@@ -8,7 +8,7 @@ import {
 import { classifyFailure } from "@brewbot/telemetry";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createSignal, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { type FilesPort, filesPort } from "./files-port";
 
 export function createLibraryFolders(

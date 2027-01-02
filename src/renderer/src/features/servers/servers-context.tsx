@@ -12,9 +12,9 @@ import { toast } from "@brewbot/ui";
 import { serverPlanDeletionDates } from "@brewbot/ui/features/servers/ServerPlanEnd";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, onSettled, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { FALLBACK_HOST_STATUS } from "../../app-defaults";
-import { createSimpleContext } from "../../simple-context";
+import { actionToast } from "../../app/action-toast";
+import { FALLBACK_HOST_STATUS } from "../../app/app-defaults";
+import { createSimpleContext } from "../../providers/simple-context";
 import { sameData } from "../agents/agent-runtime-snapshot";
 import { refreshEndedPlansOnFocus, refreshMissingPlanDates } from "./ServerPlanReminder";
 import {

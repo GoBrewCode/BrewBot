@@ -61,7 +61,9 @@ descriptor says how each CLI gets these skills:
 The `$` list (`listInstalledForChatTags`) adds these skills after the others, with the id
 `home:<slug>` and the existing `workspace` origin, so older clients decode them. A slug that the list
 already has is left out. The desktop read-only Skills view reads the same route and leaves out the
-`home:` ids (`isHomeSkillId`), and so does the analytics skill count. The phone shows them in agent
+`home:` ids (`isHomeSkillId`), and so does the analytics skill count. The message box
+leaves out the `home:` ids and the built-in skills (`isUserAssignedSkill`), because a bot uses them
+without a tag. A tag that is already in a message keeps its name. The phone shows them in agent
 info with their `~/.agents/skills/<slug>` location. The provider text of a `home:<slug>` tag names the skill's `SKILL.md`
 (`displayMessageReferences`); a person, and the released Team API adapters, see the name alone.
 
@@ -96,7 +98,7 @@ whole computer. No shared MCP file format exists: Claude Code reads `.mcp.json` 
 `~/.claude.json`, Codex reads `config.toml`, OpenCode reads `opencode.json`, and Cursor, Cline and
 Gemini CLI read their own folders. BrewBot writes none of these files. It gives the servers to each
 provider when the session starts. Claude starts with `strictMcpConfig`, so it ignores `.mcp.json`
-and its user settings (see `plans/003-mcp-works-on-a-clean-machine.md`). The panel masks header and
+and its user settings (see `docs/plans/003-mcp-works-on-a-clean-machine.md`). The panel masks header and
 environment values, `src/backend/mcp/mcp-redaction.ts` removes them from logs, and OAuth tokens are in
 `safeStorage`.
 

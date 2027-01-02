@@ -17,7 +17,7 @@ import type { BrowserViewRuntime } from "@brewbot/ui/features/browser/BrowserLiv
 import { currentText } from "@brewbot/ui/text";
 import { normalizeMessage } from "@brewbot/user-errors/reference";
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type {
   ProviderCodeLoginOpener,
   ProviderConnectionApi,

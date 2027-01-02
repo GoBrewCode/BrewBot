@@ -1,5 +1,5 @@
 import { onSettled } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { customProvidersPort } from "./custom-providers-port";
 import { createCustomProvidersStore } from "./stores/custom-providers-store";
 

@@ -49,7 +49,7 @@ import { createSettingsMobileConnectStore } from "@brewbot/ui/features/settings/
 import { createSettingsProfileStore } from "@brewbot/ui/features/settings/stores/profile-store";
 import { createSettingsUpdatesStore } from "@brewbot/ui/features/settings/stores/updates-store";
 import { createEffect, createSignal, Loading, lazy, Show, untrack } from "solid-js";
-import { useI18n } from "../../i18n-context";
+import { useI18n } from "../../providers/i18n-context";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
 import { DefaultServerRecovery } from "../servers/DefaultServerRecovery";
 import type { CodexLiveAccess } from "../speech/codex-live-access";

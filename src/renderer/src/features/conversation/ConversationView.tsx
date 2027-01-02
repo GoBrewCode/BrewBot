@@ -7,7 +7,7 @@ import { CoveredVoiceRecording } from "@brewbot/ui/features/conversation/VoiceRe
 import { useText } from "@brewbot/ui/text";
 import { Portal } from "@solidjs/web";
 import { createEffect, Show } from "solid-js";
-import { deviceQuoteShortcut } from "../../send-shortcut-preference";
+import { deviceQuoteShortcut } from "../../preferences/send-shortcut-preference";
 import { agentFolderCalls } from "./agent-folders-port";
 import { ConversationComposer } from "./ConversationComposer";
 import { ConversationHeader } from "./ConversationHeader";

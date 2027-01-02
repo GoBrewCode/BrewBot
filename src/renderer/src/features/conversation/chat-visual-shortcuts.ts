@@ -3,7 +3,7 @@ import {
   numberedShortcutIndex,
   SHORTCUT_COMMANDS,
 } from "@brewbot/ui/features/settings/keyboard-shortcuts";
-import { matchesShortcut, shortcutEnvironment } from "../../keyboard-shortcut-preference";
+import { matchesShortcut, shortcutEnvironment } from "../../preferences/keyboard-shortcut-preference";
 import { isOpenSettingsShortcut } from "../settings/settings-shortcut";
 
 const NUMBERED_SHORTCUTS: readonly NumberedShortcut[] = ["switchAgent", "switchServer"];

@@ -1,6 +1,6 @@
 import { MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
-import { createScopeGuard } from "../../scope-lifetime";
-import { createSimpleContext } from "../../simple-context";
+import { createScopeGuard } from "../../providers/scope-lifetime";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { useAgents } from "../agents/agents-context";
 import { createAgentConversationAccess, desktopAgentMessageDeleteAccess } from "../conversation/message-delete-access";

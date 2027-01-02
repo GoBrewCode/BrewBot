@@ -7,8 +7,8 @@ import { PageRail, type PageRailPage } from "@brewbot/ui/features/window/PageRai
 import { PAGE_GROUPS, type PageGroupEntry } from "@brewbot/ui/features/window/page-groups";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, Show } from "solid-js";
-import { appPort } from "../../app-port";
-import { useLayout } from "../../layout";
+import { appPort } from "../../app/app-port";
+import { useLayout } from "../../app/layout";
 import {
   AgentUsagePanel,
   DashboardPage,
@@ -19,8 +19,8 @@ import {
   SettingsModal,
   SlpcBoardPage,
   WorkflowsPage,
-} from "../../lazy-views";
-import { usePlatform } from "../../platform";
+} from "../../app/lazy-views";
+import { usePlatform } from "../../providers/platform";
 import { useAuth } from "../account/account-context";
 import { useAgents } from "../agents/agents-context";
 import { useCustomAgents } from "../custom-agents/custom-agents-context";

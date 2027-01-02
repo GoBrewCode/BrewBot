@@ -10,7 +10,7 @@ import { StorageTierDialog } from "@brewbot/ui/features/billing/StorageTierDialo
 import type { SidebarStorageLevel } from "@brewbot/ui/features/sidebar/SidebarStorageCard";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createStore, Show, untrack } from "solid-js";
-import { usePlatform } from "../../platform";
+import { usePlatform } from "../../providers/platform";
 import { readUpgradeOffered, writeUpgradeOffered } from "./storage-card";
 
 const LEVEL_RANK: Record<SidebarStorageLevel, number> = { low: 1, full: 2 };

@@ -12,8 +12,8 @@ import type { AgentProfile } from "@brewbot/ui/data";
 import type { StoredFileAction, StoredFileRow } from "@brewbot/ui/features/files/files-view";
 import { currentText } from "@brewbot/ui/text";
 import { type Accessor, createEffect, createSignal, createStore, reconcile, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { toAgentProfile } from "../../app-message-projection";
+import { actionToast } from "../../app/action-toast";
+import { toAgentProfile } from "../../app/app-message-projection";
 import { serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 import { type FilesPort, filesPort } from "./files-port";
 

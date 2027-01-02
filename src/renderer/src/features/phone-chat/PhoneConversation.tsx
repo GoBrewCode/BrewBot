@@ -3,8 +3,8 @@ import type { AppTextKey } from "@brewbot/i18n";
 import { ArrowUp, Badge, Bubble, BubbleContent, Button, ChevronLeft, IconButton, Spinner, Textarea } from "@brewbot/ui";
 import { MarkdownMessageText } from "@brewbot/ui/features/conversation/MarkdownMessageText";
 import { useText } from "@brewbot/ui/text";
-import { createSignal, For, Show } from "solid-js";
-import { withLatestMessages } from "./phone-chat-messages";
+import { type Accessor, createEffect, createSignal, For, flush, onSettled, Show } from "solid-js";
+import { reconcileMessages } from "./phone-chat-messages";
 import { createPoll } from "./phone-chat-poll";
 import { markRead, newMessageId, type PhoneChatFailure, readPage, sendText } from "./phone-chat-port";
 
@@ -19,41 +19,70 @@ export const FAILURE_TEXT = {
 interface PhoneConversationProps {
   token: string;
   target: PhoneChatTarget;
+  draft: Accessor<string>;
+  onDraft: (text: string) => void;
+  attempt: Accessor<PhoneChatAttempt>;
+  onAttempt: (value: PhoneChatAttempt) => void;
   onBack: () => void;
   onWork: () => void;
   onUnpaired: () => void;
 }
 
+export interface PhoneChatAttempt {
+  text: string;
+  id: string;
+}
+
 export function PhoneConversation(props: PhoneConversationProps) {
-  const { t } = useText();
+  const { t, format } = useText();
   const [page, setPage] = createSignal<PhoneChatPage | null>(null);
   const [messages, setMessages] = createSignal<readonly PhoneChatMessage[]>([]);
   const [olderCursor, setOlderCursor] = createSignal<string | null>(null);
   const [loadingOlder, setLoadingOlder] = createSignal(false);
   const [failure, setFailure] = createSignal<PhoneChatFailure | null>(null);
-  const [draft, setDraft] = createSignal("");
   const [sending, setSending] = createSignal(false);
   const [sendFailure, setSendFailure] = createSignal<PhoneChatFailure | null>(null);
+  const [stuckToLatest, setStuckToLatest] = createSignal(true);
+  const setDraft = (text: string) => props.onDraft(text);
   let shown: readonly PhoneChatMessage[] = [];
   let readThrough: string | null = null;
-  let attempt = { text: "", id: "" };
+  let scroll: HTMLDivElement | undefined;
+  let input: HTMLTextAreaElement | undefined;
 
   const show = (next: readonly PhoneChatMessage[]) => {
+    const anchor = stuckToLatest() ? null : anchorOf(scroll);
     shown = next;
     setMessages(next);
+    if (stuckToLatest()) {
+      scroll?.scrollTo({ top: 0 });
+      return;
+    }
+    if (anchor) {
+      flush();
+      if (anchor.el.isConnected && scroll) scroll.scrollTop += anchor.el.getBoundingClientRect().top - anchor.top;
+    }
   };
   const fail = (next: PhoneChatFailure) => {
     if (next === "not_paired") props.onUnpaired();
     setFailure(next);
   };
 
-  const refresh = createPoll(CHAT_POLL_MS, async () => {
+  const refresh = createPoll(CHAT_POLL_MS, async (current) => {
     const answer = await readPage(props.token, props.target, null);
+    if (!current()) return;
     if (!answer.ok) return fail(answer.failure);
     const latest = answer.value;
-    const next = withLatestMessages(shown, latest.messages);
-    if (next.length === latest.messages.length) setOlderCursor(latest.olderCursor);
-    show(next);
+    const joined = await reconcileMessages(
+      async (before) => {
+        const page = await readPage(props.token, props.target, before);
+        return page.ok ? page.value : latest;
+      },
+      shown,
+      latest,
+    );
+    if (!current()) return;
+    if (page() === null || joined.restart) setOlderCursor(joined.olderCursor);
+    show(joined.messages);
     setPage(latest);
     setFailure(null);
     if (latest.readThrough === null || latest.readThrough === readThrough) return;
@@ -74,24 +103,58 @@ export function PhoneConversation(props: PhoneConversationProps) {
   };
 
   const send = async () => {
-    const text = draft().trim();
+    const text = props.draft().trim();
     if (!text || sending()) return;
-    if (attempt.text !== text) attempt = { text, id: newMessageId() };
+    const previous = props.attempt();
+    const current = previous.text === text ? previous : { text, id: newMessageId() };
+    if (previous.text !== text) props.onAttempt(current);
     setSending(true);
     setSendFailure(null);
-    const answer = await sendText(props.token, props.target, text, attempt.id);
+    const typed = props.draft();
+    const answer = await sendText(props.token, props.target, text, current.id);
     setSending(false);
     if (!answer.ok) {
       if (answer.failure === "not_paired") props.onUnpaired();
       setSendFailure(answer.failure);
       return;
     }
-    attempt = { text: "", id: "" };
-    setDraft("");
+    if (props.attempt().id === current.id) props.onAttempt({ text: "", id: "" });
+    if (props.draft() === typed) setDraft("");
     await refresh();
   };
 
-  const mention = (name: string) => setDraft((current) => `@${name} ${current.replace(/^@\S*\s*/u, "")}`);
+  const mention = (name: string) => {
+    const rest = props.draft().trimStart();
+    if (!rest.startsWith("@")) return props.onDraft(`@${name} ${rest}`);
+    const members = page()?.members ?? [];
+    const kept = Math.max(
+      0,
+      ...members
+        .filter(
+          (member) =>
+            rest.slice(1, 1 + member.length).toLowerCase() === member.toLowerCase() &&
+            !/^[\p{L}\p{N}_'’-]/u.test(rest.slice(1 + member.length)),
+        )
+        .map((member) => member.length),
+    );
+    const after = kept > 0 ? rest.slice(2 + kept).trimStart() : rest.replace(/^@\S*\s*/u, "");
+    props.onDraft(after ? `@${name} ${after}` : `@${name} `);
+  };
+
+  const grow = () => {
+    if (!input || CSS.supports("field-sizing: content")) return;
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, 140)}px`;
+  };
+  createEffect(
+    () => props.draft(),
+    () => queueMicrotask(grow),
+  );
+
+  onSettled(() => {
+    const follow = () => setStuckToLatest(scroll === undefined || scroll.scrollTop > -80);
+    scroll?.addEventListener("scroll", follow, { passive: true });
+  });
 
   return (
     <>
@@ -116,7 +179,7 @@ export function PhoneConversation(props: PhoneConversationProps) {
           </p>
         )}
       </Show>
-      <div class="phone-chat-scroll">
+      <div class="phone-chat-scroll" ref={scroll}>
         <div class="phone-chat-messages">
           <Show when={olderCursor() !== null}>
             <Button type="button" size="sm" variant="ghost" loading={loadingOlder()} onClick={() => void loadOlder()}>
@@ -126,8 +189,20 @@ export function PhoneConversation(props: PhoneConversationProps) {
           <Show when={page() === null && failure() === null}>
             <Spinner label={t("phoneChat.loading")} />
           </Show>
+          <Show when={messages().length === 0 && page() !== null}>
+            <p class="phone-chat-empty">{t("phoneChat.chatEmpty")}</p>
+          </Show>
           <For each={messages()} keyed={(message) => message.id}>
-            {(message) => <PhoneMessage message={message()} named={props.target.kind === "channel"} />}
+            {(message) => (
+              <>
+                <Show when={dayChanged(messages(), message())}>
+                  <p class="phone-chat-day">
+                    {format.date(new Date(message().at), { weekday: "long", day: "numeric", month: "long" })}
+                  </p>
+                </Show>
+                <PhoneMessage message={message()} named={props.target.kind === "channel"} />
+              </>
+            )}
           </For>
           <Show when={page()?.working}>
             <p class="phone-chat-status" role="status">
@@ -166,11 +241,26 @@ export function PhoneConversation(props: PhoneConversationProps) {
             </p>
           )}
         </Show>
+        <Show when={!stuckToLatest()}>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            class="phone-chat-latest"
+            onClick={() => {
+              setStuckToLatest(true);
+              scroll?.scrollTo({ top: 0 });
+            }}
+          >
+            {t("phoneChat.jumpToLatest")}
+          </Button>
+        </Show>
         <div class="phone-chat-composer-row">
           <Textarea
             class="phone-chat-input"
+            ref={input}
             rows={1}
-            value={draft()}
+            value={props.draft()}
             placeholder={t("phoneChat.placeholder")}
             aria-label={t("phoneChat.placeholder")}
             readonly={sending()}
@@ -182,7 +272,7 @@ export function PhoneConversation(props: PhoneConversationProps) {
             size="icon-lg"
             label={t("phoneChat.send")}
             loading={sending()}
-            disabled={!draft().trim()}
+            disabled={!props.draft().trim()}
           >
             <ArrowUp />
           </IconButton>
@@ -190,6 +280,21 @@ export function PhoneConversation(props: PhoneConversationProps) {
       </form>
     </>
   );
+}
+
+function anchorOf(scroll: HTMLDivElement | undefined): { el: Element; top: number } | null {
+  if (!scroll) return null;
+  const view = scroll.getBoundingClientRect().top;
+  const el = [...scroll.querySelectorAll(".phone-chat-message, .phone-chat-day")].find(
+    (item) => item.getBoundingClientRect().bottom > view,
+  );
+  return el ? { el, top: el.getBoundingClientRect().top } : null;
+}
+
+function dayChanged(messages: readonly PhoneChatMessage[], message: PhoneChatMessage): boolean {
+  const at = messages.indexOf(message);
+  const before = at > 0 ? messages[at - 1] : undefined;
+  return !before || new Date(before.at).toDateString() !== new Date(message.at).toDateString();
 }
 
 function PhoneMessage(props: { message: PhoneChatMessage; named: boolean }) {

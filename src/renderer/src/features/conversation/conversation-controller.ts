@@ -11,7 +11,7 @@ import type { AgentActivityLabel } from "@brewbot/ui/features/conversation/Agent
 import { currentText } from "@brewbot/ui/text";
 import type { UserErrorDetails } from "@brewbot/user-errors";
 import { createEffect, createMemo, createSignal, createStore, onCleanup, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { readSidePanelWidth } from "../../components/side-panel-width";
 import {
   BROWSER_PIP_STORAGE_KEY,

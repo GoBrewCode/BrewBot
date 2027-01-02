@@ -1,6 +1,6 @@
 import { type ChatBackgroundColor, isChatBackgroundColor } from "@brewbot/contracts/app-appearance";
 import { createSignal } from "solid-js";
-import { applyChatBackground } from "../../chat-background";
+import { applyChatBackground } from "../../preferences/chat-background";
 
 const STORAGE_KEY = "openbot.web.chat-background";
 

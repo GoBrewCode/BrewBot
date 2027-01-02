@@ -13,7 +13,7 @@ import { speechLanguageOf, writtenInNorwegian } from "@brewbot/contracts/speech-
 import { speechTextFromMarkdown } from "@brewbot/contracts/speech-text";
 import { toast } from "@brewbot/ui";
 import { currentText } from "@brewbot/ui/text";
-import { desktopAnalytics } from "../../analytics";
+import { desktopAnalytics } from "../../app/analytics";
 import { followSpeechModel, localSpeechReady, speechModelFindsLanguage } from "./speech-model";
 import {
   loadRecording,

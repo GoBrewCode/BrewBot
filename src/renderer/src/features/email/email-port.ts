@@ -46,7 +46,7 @@ import type {
   EmailThreadInput,
 } from "@brewbot/contracts/ipc";
 import type { EmailPdfPreview } from "@brewbot/ui/features/email/email-model";
-import { appPort } from "../../app-port";
+import { appPort } from "../../app/app-port";
 import { releaseFilePreviewPage } from "../conversation/conversation-port";
 
 export type EmailChangeCause = "change" | "templates" | "resync";

@@ -2,7 +2,7 @@ import { WORKFLOWS_CAPABILITY } from "@brewbot/contracts/team-protocol/workflows
 import { Spinner } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
 import { Show } from "solid-js";
-import { useTurns } from "../../turns";
+import { useTurns } from "../../providers/turns";
 import { useAuth } from "../account/account-context";
 import { useAgents } from "../agents/agents-context";
 import { useSetup } from "../onboarding/onboarding-context";

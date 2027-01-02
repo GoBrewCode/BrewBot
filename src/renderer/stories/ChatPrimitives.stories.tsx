@@ -20,7 +20,7 @@ import { MessageActions, MessageBody, MessageMenuItems } from "@brewbot/ui/featu
 import { createMemo, createSignal, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { toAgentMessage } from "../src/app-message-projection";
+import { toAgentMessage } from "../src/app/app-message-projection";
 import { STORY_AGENTS } from "./fixtures";
 
 const messageBodyCallbacks = {

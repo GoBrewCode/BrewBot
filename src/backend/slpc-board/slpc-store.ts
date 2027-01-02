@@ -675,6 +675,30 @@ export class SlpcStore {
     return row ? itemFromRow(row) : null;
   }
 
+  qcDefects(channelId: string): SlpcWorkItem[] {
+    return databaseRows(
+      this.#db
+        .prepare(`SELECT ${ITEM_COLUMNS} FROM slpc_work_items WHERE channel_id = ? AND ${IS_DEFECT} ORDER BY id ASC`)
+        .all(channelId),
+    ).map(itemFromRow);
+  }
+
+  retitleDefect(id: number, title: string, actor: string): SlpcWorkItem {
+    const actorName = textLength(actor, "actor", 1, 255);
+    return withTransaction(this.#db, () => {
+      if (!this.isDefect(id)) {
+        throw new SlpcStoreError("error.slpc.invalid", "Only a defect can be retitled this way.");
+      }
+      const current = this.#requireItem(id);
+      const title2 = textLength(title, "title", 1, 200);
+      if (title2 === current.title) return current;
+      const at = this.#now();
+      this.#db.prepare("UPDATE slpc_work_items SET title = ?, updated_at = ? WHERE id = ?").run(title2, at, id);
+      this.#activity(id, actorName, "updated", at, "title");
+      return this.#requireItem(id);
+    });
+  }
+
   isDefect(id: number): boolean {
     return (
       databaseRow(this.#db.prepare(`SELECT 1 AS found FROM slpc_work_items WHERE id = ? AND ${IS_DEFECT}`).get(id)) !==

@@ -15,8 +15,8 @@ import type { StoredFileAction, StoredFileRow } from "@brewbot/ui/features/files
 import { LibraryPage } from "@brewbot/ui/features/files/LibraryPage";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, flush, Loading, lazy, onCleanup, Show, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
-import { usePlatform } from "../../platform";
+import { actionToast } from "../../app/action-toast";
+import { usePlatform } from "../../providers/platform";
 import {
   attachmentFilePreview,
   openedAttachmentUrl,

@@ -5,7 +5,7 @@ import {
 } from "@brewbot/contracts/team-protocol/sidebar-pins-v1";
 import { currentText } from "@brewbot/ui/text";
 import { createMemo, createSignal } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { useServers } from "../servers/servers-context";
 import {

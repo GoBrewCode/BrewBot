@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { ChannelCreateDialog } from "./ChannelCreateDialog";
 
 const fakes = vi.hoisted(() => {
@@ -60,7 +60,7 @@ vi.mock("../servers/servers-context", () => ({
 }));
 vi.mock("../slpc-board/slpc-harness-access", () => ({ useActiveHarnessHost: () => () => fakes.harness }));
 vi.mock("../plugins/plugins-port", () => ({ desktopPluginsHost: () => fakes.port }));
-vi.mock("../../action-toast", () => ({
+vi.mock("../../app/action-toast", () => ({
   actionToast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
 }));
 

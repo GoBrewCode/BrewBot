@@ -51,11 +51,11 @@ import { sidebarChannelWaits, sidebarUnreadBadge } from "@brewbot/ui/features/si
 import type { SidebarAgentState } from "@brewbot/ui/features/sidebar/sidebar-types";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, Match, onCleanup, onSettled, Show, Switch, untrack } from "solid-js";
-import { toAgentMessages } from "../../app-message-projection";
-import { appPort } from "../../app-port";
-import { useNavigation } from "../../navigation";
-import { usePlatform } from "../../platform";
-import { useTurns } from "../../turns";
+import { toAgentMessages } from "../../app/app-message-projection";
+import { appPort } from "../../app/app-port";
+import { useNavigation } from "../../providers/navigation";
+import { usePlatform } from "../../providers/platform";
+import { useTurns } from "../../providers/turns";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { agentTasksPort } from "../agent-tasks/agent-tasks-port";
 import { useAgentThreads } from "../agent-threads/agent-threads-context";

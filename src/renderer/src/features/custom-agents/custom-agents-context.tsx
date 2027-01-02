@@ -1,5 +1,5 @@
 import { createEffect, createMemo } from "solid-js";
-import { createSimpleContext } from "../../simple-context";
+import { createSimpleContext } from "../../providers/simple-context";
 import { useServers } from "../servers/servers-context";
 import { localCustomAgentsApi } from "./custom-agents-port";
 import { createCustomAgentsStore } from "./stores/custom-agents-store";

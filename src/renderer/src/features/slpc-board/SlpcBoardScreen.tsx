@@ -38,7 +38,7 @@ import type { SlpcOrgSpot } from "@brewbot/ui/features/slpc-board/slpc-org-drag"
 import type { SlpcHarnessFilter } from "@brewbot/ui/features/slpc-team/SlpcHarnessBlock";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
-import { setToonStageOpen, useToonStageOpen } from "../../toon-stage-preference";
+import { setToonStageOpen, useToonStageOpen } from "../../preferences/toon-stage-preference";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
 import { toggleChannelMember } from "../channels/channels-draft";
 import { SlpcPlanPanel } from "./SlpcPlanPanel";

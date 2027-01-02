@@ -1,7 +1,7 @@
 import type { BackgroundProcess, ClientAgentSummary } from "@brewbot/contracts/ipc";
 import { currentText } from "@brewbot/ui/text";
 import { createEffect, createStore, untrack } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import type { FilesPort } from "./files-port";
 
 export interface ServerBackgroundProcessesTarget {

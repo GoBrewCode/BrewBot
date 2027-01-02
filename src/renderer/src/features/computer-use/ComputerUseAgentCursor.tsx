@@ -1,6 +1,5 @@
 import { prefersReducedMotion } from "@brewbot/ui/utils";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
-import { agentPointerImage } from "../../agent-pointer";
 import {
   agentCursorPointAt,
   agentCursorVelocityAt,
@@ -8,6 +7,7 @@ import {
   type CursorPoint,
   planAgentCursorMove,
 } from "./agent-cursor-motion";
+import { agentPointerImage } from "./agent-pointer";
 
 export interface ComputerUseAgentCursorProps {
   x: number;

@@ -18,13 +18,14 @@ import {
   Text,
 } from "@brewbot/ui";
 import { useText } from "@brewbot/ui/text";
-import { createSignal, For, onSettled, Show } from "solid-js";
-import { appPort } from "../../app-port";
+import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
+import { appPort } from "../../app/app-port";
 import "./settings-phone-chat.css";
 
 type PhoneChatConfirm = "newCode" | "turnOff";
 
 const QR_SIZE = 200;
+const REFRESH_MS = 5_000;
 
 export function SettingsPhoneChatTab() {
   const { t, errorMessage } = useText();
@@ -47,6 +48,14 @@ export function SettingsPhoneChatTab() {
   };
   const read = () => void change(appPort().phoneChat.get);
   onSettled(read);
+  const timer = setInterval(() => {
+    if (!busy() && !confirm())
+      void appPort()
+        .phoneChat.get()
+        .then(setStatus)
+        .catch(() => {});
+  }, REFRESH_MS);
+  onCleanup(() => clearInterval(timer));
 
   return (
     <SettingsSection title={t("phoneChat.settings.title")}>
@@ -83,6 +92,11 @@ export function SettingsPhoneChatTab() {
                     }
                   >
                     <ItemTitle>{t("phoneChat.settings.scan")}</ItemTitle>
+                    <Show when={current().portMoved}>
+                      <Text tone="warning" role="alert">
+                        {t("phoneChat.settings.portMoved")}
+                      </Text>
+                    </Show>
                     <div class="settings-phone-chat-links">
                       <For each={current().links} keyed={(link) => link.url}>
                         {(link) => (
@@ -171,11 +185,18 @@ function PhoneLink(props: { link: PhoneChatLink; onCopyError: () => void }) {
   const network = () =>
     props.link.network === "tailscale"
       ? t("phoneChat.settings.networkTailscale")
-      : t("phoneChat.settings.networkLocal");
+      : props.link.network === "name"
+        ? t("phoneChat.settings.networkName")
+        : t("phoneChat.settings.networkLocal");
   return (
     <div class="settings-phone-chat-link">
       <QrCode value={props.link.url} size={QR_SIZE} label={`${t("phoneChat.settings.linkLabel")}: ${network()}`} />
       <Text variant="label-sm">{network()}</Text>
+      <Show when={props.link.network === "name"}>
+        <Text variant="caption" tone="muted">
+          {t("phoneChat.settings.networkNameNote")}
+        </Text>
+      </Show>
       <Text variant="caption" tone="muted">
         {new URL(props.link.url).host}
       </Text>

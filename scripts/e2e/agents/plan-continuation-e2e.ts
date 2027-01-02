@@ -41,7 +41,7 @@ process.env.BREWBOT_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { projectChatMessages } = await import("../../../apps/mobile/src/features/chat/model/chat-messages");
-const desktopProjection = "../../../src/renderer/src/app-message-projection";
+const desktopProjection = "../../../src/renderer/src/app/app-message-projection";
 const { toAgentMessages }: { toAgentMessages(messages: readonly ConversationMessage[]): { id: string }[] } =
   await import(desktopProjection);
 const { AgentApiKeys } = await import("../../../src/backend/agent/agent-api-keys");

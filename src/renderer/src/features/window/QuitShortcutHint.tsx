@@ -3,7 +3,7 @@ import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { channelActivitySentence } from "@brewbot/ui/features/channels/ChannelActivityIndicator";
 import { useText } from "@brewbot/ui/text";
 import { For, onSettled, Show } from "solid-js";
-import { quitShortcutHintAgents, watchQuitShortcutHint } from "../../quit-shortcut-hint";
+import { quitShortcutHintAgents, watchQuitShortcutHint } from "./quit-shortcut-hint";
 
 const MAX_AVATARS = 3;
 

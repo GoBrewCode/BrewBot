@@ -346,7 +346,7 @@ other places.
    `src/preload/agent-decoding.ts`. A managed runtime also needs its line in
    `decodeProviderRuntimeSnapshot` (`ipc-provider-admin.ts`, with `decodeLaterRuntime`) and in
    `src/preload/provider-runtime.ts`.
-6. **Renderer.** `SetupProviderPicker.tsx`, `ProviderSettingsSection.tsx`, `app-defaults.ts`, and
+6. **Renderer.** `SetupProviderPicker.tsx`, `ProviderSettingsSection.tsx`, `app/app-defaults.ts`, and
    the preview `mock-provider-runtimes.ts`.
 7. **Logo.** The `ProviderLogoVariant` union and its SVG in
    [`packages/brand/src/ProviderLogo.tsx`](../../packages/brand/src/ProviderLogo.tsx), and the color

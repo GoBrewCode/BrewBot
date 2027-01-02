@@ -5,9 +5,9 @@ import {
 import { prefersReducedMotion } from "@brewbot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { onCleanup, onSettled } from "solid-js";
-import { App } from "../App";
-import { syncColorScheme } from "../color-scheme";
-import { syncLogoColor } from "../logo-color";
+import { App } from "../app/App";
+import { syncColorScheme } from "../preferences/color-scheme";
+import { syncLogoColor } from "../preferences/logo-color";
 import { createLandingPreviewOptions } from "./landing-fixtures";
 import { createMockBrewBot, type MockBrewBotControls, type MockBrewBotOptions } from "./mock-brewbot";
 

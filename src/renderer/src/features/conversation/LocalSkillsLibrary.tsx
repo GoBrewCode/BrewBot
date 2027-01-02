@@ -5,7 +5,7 @@ import { useText } from "@brewbot/ui/text";
 import { errorReference } from "@brewbot/user-errors";
 import { createEffect, createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { SkillPreview } from "../../components/SkillPreview";
-import { skillsPort } from "../../skills-port";
+import { skillsPort } from "./skills-port";
 
 export function LocalSkillsLibrary(props: {
   initialSkillId?: string | undefined;

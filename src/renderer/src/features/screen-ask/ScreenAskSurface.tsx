@@ -12,7 +12,7 @@ import { AgentAvatar } from "@brewbot/ui/features/agents/AgentAvatar";
 import { AgentSearchSelect } from "@brewbot/ui/features/agents/AgentSearchSelect";
 import { useText } from "@brewbot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, flush, onCleanup, onSettled, Show } from "solid-js";
-import { deviceSendShortcut } from "../../send-shortcut-preference";
+import { deviceSendShortcut } from "../../preferences/send-shortcut-preference";
 import { createAgentDockVoice } from "../agent-dock/agent-dock-voice";
 import { ScreenAskConversation } from "./ScreenAskConversation";
 import { createScreenMarkup, ScreenEditor } from "./ScreenEditor";

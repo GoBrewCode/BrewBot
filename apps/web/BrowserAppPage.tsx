@@ -1,8 +1,8 @@
 import { AppLoadingShell } from "@brewbot/ui/features/account/AppLoadingShell";
 import { Loading, lazy, onSettled } from "solid-js";
+import { markSoftwareRendering } from "../../src/renderer/src/app/software-rendering";
 import { WebSlowLoadNotice } from "../../src/renderer/src/features/web-client/WebSlowLoadNotice";
 import { showSavedAppearance } from "../../src/renderer/src/features/web-client/web-appearance-preference";
-import { markSoftwareRendering } from "../../src/renderer/src/software-rendering";
 import "../../src/renderer/src/features/web-client/web-client.css";
 
 const LoadingScreen = lazy(async () => ({

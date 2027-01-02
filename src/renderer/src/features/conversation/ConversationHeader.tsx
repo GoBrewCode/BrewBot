@@ -14,7 +14,7 @@ import { ConversationHeader as SharedConversationHeader } from "@brewbot/ui/feat
 import { ThreadHeader } from "@brewbot/ui/features/conversation/threads/ThreadHeader";
 import { DRAFT_THREAD_ID, MAIN_THREAD_ID } from "@brewbot/ui/features/conversation/threads/thread-types";
 import { Show } from "solid-js";
-import { actionToast } from "../../action-toast";
+import { actionToast } from "../../app/action-toast";
 import { useConversationViewScope } from "./conversation-scope";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");

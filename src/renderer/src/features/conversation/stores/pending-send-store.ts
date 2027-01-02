@@ -2,7 +2,7 @@ import type { ConversationPage } from "@brewbot/contracts/ipc";
 import type { AgentMessage } from "@brewbot/ui/data";
 import { currentText } from "@brewbot/ui/text";
 import { createStore } from "solid-js";
-import { formatMessageTime } from "../../../app-message-projection";
+import { formatMessageTime } from "../../../app/app-message-projection";
 import { composerDraftKey } from "../conversation-keys";
 import type { ComposerDraft, ConversationTarget, SendMessageResult } from "../conversation-types";
 
