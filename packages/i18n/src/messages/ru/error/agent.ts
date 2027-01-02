@@ -216,6 +216,10 @@ export const messages = {
     "Ваша организация не разрешает {requested}, поэтому Claude использует {effective}.",
   "error.agent.screenCaptureOff":
     "Снимки экрана для этого агента выключены. Пользователь может включить управление компьютером в настройках агента.",
+  "error.agent.androidPhoneOff":
+    "Управление телефоном Android выключено для этого агента. Пользователь может включить Computer Use в настройках агента.",
+  "error.agent.androidPhoneShared":
+    "Управление телефоном Android не работает в беседах Slack, Discord и Telegram, потому что в них участвуют другие люди.",
   "error.agent.screenCaptureUnavailable": "Снимки экрана недоступны на этом компьютере.",
   "error.agent.screenCaptureShared":
     "Снимки экрана не работают в диалогах Slack, Discord или Telegram, потому что их файлы получают другие люди.",

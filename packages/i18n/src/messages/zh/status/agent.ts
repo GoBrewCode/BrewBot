@@ -54,6 +54,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "之后 macOS 可能会请你允许 BrewBot 进行屏幕录制。",
   "status.agent.screenCaptureDisplay": "截取显示器 {name}，并把图片发送给该助手的模型。",
   "status.agent.screenCaptureWindow": "截取窗口 {name}，并把图片发送给该助手的模型。",
+  "status.agent.androidPhoneControl":
+    "在本轮结束前查看并控制 Android 手机 {name}。其屏幕的图像和文字会发送给智能体的模型。",
+  "status.agent.androidPhoneTap": "在 Android 手机 {name} 上点按“{button}”。",
   "status.agent.screenCaptureRegion":
     "截取位于 {x}, {y}、大小为 {width} × {height} 点的屏幕区域，并把图片发送给该助手的模型。",
   "status.agent.vaultCardFill":

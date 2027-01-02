@@ -66,6 +66,9 @@ export const messages = {
     "Acquisizione dello schermo {name} e invio dell'immagine al modello dell'agente.",
   "status.agent.screenCaptureWindow":
     "Acquisizione della finestra {name} e invio dell'immagine al modello dell'agente.",
+  "status.agent.androidPhoneControl":
+    "Vedere e controllare il telefono Android {name} fino alla fine di questo turno. Immagini e testo dello schermo vanno al modello dell'agente.",
+  "status.agent.androidPhoneTap": 'Toccare "{button}" sul telefono Android {name}.',
   "status.agent.screenCaptureRegion":
     "Acquisizione dell'area dello schermo a {x}, {y}, {width} × {height} punti e invio dell'immagine al modello dell'agente.",
   "status.agent.solveSecurityCheck":

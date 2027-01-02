@@ -218,6 +218,10 @@ export const messages = {
   "error.agent.claudeModelRestricted": "Sua organização não permite {requested}, então o Claude usa {effective}.",
   "error.agent.screenCaptureOff":
     "A captura de tela está desativada para este agente. O usuário pode ativar o Uso do computador nas configurações do agente.",
+  "error.agent.androidPhoneOff":
+    "O controle do telefone Android está desativado para este agente. O usuário pode ativar o Computer Use nas configurações do agente.",
+  "error.agent.androidPhoneShared":
+    "O controle do telefone Android não funciona em conversas do Slack, Discord ou Telegram, porque outras pessoas participam delas.",
   "error.agent.screenCaptureUnavailable": "A captura de tela não está disponível neste computador.",
   "error.agent.screenCaptureShared":
     "A captura de tela não funciona em uma conversa do Slack, Discord ou Telegram, porque outras pessoas recebem os arquivos dela.",

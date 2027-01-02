@@ -73,6 +73,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for BrewBot.",
   "status.agent.screenCaptureDisplay": "Capture the display {name} and send the image to the agent's model.",
   "status.agent.screenCaptureWindow": "Capture the window {name} and send the image to the agent's model.",
+  "status.agent.androidPhoneControl":
+    "See and control the Android phone {name} until this turn ends. Pictures and text of its screen go to the agent's model.",
+  "status.agent.androidPhoneTap": 'Tap "{button}" on the Android phone {name}.',
   "status.agent.screenCaptureRegion":
     "Capture the screen area at {x}, {y}, {width} × {height} points and send the image to the agent's model.",
   "status.agent.vaultCardFill":

@@ -197,6 +197,10 @@ export const messages = {
     "מצב סביבת עבודה בלבד דורש את ארגז החול של Claude, ש-Claude לא מצליח להפעיל במחשב הזה, ולכן הפקודות של הסוכן נכשלות. יש לבחור גישה מלאה או ספק אחר בהגדרות הסוכן.",
   "error.agent.claudeModelRestricted": "הארגון שלך לא מאפשר את {requested}, ולכן Claude משתמש ב-{effective}.",
   "error.agent.screenCaptureOff": "צילום מסך כבוי עבור הסוכן הזה. המשתמש יכול להפעיל שליטה במחשב בהגדרות הסוכן.",
+  "error.agent.androidPhoneOff":
+    "השליטה בטלפון Android כבויה עבור הסוכן הזה. המשתמש יכול להפעיל את Computer Use בהגדרות הסוכן.",
+  "error.agent.androidPhoneShared":
+    "השליטה בטלפון Android אינה פועלת בשיחת Slack,‏ Discord או Telegram, כי משתתפים בה אנשים אחרים.",
   "error.agent.screenCaptureUnavailable": "צילום מסך אינו זמין במחשב הזה.",
   "error.agent.screenCaptureShared":
     "צילום מסך לא פועל בשיחה ב-Slack, ב-Discord או ב-Telegram, כי אנשים אחרים מקבלים את הקבצים שלו.",

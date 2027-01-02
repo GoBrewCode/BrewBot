@@ -100,6 +100,7 @@ import {
 } from "electron";
 import { AgentApiKeys } from "../backend/agent/agent-api-keys";
 import { toAgentRemovalFailed } from "../backend/agent/agent-removal";
+import { createAndroidPhone } from "../backend/agent/android-phone";
 import { pasteCodeLoginSupported } from "../backend/agent/cli-code-login";
 import { toHostedSiteOperationFailed } from "../backend/agent/hosted-site-coordinator";
 import { toMcpGatewayFailed } from "../backend/agent/mcp-gateway";
@@ -2978,6 +2979,7 @@ export async function createApplicationServices({
         ensureToolRuntimesReady: () => providerRuntimes.ensureToolRuntimesReady(),
         toolRuntimes: () => providerRuntimes.mcpToolRuntimes(),
       }),
+    androidPhone: createAndroidPhone(fitImageForAgent),
     screenCapture: hasSeparateAgentDisplay(process.platform) ? null : screenCapturer,
     hostMemory,
     hostTurnLimits,

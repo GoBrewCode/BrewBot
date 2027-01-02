@@ -60,6 +60,9 @@ export const messages = {
     "Depois, o macOS pode pedir que você permita a Gravação de Tela para o BrewBot.",
   "status.agent.screenCaptureDisplay": "Capturar o monitor {name} e enviar a imagem ao modelo do agente.",
   "status.agent.screenCaptureWindow": "Capturar a janela {name} e enviar a imagem ao modelo do agente.",
+  "status.agent.androidPhoneControl":
+    "Ver e controlar o telefone Android {name} até este turno terminar. Imagens e texto da tela vão para o modelo do agente.",
+  "status.agent.androidPhoneTap": 'Tocar em "{button}" no telefone Android {name}.',
   "status.agent.screenCaptureRegion":
     "Capturar a área da tela em {x}, {y}, {width} × {height} pontos e enviar a imagem ao modelo do agente.",
   "status.agent.solveSecurityCheck":

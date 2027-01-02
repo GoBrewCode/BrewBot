@@ -232,6 +232,10 @@ export const messages = {
     "Votre organisation n’autorise pas {requested}, donc Claude utilise {effective}.",
   "error.agent.screenCaptureOff":
     "La capture d’écran est désactivée pour cet agent. L’utilisateur peut activer Computer Use dans les réglages de l’agent.",
+  "error.agent.androidPhoneOff":
+    "Le contrôle du téléphone Android est désactivé pour cet agent. L’utilisateur peut activer Computer Use dans les réglages de l’agent.",
+  "error.agent.androidPhoneShared":
+    "Le contrôle du téléphone Android ne fonctionne pas dans une conversation Slack, Discord ou Telegram, car d’autres personnes y participent.",
   "error.agent.screenCaptureUnavailable": "La capture d’écran n’est pas disponible sur cet ordinateur.",
   "error.agent.screenCaptureShared":
     "La capture d’écran ne fonctionne pas dans une conversation Slack, Discord ou Telegram, car d’autres personnes reçoivent ses fichiers.",

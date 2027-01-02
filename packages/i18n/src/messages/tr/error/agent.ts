@@ -215,6 +215,10 @@ export const messages = {
     "Kuruluşunuz {requested} modeline izin vermiyor, bu yüzden Claude {effective} kullanıyor.",
   "error.agent.screenCaptureOff":
     "Bu ajan için ekran yakalama kapalı. Kullanıcı, ajan ayarlarında Bilgisayar Kullanımı'nı açabilir.",
+  "error.agent.androidPhoneOff":
+    "Android telefon denetimi bu ajan için kapalı. Kullanıcı, ajan ayarlarında Computer Use'u açabilir.",
+  "error.agent.androidPhoneShared":
+    "Android telefon denetimi Slack, Discord veya Telegram sohbetlerinde çalışmaz, çünkü başka kişiler de katılır.",
   "error.agent.screenCaptureUnavailable": "Ekran yakalama bu bilgisayarda kullanılamıyor.",
   "error.agent.screenCaptureShared":
     "Ekran yakalama bir Slack, Discord ya da Telegram konuşmasında çalışmaz, çünkü dosyalarını başka kişiler de alır.",

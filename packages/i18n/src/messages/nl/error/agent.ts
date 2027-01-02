@@ -228,6 +228,10 @@ export const messages = {
   "error.agent.claudeModelRestricted": "Je organisatie staat {requested} niet toe, dus Claude gebruikt {effective}.",
   "error.agent.screenCaptureOff":
     "Schermopname staat uit voor deze agent. De gebruiker kan Computerbesturing aanzetten in de instellingen van de agent.",
+  "error.agent.androidPhoneOff":
+    "Bediening van de Android-telefoon staat uit voor deze agent. De gebruiker kan Computer Use aanzetten in de agentinstellingen.",
+  "error.agent.androidPhoneShared":
+    "Bediening van de Android-telefoon werkt niet in een Slack-, Discord- of Telegram-gesprek, omdat anderen daaraan deelnemen.",
   "error.agent.screenCaptureUnavailable": "Schermopname is niet beschikbaar op deze computer.",
   "error.agent.screenCaptureShared":
     "Schermopname werkt niet in een gesprek in Slack, Discord of Telegram, omdat andere mensen de bestanden krijgen.",

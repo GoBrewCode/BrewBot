@@ -257,6 +257,7 @@ import {
 import { AgentMemories } from "./agent/agent-memories";
 import { AgentRemoval, AgentRemovalFailed } from "./agent/agent-removal";
 import { AgentSettingsRefused } from "./agent/agent-settings-refused";
+import type { AndroidPhone } from "./agent/android-phone";
 import { automaticApiReference } from "./agent/api-reference";
 import type { ApprovalAutomationPolicy } from "./agent/approval-automation";
 import { AttachmentGateway } from "./agent/attachment-gateway";
@@ -634,6 +635,7 @@ export interface AgentServiceOptions {
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
   clearPictureBackground?: ((bytes: Uint8Array) => Uint8Array | null) | undefined;
   screenCapture?: ScreenCaptureHost | null;
+  androidPhone?: AndroidPhone | null;
   videoReader?: VideoReaderHost | null;
   fitImage?: ImageFitter | null;
   avatarDecoder?: AvatarImageDecoder | null;
@@ -2880,6 +2882,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       ...(options.remoteChatContent === undefined ? {} : { remoteChatContent: options.remoteChatContent }),
       ...(options.setCommitCoAuthor === undefined ? {} : { setCommitCoAuthor: options.setCommitCoAuthor }),
       ...(options.screenCapture === undefined ? {} : { screenCapture: options.screenCapture }),
+      ...(options.androidPhone === undefined ? {} : { androidPhone: options.androidPhone }),
       ...(options.videoReader === undefined ? {} : { videoReader: options.videoReader }),
       ...(options.avatarDecoder === undefined ? {} : { avatarDecoder: options.avatarDecoder }),
       ...(options.fitImage === undefined ? {} : { fitImage: options.fitImage }),

@@ -259,6 +259,8 @@ When a user selects "Teach a task" and saves the recording, BrewBot sends the ag
 message with the steps in an attached text file: the host, path and title of each page, and the role and name of each control
 that the user clicked. The steps have no query, no typed text and no field value. A discarded
 recording is sent to nobody.
+When a person allows an agent to use a connected Android phone, BrewBot sends the agent's provider pictures
+of the phone's screen and the text on it, until that turn ends. BrewBot does not save the pictures as files.
 When a request needs where the user is, an agent can ask for the user's location with a card in the
 chat. Nothing is sent until a person answers the card. An agent cannot ask in a channel or an external
 chat. On the mobile app, **Share once** reads the phone's location (latitude, longitude, accuracy and

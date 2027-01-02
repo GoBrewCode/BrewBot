@@ -185,6 +185,9 @@ export const messages = {
     "“เฉพาะเวิร์กสเปซ” ต้องใช้แซนด์บ็อกซ์ของ Claude ซึ่ง Claude เริ่มบนคอมพิวเตอร์เครื่องนี้ไม่ได้ คำสั่งของเอเจนต์จึงล้มเหลว เลือก “เข้าถึงเต็มรูปแบบ” หรือผู้ให้บริการอื่นในการตั้งค่าเอเจนต์",
   "error.agent.claudeModelRestricted": "องค์กรของคุณไม่อนุญาต {requested} Claude จึงใช้ {effective}",
   "error.agent.screenCaptureOff": "การจับภาพหน้าจอปิดอยู่สำหรับเอเจนต์นี้ ผู้ใช้เปิด “ควบคุมคอมพิวเตอร์” ได้ในการตั้งค่าเอเจนต์",
+  "error.agent.androidPhoneOff": "การควบคุมโทรศัพท์ Android ปิดอยู่สำหรับเอเจนต์นี้ ผู้ใช้เปิด Computer Use ได้ในการตั้งค่าเอเจนต์",
+  "error.agent.androidPhoneShared":
+    "การควบคุมโทรศัพท์ Android ใช้ไม่ได้ในการสนทนา Slack, Discord หรือ Telegram เพราะมีคนอื่นร่วมอยู่ด้วย",
   "error.agent.screenCaptureUnavailable": "การจับภาพหน้าจอใช้ไม่ได้บนคอมพิวเตอร์เครื่องนี้",
   "error.agent.screenCaptureShared": "การจับภาพหน้าจอใช้ไม่ได้ในบทสนทนา Slack, Discord หรือ Telegram เพราะคนอื่นจะได้รับไฟล์ภาพ",
   "error.agent.screenCaptureDeclined": "ผู้ใช้ไม่อนุญาตการจับภาพหน้าจอนี้ ไม่มีการจับภาพใด ๆ",

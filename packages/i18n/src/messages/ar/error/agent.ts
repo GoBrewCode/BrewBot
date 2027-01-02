@@ -199,6 +199,10 @@ export const messages = {
   "error.agent.claudeModelRestricted": "لا تسمح مؤسستك بـ {requested}، لذلك يستخدم Claude النموذج {effective}.",
   "error.agent.screenCaptureOff":
     "التقاط الشاشة متوقف لهذا الوكيل. يمكن للمستخدم تشغيل التحكم في الحاسوب في إعدادات الوكيل.",
+  "error.agent.androidPhoneOff":
+    "التحكم بهاتف Android متوقف لهذا الوكيل. يمكن للمستخدم تشغيل استخدام الكمبيوتر في إعدادات الوكيل.",
+  "error.agent.androidPhoneShared":
+    "لا يعمل التحكم بهاتف Android في محادثات Slack أو Discord أو Telegram لأن أشخاصًا آخرين يشاركون فيها.",
   "error.agent.screenCaptureUnavailable": "التقاط الشاشة غير متاح على هذا الحاسوب.",
   "error.agent.screenCaptureShared":
     "لا يعمل التقاط الشاشة في محادثة Slack أو Discord أو Telegram، لأن أشخاصًا آخرين يتلقون ملفاته.",

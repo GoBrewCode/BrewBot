@@ -230,6 +230,10 @@ export const messages = {
     "組織で {requested} が許可されていないため、Claude は {effective} を使用します。",
   "error.agent.screenCaptureOff":
     "このエージェントでは画面キャプチャがオフです。ユーザーはエージェントの設定で Computer Use をオンにできます。",
+  "error.agent.androidPhoneOff":
+    "このエージェントでは Android スマートフォンの操作がオフです。ユーザーはエージェントの設定で Computer Use をオンにできます。",
+  "error.agent.androidPhoneShared":
+    "Slack、Discord、Telegram の会話には他の人が参加しているため、Android スマートフォンは操作できません。",
   "error.agent.screenCaptureUnavailable": "このコンピューターでは画面キャプチャを利用できません。",
   "error.agent.screenCaptureShared":
     "画面キャプチャは Slack、Discord、Telegram の会話では使えません。ほかの人がそのファイルを受け取るためです。",
