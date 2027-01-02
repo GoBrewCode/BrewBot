@@ -16,6 +16,7 @@ import {
   parseProjectReplanInput,
   parseProjectReviewInput,
   parseProjectRunCheckInput,
+  parseProjectSaveFilesInput,
   parseProjectSendBackInput,
   parseProjectUpdateInput,
 } from "./project-inputs";
@@ -63,6 +64,9 @@ export function projectIpcHandlers({
       openFile: payloadHandler(parseProjectFileInput, async (input) =>
         openProjectFile(await service.worktreeFile(input), shell),
       ),
+      listFiles: payloadHandler(parseProjectReviewInput, (input) => service.listFiles(input)),
+      readFile: payloadHandler(parseProjectFileInput, (input) => service.readFile(input)),
+      saveFiles: payloadHandler(parseProjectSaveFilesInput, (input) => service.saveFiles(input)),
     },
   };
 }

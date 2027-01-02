@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "Wznowione",
   "factoryHistory.kind.pushed": "Wypchnięte",
   "factoryHistory.kind.conflict": "Konflikt",
+  "factoryHistory.kind.edited": "Edytowane przez ciebie",
   "factoryHistory.kind.intervention": "Interwencja",
   "factoryHistory.showMore": "Pokaż więcej",
   "factoryHistory.usage.title": "Tokeny i koszt dziennie",

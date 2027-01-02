@@ -39,6 +39,13 @@ export const messages = {
   "error.projects.worktreeBusy":
     "La tâche est toujours en cours. Attendez qu’elle se termine avant de supprimer sa copie de travail.",
   "error.projects.fileOutside": "Ce fichier ne se trouve pas dans la copie de travail de la tâche.",
+  "error.projects.fileLink": "Ce fichier est un lien vers un autre fichier. Ouvrez plutôt cet autre fichier.",
+  "error.projects.fileNotText":
+    "BrewBot ne peut modifier que des fichiers texte. Ouvrez ce fichier dans une autre app.",
+  "error.projects.fileTooLarge": "Ce fichier est trop volumineux pour être modifié ici. Ouvrez-le dans une autre app.",
+  "error.projects.fileChanged":
+    "{path} a changé sur le disque après son ouverture. Votre texte est conservé ici. Copiez-le, puis rouvrez le fichier.",
+  "error.projects.fileNoChange": "Les fichiers n’ont aucune modification à enregistrer.",
   "error.projects.copyKept": "BrewBot a conservé la copie de travail de cette tâche.",
   "error.projects.fileMissing": "Ce fichier n’existe plus dans la copie de travail de la tâche.",
   "error.projects.planNotJson": "La réponse ne contient aucun objet JSON.",

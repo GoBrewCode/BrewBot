@@ -10,6 +10,7 @@ import {
   parseProjectCreateInput,
   parseProjectFileInput,
   parseProjectInitInput,
+  parseProjectSaveFilesInput,
   parseProjectSendBackInput,
   parseProjectUpdateInput,
 } from "./project-inputs";
@@ -116,6 +117,14 @@ describe("projects IPC inputs", () => {
     expect(parseProjectFileInput({ channelId: "ops", itemId: 7, path: "src/a.ts" }).path).toBe("src/a.ts");
     expect(() => parseProjectFileInput({ channelId: "ops", itemId: 7, path: "" })).toThrow("path is required.");
   });
+
+  it("parses saved files, keeps the text as it is and refuses bad lists", () => {
+    const file = { path: "src/a.ts", hash: "abc", text: "" };
+    const input = { channelId: "ops", itemId: 7, headSha: "abc", files: [file] };
+    expect(parseProjectSaveFilesInput(input)).toEqual(input);
+    const refused = [[], [file, file], [{ ...file, text: 1 }], [{ ...file, text: "x".repeat(1_000_001) }]];
+    for (const files of refused) expect(() => parseProjectSaveFilesInput({ ...input, files })).toThrow();
+  });
 });
 
 const repositoryRoot = resolve(import.meta.dirname, "../../..");
@@ -135,6 +144,9 @@ describe("project approval is only reachable from the window", () => {
     "projects.removeWorktree",
     "projects.worktreeSize",
     "projects.openFile",
+    "projects.listFiles",
+    "projects.readFile",
+    "projects.saveFiles",
     "projects.stopTask",
     "projects.resumeTask",
     "projects:approve",
@@ -142,6 +154,9 @@ describe("project approval is only reachable from the window", () => {
     "projects:remove-worktree",
     "projects:worktree-size",
     "projects:open-file",
+    "projects:list-files",
+    "projects:read-file",
+    "projects:save-files",
     "projects:stop-task",
     "projects:resume-task",
     "createProjectApproval",
@@ -172,6 +187,9 @@ describe("project approval is only reachable from the window", () => {
       "worktreeSize",
       "removeWorktree",
       "openFile",
+      "listFiles",
+      "readFile",
+      "saveFiles",
       "stopTask",
       "resumeTask",
     ]) {

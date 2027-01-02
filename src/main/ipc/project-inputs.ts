@@ -13,6 +13,7 @@ import type {
   ProjectReplanInput,
   ProjectReviewInput,
   ProjectRunCheckInput,
+  ProjectSaveFilesInput,
   ProjectSendBackInput,
   ProjectUpdateInput,
 } from "@brewbot/contracts/ipc";
@@ -155,6 +156,24 @@ export function parseProjectReplanInput(value: unknown): ProjectReplanInput {
 export function parseProjectFileInput(value: unknown): ProjectFileInput {
   const input = parseBase(value, "project file");
   return { ...reviewTarget(input), path: requireString(input.path, "path", PATH_LIMIT) };
+}
+
+export function parseProjectSaveFilesInput(value: unknown): ProjectSaveFilesInput {
+  const input = parseBase(value, "project files");
+  const { files } = input;
+  if (!Array.isArray(files) || files.length === 0 || files.length > INPUT_LIMITS.projectFileEdits)
+    invalid("project files");
+  const edits = files.map((file) => {
+    const edit = parseBase(file, "project file");
+    if (typeof edit.text !== "string" || edit.text.length > INPUT_LIMITS.projectFileText) invalid("project file text");
+    return {
+      path: requireString(edit.path, "path", PATH_LIMIT),
+      hash: requireString(edit.hash, "hash", SHA_LIMIT),
+      text: edit.text,
+    };
+  });
+  if (new Set(edits.map((edit) => edit.path)).size !== edits.length) invalid("project files");
+  return { ...reviewTarget(input), headSha: requireString(input.headSha, "headSha", SHA_LIMIT), files: edits };
 }
 
 export function parseProjectUpdateInput(value: unknown): ProjectUpdateInput {

@@ -33,6 +33,12 @@ export const messages = {
   "error.projects.rulesFull": "프로젝트 규칙이 가득 찼습니다. 규칙에서 줄인 뒤 작업을 다시 돌려보내세요.",
   "error.projects.worktreeBusy": "작업이 아직 실행 중입니다. 작업 복사본을 삭제하기 전에 끝날 때까지 기다리세요.",
   "error.projects.fileOutside": "이 파일은 작업의 작업 복사본 안에 있지 않습니다.",
+  "error.projects.fileLink": "이 파일은 다른 파일의 링크입니다. 원본 파일을 여세요.",
+  "error.projects.fileNotText": "BrewBot은 텍스트 파일만 편집할 수 있습니다. 이 파일은 다른 앱에서 여세요.",
+  "error.projects.fileTooLarge": "이 파일은 너무 커서 여기서 편집할 수 없습니다. 다른 앱에서 여세요.",
+  "error.projects.fileChanged":
+    "{path} 파일을 연 뒤 디스크에서 내용이 바뀌었습니다. 입력한 내용은 여기에 남아 있습니다. 복사한 다음 파일을 다시 여세요.",
+  "error.projects.fileNoChange": "저장할 변경 내용이 없습니다.",
   "error.projects.copyKept": "BrewBot이 이 작업의 작업 복사본을 유지했습니다.",
   "error.projects.fileMissing": "이 파일은 작업의 작업 복사본에 더 이상 없습니다.",
   "error.projects.planNotJson": "응답에 JSON 객체가 없습니다.",

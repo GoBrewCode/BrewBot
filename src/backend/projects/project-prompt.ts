@@ -94,6 +94,16 @@ export function conflictPrompt(files: readonly string[], reason: string, rules: 
   ].join("\n");
 }
 
+export function personEditsNote(files: readonly string[]): string {
+  if (files.length === 0) return "";
+  return [
+    "The person edited these files by hand in this worktree. Read them again and keep those changes:",
+    ...files.map((file) => `- ${file}`),
+    "",
+    "",
+  ].join("\n");
+}
+
 export function continuePrompt(rules: string): string {
   return [
     "BrewBot was restarted or you were asked to continue. Check the worktree state, finish the task, then end with a short summary.",

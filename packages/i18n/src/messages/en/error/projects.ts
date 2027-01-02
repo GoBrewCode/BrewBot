@@ -32,6 +32,12 @@ export const messages = defineMessages("error.projects", {
   "error.projects.rulesFull": "The project rules are full. Shorten the rules in Rules, then send the task back again.",
   "error.projects.worktreeBusy": "The task is still running. Wait until it ends before you remove its work copy.",
   "error.projects.fileOutside": "This file is not inside the work copy of the task.",
+  "error.projects.fileLink": "This file is a link to another file. Open that file instead.",
+  "error.projects.fileNotText": "BrewBot can edit only text files. Open this file in another app.",
+  "error.projects.fileTooLarge": "This file is too large to edit here. Open it in another app.",
+  "error.projects.fileChanged":
+    "{path} changed on disk after you opened it. Your text is kept here. Copy it, then open the file again.",
+  "error.projects.fileNoChange": "The files have no changes to save.",
   "error.projects.copyKept": "BrewBot kept the work copy of this task.",
   "error.projects.fileMissing": "This file no longer exists in the work copy of the task.",
   "error.projects.planNotJson": "The reply has no JSON object.",

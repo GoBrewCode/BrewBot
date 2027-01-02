@@ -101,6 +101,11 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
   });
   // Preview state only: lives as long as the mock API, so add / edit / remove work across the session.
   const checked = new Map<string, { met: number; total: number }>();
+  const previewFiles: Record<string, string> = {
+    "src/report.ts":
+      "export function since(rows: Row[], start: number) {\n  return rows.filter((row) => row.day >= start);\n}\n",
+    "README.md": "# Sample project\n\nRead this first.\n",
+  };
   let projects: ProjectSummary[] = [
     summary("sample-project", "sample-project", "/Users/demo/code/sample-project"),
     summary("sample-notes", "sample-notes", "/Users/demo/code/sample-notes"),
@@ -201,6 +206,12 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
     },
     worktreeSize: async () => ({ bytes: 0 }),
     removeWorktree: async () => undefined,
+    listFiles: async () => [...Object.keys(previewFiles)],
+    readFile: async ({ path }) => ({ text: previewFiles[path] ?? "", hash: "preview" }),
+    saveFiles: async ({ files }) => {
+      if (options.failSendBack) throw new Error("The review service is offline.");
+      for (const file of files) previewFiles[file.path] = file.text;
+    },
     openFile: async () => undefined,
   };
 }

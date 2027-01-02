@@ -7,6 +7,7 @@ import {
   type ProjectAttachInput,
   type ProjectCreateInput,
   type ProjectFileInput,
+  type ProjectFileText,
   type ProjectFolderChoice,
   type ProjectGitState,
   type ProjectModels,
@@ -14,6 +15,7 @@ import {
   type ProjectReplanInput,
   type ProjectReview,
   type ProjectReviewInput,
+  type ProjectSaveFilesInput,
   type ProjectSendBackInput,
   type ProjectSummary,
   type ProjectTaskActionInput,
@@ -376,6 +378,18 @@ export function createProjectService(deps: ProjectServiceDependencies) {
 
     async worktreeFile(input: ProjectFileInput): Promise<string> {
       return deps.approval.worktreeFile(projectRowOf(input.channelId), input.itemId, input.path);
+    },
+
+    async listFiles(input: ProjectReviewInput): Promise<string[]> {
+      return deps.approval.listFiles(projectRowOf(input.channelId), input.itemId);
+    },
+
+    async readFile(input: ProjectFileInput): Promise<ProjectFileText> {
+      return deps.approval.readFile(projectRowOf(input.channelId), input.itemId, input.path);
+    },
+
+    async saveFiles(input: ProjectSaveFilesInput): Promise<void> {
+      await deps.approval.saveFiles(projectRowOf(input.channelId), input);
     },
   };
 }

@@ -58,6 +58,7 @@ const journal = createProjectJournal(
 const resumeFails = { value: false };
 const resumed: string[] = [];
 const bot: ProjectBotPort = {
+  tick: async () => undefined,
   resume: async (run, reason) => {
     if (resumeFails.value) throw new Error("bot offline");
     resumed.push(`${run.itemId}:${reason}`);

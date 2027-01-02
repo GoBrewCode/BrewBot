@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   realpathSync,
   rmSync,
   symlinkSync,
@@ -69,7 +70,11 @@ const rules: ProjectRulesStore = {
     instructions.set(channelId, text);
   },
 };
+const ticked: string[] = [];
 const bot: ProjectBotPort = {
+  tick: async (channelId) => {
+    ticked.push(channelId);
+  },
   resume: async (run, reason) => {
     resumed.push({ itemId: run.itemId, reason, state: run.state });
     rulesAtResume.push(instructions.get(run.channelId) ?? "");
@@ -524,6 +529,7 @@ try {
       store,
       git: git_,
       bot: {
+        tick: async () => undefined,
         resume: async () => {
           throw new Error("bot offline");
         },
@@ -622,6 +628,7 @@ try {
       store,
       git: git_,
       bot: {
+        tick: async () => undefined,
         resume: async () => {
           throw new Error("bot offline");
         },
@@ -643,6 +650,82 @@ try {
     await approval.sendBack(projectOf(project), input);
     assert.equal(instructions.get(project.channelId), "Existing rules\nKeep spacing at four");
     assert.deepEqual(rulesAtResume, ["Existing rules\nKeep spacing at four"]);
+  });
+
+  await scenario(
+    "a person edits files: one commit in the work copy, and the project folder stays as it was",
+    async () => {
+      const project = makeProject("edit", { remote: true });
+      const task = await startTask(project, "Fix names", { "a.txt": "one\r\ntwo\r\n", "é b.txt": "x\n" });
+      db.prepare("UPDATE project_runs SET error = 'Test failed.' WHERE run_id = ?").run(task.run.runId);
+      const before = snapshot(project);
+      const row = projectOf(project);
+      const listed = await approval.listFiles(row, task.itemId);
+      assert.ok(listed.includes("a.txt") && listed.includes("é b.txt"));
+      const first = await approval.readFile(row, task.itemId, "a.txt");
+      const second = await approval.readFile(row, task.itemId, "é b.txt");
+      ticked.length = 0;
+      await approval.saveFiles(row, {
+        channelId: project.channelId,
+        itemId: task.itemId,
+        headSha: task.headSha,
+        files: [
+          { path: "a.txt", hash: first.hash, text: "one\r\n2\r\n" },
+          { path: "é b.txt", hash: second.hash, text: "" },
+        ],
+      });
+      assert.equal(readFileSync(join(task.path, "a.txt"), "utf8"), "one\r\n2\r\n");
+      assert.equal(git(task.path, ["status", "--porcelain"]), "");
+      const commits = await settle(
+        git_.commits({ root: project.root, path: task.path, branch: task.run.branch, baseSha: task.run.baseSha }),
+      );
+      assert.deepEqual(
+        commits.map((commit) => commit.byPerson),
+        [true, false],
+      );
+      assert.deepEqual([...(commits[0]?.files ?? [])].sort(), ["a.txt", "é b.txt"]);
+      assert.equal(runError(task.run.runId), null);
+      assert.deepEqual(ticked, [project.channelId]);
+      assert.deepEqual(snapshot(project), before);
+    },
+  );
+
+  await scenario("an edit is refused when the path, the file, the commit or the state is wrong", async () => {
+    const project = makeProject("edit-refused", { remote: true });
+    const task = await startTask(project, "Guard", { "a.txt": "a\n", "b.txt": "b\n" });
+    const row = projectOf(project);
+    const target = { channelId: project.channelId, itemId: task.itemId, headSha: task.headSha };
+    for (const path of ["../../README.md", "/etc/hosts", ".git", ""])
+      await rejects(approval.readFile(row, task.itemId, path));
+    const a = await approval.readFile(row, task.itemId, "a.txt");
+    const b = await approval.readFile(row, task.itemId, "b.txt");
+    const wrongHash = await rejects(
+      approval.saveFiles(row, {
+        ...target,
+        files: [
+          { path: "a.txt", hash: a.hash, text: "changed\n" },
+          { path: "b.txt", hash: a.hash, text: "changed\n" },
+        ],
+      }),
+    );
+    assert.match(wrongHash, /b\.txt changed on disk/);
+    assert.equal(readFileSync(join(task.path, "a.txt"), "utf8"), "a\n");
+    const edit = { path: "b.txt", hash: b.hash, text: "new\n" };
+    await rejects(approval.saveFiles(row, { ...target, headSha: "0".repeat(40), files: [edit] }));
+    await rejects(approval.saveFiles(row, { ...target, files: [{ ...edit, path: ".git" }] }));
+    symlinkSync("/etc/hosts", join(task.path, "out"));
+    symlinkSync(join(task.path, "a.txt"), join(task.path, "in"));
+    for (const path of ["out", "in"]) await rejects(approval.readFile(row, task.itemId, path));
+    await rejects(approval.saveFiles(row, { ...target, files: [edit] }));
+    rmSync(join(task.path, "out"));
+    rmSync(join(task.path, "in"));
+    writeFileSync(join(task.path, "b.txt"), Buffer.from([0, 1, 2]));
+    await rejects(approval.readFile(row, task.itemId, "b.txt"));
+    writeFileSync(join(task.path, "b.txt"), "b\n");
+    db.prepare("UPDATE project_runs SET state = 'running' WHERE run_id = ?").run(task.run.runId);
+    await rejects(approval.saveFiles(row, { ...target, files: [edit] }));
+    assert.equal(readFileSync(join(task.path, "b.txt"), "utf8"), "b\n");
+    assert.equal(git(task.path, ["rev-parse", "HEAD"]), task.headSha);
   });
 
   process.stdout.write(`${results.join("\n")}\n${results.length} scenarios passed\n`);

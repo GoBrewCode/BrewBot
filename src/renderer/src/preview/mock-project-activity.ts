@@ -209,7 +209,16 @@ export function mockProjectActivity() {
         patch: "-  return rows.filter((row) => row.day > start);\n+  return rows.filter((row) => row.day >= start);\n",
       },
     ],
-    commits: [{ sha: "4f2a9c1e0b7d", title: "Fix the date filter: step 2", time: at(20), added: 12, removed: 3 }],
+    commits: [
+      {
+        sha: "4f2a9c1e0b7d",
+        title: "Fix the date filter: step 2",
+        time: at(20),
+        added: 12,
+        removed: 3,
+        byPerson: false,
+      },
+    ],
     tokens: null,
     costUsd: null,
     blocked: null,

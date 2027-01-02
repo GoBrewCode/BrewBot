@@ -38,6 +38,12 @@ export const messages = {
     "Die Projektregeln sind voll. Kürze die Regeln unter Regeln und schicke die Aufgabe dann erneut zurück.",
   "error.projects.worktreeBusy": "Die Aufgabe läuft noch. Warte, bis sie endet, bevor du ihre Arbeitskopie entfernst.",
   "error.projects.fileOutside": "Diese Datei liegt nicht in der Arbeitskopie der Aufgabe.",
+  "error.projects.fileLink": "Diese Datei ist ein Link auf eine andere Datei. Öffne stattdessen diese Datei.",
+  "error.projects.fileNotText": "BrewBot kann nur Textdateien bearbeiten. Öffne diese Datei in einer anderen App.",
+  "error.projects.fileTooLarge": "Diese Datei ist zu groß, um sie hier zu bearbeiten. Öffne sie in einer anderen App.",
+  "error.projects.fileChanged":
+    "{path} hat sich geändert, nachdem du die Datei geöffnet hast. Dein Text bleibt hier erhalten. Kopiere ihn und öffne die Datei erneut.",
+  "error.projects.fileNoChange": "Die Dateien haben keine Änderungen zum Speichern.",
   "error.projects.copyKept": "BrewBot hat die Arbeitskopie dieser Aufgabe behalten.",
   "error.projects.fileMissing": "Diese Datei existiert nicht mehr in der Arbeitskopie der Aufgabe.",
   "error.projects.planNotJson": "Die Antwort enthält kein JSON-Objekt.",

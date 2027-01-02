@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "已恢复",
   "factoryHistory.kind.pushed": "已推送",
   "factoryHistory.kind.conflict": "冲突",
+  "factoryHistory.kind.edited": "由你编辑",
   "factoryHistory.kind.intervention": "人工干预",
   "factoryHistory.showMore": "显示更多",
   "factoryHistory.usage.title": "每日的令牌和费用",

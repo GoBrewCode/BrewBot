@@ -24,6 +24,8 @@ import {
   PATCH_FILE_BYTES,
   PATCH_READ_BYTES,
   PATCH_TOTAL_BYTES,
+  PERSON_EDIT,
+  PERSON_EDIT_TRAILER,
   PROGRAM_KEYS,
   parseCommits,
   parseDiffEntries,
@@ -403,7 +405,14 @@ export function projectGit({
 
   const commits = (task: ProjectGitTask) =>
     Effect.gen(function* () {
-      const log = yield* taskGit(task, ["log", "--numstat", "--format=%x1e%H%x1f%s%x1f%cI", `${task.baseSha}..HEAD`]);
+      const log = yield* taskGit(task, [
+        "-c",
+        "core.quotePath=false",
+        "log",
+        "--numstat",
+        `--format=%x1e%H%x1f%s%x1f%cI%x1f%(trailers:key=${PERSON_EDIT_TRAILER},valueonly,separator=%x2C)`,
+        `${task.baseSha}..HEAD`,
+      ]);
       return parseCommits(log);
     });
 
@@ -704,18 +713,10 @@ export function projectGit({
   const isAncestor = (task: ProjectGitTask, sha: string) =>
     Effect.map(Effect.result(taskGit(task, ["merge-base", "--is-ancestor", sha, "HEAD"])), Result.isSuccess);
 
-  const commitWith = (task: ProjectGitTask, author: string, message: string) =>
+  const commitWith = (task: ProjectGitTask, authorship: readonly string[], message: string) =>
     Effect.gen(function* () {
       const identity = yield* identityArgs(task.path);
-      yield* taskGit(task, [
-        ...identity,
-        "commit",
-        "--no-verify",
-        "--quiet",
-        `--author=${author} <${BOT_EMAIL}>`,
-        "-m",
-        message,
-      ]);
+      yield* taskGit(task, [...identity, "commit", "--no-verify", "--quiet", ...authorship, "-m", message]);
       return yield* headOf(task);
     });
 
@@ -794,12 +795,31 @@ export function projectGit({
         for (const file of yield* unmergedFiles(task)) if (yield* hasMarkers(join(task.path, file))) marked.push(file);
         if (marked.length > 0) return yield* Effect.fail(projectGitError("conflictMarkers", marked));
         yield* taskGit(task, ["add", "-A"]);
-        return yield* commitWith(task, author, message);
+        return yield* commitWith(task, [`--author=${author} <${BOT_EMAIL}>`], message);
       }
       if ((yield* taskGit(task, ["status", "--porcelain"])).trim() === "") return null;
       yield* taskGit(task, ["add", "-A"]);
-      return yield* commitWith(task, author, message);
+      return yield* commitWith(task, [`--author=${author} <${BOT_EMAIL}>`], message);
     });
+
+  const commitPersonEdit = (
+    task: ProjectGitTask,
+    options: { readonly message: string; readonly files: readonly string[] },
+  ) =>
+    Effect.gen(function* () {
+      yield* taskHeadOk(task);
+      yield* refuseMerge(task);
+      yield* taskGit(task, ["--literal-pathspecs", "add", "--", ...options.files]);
+      const staged = yield* taskGit(task, ["diff", "--cached", "--name-only"]);
+      if (staged.trim() === "") return null;
+      return yield* commitWith(task, ["--trailer", `${PERSON_EDIT_TRAILER}: ${PERSON_EDIT}`], options.message);
+    });
+
+  const listFiles = (task: ProjectGitTask) =>
+    Effect.map(
+      taskGit(task, ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--deduplicate"]),
+      (list) => list.split("\0").filter((path) => path !== ""),
+    );
 
   const testTask = (task: ProjectGitTask, command: string, launchConfined: ConfineTest, signal?: AbortSignal) =>
     Effect.gen(function* () {
@@ -832,6 +852,8 @@ export function projectGit({
     closeTask,
     size,
     commitTask,
+    commitPersonEdit,
+    listFiles,
     mergeMain,
     testTask,
   };

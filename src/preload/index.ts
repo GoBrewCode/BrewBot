@@ -441,6 +441,8 @@ import {
 } from "./plugins-decoding";
 import {
   decodeProjectActivity,
+  decodeProjectFileList,
+  decodeProjectFileText,
   decodeProjectFolder,
   decodeProjectFolderOrNull,
   decodeProjectOverviewList,
@@ -1216,6 +1218,9 @@ const brewbotApi: BrewBotDesktopApi = {
     worktreeSize: decodeProjectWorktreeSize,
     removeWorktree: decodeVoid,
     openFile: decodeVoid,
+    listFiles: decodeProjectFileList,
+    readFile: decodeProjectFileText,
+    saveFiles: decodeVoid,
   }),
   crm: bridgeGroup(IPC_ENDPOINTS.crm, {
     overview: decodeCrmOverview,

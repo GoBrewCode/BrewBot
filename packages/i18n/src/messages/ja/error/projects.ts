@@ -38,6 +38,13 @@ export const messages = {
     "プロジェクトのルールがいっぱいです。ルールで短くしてから、もう一度タスクを差し戻してください。",
   "error.projects.worktreeBusy": "タスクはまだ実行中です。作業コピーを削除する前に終了するのを待ってください。",
   "error.projects.fileOutside": "このファイルはタスクの作業コピーの中にありません。",
+  "error.projects.fileLink": "このファイルは別のファイルへのリンクです。リンク先のファイルを開いてください。",
+  "error.projects.fileNotText":
+    "BrewBot で編集できるのはテキストファイルだけです。このファイルは別のアプリで開いてください。",
+  "error.projects.fileTooLarge": "このファイルは大きすぎるため、ここでは編集できません。別のアプリで開いてください。",
+  "error.projects.fileChanged":
+    "{path} は開いた後にディスク上で変更されました。入力した内容はここに残っています。コピーしてから、ファイルを開き直してください。",
+  "error.projects.fileNoChange": "保存する変更はありません。",
   "error.projects.copyKept": "BrewBot はこのタスクの作業コピーを残しました。",
   "error.projects.fileMissing": "このファイルはタスクの作業コピーにもうありません。",
   "error.projects.planNotJson": "返信に JSON オブジェクトがありません。",

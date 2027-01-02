@@ -153,6 +153,7 @@ export interface ProjectReviewCommit {
   time: string;
   added: number;
   removed: number;
+  byPerson: boolean;
 }
 
 export interface ProjectReviewCriterion {
@@ -197,6 +198,28 @@ export interface ProjectSendBackInput extends ProjectReviewInput {
 
 export interface ProjectFileInput extends ProjectReviewInput {
   path: string;
+}
+
+export interface ProjectFileText {
+  text: string;
+  hash: string;
+}
+
+export interface ProjectFileEdit extends ProjectFileText {
+  path: string;
+}
+
+export interface ProjectSaveFilesInput extends ProjectReviewInput {
+  headSha: string;
+  files: ProjectFileEdit[];
+}
+
+export function isProjectFileText(value: unknown): value is ProjectFileText {
+  return isDynamicRecord(value) && isString(value.text) && isString(value.hash);
+}
+
+export function isProjectFileList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isString);
 }
 
 export interface ProjectWorktreeSize {
@@ -335,7 +358,8 @@ function isReviewCommit(value: unknown): value is ProjectReviewCommit {
     isString(value.title) &&
     isString(value.time) &&
     isNumber(value.added) &&
-    isNumber(value.removed)
+    isNumber(value.removed) &&
+    isFlag(value.byPerson)
   );
 }
 

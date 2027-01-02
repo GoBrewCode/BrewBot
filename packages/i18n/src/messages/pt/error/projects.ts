@@ -36,6 +36,12 @@ export const messages = {
     "As regras do projeto estão cheias. Encurte-as em Regras e depois devolva a tarefa novamente.",
   "error.projects.worktreeBusy": "A tarefa ainda está em execução. Aguarde o fim antes de remover a cópia de trabalho.",
   "error.projects.fileOutside": "Este arquivo não está dentro da cópia de trabalho da tarefa.",
+  "error.projects.fileLink": "Este arquivo é um link para outro arquivo. Abra o outro arquivo.",
+  "error.projects.fileNotText": "O BrewBot só edita arquivos de texto. Abra este arquivo em outro app.",
+  "error.projects.fileTooLarge": "Este arquivo é grande demais para editar aqui. Abra-o em outro app.",
+  "error.projects.fileChanged":
+    "{path} mudou no disco depois que você o abriu. Seu texto continua aqui. Copie-o e abra o arquivo de novo.",
+  "error.projects.fileNoChange": "Os arquivos não têm alterações para salvar.",
   "error.projects.copyKept": "O BrewBot manteve a cópia de trabalho desta tarefa.",
   "error.projects.fileMissing": "Este arquivo não existe mais na cópia de trabalho da tarefa.",
   "error.projects.planNotJson": "A resposta não tem um objeto JSON.",

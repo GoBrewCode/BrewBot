@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "Возобновлено",
   "factoryHistory.kind.pushed": "Отправлено",
   "factoryHistory.kind.conflict": "Конфликт",
+  "factoryHistory.kind.edited": "Изменено вами",
   "factoryHistory.kind.intervention": "Вмешательство",
   "factoryHistory.showMore": "Показать ещё",
   "factoryHistory.usage.title": "Токены и стоимость по дням",

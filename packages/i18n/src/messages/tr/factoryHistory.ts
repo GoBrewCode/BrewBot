@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "Devam edildi",
   "factoryHistory.kind.pushed": "Gönderildi",
   "factoryHistory.kind.conflict": "Çakışma",
+  "factoryHistory.kind.edited": "Sen düzenledin",
   "factoryHistory.kind.intervention": "Müdahale",
   "factoryHistory.showMore": "Daha fazla göster",
   "factoryHistory.usage.title": "Günlük token ve maliyet",

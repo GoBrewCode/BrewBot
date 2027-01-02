@@ -18,6 +18,7 @@ export const HISTORY_KINDS = [
   "resumed",
   "pushed",
   "conflict",
+  "edited",
   "intervention",
 ] as const;
 export type HistoryKind = (typeof HISTORY_KINDS)[number];
@@ -78,6 +79,7 @@ const KIND_OF_PROJECT_TAG = {
   resumed: "resumed",
   pushed: "pushed",
   conflict: "conflict",
+  edited: "edited",
 } as const satisfies Record<SlpcProjectEventTag, HistoryKind>;
 
 /** Interventions are read from their own table; their activity row repeats them and is skipped. */

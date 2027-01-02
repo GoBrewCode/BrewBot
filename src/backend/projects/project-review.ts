@@ -53,6 +53,7 @@ export function projectReviewGit(git: ProjectGit): ProjectReviewGit {
             time: commit.time,
             added: commit.added,
             removed: commit.removed,
+            byPerson: commit.byPerson,
           }))
         : null;
     },

@@ -35,6 +35,12 @@ export const messages = {
     "De projectregels zitten vol. Maak ze korter bij Regels en stuur de taak daarna opnieuw terug.",
   "error.projects.worktreeBusy": "De taak loopt nog. Wacht tot hij klaar is voordat je de werkkopie verwijdert.",
   "error.projects.fileOutside": "Dit bestand staat niet in de werkkopie van de taak.",
+  "error.projects.fileLink": "Dit bestand is een link naar een ander bestand. Open dat bestand.",
+  "error.projects.fileNotText": "BrewBot kan alleen tekstbestanden bewerken. Open dit bestand in een andere app.",
+  "error.projects.fileTooLarge": "Dit bestand is te groot om hier te bewerken. Open het in een andere app.",
+  "error.projects.fileChanged":
+    "{path} is op de schijf gewijzigd nadat je het opende. Je tekst blijft hier staan. Kopieer die en open het bestand opnieuw.",
+  "error.projects.fileNoChange": "De bestanden hebben geen wijzigingen om op te slaan.",
   "error.projects.copyKept": "BrewBot heeft de werkkopie van deze taak bewaard.",
   "error.projects.fileMissing": "Dit bestand bestaat niet meer in de werkkopie van de taak.",
   "error.projects.planNotJson": "Het antwoord heeft geen JSON-object.",

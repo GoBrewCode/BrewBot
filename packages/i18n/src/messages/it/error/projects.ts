@@ -38,6 +38,12 @@ export const messages = {
   "error.projects.worktreeBusy":
     "L'attività è ancora in esecuzione. Attendi che finisca prima di rimuovere la sua copia di lavoro.",
   "error.projects.fileOutside": "Questo file non si trova nella copia di lavoro dell'attività.",
+  "error.projects.fileLink": "Questo file è un collegamento a un altro file. Apri quel file.",
+  "error.projects.fileNotText": "BrewBot può modificare solo file di testo. Apri questo file in un'altra app.",
+  "error.projects.fileTooLarge": "Questo file è troppo grande per modificarlo qui. Aprilo in un'altra app.",
+  "error.projects.fileChanged":
+    "{path} è cambiato sul disco dopo l'apertura. Il tuo testo resta qui. Copialo, poi riapri il file.",
+  "error.projects.fileNoChange": "I file non hanno modifiche da salvare.",
   "error.projects.copyKept": "BrewBot ha conservato la copia di lavoro di questa attività.",
   "error.projects.fileMissing": "Questo file non esiste più nella copia di lavoro dell'attività.",
   "error.projects.planNotJson": "La risposta non contiene un oggetto JSON.",

@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "استؤنفت",
   "factoryHistory.kind.pushed": "أُرسلت",
   "factoryHistory.kind.conflict": "تعارض",
+  "factoryHistory.kind.edited": "عدّلته أنت",
   "factoryHistory.kind.intervention": "تدخل",
   "factoryHistory.showMore": "عرض المزيد",
   "factoryHistory.usage.title": "الرموز والتكلفة لكل يوم",

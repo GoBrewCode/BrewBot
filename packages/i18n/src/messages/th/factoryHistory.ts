@@ -18,6 +18,7 @@ export const messages = {
   "factoryHistory.kind.resumed": "กลับมาทำต่อ",
   "factoryHistory.kind.pushed": "พุชแล้ว",
   "factoryHistory.kind.conflict": "ความขัดแย้ง",
+  "factoryHistory.kind.edited": "แก้ไขโดยคุณ",
   "factoryHistory.kind.intervention": "การแทรกแซง",
   "factoryHistory.showMore": "แสดงเพิ่ม",
   "factoryHistory.usage.title": "โทเค็นและค่าใช้จ่ายต่อวัน",
