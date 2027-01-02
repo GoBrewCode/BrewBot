@@ -2774,7 +2774,6 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         taskFailed: (taskId, message) => this.#tasks.failed(taskId, this.#mcp.redact(message)),
       },
     });
-    const agentPlugins = new ChannelPluginStore(store.database.connection);
     this.#removal = new AgentRemoval({
       store,
       mailbox,
@@ -2811,9 +2810,9 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
             yield* lifecycleStep("clear agent channel contexts", () => this.channels.store.clearAgentContexts(agentId));
           }).pipe(Effect.mapError((failure) => new AgentRemovalFailed({ cause: failure.cause }))),
         removeAgentPlugins: (agentId) =>
-          lifecycleStep("delete agent plugins", () => agentPlugins.removeAgent(agentId)).pipe(
-            Effect.mapError((failure) => new AgentRemovalFailed({ cause: failure.cause })),
-          ),
+          lifecycleStep("delete agent plugins", () =>
+            new ChannelPluginStore(store.database.connection).removeAgent(agentId),
+          ).pipe(Effect.mapError((failure) => new AgentRemovalFailed({ cause: failure.cause }))),
         cancelMemoryReview: (agentId) => this.#memoryReview.cancel(agentId),
         stopAgentProcess: (agentId) =>
           Effect.gen({ self: this }, function* () {

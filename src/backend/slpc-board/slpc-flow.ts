@@ -257,6 +257,38 @@ function truncate(text: string): string {
   return Array.from(text).slice(0, RESULT_CHARACTERS).join("");
 }
 
+const DEFECT_TITLE_CHARACTERS = 180;
+const MACHINE_PATH = /(?:\/Users\/|\/home\/|\/private\/|\/tmp\/)[^\s"”')]+/gu;
+
+function defectTitle(itemId: number, evidence: string): string {
+  const lines = evidence.split("\n").map((line) => line.trim());
+  const failing = lines.find((line) =>
+    /^(?:[-*]\s*)?(?:\*\*)?R-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d+\s*:?\s*(?:\*\*)?\s*(?:FAIL|not verified)\b/iu.test(line),
+  );
+  const chosen = failing ?? lines[0] ?? "";
+  const body = chosen
+    .replace(/^[-*]\s*/u, "")
+    .replace(/^\*+/u, "")
+    .replace(/^R-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d+\s*:?\s*/iu, "")
+    .replace(/^(?:\*\*)?\s*(?:FAIL|not verified)\s*(?:\*\*)?\s*:?\s*/iu, "")
+    .replace(/^\**/u, "")
+    .replace(/^[-–—:;\s]+/u, "")
+    .replace(MACHINE_PATH, "…")
+    .replace(/\s+/gu, " ")
+    .trim();
+  const characters = Array.from(body);
+  if (characters.length <= DEFECT_TITLE_CHARACTERS) return `QC of #${itemId}: ${body || "QC failed"}`;
+  const head = characters.slice(0, DEFECT_TITLE_CHARACTERS).join("");
+  const sentence = head.match(/^[\s\S]*?[.!?](?=\s|$)/u)?.[0];
+  const clause = head.match(/^[\s\S]*?[;,](?=\s|$)/u)?.[0];
+  const cut = sentence ?? clause ?? head.slice(0, DEFECT_TITLE_CHARACTERS - 1).replace(/\s+\S*$/u, "");
+  const summary = cut
+    .replace(/^[-–—:;\s]+/u, "")
+    .replace(/[-–—:;\s]+$/u, "")
+    .trimEnd();
+  return `QC of #${itemId}: ${summary}…`;
+}
+
 export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
   const { store, port } = deps;
   const inFlight = new Set<number>();
@@ -325,17 +357,31 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       if (text !== null) yield* post(item.channelId, `slpc-note:${item.id}:${moved.id}`, null, text);
     }).pipe(report);
 
+  const legacyTitle = (bug: SlpcWorkItem): string =>
+    Array.from(`QC of #${bug.parentId ?? bug.id}: ${(bug.description.trim().split("\n")[0] ?? "").trim()}`)
+      .slice(0, 200)
+      .join("");
+  const retitlesOf = (channelId: string): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      for (const bug of yield* attempt(() => store.qcDefects(channelId))) {
+        const expected = defectTitle(bug.parentId ?? bug.id, bug.description);
+        if (bug.title === expected) continue;
+        if (bug.title !== legacyTitle(bug)) continue;
+        yield* attempt(() => store.retitleDefect(bug.id, expected, SYSTEM_ACTOR));
+        deps.changed();
+      }
+    }).pipe(report);
+
   const recordDefect = (item: SlpcWorkItem, evidence: string, reporter: string): SlpcWorkItem => {
     const open = store.defectOf(item.id);
     if (open !== null) {
       store.note(open.id, reporter, "review", evidence);
       return open;
     }
-    const [firstLine = ""] = evidence.trim().split("\n");
     const bug = store.create(
       {
         type: "Bug",
-        title: Array.from(`QC of #${item.id}: ${firstLine}`).slice(0, 200).join(""),
+        title: defectTitle(item.id, evidence),
         description: evidence,
         parentId: item.id,
         priority: item.priority,
@@ -918,6 +964,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       for (const item of items) {
         if (item.approvedAt !== null && item.rootTaskId === null) yield* dispatch(item.id);
       }
+      yield* retitlesOf(channelId);
       yield* reviewResults(channelId);
       yield* takeAnsweredWork(channelId);
       yield* openQcTasks(channelId);

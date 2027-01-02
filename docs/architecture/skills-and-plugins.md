@@ -61,7 +61,9 @@ descriptor says how each CLI gets these skills:
 The `$` list (`listInstalledForChatTags`) adds these skills after the others, with the id
 `home:<slug>` and the existing `workspace` origin, so older clients decode them. A slug that the list
 already has is left out. The desktop read-only Skills view reads the same route and leaves out the
-`home:` ids (`isHomeSkillId`), and so does the analytics skill count. The phone shows them in agent
+`home:` ids (`isHomeSkillId`), and so does the analytics skill count. The message box
+leaves out the `home:` ids and the built-in skills (`isUserAssignedSkill`), because a bot uses them
+without a tag. A tag that is already in a message keeps its name. The phone shows them in agent
 info with their `~/.agents/skills/<slug>` location. The provider text of a `home:<slug>` tag names the skill's `SKILL.md`
 (`displayMessageReferences`); a person, and the released Team API adapters, see the name alone.
 

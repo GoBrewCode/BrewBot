@@ -1,9 +1,15 @@
 import { formatLocale, resolveLocale } from "@brewbot/i18n";
+import { Toaster } from "@brewbot/ui";
 import { render } from "@solidjs/web";
 import { syncColorScheme } from "../../preferences/color-scheme";
 import { StaticI18nProvider } from "../../providers/i18n-context";
 import { PhoneChatScreen } from "./PhoneChatScreen";
-import "../../styles.css";
+
+const loading = document.getElementById("phone-chat-loading");
+
+await import("./phone-chat-styles.css");
+
+loading?.remove();
 
 const root = document.getElementById("root");
 
@@ -19,6 +25,7 @@ render(
       formatLocale={formatLocale("system", navigator.language)}
     >
       <PhoneChatScreen />
+      <Toaster />
     </StaticI18nProvider>
   ),
   root,

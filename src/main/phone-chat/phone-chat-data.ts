@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { expandChatTagReferences } from "@brewbot/contracts/chat-tag-references";
 import {
+  type ChannelMessage,
+  type ChannelTask,
   type ConversationMessage,
   isAgentAnswer,
   SIGNED_OUT_CHANNEL_MEMBER_ID,
@@ -17,6 +19,7 @@ import type { HostService } from "../host/host-service";
 import { SLPC_LOCAL_ACTOR } from "../ipc/slpc-board-inputs";
 
 const PAGE_SIZE = 50;
+const PAGE_READ_LIMIT = 500;
 const PREVIEW_LENGTH = 160;
 
 export interface PhoneChatSend extends PhoneChatTarget {
@@ -90,17 +93,46 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost, boar
   };
 
   const agentPage = Effect.fn("PhoneChatData.agentPage")(function* (agentId: string, before: string | null) {
-    const page = yield* host.readAgentConversationPage(
-      agentId,
-      before === null ? { type: "latest" } : { type: "before", cursor: before },
-      PAGE_SIZE,
-    );
+    const pages: ConversationMessage[][] = [];
+    let cursor: string | null = before;
+    let readThrough: string | null = null;
+    let olderCursor: string | null = null;
+    let working = false;
+    let read = 0;
+    let count = 0;
+    for (; count < PAGE_SIZE && read < PAGE_READ_LIMIT; ) {
+      const page = yield* host.readAgentConversationPage(
+        agentId,
+        cursor === null ? { type: "latest" } : { type: "before", cursor },
+        Math.min(PAGE_SIZE, PAGE_READ_LIMIT - read),
+      );
+      if (page.messages.length === 0) break;
+      read += page.messages.length;
+      if (pages.length === 0) {
+        working = page.activeTurnId !== null;
+        readThrough = page.messages.at(-1)?.id ?? null;
+      }
+      const visible = page.messages.filter(shownMessage);
+      const room = PAGE_SIZE - count;
+      if (visible.length > room) {
+        const kept = visible.slice(-room);
+        pages.unshift(kept);
+        olderCursor = kept[0]?.id ?? null;
+        break;
+      }
+      pages.unshift(visible);
+      count += visible.length;
+      olderCursor = page.pageInfo.olderCursor;
+      if (olderCursor === null) break;
+      cursor = olderCursor;
+    }
     const agent = shownAgents().find((item) => item.id === agentId);
     const name = agent?.name ?? "";
     return {
       name,
-      messages: page.messages
-        .filter(shownMessage)
+      messages: pages
+        .flat()
+        .slice(-PAGE_SIZE)
         .map((message) =>
           phoneMessage(
             message.id,
@@ -109,9 +141,9 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost, boar
             message.author === "user",
           ),
         ),
-      olderCursor: page.pageInfo.olderCursor,
-      readThrough: page.messages.at(-1)?.id ?? null,
-      working: page.activeTurnId !== null,
+      olderCursor,
+      readThrough,
+      working,
       waitsForComputer: waitsForComputer(agentId),
       members: [],
       toApprove: null,
@@ -145,14 +177,47 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost, boar
 
   const channelPage = (channelId: string, before: string | null): Omit<PhoneChatPage, "toApprove"> => {
     const { store } = agents.channels;
-    const page = store.pageWithoutExtent(channelId, before === null ? undefined : Number(before), PAGE_SIZE);
     const ownIds = new Set([SIGNED_OUT_CHANNEL_MEMBER_ID, ...host.signedInMessageSenderIds()]);
-    const members = new Set(page.channel.members.map((member) => member.agentId));
-    return {
-      name: page.channel.name,
-      messages: page.messages
+    let cursor: number | null = before === null ? null : Number(before);
+    const pages: ChannelMessage[][] = [];
+    let readThrough: string | null = null;
+    let olderCursor: number | null = null;
+    let tasks: ChannelTask[] = [];
+    let channel = store.get(channelId);
+    let read = 0;
+    let count = 0;
+    for (; count < PAGE_SIZE && read < PAGE_READ_LIMIT; ) {
+      const page = store.pageWithoutExtent(
+        channelId,
+        cursor === null ? undefined : cursor,
+        Math.min(PAGE_SIZE, PAGE_READ_LIMIT - read),
+      );
+      channel = page.channel;
+      tasks = page.tasks;
+      read += page.messages.length;
+      readThrough ??= String(page.throughSequence);
+      const visible = page.messages
         .filter((entry) => !entry.superseded)
-        .filter((entry) => (entry.author.kind === "agent" ? shownMessage(entry.message) : hasContent(entry.message)))
+        .filter((entry) => (entry.author.kind === "agent" ? shownMessage(entry.message) : hasContent(entry.message)));
+      const room = PAGE_SIZE - count;
+      if (visible.length > room) {
+        const kept = visible.slice(-room);
+        pages.unshift(kept);
+        olderCursor = kept[0]?.sequence ?? null;
+        break;
+      }
+      pages.unshift(visible);
+      count += visible.length;
+      olderCursor = page.olderCursor;
+      if (olderCursor === null) break;
+      cursor = olderCursor;
+    }
+    const members = new Set(channel.members.map((member) => member.agentId));
+    return {
+      name: channel.name,
+      messages: pages
+        .flat()
+        .slice(-PAGE_SIZE)
         .map((entry) =>
           phoneMessage(
             entry.id,
@@ -161,9 +226,9 @@ export function phoneChatData(agents: PhoneChatAgents, host: PhoneChatHost, boar
             entry.author.kind === "member" && ownIds.has(entry.author.id),
           ),
         ),
-      olderCursor: page.olderCursor === null ? null : String(page.olderCursor),
-      readThrough: String(page.throughSequence),
-      working: page.tasks.some((task) => task.state === "running" || task.state === "queued"),
+      olderCursor: olderCursor === null ? null : String(olderCursor),
+      readThrough,
+      working: tasks.some((task) => task.state === "running" || task.state === "queued"),
       waitsForComputer: [...members].some(waitsForComputer),
       members: agents.listAgents().flatMap((agent) => (members.has(agent.id) ? [agent.name] : [])),
     };
