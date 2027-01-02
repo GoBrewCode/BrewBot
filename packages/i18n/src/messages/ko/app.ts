@@ -72,6 +72,7 @@ export const messages = {
   "app.rail.settingsNotice": "설정. {notice}",
   "app.rail.more": "더 보기",
   "app.rail.pinPage": "{name} 바에 고정",
+  "app.rail.unpinPage": "{name}을(를) 바에서 고정 해제",
   "app.page.serverFallback": "서버",
   "app.help.label": "도움말",
   "app.help.whatsNew": "새로운 기능",

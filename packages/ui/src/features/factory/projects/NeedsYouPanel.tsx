@@ -27,13 +27,11 @@ export interface NeedsYouActions {
 }
 
 export interface NeedsYouPanelProps {
-  head: JSX.Element;
   projects: readonly NeedsYouProject[];
   agents: readonly AgentProfile[];
   /** Waiting tasks the host left out of `needs`, which it caps per project. */
   unlisted: number;
   working: number;
-  doneToday: number | null;
   actions: NeedsYouActions;
 }
 
@@ -120,11 +118,11 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
     const need = () => row().need;
     const stopped = () => need().step === "stopped" || need().step === "blocked";
     return (
-      <li class="factory-unassigned-row factory-needs-row">
+      <li class="factory-row factory-needs-row">
         <span class="factory-needs-agent">
           <AgentAvatar agent={agentOf(need().agentId)} motion="idle" class="factory-face" />
         </span>
-        <span class="factory-unassigned-work-name">
+        <span class="factory-needs-copy">
           <span>
             #{need().itemId} {need().title}
           </span>
@@ -141,20 +139,14 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
             <Show
               when={stopped()}
               fallback={
-                <Button
-                  variant="link"
-                  size="sm"
-                  class="factory-link"
-                  onClick={() => props.actions.open(row().channelId, need().itemId)}
-                >
+                <Button variant="outline" size="sm" onClick={() => props.actions.open(row().channelId, need().itemId)}>
                   {t("common.open")}
                 </Button>
               }
             >
               <Button
-                variant="link"
+                variant="outline"
                 size="sm"
-                class="factory-link"
                 disabled={busy()[row().key] === true}
                 onClick={() => void run(row().key, () => props.actions.resume(row().channelId, need().itemId))}
               >
@@ -163,12 +155,7 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
             </Show>
           }
         >
-          <Button
-            variant="link"
-            size="sm"
-            class="factory-link"
-            onClick={() => props.actions.review(row().channelId, need().itemId)}
-          >
+          <Button variant="outline" size="sm" onClick={() => props.actions.review(row().channelId, need().itemId)}>
             {t("factoryProject.card.review")}
           </Button>
         </Show>
@@ -192,8 +179,8 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
     const approveReady = () => !hidden() || open();
     const titles = () => (open() ? row().items : row().items.slice(0, PLAN_VISIBLE_LIMIT));
     return (
-      <li class="factory-unassigned-row factory-needs-row factory-needs-plan">
-        <span class="factory-unassigned-work-name">
+      <li class="factory-row factory-needs-row factory-needs-plan">
+        <span class="factory-needs-copy">
           <span>{t("factoryProjects.needs.planTitle", { count: row().total })}</span>
           <span class="factory-needs-meta">{row().project}</span>
           <ul class="factory-needs-plan-list">
@@ -208,9 +195,8 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
           <Show when={hidden()}>
             <span class="factory-needs-meta">
               <Button
-                variant="link"
+                variant="outline"
                 size="sm"
-                class="factory-link"
                 aria-expanded={open() ? "true" : "false"}
                 onClick={() => setExpanded((current) => ({ ...current, [row().key]: !open() }))}
               >
@@ -232,7 +218,7 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
             {t("slpcBoard.approval.approve")}
           </Button>
         </Show>
-        <Button variant="link" size="sm" class="factory-link" onClick={() => props.actions.openPlan(row().channelId)}>
+        <Button variant="outline" size="sm" onClick={() => props.actions.openPlan(row().channelId)}>
           {t("common.open")}
         </Button>
         <Show when={errors()[row().key]}>
@@ -248,36 +234,27 @@ export function NeedsYouPanel(props: NeedsYouPanelProps) {
 
   return (
     <section class="factory-needs-panel">
-      <h2 class="factory-sr-only">{t("factoryProjects.needs.title")}</h2>
-      <div class="factory-needs-head">{props.head}</div>
-      <Show when={rows().length > 0}>
-        <ul
-          class="factory-unassigned-list factory-unassigned-rows factory-needs-list"
-          aria-label={t("factoryProjects.needs.title")}
-        >
-          <For each={shown()} keyed={(row) => row.key}>
-            {(row) => {
-              const first = untrack(row);
-              return first.kind === "plan" ? planItem(asPlan(row, first)) : needItem(asNeed(row, first));
-            }}
-          </For>
-        </ul>
-        <Show when={rows().length > NEEDS_ROW_LIMIT && !showAll()}>
-          <Button variant="link" size="sm" class="factory-link" onClick={() => setShowAll(true)}>
-            {t("factoryProjects.needs.showAll")}
-          </Button>
-        </Show>
-        <Show when={props.unlisted > 0 && (showAll() || rows().length <= NEEDS_ROW_LIMIT)}>
-          <p class="factory-needs-meta factory-needs-unlisted">
-            {t("factoryProjects.needs.more", { n: props.unlisted })}
-          </p>
-        </Show>
-        <footer class="factory-needs-foot">
-          <span>{t("factoryProjects.needs.working", { count: props.working })}</span>
-          <span>
-            {props.doneToday === null ? "--" : t("factoryProjects.card.doneToday", { count: props.doneToday })}
-          </span>
-        </footer>
+      <div class="factory-needs-head">
+        <h2 class="factory-group-title">{t("factoryProjects.needs.title")}</h2>
+        <span class="factory-row-meta">{t("factoryProjects.needs.working", { count: props.working })}</span>
+      </div>
+      <ul class="factory-rows" aria-label={t("factoryProjects.needs.title")}>
+        <For each={shown()} keyed={(row) => row.key}>
+          {(row) => {
+            const first = untrack(row);
+            return first.kind === "plan" ? planItem(asPlan(row, first)) : needItem(asNeed(row, first));
+          }}
+        </For>
+      </ul>
+      <Show when={rows().length > NEEDS_ROW_LIMIT && !showAll()}>
+        <Button variant="outline" size="sm" onClick={() => setShowAll(true)}>
+          {t("factoryProjects.needs.showAll")}
+        </Button>
+      </Show>
+      <Show when={props.unlisted > 0 && (showAll() || rows().length <= NEEDS_ROW_LIMIT)}>
+        <p class="factory-needs-meta factory-needs-unlisted">
+          {t("factoryProjects.needs.more", { n: props.unlisted })}
+        </p>
       </Show>
     </section>
   );

@@ -170,9 +170,11 @@ function RailPreview(props: {
   crm?: boolean;
   slpcBoard?: boolean;
   serverLoad?: ServerLoad;
+  wide?: boolean;
 }) {
   const { t } = useText();
   const [current, setCurrent] = createSignal<PageRailPage | null>("agents");
+  const [wide, setWide] = createSignal(props.wide === true);
   const [pinned, setPinned] = createSignal<readonly PageRailPinnablePage[]>(
     railPinnedPages(PAGE_RAIL_PINNABLE_PAGES, props.crm ? { crm: true } : {}),
   );
@@ -195,6 +197,8 @@ function RailPreview(props: {
       <div style={{ display: "flex" }}>
         <PageRail
           hidden={false}
+          wide={wide()}
+          onWideChange={setWide}
           current={current()}
           pinned={pinned()}
           onPinChange={(page, pin) =>
@@ -275,6 +279,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Wide: Story = {
+  args: { wide: true },
+};
 
 export const SettingsNotice: Story = {
   args: { updateReady: true },

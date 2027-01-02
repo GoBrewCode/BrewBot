@@ -52,11 +52,6 @@ export function workingCountOf(overviews: readonly ProjectOverview[]): number {
   ).size;
 }
 
-export function doneTodayOf(overviews: readonly ProjectOverview[]): number | null {
-  const counts = overviews.flatMap((overview) => (overview.doneToday === null ? [] : [overview.doneToday]));
-  return counts.length === 0 ? null : counts.reduce((sum, count) => sum + count, 0);
-}
-
 export function sortProjects(projects: readonly ProjectSummary[], overviewOf: ProjectOverviewOf): ProjectSummary[] {
   return [...projects].sort((a, b) => needsYouOf(overviewOf(b.channelId)) - needsYouOf(overviewOf(a.channelId)));
 }
@@ -101,4 +96,9 @@ export function formReady(form: ProjectForm): boolean {
     form.leadAgentId !== null &&
     form.memberAgentIds.includes(form.leadAgentId)
   );
+}
+
+export function sumOf(values: readonly (number | null | undefined)[]): number | null {
+  const known = values.filter((value): value is number => typeof value === "number");
+  return known.length > 0 ? known.reduce((sum, value) => sum + value, 0) : null;
 }

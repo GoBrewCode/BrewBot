@@ -3,6 +3,7 @@ import { For, Show } from "solid-js";
 import { Button, IconButton } from "../../../button";
 import type { AgentProfile } from "../../../data";
 import { CalendarDays, RefreshCw } from "../../../icons";
+import { Progress } from "../../../progress";
 import { useText } from "../../../text";
 import { AgentAvatar } from "../../agents/AgentAvatar";
 import { facesOf, shortPath } from "./projects-model";
@@ -20,13 +21,24 @@ export function ProjectCard(props: ProjectCardProps) {
   const { t, format } = useText();
   const overview = () => props.overview;
   const faces = () => facesOf(overview()?.agentIds ?? [], (id) => props.agents.find((agent) => agent.id === id));
+  const criteria = () => overview()?.criteria ?? null;
+  const bar = () => {
+    const current = criteria();
+    return current && current.total > 0 ? current : null;
+  };
   const score = () => {
-    const criteria = overview()?.criteria;
-    return criteria ? `${format.number(criteria.met)}/${format.number(criteria.total)}` : "--";
+    const current = criteria();
+    return current ? `${format.number(current.met)}/${format.number(current.total)}` : "--";
   };
   const count = (value: number | null | undefined) =>
     value === null || value === undefined ? "--" : format.number(value);
-  const idle = () => overview()?.running === 0 && overview()?.needsYou === 0;
+  const status = (): { tone: "need" | "run" | "idle" | "none"; label: string } => {
+    const current = overview();
+    if (!current) return { tone: "none", label: "--" };
+    if (current.needsYou > 0) return { tone: "need", label: t("factoryProjects.status.needs") };
+    if (current.running > 0) return { tone: "run", label: t("factoryProjects.status.running") };
+    return { tone: "idle", label: t("factoryProjects.card.idle") };
+  };
   return (
     <article class="factory-card">
       <div class="factory-card-head">
@@ -40,7 +52,9 @@ export function ProjectCard(props: ProjectCardProps) {
           {props.project.name}
         </Button>
         <div class="factory-card-actions">
-          <span class="factory-card-score">{score()}</span>
+          <span class="factory-status" data-tone={status().tone}>
+            {status().label}
+          </span>
           <Show when={props.onSchedule}>
             {(onSchedule) => (
               <IconButton
@@ -86,28 +100,6 @@ export function ProjectCard(props: ProjectCardProps) {
             </Show>
           </div>
         </Show>
-        <div class="factory-card-stats">
-          <Show
-            when={overview() !== undefined && idle()}
-            fallback={
-              <>
-                <span>
-                  <i class="factory-dot" data-tone="run" aria-hidden="true" />
-                  {t("factoryProjects.card.running", { count: count(overview()?.running) })}
-                </span>
-                <span>
-                  <i class="factory-dot" data-tone="need" aria-hidden="true" />
-                  {t("factoryProjects.card.needYou", { count: count(overview()?.needsYou) })}
-                </span>
-              </>
-            }
-          >
-            <span>
-              <i class="factory-dot" data-tone="idle" aria-hidden="true" />
-              {t("factoryProjects.card.idle")}
-            </span>
-          </Show>
-        </div>
         <div class="factory-card-doing">
           <Show when={overview() !== undefined} fallback={t("factoryProjects.card.doing", { task: "--" })}>
             <Show when={overview()?.doing} fallback={t("factoryProjects.card.noTasks")}>
@@ -115,13 +107,31 @@ export function ProjectCard(props: ProjectCardProps) {
             </Show>
           </Show>
         </div>
-        <div class="factory-card-stats">
+        <div class="factory-card-criteria">
+          <Progress
+            class="factory-criteria-bar"
+            value={bar()?.met ?? 0}
+            minValue={0}
+            maxValue={bar()?.total ?? 1}
+            aria-label={t("factoryProjects.card.criteria", { score: score() })}
+          />
+          <span class="factory-card-criteria-text">{t("factoryProjects.card.criteria", { score: score() })}</span>
+        </div>
+        <div class="factory-card-foot">
+          <span>
+            <i class="factory-dot" data-tone="run" aria-hidden="true" />
+            {t("factoryProjects.card.running", { count: count(overview()?.running) })}
+          </span>
+          <span>
+            <i class="factory-dot" data-tone="need" aria-hidden="true" />
+            {t("factoryProjects.card.needYou", { count: count(overview()?.needsYou) })}
+          </span>
+          <span>{t("factoryProjects.card.doneToday", { count: count(overview()?.doneToday) })}</span>
           <span>
             {overview()?.commitsToday == null
               ? t("factoryProjects.card.commitsUnknown")
               : t("factoryProjects.card.commits", { count: overview()?.commitsToday ?? 0 })}
           </span>
-          <span>{t("factoryProjects.card.doneToday", { count: count(overview()?.doneToday) })}</span>
         </div>
       </Show>
     </article>

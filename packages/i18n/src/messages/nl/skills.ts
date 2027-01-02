@@ -3,7 +3,6 @@ import type { messages as source } from "../en/skills";
 
 export const messages = {
   "skills.page.title": "Vaardigheden",
-  "skills.page.back": "Terug",
   "skills.page.search": "Vaardigheden zoeken",
   "skills.page.add": "Vaardigheid toevoegen",
   "skills.page.error": "Een wijziging is niet afgerond.",
@@ -13,13 +12,18 @@ export const messages = {
   "skills.all.title": "Alle vaardigheden",
   "skills.all.hint":
     "Elke vaardigheid en de bots die hem hebben. Een wijziging geldt alleen voor de bot die je aanvinkt.",
-  "skills.all.holders": { one: "Op {count} bot", other: "Op {count} bots" },
   "skills.all.holdOn": "{skill} behouden op {bot}",
+  "skills.rail.bots": "Bots",
+  "skills.card.choose": "Bots kiezen",
+  "skills.card.none": "Nog geen bot",
+  "skills.card.moreBots": "+{count}",
+  "skills.bot.summary": { one: "{count} skill, {on} aan", other: "{count} skills, {on} aan" },
+  "skills.bot.added": "Toegevoegde skills",
+  "skills.state.emptyAll": "Nog geen skills. Voeg er een toe en kies de bots die hem gebruiken.",
   "skills.bot.title": "Vaardigheden van {name}",
   "skills.bot.empty": "{name} heeft nog geen vaardigheden.",
   "skills.bot.builtIn": "Ingebouwd",
   "skills.bot.toggle": "{skill} aan- of uitzetten voor {bot}",
-  "skills.bot.remove": "Verwijderen",
   "skills.bot.removeLabel": "{skill} verwijderen van {bot}",
   "skills.state.loading": "Vaardigheden laden",
   "skills.state.error": "Vaardigheden konden niet worden geladen.",

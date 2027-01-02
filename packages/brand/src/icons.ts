@@ -475,6 +475,11 @@ export const GalleryVerticalEnd: readonly IconShape[] = [
   ["rect", { "data-icon-motion": "down", x: "2", y: "8", width: "16", height: "10", rx: "2.75" }],
   ["path", { d: "M4 5h12M6 2h8" }],
 ];
+export const Factory: readonly IconShape[] = [
+  ["path", { d: "M2.5 17.5V6.5L7.5 10V6.5L12.5 10V6.5L17.5 10v7.5" }],
+  ["path", { d: "M14.5 10V3.5h2.5V10" }],
+  ["path", { d: "M1.5 17.5h17" }],
+];
 export const Gauge: readonly IconShape[] = [
   ["path", { d: "M4 16a8 8 0 1 1 12 0Z" }],
   ["path", { "data-icon-motion": "needle", d: "M10 12l4-5" }],

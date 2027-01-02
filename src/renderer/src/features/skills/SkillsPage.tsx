@@ -71,7 +71,6 @@ export function SkillsPage(props: SkillsPageProps) {
         model={model}
         botId={botId()}
         onBotChange={setBotId}
-        onBack={props.onBack}
         onAdd={(picked) => setAdding({ botId: picked })}
       />
       <Show when={adding()} keyed>

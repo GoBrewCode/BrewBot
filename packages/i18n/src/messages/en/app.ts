@@ -75,6 +75,7 @@ export const messages = defineMessages("app", {
   "app.rail.settingsNotice": "Settings. {notice}",
   "app.rail.more": "More",
   "app.rail.pinPage": "Pin {name} to the rail",
+  "app.rail.unpinPage": "Unpin {name} from the rail",
   "app.page.serverFallback": "Server",
   "app.help.label": "Help",
   "app.help.whatsNew": "What’s new",

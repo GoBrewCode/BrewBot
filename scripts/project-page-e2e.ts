@@ -312,14 +312,14 @@ async function run(): Promise<void> {
         await factory.waitFor();
         await page.getByRole("button", { name: "Diagram" }).click();
         await page.getByRole("region", { name: "Team chart" }).waitFor();
-        await page.getByRole("button", { name: "Cards" }).click();
+        await page.getByRole("button", { name: "Overview", exact: true }).click();
         await projects.getByRole("button", { name: "Schedule for sample-project" }).click();
         await page.getByRole("region", { name: "Schedule" }).waitFor();
         await page.getByText(/^Showing sample-project/).waitFor();
         await shot("schedule-chip");
         await page.getByRole("button", { name: "Show all routines" }).click();
         await page.getByText(/^Showing sample-project/).waitFor({ state: "detached" });
-        await page.getByRole("button", { name: "Cards" }).click();
+        await page.getByRole("button", { name: "Overview", exact: true }).click();
         await projects.getByRole("button", { name: "Open sample-project" }).click();
         await page.getByRole("heading", { name: "sample-project · main" }).waitFor();
         await section(page, "Work").click();

@@ -55,7 +55,7 @@ export const Mail = /*#__PURE__*/ interfaceIcon("mail", () => (
 
 export const Ellipsis = /*#__PURE__*/ interfaceIcon("ellipsis", () => <g>{drawIcon(shapes.Ellipsis)}</g>);
 
-export const Gauge = /*#__PURE__*/ interfaceIcon("gauge", () => <g>{drawIcon(shapes.Gauge)}</g>);
+export const Factory = /*#__PURE__*/ interfaceIcon("factory", () => <g>{drawIcon(shapes.Factory)}</g>);
 
 export const Store = /*#__PURE__*/ interfaceIcon("store", () => drawIcon(shapes.Store));
 

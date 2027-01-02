@@ -82,6 +82,7 @@
 @import "./features/settings/settings-modal.css";
 @import "@brewbot/ui/features/window/page-header.css";
 @import "@brewbot/ui/features/window/page-rail.css";
+@import "@brewbot/ui/features/window/page-shell.css";
 @import "./features/window/window.css";
 @import "./features/files/library.css";
 @import "./features/crm/crm-page.css";
