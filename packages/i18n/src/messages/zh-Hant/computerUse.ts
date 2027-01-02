@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "無法在 Finder 中顯示該應用程式。",
   "computerUse.help.dragFailed": "無法拖動該應用程式。",
   "computerUse.highlight.working": "BrewBot 正在 {title} 裡工作",
+  "computerUse.cursor.click": "在 {app} 中點選",
+  "computerUse.cursor.type": "在 {app} 中輸入",
+  "computerUse.cursor.press": "在 {app} 中按鍵",
+  "computerUse.cursor.scroll": "在 {app} 中捲動",
+  "computerUse.cursor.drag": "在 {app} 中拖動",
+  "computerUse.cursor.look": "正在檢視 {app}",
 } as const satisfies PartialTranslation<typeof source>;

@@ -79,6 +79,9 @@ try {
     "INSERT INTO slpc_work_items(id, type, title, state, channel_id, approved_at, goal, acceptance_criteria, created_at, updated_at) VALUES (2, 'Task', 'Broken task', 'Active', 'ops', ?, 0, '', ?, '2000-01-01T00:00:00.000Z')",
   ).run(now, now);
   insertItem.run(5, "Other task", "Active", "other", now, 0, null, null, "Other criteria", now, now);
+  // Not approved yet: a plan item. A goal is never a task, so it must appear in neither list.
+  insertItem.run(6, "Draft plan", "New", "ops", null, 0, null, null, "Draft criteria", now, now);
+  insertItem.run(7, "Plan goal", "New", "ops", null, 1, null, null, "", now, now);
   db.prepare(
     "INSERT INTO slpc_work_item_activity(work_item_id, actor, event, detail, created_at) VALUES (5, 'lead', 'review', 'other project comment', ?)",
   ).run(now);
@@ -209,6 +212,22 @@ try {
   assert.equal(ops.needsYou, 1);
   assert.equal(ops.criteria, null);
   results.push("overview: two projects, agents, lead, doing, commitsToday=1, needsYou=1, criteria null");
+  assert.deepEqual(
+    ops.needs,
+    [{ itemId: 1, title: "Add export", agentId: "builder", step: "ready", reviewable: true }],
+    "needs lists the waiting task with its owner and step",
+  );
+  assert.deepEqual(
+    ops.planItems,
+    [{ itemId: 6, title: "Draft plan", updatedAt: now }],
+    "planItems: pending task, no goal",
+  );
+  assert.equal(
+    overviews.find((entry) => entry.channelId === "other")?.planItems.length,
+    0,
+    "other project has no plan items",
+  );
+  results.push("needs: waiting task with owner and step; planItems: pending task only, goal excluded");
 
   const activity = await service.activity("ops");
   assert.equal(activity.commits24h, 1);
@@ -331,6 +350,8 @@ try {
   const tasksNow = await serviceAt(now).activity("ops");
   assert.equal(tasksNow.tasks.filter((task) => task.column === "needsYou").length, expectedNeedsYou);
   assert.equal(after?.doing, "Add export");
+  assert.equal(after?.needs.length, expectedNeedsYou, "needs has one row per needsYou task");
+  assert.ok(!after?.planItems.some((plan) => plan.itemId === 7), "a goal never appears in planItems");
   results.push(`needsYou: ${expectedNeedsYou} waiting run, agents sum to overview, tasks[] column agrees`);
 
   const everyHour = 10 * 60_000;

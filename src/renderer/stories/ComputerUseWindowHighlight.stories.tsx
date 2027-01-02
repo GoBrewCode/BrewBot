@@ -81,6 +81,25 @@ export const WithAgentCursor: Story = {
   ),
 };
 
+export const AgentCursorActivities: Story = {
+  render: () => (
+    <main class="foundation-story">
+      <MockWindow>
+        <ComputerUseWindowHighlight windowTitle="Notes" />
+      </MockWindow>
+      <ComputerUseAgentCursor x={120} y={206} name="Builder" color="#2563eb" activity="Typing in Notes" />
+      <ComputerUseAgentCursor x={276} y={130} name="Reviewer" color="#16a34a" activity="Looking at Notes" />
+      <ComputerUseAgentCursor
+        x={Math.max(0, window.innerWidth - 40)}
+        y={40}
+        name="A tester with a very long agent name"
+        color="#dc2626"
+        activity="Clicking in Notes"
+      />
+    </main>
+  ),
+};
+
 const CURSOR_STOPS = [
   { x: 64, y: 150 },
   { x: 300, y: 14 },

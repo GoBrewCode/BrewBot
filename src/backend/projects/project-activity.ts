@@ -1,12 +1,17 @@
 import {
   PROJECT_CELL_LIMIT,
+  PROJECT_NEED_LIMIT,
+  PROJECT_PLAN_ITEM_LIMIT,
   type ProjectActivity,
   type ProjectAgentLoad,
   type ProjectCell,
+  type ProjectNeed,
   type ProjectOverview,
+  type ProjectPlanItem,
   type ProjectTaskColumn,
   type ProjectTaskProgress,
   type ProjectTaskStep,
+  slpcAwaitsApproval,
 } from "@brewbot/contracts/ipc";
 import { isDynamicRecord, isNumber } from "@brewbot/contracts/runtime-values";
 import { sourceText } from "@brewbot/i18n/source";
@@ -67,6 +72,8 @@ export interface ProjectLoad {
   running: number;
   needsYou: number;
   agents: ProjectAgentLoad[];
+  needs: ProjectNeed[];
+  planItems: ProjectPlanItem[];
 }
 
 function parseJson(json: string): ReturnType<typeof JSON.parse> | null {
@@ -114,6 +121,8 @@ export function projectLoad(store: ProjectStore, channelId: string, members: rea
   const holds = new Map(store.holdsOf(channelId).map((hold) => [hold.itemId, hold]));
   const runs = new Map(store.latestRunsOf(channelId).map((run) => [run.itemId, run]));
   const tasks: ProjectTaskProgress[] = [];
+  const needs: ProjectNeed[] = [];
+  const planItems: ProjectPlanItem[] = [];
   const owner = new Map<number, string | null>();
   for (const item of store.factoryItems()) {
     if (item.channelId !== channelId || item.goal) continue;
@@ -128,7 +137,7 @@ export function projectLoad(store: ProjectStore, channelId: string, members: rea
           : run !== undefined && OPEN_STEPS.includes(run.state)
             ? "doing"
             : "todo";
-    tasks.push({
+    const task: ProjectTaskProgress = {
       itemId: item.id,
       column,
       step: stepOf(item, run, hold !== undefined),
@@ -140,8 +149,13 @@ export function projectLoad(store: ProjectStore, channelId: string, members: rea
       reviewable: run?.state === "waiting" && run.headSha !== null,
       tokens: tokensOf(run?.tokensJson ?? null),
       costUsd: run?.costUsd ?? null,
-    });
-    owner.set(item.id, run?.agentId ?? item.assigneeAgentId);
+    };
+    tasks.push(task);
+    const agentId = run?.agentId ?? item.assigneeAgentId;
+    owner.set(item.id, agentId);
+    if (task.column === "needsYou")
+      needs.push({ itemId: item.id, title: item.title, agentId, step: task.step, reviewable: task.reviewable });
+    if (slpcAwaitsApproval(item)) planItems.push({ itemId: item.id, title: item.title, updatedAt: item.updatedAt });
   }
   const agents = members.map((agentId) => ({ agentId, running: 0, needsYou: 0 }));
   for (const task of tasks) {
@@ -156,6 +170,8 @@ export function projectLoad(store: ProjectStore, channelId: string, members: rea
     running: tasks.filter((task) => task.column === "doing").length,
     needsYou: tasks.filter((task) => task.column === "needsYou").length,
     agents,
+    needs,
+    planItems,
   };
 }
 
@@ -178,6 +194,9 @@ export function projectOverviews(store: ProjectStore, projects: readonly Project
       running: load.running,
       needsYou: load.needsYou,
       agents: load.agents,
+      needs: load.needs.slice(0, PROJECT_NEED_LIMIT),
+      planItems: load.planItems.slice(0, PROJECT_PLAN_ITEM_LIMIT),
+      planTotal: load.planItems.length,
       doing: titles.get(project.channelId) ?? null,
       commitsToday: totals ? totals.today : null,
       doneToday: counted && counted.items > 0 ? counted.doneToday : null,

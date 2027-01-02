@@ -46,6 +46,17 @@ export function needsYouOf(overview: ProjectOverview | undefined): number {
   return overview?.needsYou ?? 0;
 }
 
+export function workingCountOf(overviews: readonly ProjectOverview[]): number {
+  return new Set(
+    overviews.flatMap((overview) => overview.agents.filter((agent) => agent.running > 0).map((agent) => agent.agentId)),
+  ).size;
+}
+
+export function doneTodayOf(overviews: readonly ProjectOverview[]): number | null {
+  const counts = overviews.flatMap((overview) => (overview.doneToday === null ? [] : [overview.doneToday]));
+  return counts.length === 0 ? null : counts.reduce((sum, count) => sum + count, 0);
+}
+
 export function sortProjects(projects: readonly ProjectSummary[], overviewOf: ProjectOverviewOf): ProjectSummary[] {
   return [...projects].sort((a, b) => needsYouOf(overviewOf(b.channelId)) - needsYouOf(overviewOf(a.channelId)));
 }

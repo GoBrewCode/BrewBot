@@ -9,9 +9,17 @@ import { Spinner } from "../../../surface";
 import { useText } from "../../../text";
 import { AgentAvatar } from "../../agents/AgentAvatar";
 import { COLUMN_KEY, type FactoryColumn } from "../project/factory-project-model";
+import { type NeedsYouActions, NeedsYouPanel, type NeedsYouProject } from "./NeedsYouPanel";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectPickerDialog } from "./ProjectPickerDialog";
-import { filterProjects, needsYouOf, type ProjectOverviewOf, sortProjects } from "./projects-model";
+import {
+  doneTodayOf,
+  filterProjects,
+  needsYouOf,
+  type ProjectOverviewOf,
+  sortProjects,
+  workingCountOf,
+} from "./projects-model";
 
 export type ProjectsStatus = "loading" | "ready" | "error";
 
@@ -48,6 +56,7 @@ export interface ProjectsViewProps {
   onAttachUnassigned?: (work: UnassignedWork) => void;
   taskHits?: readonly ProjectTaskHit[] | null;
   onOpenTask?: (channelId: string, itemId: number) => void;
+  needsActions: NeedsYouActions;
 }
 
 export interface ProjectTaskHit {
@@ -77,12 +86,50 @@ export function ProjectsView(props: ProjectsViewProps) {
   const hasOverview = () => known().length > 0;
   const needTasks = () => known().reduce((sum, overview) => sum + needsYouOf(overview), 0);
   const needProjects = () => known().filter((overview) => needsYouOf(overview) > 0).length;
+  const cardsOn = () => props.view === undefined || props.view === "cards";
+  const needsPanelOn = () =>
+    needTasks() > 0 || props.needsOnly || needsProjects().some((project) => project.planItems.length > 0);
+  const needsProjects = (): NeedsYouProject[] =>
+    props.projects.flatMap((project) => {
+      const overview = props.overviewOf(project.channelId);
+      return overview
+        ? [
+            {
+              channelId: project.channelId,
+              name: project.name,
+              needs: overview.needs,
+              planItems: overview.planItems,
+              planTotal: overview.planTotal,
+            },
+          ]
+        : [];
+    });
   const visible = () =>
     sortProjects(filterProjects(props.projects, props.query, props.needsOnly, props.overviewOf), props.overviewOf);
   const namesOf = (agents: readonly AgentProfile[]) => agents.map((agent) => agent.name).join(", ");
   const slotOn = () =>
     props.view === "schedule" ? props.schedule !== undefined : props.view === "diagram" && props.diagram !== undefined;
   const scheduleOn = () => props.view === "schedule" && props.schedule !== undefined;
+  const needsHead = () => (
+    <>
+      <span>
+        {t("factoryProjects.needs.summary", {
+          tasks: hasOverview() ? t("factoryProjects.needs.tasks", { count: needTasks() }) : "--",
+          projects: hasOverview() ? t("factoryProjects.needs.projects", { count: needProjects() }) : "--",
+        })}
+      </span>
+      <Button
+        variant="link"
+        size="sm"
+        class="factory-link"
+        disabled={!hasOverview()}
+        aria-pressed={props.needsOnly ? "true" : "false"}
+        onClick={() => props.onNeedsOnly(!props.needsOnly)}
+      >
+        {props.needsOnly ? t("factoryProjects.needs.showAll") : t("factoryProjects.needs.showOnly")}
+      </Button>
+    </>
+  );
   const views = (): { id: FactoryView; label: string }[] => [
     { id: "cards", label: t("factoryProjects.view.cards") },
     { id: "diagram", label: t("factoryProjects.view.diagram") },
@@ -131,25 +178,18 @@ export function ProjectsView(props: ProjectsViewProps) {
           {t("factoryProjects.add")}
         </Button>
       </header>
-      <Show when={needTasks() > 0 || props.needsOnly}>
-        <div class="factory-needs">
-          <span>
-            {t("factoryProjects.needs.summary", {
-              tasks: hasOverview() ? t("factoryProjects.needs.tasks", { count: needTasks() }) : "--",
-              projects: hasOverview() ? t("factoryProjects.needs.projects", { count: needProjects() }) : "--",
-            })}
-          </span>
-          <Button
-            variant="link"
-            size="sm"
-            class="factory-link"
-            disabled={!hasOverview()}
-            aria-pressed={props.needsOnly ? "true" : "false"}
-            onClick={() => props.onNeedsOnly(!props.needsOnly)}
-          >
-            {props.needsOnly ? t("factoryProjects.needs.showAll") : t("factoryProjects.needs.showOnly")}
-          </Button>
-        </div>
+      <Show when={cardsOn() ? needsPanelOn() : needTasks() > 0 || props.needsOnly}>
+        <Show when={cardsOn()} fallback={<div class="factory-needs">{needsHead()}</div>}>
+          <NeedsYouPanel
+            head={needTasks() > 0 || props.needsOnly ? needsHead() : <span>{t("factoryProjects.needs.title")}</span>}
+            projects={needsProjects()}
+            agents={props.agents}
+            unlisted={known().reduce((sum, overview) => sum + needsYouOf(overview) - overview.needs.length, 0)}
+            working={workingCountOf(known())}
+            doneToday={doneTodayOf(known())}
+            actions={props.needsActions}
+          />
+        </Show>
       </Show>
       <Show when={props.notice}>
         {(message) => (

@@ -2730,11 +2730,12 @@ export async function createApplicationServices({
             previous,
             toDesktop: computerUseDesktopRect,
             now: Date.now(),
-          }).map(({ agentId, target, pointer }) => ({
+          }).map(({ agentId, target, pointer, activity }) => ({
             id: agentId,
             target,
             cursor: pointer ? computerUseDesktopPoint(pointer) : null,
             ...computerUseHighlightLabel(agentId),
+            ...(activity ? { activity } : {}),
           }));
         }
         if (turnStartedAt === null) return [];

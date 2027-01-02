@@ -15,6 +15,8 @@ import { SLPC_BOARD_STATES } from "@brewbot/ui/features/slpc-board/slpc-board-mo
 
 const GROUP = "preview-group";
 const STAMP = "2026-12-23T09:00:00.000Z";
+/** Items approved in this preview session; the factory overview drops them from its plan rows. */
+export const approvedPreviewIds = new Set<number>();
 
 function item(id: number, patch: Partial<SlpcWorkItem>): SlpcWorkItem {
   return {
@@ -123,6 +125,7 @@ function seed(): SlpcWorkItem[] {
     item(11, { title: "Add the export menu item", state: "New", parentId: 10, channelId: "sample-project" }),
     item(12, { title: "Write the CSV encoder", state: "New", parentId: 10, channelId: "sample-project" }),
     item(13, { title: "Add export tests", state: "New", parentId: 10, channelId: "sample-project" }),
+    item(14, { title: "Write the CSV header", state: "New", parentId: 10, channelId: "sample-project" }),
     item(20, {
       type: "Epic",
       title: "Rework the login flow",
@@ -237,6 +240,7 @@ export function mockSlpcBoard(emit: () => void): BrewBotDesktopApi["slpcBoard"] 
     if (found.updatedAt !== entry.updatedAt)
       return { itemId: found.id, approved: false, error: sourceText("error.slpc.changed"), item: found };
     const next = { ...found, approvedAt: STAMP, approvedBy: "you" };
+    approvedPreviewIds.add(found.id);
     items = items.map((candidate) => (candidate.id === found.id ? next : candidate));
     return { itemId: found.id, approved: true, error: null, item: next };
   };

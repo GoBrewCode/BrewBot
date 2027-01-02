@@ -1,4 +1,4 @@
-import type { ComputerUseCursorPoint } from "@brewbot/contracts/ipc";
+import type { ComputerUseActivity, ComputerUseCursorPoint, ComputerUseHighlightActivity } from "@brewbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@brewbot/contracts/runtime-values";
 import type { Rectangle } from "electron";
 import type { ComputerUseAgentSession, ObservedAction, ObservedPointer } from "./cua-driver-action-tap";
@@ -68,6 +68,27 @@ export interface AgentHighlight {
   agentId: string;
   target: ComputerUseHighlightTarget;
   pointer: ComputerUseCursorPoint | null;
+  activity?: ComputerUseHighlightActivity;
+}
+
+const ACTIVITY_BY_TOOL: ReadonlyMap<string, ComputerUseActivity> = new Map([
+  ["click", "click"],
+  ["double_click", "click"],
+  ["right_click", "click"],
+  ["type_text", "type"],
+  ["press_key", "press"],
+  ["hotkey", "press"],
+  ["scroll", "scroll"],
+  ["drag", "drag"],
+  ["mouse_drag", "drag"],
+  ["parallel_mouse_drag", "drag"],
+  ["get_window_state", "look"],
+]);
+
+// Only the kind and the app name leave the tap: never typed text, titles or other arguments.
+export function activityOf(action: { tool: string } | null, app: string): ComputerUseHighlightActivity | undefined {
+  const kind = action ? ACTIVITY_BY_TOOL.get(action.tool) : undefined;
+  return kind && app ? { kind, app } : undefined;
 }
 
 export interface TargetsChoice {
@@ -152,7 +173,10 @@ export function chooseTargets({
     const target = targetIn(view, action, previous.get(session.agentId) ?? null, pointer);
     if (!target) continue;
     const cursor = pointer && recent(pointer.at, COMPUTER_USE_CURSOR_MAX_AGE_MS) ? pointerIn(pointer, view.all) : null;
-    highlights.push({ agentId: session.agentId, target, pointer: cursor });
+    const latest = pointer && (!action || pointer.at > action.at) ? pointer : action;
+    const app = view.all.find((window) => window.windowId === target.windowId)?.appName ?? "";
+    const activity = activityOf(latest, app) ?? activityOf(action, app);
+    highlights.push({ agentId: session.agentId, target, pointer: cursor, ...(activity ? { activity } : {}) });
   }
   return highlights;
 }

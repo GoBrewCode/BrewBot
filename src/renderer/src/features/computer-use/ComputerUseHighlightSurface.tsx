@@ -1,10 +1,22 @@
-import type { ComputerUseHighlightPlacement } from "@brewbot/contracts/ipc";
+import type { ComputerUseActivity, ComputerUseHighlightPlacement } from "@brewbot/contracts/ipc";
+import type { AppMessages } from "@brewbot/i18n";
+import { useText } from "@brewbot/ui/text";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { ComputerUseAgentCursor } from "./ComputerUseAgentCursor";
 import { ComputerUseWindowHighlight } from "./ComputerUseWindowHighlight";
 import { computerUsePort } from "./computer-use-port";
 
+const ACTIVITY_KEY = {
+  click: "computerUse.cursor.click",
+  type: "computerUse.cursor.type",
+  press: "computerUse.cursor.press",
+  scroll: "computerUse.cursor.scroll",
+  drag: "computerUse.cursor.drag",
+  look: "computerUse.cursor.look",
+} as const satisfies Record<ComputerUseActivity, keyof AppMessages>;
+
 function PlacementCursor(props: { placement: ComputerUseHighlightPlacement }) {
+  const { t } = useText();
   const shown = createMemo<{ x: number; y: number; pressedAt?: number; anchor: { x: number; y: number } } | undefined>(
     (previous) => {
       const { cursor, x, y } = props.placement;
@@ -12,6 +24,10 @@ function PlacementCursor(props: { placement: ComputerUseHighlightPlacement }) {
     },
   );
   const hidden = () => !props.placement.cursor;
+  const activity = () => {
+    const { activity: done } = props.placement;
+    return done ? t(ACTIVITY_KEY[done.kind], { app: done.app }) : undefined;
+  };
   return (
     <Show when={shown()}>
       <ComputerUseAgentCursor
@@ -23,6 +39,7 @@ function PlacementCursor(props: { placement: ComputerUseHighlightPlacement }) {
         hidden={hidden()}
         name={props.placement.agent?.name}
         color={props.placement.agent?.color}
+        activity={activity()}
       />
     </Show>
   );

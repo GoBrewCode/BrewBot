@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "Aplikasi tidak dapat ditampilkan di Finder.",
   "computerUse.help.dragFailed": "Aplikasi tidak dapat diseret.",
   "computerUse.highlight.working": "BrewBot sedang bekerja di {title}",
+  "computerUse.cursor.click": "Mengklik di {app}",
+  "computerUse.cursor.type": "Mengetik di {app}",
+  "computerUse.cursor.press": "Menekan tombol di {app}",
+  "computerUse.cursor.scroll": "Menggulir di {app}",
+  "computerUse.cursor.drag": "Menyeret di {app}",
+  "computerUse.cursor.look": "Melihat {app}",
 } as const satisfies PartialTranslation<typeof source>;

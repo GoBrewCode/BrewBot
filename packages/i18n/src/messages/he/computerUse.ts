@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "לא ניתן היה להציג את האפליקציה ב-Finder.",
   "computerUse.help.dragFailed": "לא ניתן היה לגרור את האפליקציה.",
   "computerUse.highlight.working": "BrewBot עובד ב-{title}",
+  "computerUse.cursor.click": "לוחץ ב-{app}",
+  "computerUse.cursor.type": "מקליד ב-{app}",
+  "computerUse.cursor.press": "לוחץ על מקשים ב-{app}",
+  "computerUse.cursor.scroll": "גולל ב-{app}",
+  "computerUse.cursor.drag": "גורר ב-{app}",
+  "computerUse.cursor.look": "מסתכל על {app}",
 } as const satisfies PartialTranslation<typeof source>;

@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "アプリケーションを Finder に表示できませんでした。",
   "computerUse.help.dragFailed": "アプリケーションをドラッグできませんでした。",
   "computerUse.highlight.working": "BrewBot が {title} で作業しています",
+  "computerUse.cursor.click": "{app} でクリック中",
+  "computerUse.cursor.type": "{app} で入力中",
+  "computerUse.cursor.press": "{app} でキー操作中",
+  "computerUse.cursor.scroll": "{app} でスクロール中",
+  "computerUse.cursor.drag": "{app} でドラッグ中",
+  "computerUse.cursor.look": "{app} を確認中",
 } as const satisfies PartialTranslation<typeof source>;

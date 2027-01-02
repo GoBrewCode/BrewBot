@@ -15,6 +15,7 @@ export interface ComputerUseAgentCursorProps {
   anchor?: CursorPoint | undefined;
   hidden?: boolean;
   name?: string | undefined;
+  activity?: string | undefined;
   color?: string | undefined;
   pressedAt?: number | undefined;
   covered?: readonly CursorArea[];
@@ -51,6 +52,7 @@ function clipOutside(
 
 function CursorName(props: {
   name: string;
+  activity: string | undefined;
   color: string | undefined;
   onSize: (size: { width: number; height: number }) => void;
 }) {
@@ -65,7 +67,10 @@ function CursorName(props: {
   });
   return (
     <span ref={label} class="computer-use-agent-cursor-name" style={{ background: props.color }}>
-      {props.name}
+      <span class="computer-use-agent-cursor-name-text">{props.name}</span>
+      <Show when={props.activity}>
+        {(activity) => <span class="computer-use-agent-cursor-activity">{activity()}</span>}
+      </Show>
     </span>
   );
 }
@@ -160,7 +165,9 @@ export function ComputerUseAgentCursor(props: ComputerUseAgentCursorProps) {
       }}
     >
       <div ref={pointer} class="computer-use-agent-cursor-pointer" style={{ translate: translate(local()) }}>
-        <Show when={props.name}>{(name) => <CursorName name={name()} color={props.color} onSize={setNameSize} />}</Show>
+        <Show when={props.name}>
+          {(name) => <CursorName name={name()} activity={props.activity} color={props.color} onSize={setNameSize} />}
+        </Show>
       </div>
     </div>
   );
