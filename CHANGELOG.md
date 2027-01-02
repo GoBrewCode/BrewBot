@@ -6,6 +6,19 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.111.0] - 2027-01-02
+
+### Added
+
+- Agent cursors show what the agent is doing next to its name, such as "Typing in Notes", when it controls an app with Computer Use.
+- See every task that waits for you, from all projects, in one Needs you list in the Agent factory, and approve a plan there. A blocked task says why it is blocked.
+
+### Fixed
+
+- The update notice in the sidebar no longer has an empty space around the download percentage, so its text is no longer cut off while an update downloads.
+- The Skills page now fits the rounded window frame. Before, its square corners and a second line on the left edge showed over the frame.
+- The line above the server button now has the full width of the left rail when the rail is wide.
+
 ## [0.110.0] - 2027-01-02
 
 ### Added
