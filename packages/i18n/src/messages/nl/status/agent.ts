@@ -65,6 +65,9 @@ export const messages = {
     "Het beeldscherm {name} vastleggen en de afbeelding naar het model van de agent sturen.",
   "status.agent.screenCaptureWindow":
     "Het venster {name} vastleggen en de afbeelding naar het model van de agent sturen.",
+  "status.agent.androidPhoneControl":
+    "De Android-telefoon {name} zien en bedienen tot deze beurt eindigt. Beelden en tekst van het scherm gaan naar het model van de agent.",
+  "status.agent.androidPhoneTap": 'Op "{button}" tikken op de Android-telefoon {name}.',
   "status.agent.screenCaptureRegion":
     "Het schermgebied op {x}, {y}, {width} × {height} punten vastleggen en de afbeelding naar het model van de agent sturen.",
   "status.agent.vaultCardFill":

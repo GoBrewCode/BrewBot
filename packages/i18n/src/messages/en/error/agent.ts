@@ -223,6 +223,10 @@ export const messages = defineMessages("error.agent", {
   "error.agent.claudeModelRestricted": "Your organization does not allow {requested}, so Claude uses {effective}.",
   "error.agent.screenCaptureOff":
     "Screen capture is off for this agent. The user can turn on Computer Use in the agent settings.",
+  "error.agent.androidPhoneOff":
+    "Android phone control is off for this agent. The user can turn on Computer Use in the agent settings.",
+  "error.agent.androidPhoneShared":
+    "Android phone control does not work in a Slack, Discord or Telegram conversation, because other people take part in it.",
   "error.agent.screenCaptureUnavailable": "Screen capture is not available on this computer.",
   "error.agent.screenCaptureShared":
     "Screen capture does not work in a Slack, Discord or Telegram conversation, because other people get its files.",

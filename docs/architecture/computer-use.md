@@ -808,3 +808,21 @@ A loaded session keeps the plugins of its start, so the session fingerprint has 
 `codex-computer-use-off`. A session that started with Codex's own Computer Use on is replaced once at
 the next turn, with the usual handoff. Other sessions keep their fingerprint: a resumed session gets
 the new browser value, and is not replaced.
+
+## Android phone
+
+`android_phone` (`src/backend/agent/android-phone.ts`) lets an agent see and control an Android phone
+that is connected to the computer that runs the agent. It runs the `adb` that the person installed,
+from the Android SDK folder, Homebrew or `PATH`. BrewBot does not download or install `adb`.
+
+- **Actions**: `devices`, `screen`, `tap`, `long_press`, `swipe`, `type`, `key`, `list_apps` and
+  `open_app`. There is no free shell command. Typed text is quoted for the phone's shell, and an app
+  must be a package name. `type` takes ASCII only, because `input text` has this limit.
+- **Screen**: `screen` gives a smaller picture and a list of labels with their positions in the pixels
+  of that picture. Positions are changed back to phone pixels before a tap. The text of a password
+  field is not in the list, but the picture shows what the phone shows.
+- **Consent**: the agent's Computer Use switch must be on. The owner gets a question before the first
+  use of a phone in each turn, also when approvals are automatic. A tap on a label such as Pay, Send,
+  Delete or Install asks again. This second question is a word list, so it can miss a button with only
+  an icon or with a label in another language.
+- **Limits**: it is off in Slack, Discord and Telegram conversations and in project threads.

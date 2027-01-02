@@ -59,6 +59,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "Ardından macOS, BrewBot için Ekran Kaydı'na izin vermenizi isteyebilir.",
   "status.agent.screenCaptureDisplay": "{name} ekranını yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.screenCaptureWindow": "{name} penceresini yakala ve görüntüyü ajanın modeline gönder.",
+  "status.agent.androidPhoneControl":
+    "Bu tur bitene kadar {name} adlı Android telefonu gör ve denetle. Ekranının görüntüleri ve metni ajanın modeline gider.",
+  "status.agent.androidPhoneTap": '{name} adlı Android telefonda "{button}" düğmesine dokun.',
   "status.agent.screenCaptureRegion":
     "{x}, {y} konumundaki {width} × {height} noktalık ekran alanını yakala ve görüntüyü ajanın modeline gönder.",
   "status.agent.solveSecurityCheck":

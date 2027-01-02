@@ -222,6 +222,10 @@ export const messages = {
     "Organisasi Anda tidak mengizinkan {requested}. Claude menggunakan {effective} sebagai gantinya.",
   "error.agent.screenCaptureOff":
     "Pengambilan tangkapan layar dinonaktifkan untuk agen ini. Pengguna dapat mengaktifkan Kendali Komputer di pengaturan agen.",
+  "error.agent.androidPhoneOff":
+    "Kontrol ponsel Android nonaktif untuk agen ini. Pengguna dapat mengaktifkan Computer Use di pengaturan agen.",
+  "error.agent.androidPhoneShared":
+    "Kontrol ponsel Android tidak berfungsi di percakapan Slack, Discord, atau Telegram karena ada orang lain di dalamnya.",
   "error.agent.screenCaptureUnavailable": "Tangkapan layar tidak tersedia di komputer ini.",
   "error.agent.screenCaptureShared":
     "Tangkapan layar tidak dapat diambil dalam percakapan Slack, Discord, atau Telegram karena orang lain menerima file percakapan tersebut.",

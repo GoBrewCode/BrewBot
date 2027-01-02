@@ -58,6 +58,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "قد يطلب منك macOS بعد ذلك السماح لـ BrewBot بـ «تسجيل الشاشة».",
   "status.agent.screenCaptureDisplay": "التقاط الشاشة {name} وإرسال الصورة إلى نموذج الوكيل.",
   "status.agent.screenCaptureWindow": "التقاط النافذة {name} وإرسال الصورة إلى نموذج الوكيل.",
+  "status.agent.androidPhoneControl":
+    "رؤية هاتف Android {name} والتحكم به حتى ينتهي هذا الدور. تُرسل صور شاشته ونصوصها إلى نموذج الوكيل.",
+  "status.agent.androidPhoneTap": 'النقر على "{button}" في هاتف Android {name}.',
   "status.agent.screenCaptureRegion":
     "التقاط منطقة الشاشة عند {x}، {y}، بحجم {width} × {height} نقطة وإرسال الصورة إلى نموذج الوكيل.",
   "status.agent.vaultCardFill":

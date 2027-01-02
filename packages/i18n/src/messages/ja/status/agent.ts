@@ -61,6 +61,9 @@ export const messages = {
   "status.agent.screenCaptureDisplay":
     "ディスプレイ {name} をキャプチャし、その画像をエージェントのモデルに送信します。",
   "status.agent.screenCaptureWindow": "ウィンドウ {name} をキャプチャし、その画像をエージェントのモデルに送信します。",
+  "status.agent.androidPhoneControl":
+    "このターンが終わるまで Android スマートフォン {name} の画面を見て操作します。画面の画像と文字はエージェントのモデルに送信されます。",
+  "status.agent.androidPhoneTap": "Android スマートフォン {name} で「{button}」をタップします。",
   "status.agent.screenCaptureRegion":
     "画面の {x}, {y}, {width} × {height} ポイントの領域をキャプチャし、その画像をエージェントのモデルに送信します。",
   "status.agent.solveSecurityCheck":

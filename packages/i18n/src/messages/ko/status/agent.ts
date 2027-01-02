@@ -60,6 +60,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "그다음 macOS가 BrewBot의 화면 녹화를 허용할지 물어볼 수 있어요.",
   "status.agent.screenCaptureDisplay": "디스플레이 {name}을(를) 캡처해서 이미지를 에이전트의 모델에 보내요.",
   "status.agent.screenCaptureWindow": "창 {name}을(를) 캡처해서 이미지를 에이전트의 모델에 보내요.",
+  "status.agent.androidPhoneControl":
+    "이 차례가 끝날 때까지 Android 휴대전화 {name}의 화면을 보고 제어합니다. 화면의 이미지와 텍스트는 에이전트의 모델로 전송됩니다.",
+  "status.agent.androidPhoneTap": 'Android 휴대전화 {name}에서 "{button}"을(를) 탭합니다.',
   "status.agent.screenCaptureRegion":
     "화면의 {x}, {y} 위치에서 {width} × {height} 포인트 영역을 캡처해서 이미지를 에이전트의 모델에 보내요.",
   "status.agent.solveSecurityCheck":

@@ -213,6 +213,10 @@ export const messages = {
     "조직에서 {requested} 사용을 허용하지 않아서 Claude가 {effective}을(를) 사용해요.",
   "error.agent.screenCaptureOff":
     "이 에이전트는 화면 캡처가 꺼져 있어요. 사용자가 에이전트 설정에서 컴퓨터 제어를 켤 수 있어요.",
+  "error.agent.androidPhoneOff":
+    "이 에이전트는 Android 휴대전화 제어가 꺼져 있습니다. 사용자가 에이전트 설정에서 Computer Use를 켤 수 있습니다.",
+  "error.agent.androidPhoneShared":
+    "Slack, Discord, Telegram 대화에는 다른 사람이 참여하므로 Android 휴대전화를 제어할 수 없습니다.",
   "error.agent.screenCaptureUnavailable": "이 컴퓨터에서는 화면 캡처를 사용할 수 없어요.",
   "error.agent.screenCaptureShared":
     "Slack, Discord, Telegram 대화에서는 다른 사람도 파일을 받으므로 화면 캡처를 사용할 수 없어요.",

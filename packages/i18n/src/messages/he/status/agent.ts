@@ -55,6 +55,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "לאחר מכן macOS עשוי לבקש ממך לאפשר ל-BrewBot את Screen Recording.",
   "status.agent.screenCaptureDisplay": "צילום התצוגה {name} ושליחת התמונה אל המודל של הסוכן.",
   "status.agent.screenCaptureWindow": "צילום החלון {name} ושליחת התמונה אל המודל של הסוכן.",
+  "status.agent.androidPhoneControl":
+    "לראות את טלפון ה-Android {name} ולשלוט בו עד סוף התור הזה. תמונות וטקסט מהמסך נשלחים למודל של הסוכן.",
+  "status.agent.androidPhoneTap": 'להקיש על "{button}" בטלפון ה-Android {name}.',
   "status.agent.screenCaptureRegion":
     "צילום אזור המסך ב-{x}, {y}, {width} × {height} נקודות ושליחת התמונה אל המודל של הסוכן.",
   "status.agent.vaultCardFill":

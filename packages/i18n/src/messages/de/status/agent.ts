@@ -66,6 +66,9 @@ export const messages = {
     "macOS kann dich danach bitten, BrewBot die Bildschirmaufnahme zu erlauben.",
   "status.agent.screenCaptureDisplay": "Den Bildschirm {name} aufnehmen und das Bild an das Modell des Agenten senden.",
   "status.agent.screenCaptureWindow": "Das Fenster {name} aufnehmen und das Bild an das Modell des Agenten senden.",
+  "status.agent.androidPhoneControl":
+    "Das Android-Telefon {name} sehen und steuern, bis dieser Durchgang endet. Bilder und Text des Bildschirms gehen an das Modell des Agenten.",
+  "status.agent.androidPhoneTap": 'Auf dem Android-Telefon {name} auf "{button}" tippen.',
   "status.agent.screenCaptureRegion":
     "Den Bildschirmbereich bei {x}, {y}, {width} × {height} Punkten aufnehmen und das Bild an das Modell des Agenten senden.",
   "status.agent.solveSecurityCheck":

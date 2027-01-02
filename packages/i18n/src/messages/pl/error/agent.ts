@@ -215,6 +215,10 @@ export const messages = {
   "error.agent.claudeModelRestricted": "Twoja organizacja nie zezwala na {requested}, więc Claude używa {effective}.",
   "error.agent.screenCaptureOff":
     "Przechwytywanie ekranu jest wyłączone dla tego agenta. Użytkownik może włączyć Sterowanie komputerem w ustawieniach agenta.",
+  "error.agent.androidPhoneOff":
+    "Sterowanie telefonem z Androidem jest wyłączone dla tego agenta. Użytkownik może włączyć Computer Use w ustawieniach agenta.",
+  "error.agent.androidPhoneShared":
+    "Sterowanie telefonem z Androidem nie działa w rozmowie na Slacku, Discordzie ani Telegramie, ponieważ biorą w niej udział inne osoby.",
   "error.agent.screenCaptureUnavailable": "Przechwytywanie ekranu nie jest dostępne na tym komputerze.",
   "error.agent.screenCaptureShared":
     "Przechwytywanie ekranu nie działa w rozmowie w Slacku, Discordzie lub Telegramie, ponieważ jego pliki trafiają do innych osób.",

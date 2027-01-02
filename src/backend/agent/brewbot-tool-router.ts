@@ -187,6 +187,7 @@ import {
 import { AgentInterruptTool } from "./agent-interrupt-tool";
 import type { AgentMemories } from "./agent-memories";
 import { AgentSettingsRefused } from "./agent-settings-refused";
+import { ANDROID_PHONE_TOOL, type AndroidPhone } from "./android-phone";
 import { type ApprovalAutomationPolicy, NO_APPROVAL_AUTOMATION } from "./approval-automation";
 import type { AttachmentGateway } from "./attachment-gateway";
 import type { AttentionRegistry, CodexSubagentParent } from "./attention-registry";
@@ -700,6 +701,7 @@ export interface BrewBotToolRouterOptions {
   visualPreview?: ChatVisualPreviewHost | null | undefined;
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
   screenCapture?: ScreenCaptureHost | null | undefined;
+  androidPhone?: AndroidPhone | null | undefined;
   videoReader?: VideoReaderHost | null | undefined;
   fitImage?: ImageFitter | null | undefined;
   creditMediaTools?: CreditMediaTools | null | undefined;
@@ -828,6 +830,8 @@ export class BrewBotToolRouter {
   readonly #visualPreview: ChatVisualPreviewHost | null;
   readonly #setCommitCoAuthor: SetCommitCoAuthor | null;
   readonly #screenCapture: ScreenCaptureHost | null;
+  readonly #androidPhone: AndroidPhone | null;
+  readonly #androidPhoneTurns = new Map<string, string>();
   readonly #videoReader: VideoReaderHost | null;
   readonly #fitImage: ImageFitter | null;
   readonly #stalledImageReads = new Map<string, number>();
@@ -921,6 +925,7 @@ export class BrewBotToolRouter {
     this.#visualPreview = options.visualPreview ?? null;
     this.#setCommitCoAuthor = options.setCommitCoAuthor ?? null;
     this.#screenCapture = options.screenCapture ?? null;
+    this.#androidPhone = options.androidPhone ?? null;
     this.#videoReader = options.videoReader ?? null;
     this.#fitImage = options.fitImage ?? null;
     this.#creditMediaTools = options.creditMediaTools ?? null;
@@ -1391,6 +1396,14 @@ export class BrewBotToolRouter {
                 channelId === null ? "chat" : "channel",
               ).pipe(Effect.raceFirst(requestAborted(signal)));
               if (!signal?.aborted && client.running)
+                client.respond(toolRequest.id, this.#observeTool(toolRequest.params, result));
+              return;
+            }
+            if (toolRequest.params.tool === ANDROID_PHONE_TOOL) {
+              const result = yield* this.#androidPhoneTool(client, toolRequest, toolRequest.params).pipe(
+                Effect.raceFirst(requestAborted(toolRequest.signal)),
+              );
+              if (!toolRequest.signal?.aborted && client.running)
                 client.respond(toolRequest.id, this.#observeTool(toolRequest.params, result));
               return;
             }
@@ -4093,6 +4106,60 @@ export class BrewBotToolRouter {
     const image = yield* Effect.result(host.capture(capture));
     if (Result.isFailure(image)) return captureFailure(image.failure);
     return yield* this.#showCapture(agent.id, threadId, params, messageId, image.success);
+  });
+
+  readonly #androidPhoneTool = Effect.fn("BrewBotToolRouter.androidPhoneTool")(function* (
+    this: BrewBotToolRouter,
+    client: AgentClient,
+    request: AppServerRequest,
+    params: DynamicToolCallParams,
+  ) {
+    const agentId = this.#conversation.agentForThread(params.threadId);
+    const agent = agentId ? this.#hooks.listAgents().find((candidate) => candidate.id === agentId) : undefined;
+    const phone = this.#androidPhone;
+    if (!agent) return brewBotToolFailure(sourceText("error.agent.toolRequestInvalid"));
+    if (!agentComputerUseEnabled(agent)) return brewBotToolFailure(sourceText("error.agent.androidPhoneOff"));
+    if (!phone) return brewBotToolFailure("This BrewBot cannot use an Android phone.");
+    const threadId = this.#conversation.publicThreadId(agent.id, params.threadId);
+    if (this.#messaging.store.linkForThread(threadId))
+      return brewBotToolFailure(sourceText("error.agent.androidPhoneShared"));
+    const ask = (reason: string) =>
+      this.#attention.awaitToolApproval(
+        client,
+        request,
+        {
+          requestId: request.id,
+          agentId: agent.id,
+          threadId,
+          turnId: params.turnId,
+          kind: "permissions",
+          command: null,
+          cwd: null,
+          reason,
+          grantRoot: null,
+          permissions: null,
+        },
+        { ownerOnly: true },
+      );
+    return yield* Effect.promise(() =>
+      phone.run(
+        params.arguments,
+        async ({ device, phone: name, button }) => {
+          const turn = `${params.turnId}\u0000${device}`;
+          if (button === null && this.#androidPhoneTurns.get(agent.id) === turn) return true;
+          const decision = await Effect.runPromise(
+            ask(
+              button === null
+                ? sourceText("status.agent.androidPhoneControl", { name })
+                : sourceText("status.agent.androidPhoneTap", { name, button }),
+            ),
+          );
+          if (decision === "accept" && button === null) this.#androidPhoneTurns.set(agent.id, turn);
+          return decision === "accept";
+        },
+        request.signal,
+      ),
+    );
   });
 
   readonly #creditMediaTool = Effect.fn("BrewBotToolRouter.creditMediaTool")(function* (

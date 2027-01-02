@@ -188,6 +188,8 @@ export const messages = {
     "「僅工作區」需要 Claude 沙盒，但 Claude 無法在這台電腦上啟動它，所以助手的命令會失敗。請在助手設定中選擇完全訪問或其他供應商。",
   "error.agent.claudeModelRestricted": "你的組織不允許使用 {requested}，因此 Claude 使用 {effective}。",
   "error.agent.screenCaptureOff": "該助手的螢幕擷取已關閉。使用者可以在助手設定中開啟 Computer Use。",
+  "error.agent.androidPhoneOff": "此智慧體的 Android 手機控制已關閉。使用者可以在智慧體設定中開啟 Computer Use。",
+  "error.agent.androidPhoneShared": "Android 手機控制不能用於 Slack、Discord 或 Telegram 對話，因為有其他人參與。",
   "error.agent.screenCaptureUnavailable": "這台電腦無法使用螢幕擷取。",
   "error.agent.screenCaptureShared": "在 Slack、Discord 或 Telegram 對話中無法使用螢幕擷取，因為其他人會拿到它的檔案。",
   "error.agent.screenCaptureDeclined": "使用者沒有允許此次螢幕擷取。未擷取任何內容。",

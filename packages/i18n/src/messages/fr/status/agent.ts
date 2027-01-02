@@ -64,6 +64,9 @@ export const messages = {
     "macOS peut ensuite vous demander d’autoriser l’enregistrement de l’écran pour BrewBot.",
   "status.agent.screenCaptureDisplay": "Capturer l’écran {name} et envoyer l’image au modèle de l’agent.",
   "status.agent.screenCaptureWindow": "Capturer la fenêtre {name} et envoyer l’image au modèle de l’agent.",
+  "status.agent.androidPhoneControl":
+    "Voir et contrôler le téléphone Android {name} jusqu’à la fin de ce tour. Les images et le texte de son écran sont envoyés au modèle de l’agent.",
+  "status.agent.androidPhoneTap": 'Toucher "{button}" sur le téléphone Android {name}.',
   "status.agent.screenCaptureRegion":
     "Capturer la zone de l’écran à {x}, {y}, {width} × {height} points et envoyer l’image au modèle de l’agent.",
   "status.agent.solveSecurityCheck":

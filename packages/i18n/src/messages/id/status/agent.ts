@@ -78,6 +78,9 @@ export const messages = {
     "Setelah itu, macOS dapat meminta Anda mengizinkan Perekaman Layar untuk BrewBot.",
   "status.agent.screenCaptureDisplay": "Ambil tangkapan layar {name} dan kirim gambarnya ke model agen.",
   "status.agent.screenCaptureWindow": "Ambil tangkapan jendela {name} dan kirim gambarnya ke model agen.",
+  "status.agent.androidPhoneControl":
+    "Melihat dan mengontrol ponsel Android {name} sampai giliran ini selesai. Gambar dan teks layarnya dikirim ke model agen.",
+  "status.agent.androidPhoneTap": 'Ketuk "{button}" di ponsel Android {name}.',
   "status.agent.screenCaptureRegion":
     "Ambil tangkapan area layar di {x}, {y} berukuran {width} × {height} poin dan kirim gambarnya ke model agen.",
   "status.agent.vaultCardFill":

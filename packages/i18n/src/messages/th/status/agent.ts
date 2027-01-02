@@ -69,6 +69,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "จากนั้น macOS อาจขอให้คุณอนุญาตการบันทึกหน้าจอสำหรับ BrewBot",
   "status.agent.screenCaptureDisplay": "จับภาพจอแสดงผล {name} และส่งภาพไปยังโมเดลของเอเจนต์",
   "status.agent.screenCaptureWindow": "จับภาพหน้าต่าง {name} และส่งภาพไปยังโมเดลของเอเจนต์",
+  "status.agent.androidPhoneControl":
+    "ดูและควบคุมโทรศัพท์ Android {name} จนกว่ารอบนี้จะจบ ภาพและข้อความบนหน้าจอจะถูกส่งไปยังโมเดลของเอเจนต์",
+  "status.agent.androidPhoneTap": 'แตะ "{button}" บนโทรศัพท์ Android {name}',
   "status.agent.screenCaptureRegion": "จับภาพพื้นที่หน้าจอที่ {x}, {y} ขนาด {width} × {height} จุด และส่งภาพไปยังโมเดลของเอเจนต์",
   "status.agent.vaultCardFill":
     "กรอกบัตรที่บันทึกไว้ {card} บน {site} หลังจากคุณอนุมัติ เอเจนต์จะกรอกบัตรนี้บนเว็บไซต์นี้ได้โดยไม่ต้องขออนุมัติ นำเว็บไซต์ออกได้ที่ การตั้งค่าเซิร์ฟเวอร์ > ห้องนิรภัย",

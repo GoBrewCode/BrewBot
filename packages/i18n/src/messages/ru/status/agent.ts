@@ -60,6 +60,9 @@ export const messages = {
   "status.agent.screenCapturePermissionNext": "Затем macOS может попросить вас разрешить BrewBot запись экрана.",
   "status.agent.screenCaptureDisplay": "Сделать снимок дисплея {name} и отправить изображение модели агента.",
   "status.agent.screenCaptureWindow": "Сделать снимок окна {name} и отправить изображение модели агента.",
+  "status.agent.androidPhoneControl":
+    "Видеть телефон Android {name} и управлять им до конца этого хода. Изображения и текст с экрана отправляются модели агента.",
+  "status.agent.androidPhoneTap": "Нажать «{button}» на телефоне Android {name}.",
   "status.agent.screenCaptureRegion":
     "Сделать снимок области экрана {x}, {y}, {width} × {height} точек и отправить изображение модели агента.",
   "status.agent.solveSecurityCheck":
