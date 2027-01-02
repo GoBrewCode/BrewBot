@@ -69,6 +69,7 @@ export const messages = defineMessages("app", {
   "app.rail.showItem": "Show {name}",
   "app.rail.itemHidden": "{name} is hidden",
   "app.rail.itemHiddenHint": "Right-click the rail to show it again.",
+  "app.rail.serverResources": "Server use",
   "app.rail.serverResourcesAlways": "Always show server use",
   "app.rail.serverResourcesWhenHigh": "Show server use only when high",
   "app.rail.serverResourcesPin": "Always show in the rail",

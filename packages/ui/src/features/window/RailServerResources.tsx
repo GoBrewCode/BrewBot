@@ -115,6 +115,7 @@ function RailServerResourcesGauge(props: {
           </For>
         </svg>
         <Gauge class="window-rail-server-icon" aria-hidden="true" />
+        <span class="window-rail-label">{t("app.rail.serverResources")}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content class="ui-popover-menu-surface context-meter-popover usage-machine-popover">

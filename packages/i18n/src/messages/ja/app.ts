@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "{name} を表示",
   "app.rail.itemHidden": "{name} を非表示にしました",
   "app.rail.itemHiddenHint": "もう一度表示するには、レールを右クリックしてください。",
+  "app.rail.serverResources": "サーバー使用率",
   "app.rail.serverResourcesAlways": "サーバー使用率を常に表示",
   "app.rail.serverResourcesWhenHigh": "サーバー使用率は高いときだけ表示",
   "app.rail.serverResourcesPin": "常にレールに表示",

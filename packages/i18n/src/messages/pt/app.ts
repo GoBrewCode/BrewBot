@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "Mostrar {name}",
   "app.rail.itemHidden": "Item oculto: {name}",
   "app.rail.itemHiddenHint": "Clique com o botão direito na barra para mostrá-lo de novo.",
+  "app.rail.serverResources": "Uso do servidor",
   "app.rail.serverResourcesAlways": "Sempre mostrar o uso do servidor",
   "app.rail.serverResourcesWhenHigh": "Mostrar o uso do servidor só quando alto",
   "app.rail.serverResourcesPin": "Sempre mostrar na barra",

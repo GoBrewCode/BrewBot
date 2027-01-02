@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "显示{name}",
   "app.rail.itemHidden": "已隐藏{name}",
   "app.rail.itemHiddenHint": "右键点击侧栏即可重新显示。",
+  "app.rail.serverResources": "服务器用量",
   "app.rail.serverResourcesAlways": "始终显示服务器用量",
   "app.rail.serverResourcesWhenHigh": "仅在服务器用量高时显示",
   "app.rail.serverResourcesPin": "始终在侧栏显示",

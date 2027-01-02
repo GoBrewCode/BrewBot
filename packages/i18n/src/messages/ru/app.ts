@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "Показать {name}",
   "app.rail.itemHidden": "Скрыто: {name}",
   "app.rail.itemHiddenHint": "Щёлкните правой кнопкой мыши по панели, чтобы снова показать его.",
+  "app.rail.serverResources": "Нагрузка сервера",
   "app.rail.serverResourcesAlways": "Всегда показывать нагрузку сервера",
   "app.rail.serverResourcesWhenHigh": "Показывать нагрузку сервера, только когда она высокая",
   "app.rail.serverResourcesPin": "Всегда показывать на панели",

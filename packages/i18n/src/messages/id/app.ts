@@ -67,6 +67,7 @@ export const messages = {
   "app.rail.showItem": "Tampilkan {name}",
   "app.rail.itemHidden": "{name} disembunyikan",
   "app.rail.itemHiddenHint": "Klik kanan bilah navigasi untuk menampilkannya kembali.",
+  "app.rail.serverResources": "Penggunaan server",
   "app.rail.serverResourcesAlways": "Selalu tampilkan penggunaan server",
   "app.rail.serverResourcesWhenHigh": "Tampilkan penggunaan server hanya jika tinggi",
   "app.rail.serverResourcesPin": "Selalu tampilkan di bilah navigasi",

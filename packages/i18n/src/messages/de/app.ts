@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "{name} einblenden",
   "app.rail.itemHidden": "{name} ausgeblendet",
   "app.rail.itemHiddenHint": "Klicke mit der rechten Maustaste auf die Leiste, um es wieder einzublenden.",
+  "app.rail.serverResources": "Serverauslastung",
   "app.rail.serverResourcesAlways": "Serverauslastung immer zeigen",
   "app.rail.serverResourcesWhenHigh": "Serverauslastung nur bei hoher Last zeigen",
   "app.rail.serverResourcesPin": "Immer in der Leiste zeigen",

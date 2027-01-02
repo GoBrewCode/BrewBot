@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "{name} öğesini göster",
   "app.rail.itemHidden": "{name} gizlendi",
   "app.rail.itemHiddenHint": "Yeniden göstermek için çubuğa sağ tıklayın.",
+  "app.rail.serverResources": "Sunucu kullanımı",
   "app.rail.serverResourcesAlways": "Sunucu kullanımını her zaman göster",
   "app.rail.serverResourcesWhenHigh": "Sunucu kullanımını yalnızca yüksekken göster",
   "app.rail.serverResourcesPin": "Çubukta her zaman göster",
