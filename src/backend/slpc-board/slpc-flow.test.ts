@@ -2241,6 +2241,145 @@ describe("the channel tells who acts next", () => {
     expect(groups.tasksFor("bot-peer")).toHaveLength(2);
   });
 
+  it("the Bug title is a whole sentence or summary, never cut mid-word or mid-sentence", async () => {
+    const { board, item } = await resolvedItem();
+    const longEvidence = `${"A recurring failure with many details. ".repeat(10)}The save button is empty.`;
+    await verdict(board, item.id, "fail", `${longEvidence}\nR-DONE-01 broke`);
+    const [bug] = await children(board, item.id);
+    const detail = await itemOf(board, bug?.id ?? 0);
+    expect(detail?.title.startsWith(`QC of #${item.id}: `)).toBe(true);
+    expect(detail?.title.endsWith("…")).toBe(true);
+    const body = detail?.title.slice(`QC of #${item.id}: `.length, -1) ?? "";
+    expect(body.length).toBeLessThanOrEqual(180);
+    expect(body.split("\n")).toHaveLength(1);
+    expect(/[.!?…]$/u.test(body)).toBe(true);
+    expect(detail?.description.startsWith(longEvidence)).toBe(true);
+  });
+
+  it("R-DEF-02 one reconcile retitles every QC defect from its stored description, closed ones included, and keeps evidence, state and approval", async () => {
+    const { board, item } = await resolvedItem();
+    const cut = `Old bug. ${"More failing detail here. ".repeat(30)}Second line\nR-DEF-01 FAIL: button dead`;
+    await verdict(board, item.id, "fail", cut);
+    const [bug] = await children(board, item.id);
+    const bugId = bug?.id ?? 0;
+    const before = await itemOf(board, bugId);
+    expect(before?.title.startsWith(`QC of #${item.id}: `)).toBe(true);
+    await Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
+    await Effect.runPromise(board.reconcile(GROUP));
+
+    const after = await itemOf(board, bugId);
+    expect(after?.title).toBe(`QC of #${item.id}: button dead`);
+    expect(after?.description.startsWith("Old bug.")).toBe(true);
+    expect(after?.state).toBe(before?.state);
+    expect(after?.approvedAt).toBe(before?.approvedAt);
+    expect(after?.approvedBy).toBe(before?.approvedBy);
+
+    await Effect.runPromise(board.apply({ kind: "transition", itemId: item.id, state: "Active" }, "you"));
+    await finishRoot(board, item.id, "fixed now");
+    await Effect.runPromise(
+      board.applyAsAgent({ kind: "verdict", itemId: item.id, result: "pass", evidence: "fixed" }, bot("bot-qc")),
+    );
+    await Effect.runPromise(board.reconcile(GROUP));
+    const closed = await itemOf(board, bugId);
+    expect(closed?.state).toBe("Closed");
+    expect(closed?.title).toBe(`QC of #${item.id}: button dead`);
+  });
+
+  it("R-DEF-02 a hand-edited title keeps its text, with or without the QC prefix, across two reconciles", async () => {
+    const { board, item } = await resolvedItem();
+    const cut = `Old bug. ${"More failing detail here. ".repeat(30)}Second line\nR-DEF-01 FAIL: button dead`;
+    await verdict(board, item.id, "fail", cut);
+    const [bug] = await children(board, item.id);
+    const bugId = bug?.id ?? 0;
+    await Effect.runPromise(board.setSettings({ enabled: true, autoAcceptChannels: [GROUP] }));
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, bugId)).title).toBe(`QC of #${item.id}: button dead`);
+
+    await Effect.runPromise(
+      board.apply(
+        { kind: "update", itemId: bugId, title: `QC of #${item.id}: Save button does nothing on iPhone` },
+        "you",
+      ),
+    );
+    await Effect.runPromise(board.reconcile(GROUP));
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, bugId)).title).toBe(`QC of #${item.id}: Save button does nothing on iPhone`);
+
+    await Effect.runPromise(board.apply({ kind: "update", itemId: bugId, title: "Nút Lưu hỏng trên iPhone" }, "you"));
+    await Effect.runPromise(board.reconcile(GROUP));
+    await Effect.runPromise(board.reconcile(GROUP));
+    expect((await itemOf(board, bugId)).title).toBe("Nút Lưu hỏng trên iPhone");
+  });
+
+  it("R-DEF-01 the title names the failing criterion line, without machine paths, and '...' is not a sentence end", async () => {
+    const { board, item } = await resolvedItem();
+    const evidence = [
+      "Tự chạy lại trên worktree /Users/bao312/Desktop/plugin/worktrees/some-tree, mọi lệnh trong turn này.",
+      "",
+      "- R-PIPETOGGLE-04: FAIL (chạy thật, 3 ca): 04a inactive bị chặn... bấm không đổi trạng thái",
+      "R-DONE-01 broke",
+    ].join("\n");
+    await verdict(board, item.id, "fail", evidence);
+    const [bug] = await children(board, item.id);
+    const detail = await itemOf(board, bug?.id ?? 0);
+    expect(detail?.title).toBe(
+      `QC of #${item.id}: (chạy thật, 3 ca): 04a inactive bị chặn... bấm không đổi trạng thái`,
+    );
+    expect(detail?.title).not.toContain("/Users/");
+    expect(detail?.description.startsWith("Tự chạy lại")).toBe(true);
+  });
+
+  it("R-DEF-01 a bold criterion line with FAIL is chosen over a leading narrating line", async () => {
+    const { board, item } = await resolvedItem();
+    const evidence = "Kết quả: Độ khớp khớp 100%.\n**R-FIX-01: FAIL** — không có sửa code, chỉ phân tích";
+    await verdict(board, item.id, "fail", evidence);
+    const [bug] = await children(board, item.id);
+    expect((await itemOf(board, bug?.id ?? 0))?.title).toBe(`QC of #${item.id}: không có sửa code, chỉ phân tích`);
+  });
+
+  it("R-DEF-01 a PASS line that merely contains the word fail is never chosen as the title", async () => {
+    const { board, item } = await resolvedItem();
+    const evidence = [
+      "- R-A-01: PASS — một lần reconcile, không cần QC fail thêm",
+      "- R-A-02: FAIL — nút Lưu không phản hồi",
+    ].join("\n");
+    await verdict(board, item.id, "fail", evidence);
+    const [bug] = await children(board, item.id);
+    expect((await itemOf(board, bug?.id ?? 0))?.title).toBe(`QC of #${item.id}: nút Lưu không phản hồi`);
+  });
+
+  it("R-DEF-01 a long line without a full sentence cuts at the nearest clause boundary", async () => {
+    const { board, item } = await resolvedItem();
+    const long =
+      "- R-RBK-01: FAIL Bảng nút bật tắt không đổi trạng thái khi bấm, trạng thái chỉ đổi sau khi tải lại trang, " +
+      "kết quả chạy thật vượt quá giới hạn cho phép VƯỢT ở bước xác minh thứ hai, cần kiểm lại toàn bộ luồng";
+    await verdict(board, item.id, "fail", long);
+    const [bug] = await children(board, item.id);
+    const title = (await itemOf(board, bug?.id ?? 0)).title ?? "";
+    const body = title.slice(`QC of #${item.id}: `.length);
+    expect(body.endsWith("…")).toBe(true);
+    expect(Array.from(body.slice(0, -1)).length).toBeLessThanOrEqual(180);
+    expect(body.startsWith("Bảng nút bật tắt không đổi trạng thái khi bấm,")).toBe(true);
+    expect(body).not.toContain("VƯỢT");
+  });
+
+  it("R-DEF-01 the summary drops a leading dash so the title does not start with a stray bullet", async () => {
+    const { board, item } = await resolvedItem();
+    await verdict(board, item.id, "fail", `**R-WIDE-01: FAIL** — ${"dài lắm ".repeat(60)}`);
+    const [bug] = await children(board, item.id);
+    const title = (await itemOf(board, bug?.id ?? 0)).title ?? "";
+    expect(title.startsWith(`QC of #${item.id}: dài lắm`)).toBe(true);
+    expect(title).not.toContain("—");
+  });
+
+  it("retitleDefect refuses an item that is not a QC defect", async () => {
+    const board = await openBoard();
+    await withRoles(board);
+    const plain = task("Task", "Plain item");
+    expect(() => store().retitleDefect(plain.id, "New name", "you")).toThrow();
+    expect((await itemOf(board, plain.id)).title).toBe("Plain item");
+  });
+
   it("the Bug starts no work of its own, keeps one record for each item, and closes when QC passes", async () => {
     const { board, item } = await resolvedItem();
     await verdict(board, item.id, "fail", "round 1 broke");
