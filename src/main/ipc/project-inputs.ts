@@ -132,7 +132,12 @@ export function parseProjectApproveInput(value: unknown): ProjectApproveInput {
 
 export function parseProjectSendBackInput(value: unknown): ProjectSendBackInput {
   const input = parseBase(value, "project send back");
-  return { ...reviewTarget(input), reason: requireString(input.reason, "reason", REASON_LIMIT) };
+  const sendBack: ProjectSendBackInput = {
+    ...reviewTarget(input),
+    reason: requireString(input.reason, "reason", REASON_LIMIT),
+  };
+  if (input.rule !== undefined) sendBack.rule = requireString(input.rule, "rule", INPUT_LIMITS.projectRule);
+  return sendBack;
 }
 
 export function parseProjectReplanInput(value: unknown): ProjectReplanInput {

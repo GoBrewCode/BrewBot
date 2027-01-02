@@ -33,6 +33,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Esta tarea no está esperando tu aprobación.",
   "error.projects.approveStale": "La tarea tiene confirmaciones nuevas desde que la revisaste. Revísala de nuevo.",
   "error.projects.reasonInvalid": "Escribe el motivo para devolver la tarea, de hasta 2000 caracteres.",
+  "error.projects.rulesFull":
+    "Las reglas del proyecto están llenas. Acorta las reglas en Reglas y vuelve a devolver la tarea.",
   "error.projects.worktreeBusy":
     "La tarea todavía se está ejecutando. Espera a que termine antes de eliminar su copia de trabajo.",
   "error.projects.fileOutside": "Este archivo no está dentro de la copia de trabajo de la tarea.",

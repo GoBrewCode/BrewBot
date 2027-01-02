@@ -27,6 +27,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "此任务并未等待你的批准。",
   "error.projects.approveStale": "你审阅之后，此任务又有了新的提交。请重新审阅。",
   "error.projects.reasonInvalid": "请写明退回任务的原因，最多 2000 个字符。",
+  "error.projects.rulesFull": "项目规则已满。请在规则中缩短后，再次退回任务。",
   "error.projects.worktreeBusy": "任务仍在运行。请等它结束后再删除其工作副本。",
   "error.projects.fileOutside": "此文件不在任务的工作副本之内。",
   "error.projects.copyKept": "BrewBot 保留了此任务的工作副本。",

@@ -65,11 +65,11 @@ export function FactoryReviewScreen(props: FactoryReviewScreenProps) {
     }
   }
 
-  async function sendBack(reason: string): Promise<void> {
+  async function sendBack(reason: string, rule?: string): Promise<void> {
     setPending(true);
     setActionError(null);
     try {
-      await props.host.sendBack({ ...target(), reason });
+      await props.host.sendBack({ ...target(), reason, rule });
     } catch (error) {
       if (alive) {
         setActionError(messageOf(error));

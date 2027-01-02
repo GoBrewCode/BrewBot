@@ -202,6 +202,84 @@ async function run(): Promise<void> {
 
     await scenario(
       browser,
+      "review: Remember for the whole project is off, then a tick prefills the rule from the reason",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Review", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Send back with reason", exact: true }).click();
+        const remember = page.getByRole("checkbox", { name: "Remember for the whole project" });
+        assert.equal(await remember.isChecked(), false, "the box is off by default");
+        assert.equal(await page.getByRole("textbox", { name: "Rule to remember" }).count(), 0, "no rule field yet");
+        await page.getByRole("textbox", { name: "Reason" }).fill("Always write a test for the fee function.");
+        await remember.focus();
+        await page.keyboard.press("Space");
+        const rule = page.getByRole("textbox", { name: "Rule to remember" });
+        assert.equal(await rule.inputValue(), "Always write a test for the fee function.", "prefilled from the reason");
+        await rule.fill("Always write a test for fee rounding.");
+        await shot("remember-ticked");
+        return "the box is off by default; Space ticks it; the rule is prefilled and editable";
+      },
+    );
+
+    await scenario(
+      browser,
+      "review: a rule over 500 characters is refused and not cut",
+      PLAYGROUND,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Review", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Send back with reason", exact: true }).click();
+        await page.getByRole("textbox", { name: "Reason" }).fill("Shorten it.");
+        await page.getByRole("checkbox", { name: "Remember for the whole project" }).check();
+        const rule = page.getByRole("textbox", { name: "Rule to remember" });
+        await rule.fill("x".repeat(501));
+        await page.getByRole("alertdialog").getByRole("button", { name: "Send back", exact: true }).click();
+        await page.getByText("Shorten the rule to 500 characters.").waitFor();
+        assert.equal(await rule.inputValue(), "x".repeat(501), "the rule is not cut");
+        await shot("rule-too-long");
+        return "501 characters were refused with the reason and the text was kept";
+      },
+    );
+
+    await scenario(
+      browser,
+      "review: a failed rule save keeps the reason, the tick and the rule",
+      SEND_BACK_FAILS,
+      async (page, shot) => {
+        await openProject(page, "sample-project");
+        await page
+          .getByRole("region", { name: "Needs you" })
+          .getByRole("button", { name: "Review", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Send back with reason", exact: true }).click();
+        const reason = page.getByRole("textbox", { name: "Reason" });
+        await reason.fill("Add a test for the empty range.");
+        await page.getByRole("checkbox", { name: "Remember for the whole project" }).check();
+        const rule = page.getByRole("textbox", { name: "Rule to remember" });
+        await rule.fill("Always test empty ranges.");
+        await page.getByRole("alertdialog").getByRole("button", { name: "Send back", exact: true }).click();
+        await page.getByText(REVIEW_OFFLINE).first().waitFor();
+        assert.equal(await reason.inputValue(), "Add a test for the empty range.", "the reason stayed");
+        assert.equal(await rule.inputValue(), "Always test empty ranges.", "the rule stayed");
+        assert.equal(
+          await page.getByRole("checkbox", { name: "Remember for the whole project" }).isChecked(),
+          true,
+          "the tick stayed",
+        );
+        await shot("rule-save-failed");
+        return `the reason, the tick and the rule stayed and "${REVIEW_OFFLINE}" was shown`;
+      },
+    );
+
+    await scenario(
+      browser,
       "skills: removing a skill from one of two bots keeps it on the other",
       PLAYGROUND,
       async (page, shot) => {

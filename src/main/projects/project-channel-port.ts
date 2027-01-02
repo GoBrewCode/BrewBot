@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { ChannelCommand } from "@brewbot/contracts/ipc";
 import type { ChannelActor, ChannelService } from "../../backend/channels/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
+import type { ProjectRulesStore } from "../../backend/projects/project-rules";
 import type { ProjectChannelPort } from "../../backend/projects/project-service";
 
 export function projectChannelPort(channels: ChannelService, actor: () => ChannelActor): ProjectChannelPort {
@@ -46,6 +47,33 @@ export function projectChannelPort(channels: ChannelService, actor: () => Channe
         },
         update: true,
       });
+    },
+  };
+}
+
+export function projectRulesStore(channels: ChannelService, actor: () => ChannelActor): ProjectRulesStore {
+  return {
+    instructions: (channelId) => channels.store.get(channelId).instructions,
+    save: async (channelId, instructions) => {
+      const channel = channels.store.get(channelId);
+      await runCauseEffect(
+        channels.command(
+          {
+            type: "save",
+            operationId: randomUUID(),
+            channelId,
+            draft: {
+              name: channel.name,
+              title: channel.title,
+              instructions,
+              members: channel.members,
+              leadAgentId: channel.leadAgentId,
+            },
+            update: true,
+          },
+          actor(),
+        ),
+      );
     },
   };
 }

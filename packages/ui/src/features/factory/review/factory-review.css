@@ -301,6 +301,13 @@
   border-color: var(--brewbot-danger);
 }
 
+.factory-review-remember {
+  display: flex;
+  align-items: center;
+  gap: var(--brewbot-space-2);
+  margin-block: var(--brewbot-space-3);
+}
+
 .factory-review-sr {
   position: absolute;
   width: 1px;

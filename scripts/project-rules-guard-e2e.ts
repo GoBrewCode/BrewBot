@@ -11,7 +11,9 @@ import { ChannelImages } from "../src/backend/channels/channel-images";
 import { ChannelService } from "../src/backend/channels/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox/mailbox-store";
+import { appendProjectRule } from "../src/backend/projects/project-rules";
 import { ProjectStore } from "../src/backend/projects/project-store";
+import { projectRulesStore } from "../src/main/projects/project-channel-port";
 
 const logger = createBrewBotLogger("project-rules-guard-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
@@ -162,6 +164,22 @@ try {
   );
   assert.equal(channels.store.get(project).title, "Project room renamed");
   assert.equal(channels.store.get(project).instructions, renamed.instructions);
+  passed++;
+
+  const addRule = (channelId: string, rule: string) =>
+    appendProjectRule(
+      projectRulesStore(channels, () => PERSON),
+      channelId,
+      rule,
+    );
+  await addRule(project, "Always\nwrite a test");
+  assert.equal(instructionsOf(project), "Person rules\nAlways write a test");
+  passed++;
+  await addRule(project, "Always write a test");
+  assert.equal(instructionsOf(project), "Person rules\nAlways write a test");
+  passed++;
+  await assert.rejects(addRule(project, "x".repeat(2000)), /rules are full/);
+  assert.equal(instructionsOf(project), "Person rules\nAlways write a test");
   passed++;
 
   // The person's own save in Rules still works on a project.

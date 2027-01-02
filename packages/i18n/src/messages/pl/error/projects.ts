@@ -32,6 +32,7 @@ export const messages = {
   "error.projects.approveNotWaiting": "To zadanie nie czeka na twoje zatwierdzenie.",
   "error.projects.approveStale": "Zadanie ma nowe zatwierdzenia od twojej ostatniej recenzji. Sprawdź je ponownie.",
   "error.projects.reasonInvalid": "Napisz powód odesłania zadania, do 2000 znaków.",
+  "error.projects.rulesFull": "Zasady projektu są pełne. Skróć je w Zasadach, a potem odeślij zadanie ponownie.",
   "error.projects.worktreeBusy": "Zadanie nadal działa. Poczekaj, aż się zakończy, zanim usuniesz jego kopię roboczą.",
   "error.projects.fileOutside": "Ten plik nie znajduje się w kopii roboczej zadania.",
   "error.projects.copyKept": "BrewBot zachował kopię roboczą tego zadania.",

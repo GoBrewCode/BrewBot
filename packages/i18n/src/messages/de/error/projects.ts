@@ -34,6 +34,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Diese Aufgabe wartet nicht auf deine Freigabe.",
   "error.projects.approveStale": "Die Aufgabe hat neue Commits, seit du sie geprüft hast. Prüfe sie erneut.",
   "error.projects.reasonInvalid": "Schreibe den Grund für die Rückgabe der Aufgabe, höchstens 2000 Zeichen.",
+  "error.projects.rulesFull":
+    "Die Projektregeln sind voll. Kürze die Regeln unter Regeln und schicke die Aufgabe dann erneut zurück.",
   "error.projects.worktreeBusy": "Die Aufgabe läuft noch. Warte, bis sie endet, bevor du ihre Arbeitskopie entfernst.",
   "error.projects.fileOutside": "Diese Datei liegt nicht in der Arbeitskopie der Aufgabe.",
   "error.projects.copyKept": "BrewBot hat die Arbeitskopie dieser Aufgabe behalten.",

@@ -21,6 +21,7 @@ import type { ProcessLaunch } from "../src/backend/processes/process-launch";
 import { projectGit } from "../src/backend/project-git/project-git";
 import { projectGitError } from "../src/backend/project-git/project-git-errors";
 import { createProjectApproval, type ProjectBotPort } from "../src/backend/projects/project-approval";
+import type { ProjectRulesStore } from "../src/backend/projects/project-rules";
 import type { ProjectRunRow } from "../src/backend/projects/project-store";
 import { ProjectStore } from "../src/backend/projects/project-store";
 
@@ -60,9 +61,18 @@ const dataRoot = join(base, "data");
 const git_ = projectGit({ launch, dataRoot });
 const now = "2027-01-01T00:00:00.000Z";
 const resumed: Array<{ itemId: string; reason: string; state: string }> = [];
+const rulesAtResume: string[] = [];
+const instructions = new Map<string, string>();
+const rules: ProjectRulesStore = {
+  instructions: (channelId) => instructions.get(channelId) ?? "",
+  save: async (channelId, text) => {
+    instructions.set(channelId, text);
+  },
+};
 const bot: ProjectBotPort = {
   resume: async (run, reason) => {
     resumed.push({ itemId: run.itemId, reason, state: run.state });
+    rulesAtResume.push(instructions.get(run.channelId) ?? "");
   },
 };
 const approval = createProjectApproval({
@@ -70,6 +80,7 @@ const approval = createProjectApproval({
   store,
   git: git_,
   bot,
+  rules,
   changed: () => undefined,
   now: () => now,
 });
@@ -490,6 +501,7 @@ try {
       store,
       git: { ...git_, closeTask: () => Effect.fail(projectGitError("dirty")) },
       bot,
+      rules,
       changed: () => undefined,
       now: () => now,
     });
@@ -516,6 +528,7 @@ try {
           throw new Error("bot offline");
         },
       },
+      rules,
       changed: () => undefined,
       now: () => now,
     });
@@ -526,6 +539,110 @@ try {
     assert.equal(itemState(task.itemId), "Resolved");
     assert.equal(runState(task.run.runId), "waiting");
     assert.equal(runError(task.run.runId), "bot offline");
+  });
+
+  await scenario(
+    "a rule from the send-back is added once, at the end of the Rules, before the bot resumes",
+    async () => {
+      const project = makeProject("rule-add", { remote: true });
+      const task = await startTask(project, "Fix fee", { "fee.txt": "f\n" });
+      instructions.set(project.channelId, "Keep tests green.\nWrite in Vietnamese.");
+      resumed.length = 0;
+      rulesAtResume.length = 0;
+      await approval.sendBack(projectOf(project), {
+        channelId: project.channelId,
+        itemId: task.itemId,
+        reason: "Add the test",
+        rule: "Always write a test\nfor the fee function",
+      });
+      const expected = "Keep tests green.\nWrite in Vietnamese.\nAlways write a test for the fee function";
+      assert.equal(instructions.get(project.channelId), expected);
+      assert.deepEqual(rulesAtResume, [expected]);
+      assert.equal(resumed.length, 1);
+      assert.equal(itemState(task.itemId), "Active");
+    },
+  );
+
+  await scenario("a rule that is already in the Rules is not added again", async () => {
+    const project = makeProject("rule-same", { remote: true });
+    const task = await startTask(project, "Fix tax", { "tax.txt": "t\n" });
+    instructions.set(project.channelId, "Keep tests green.\nAlways write a test for the fee function");
+    db.prepare("UPDATE project_runs SET state = 'waiting' WHERE run_id = ?").run(task.run.runId);
+    await approval.sendBack(projectOf(project), {
+      channelId: project.channelId,
+      itemId: task.itemId,
+      reason: "Again",
+      rule: "Always write a test for the fee function",
+    });
+    assert.equal(instructions.get(project.channelId), "Keep tests green.\nAlways write a test for the fee function");
+  });
+
+  await scenario("a full Rules stops the send-back: nothing is saved, the task stays waiting", async () => {
+    const project = makeProject("rule-full", { remote: true });
+    const task = await startTask(project, "Fix rounding", { "round.txt": "r\n" });
+    const full = "a".repeat(2000);
+    instructions.set(project.channelId, full);
+    resumed.length = 0;
+    const message = await rejects(
+      approval.sendBack(projectOf(project), {
+        channelId: project.channelId,
+        itemId: task.itemId,
+        reason: "Round it",
+        rule: "Round down",
+      }),
+    );
+    assert.match(message, /rules are full/);
+    assert.equal(instructions.get(project.channelId), full);
+    assert.deepEqual(resumed, []);
+    assert.equal(runState(task.run.runId), "waiting");
+  });
+
+  await scenario("a task that is not waiting saves no rule", async () => {
+    const project = makeProject("rule-not-waiting", { remote: true });
+    const task = await startTask(project, "Fix header", { "header.txt": "h\n" });
+    instructions.set(project.channelId, "Existing rules");
+    db.prepare("UPDATE project_runs SET state = 'running' WHERE run_id = ?").run(task.run.runId);
+    await rejects(
+      approval.sendBack(projectOf(project), {
+        channelId: project.channelId,
+        itemId: task.itemId,
+        reason: "Fix it",
+        rule: "Never saved",
+      }),
+    );
+    assert.equal(instructions.get(project.channelId), "Existing rules");
+  });
+
+  await scenario("a failed resume keeps the task waiting; the retry adds the rule only once", async () => {
+    const project = makeProject("rule-retry", { remote: true });
+    const task = await startTask(project, "Fix spacing", { "space.txt": "s\n" });
+    instructions.set(project.channelId, "Existing rules");
+    const failing = createProjectApproval({
+      database: db,
+      store,
+      git: git_,
+      bot: {
+        resume: async () => {
+          throw new Error("bot offline");
+        },
+      },
+      rules,
+      changed: () => undefined,
+      now: () => now,
+    });
+    const input = {
+      channelId: project.channelId,
+      itemId: task.itemId,
+      reason: "Retry",
+      rule: "Keep spacing at four",
+    };
+    assert.equal(await rejects(failing.sendBack(projectOf(project), input)), "bot offline");
+    assert.equal(runState(task.run.runId), "waiting");
+    resumed.length = 0;
+    rulesAtResume.length = 0;
+    await approval.sendBack(projectOf(project), input);
+    assert.equal(instructions.get(project.channelId), "Existing rules\nKeep spacing at four");
+    assert.deepEqual(rulesAtResume, ["Existing rules\nKeep spacing at four"]);
   });
 
   process.stdout.write(`${results.join("\n")}\n${results.length} scenarios passed\n`);

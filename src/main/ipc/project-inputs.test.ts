@@ -99,6 +99,19 @@ describe("projects IPC inputs", () => {
     );
   });
 
+  it("takes an optional rule of at most 500 characters when a task is sent back", () => {
+    expect(parseProjectSendBackInput({ channelId: "ops", itemId: 7, reason: "Fix it" }).rule).toBeUndefined();
+    expect(
+      parseProjectSendBackInput({ channelId: "ops", itemId: 7, reason: "Fix it", rule: "Always add a test" }).rule,
+    ).toBe("Always add a test");
+    expect(() => parseProjectSendBackInput({ channelId: "ops", itemId: 7, reason: "Fix it", rule: "  " })).toThrow(
+      "rule is required.",
+    );
+    expect(() =>
+      parseProjectSendBackInput({ channelId: "ops", itemId: 7, reason: "Fix it", rule: "x".repeat(501) }),
+    ).toThrow("rule is too long.");
+  });
+
   it("parses a file request and refuses an empty path", () => {
     expect(parseProjectFileInput({ channelId: "ops", itemId: 7, path: "src/a.ts" }).path).toBe("src/a.ts");
     expect(() => parseProjectFileInput({ channelId: "ops", itemId: 7, path: "" })).toThrow("path is required.");

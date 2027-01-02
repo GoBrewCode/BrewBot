@@ -1,7 +1,9 @@
+import { INPUT_LIMITS } from "@brewbot/contracts/input-limits";
 import type { ProjectReview, ProjectReviewFile, ProjectTestState } from "@brewbot/contracts/ipc";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { Button } from "../../../button";
+import { Checkbox } from "../../../checkbox";
 import { ConfirmDialog } from "../../../confirm-dialog";
 import { Textarea } from "../../../form";
 import { Spinner } from "../../../surface";
@@ -27,9 +29,16 @@ export interface FactoryReviewViewProps {
   onBack: () => void;
   onRetry: () => void;
   onApprove: (headSha: string) => void;
-  onSendBack: (reason: string) => Promise<void>;
+  onSendBack: (reason: string, rule?: string) => Promise<void>;
   onOpenExternal: (path: string) => void;
   onDeleteCopy?: () => void;
+  sendBackDraft?: SendBackDraft;
+}
+
+interface SendBackDraft {
+  reason?: string;
+  rule?: string;
+  error?: string;
 }
 
 const TEST_KEYS = {
@@ -76,6 +85,7 @@ export function FactoryReviewView(props: FactoryReviewViewProps): JSX.Element {
             onSendBack={props.onSendBack}
             onOpenExternal={props.onOpenExternal}
             onDeleteCopy={props.onDeleteCopy ?? (() => undefined)}
+            sendBackDraft={props.sendBackDraft}
           />
         )}
       </Show>
@@ -150,19 +160,24 @@ interface ReviewContentProps {
   error: string | null;
   copyBytes: number | null;
   onApprove: (headSha: string) => void;
-  onSendBack: (reason: string) => Promise<void>;
+  onSendBack: (reason: string, rule?: string) => Promise<void>;
   onOpenExternal: (path: string) => void;
   onDeleteCopy: () => void;
+  sendBackDraft?: SendBackDraft;
 }
 
 function ReviewContent(props: ReviewContentProps): JSX.Element {
   const { t, format } = useText();
+  const rememberId = createUniqueId();
   const [selectedPath, setSelectedPath] = createSignal<string | null>(null);
   const [approveOpen, setApproveOpen] = createSignal(false);
-  const [sendBackOpen, setSendBackOpen] = createSignal(false);
-  const [reason, setReason] = createSignal("");
+  const [sendBackOpen, setSendBackOpen] = createSignal(props.sendBackDraft !== undefined);
+  const [reason, setReason] = createSignal(props.sendBackDraft?.reason ?? "");
   const [reasonMissing, setReasonMissing] = createSignal(false);
-  const [reasonError, setReasonError] = createSignal<string | null>(null);
+  const [reasonError, setReasonError] = createSignal<string | null>(props.sendBackDraft?.error ?? null);
+  const [remember, setRemember] = createSignal(props.sendBackDraft?.rule !== undefined);
+  const [rule, setRule] = createSignal(props.sendBackDraft?.rule ?? "");
+  const [ruleError, setRuleError] = createSignal<string | null>(null);
   const [notice, setNotice] = createSignal<string | null>(null);
   const [approveSha, setApproveSha] = createSignal("");
   const [approveCount, setApproveCount] = createSignal(0);
@@ -233,22 +248,33 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
         ? t("factoryReview.approve.pushDescription", { mainBranch: props.review.mainBranch })
         : t("factoryReview.approve.mergeDescription", { mainBranch: props.review.mainBranch });
 
+  const ruleText = () => rule().trim();
+  function ruleProblem(): string | null {
+    if (!remember()) return null;
+    if (ruleText() === "") return t("factoryReview.sendBack.ruleRequired");
+    if (ruleText().length > INPUT_LIMITS.projectRule)
+      return t("factoryReview.sendBack.ruleTooLong", { limit: INPUT_LIMITS.projectRule });
+    return null;
+  }
+
   async function submitReason(): Promise<void> {
     const text = reason().trim();
-    if (!text) {
-      setReasonMissing(true);
-      return;
-    }
-    setReasonMissing(false);
+    const problem = ruleProblem();
+    setReasonMissing(text === "");
+    setRuleError(problem);
+    if (text === "" || problem !== null) return;
     setReasonError(null);
     try {
-      await props.onSendBack(text);
+      await props.onSendBack(text, remember() ? ruleText() : undefined);
     } catch (error) {
       setReasonError(error instanceof Error && error.message !== "" ? error.message : t("factoryReview.error.action"));
       return;
     }
     setSendBackOpen(false);
     setReason("");
+    setRemember(false);
+    setRule("");
+    setRuleError(null);
   }
 
   return (
@@ -501,7 +527,7 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
         pending={props.pending}
         pendingLabel={t("factoryReview.pending")}
         initialFocus="field"
-        error={reasonError() ?? (reasonMissing() ? t("factoryReview.sendBack.required") : undefined)}
+        error={reasonError() ?? (reasonMissing() ? t("factoryReview.sendBack.required") : (ruleError() ?? undefined))}
         onCancel={() => setSendBackOpen(false)}
         onConfirm={submitReason}
       >
@@ -517,6 +543,33 @@ function ReviewContent(props: ReviewContentProps): JSX.Element {
             }}
           />
         </label>
+        <div class="factory-review-remember">
+          <Checkbox
+            id={rememberId}
+            checked={remember()}
+            onChange={(event) => {
+              const next = event.currentTarget.checked;
+              if (next && rule() === "") setRule(reason());
+              setRemember(next);
+              setRuleError(null);
+            }}
+          />
+          <label for={rememberId}>{t("factoryReview.sendBack.remember")}</label>
+        </div>
+        <Show when={remember()}>
+          <label class="factory-review-reason">
+            <span class="factory-review-label">{t("factoryReview.sendBack.ruleLabel")}</span>
+            <Textarea
+              rows={3}
+              value={rule()}
+              aria-invalid={ruleError() ? "true" : undefined}
+              onInput={(event) => {
+                setRule(event.currentTarget.value);
+                setRuleError(null);
+              }}
+            />
+          </label>
+        </Show>
       </ConfirmDialog>
     </>
   );

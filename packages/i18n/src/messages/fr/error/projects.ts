@@ -34,6 +34,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Cette tâche n’attend pas votre approbation.",
   "error.projects.approveStale": "La tâche a de nouvelles validations depuis votre dernière revue. Relisez-la.",
   "error.projects.reasonInvalid": "Écrivez la raison du renvoi de la tâche, en 2000 caractères au plus.",
+  "error.projects.rulesFull":
+    "Les règles du projet sont pleines. Raccourcissez-les dans Règles, puis renvoyez la tâche.",
   "error.projects.worktreeBusy":
     "La tâche est toujours en cours. Attendez qu’elle se termine avant de supprimer sa copie de travail.",
   "error.projects.fileOutside": "Ce fichier ne se trouve pas dans la copie de travail de la tâche.",

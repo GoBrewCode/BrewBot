@@ -567,7 +567,7 @@ import {
 import { SkillLearningPreferenceStore } from "./preferences/skill-learning-preference-store";
 import { createSlpcBoardPreferenceStore, slpcBoardSettingsStore } from "./preferences/slpc-board-preference-store";
 import { directProcessLaunch, ProcessLauncher } from "./process-launcher";
-import { projectChannelPort } from "./projects/project-channel-port";
+import { projectChannelPort, projectRulesStore } from "./projects/project-channel-port";
 import { projectGitInspector } from "./projects/project-git-inspector";
 import { type CustomProviderChanges, createCustomProviderChanges } from "./providers/custom-provider-changes";
 import { CustomProviderStore } from "./providers/custom-provider-store";
@@ -3764,6 +3764,7 @@ export async function createApplicationServices({
     store: projectStore,
     git: projectGitService,
     bot: projectScheduler,
+    rules: projectRulesStore(service.channels, () => host.channelActor()),
     changed: () => {
       service.notifySlpcBoardChanged();
       startProjectTasks();

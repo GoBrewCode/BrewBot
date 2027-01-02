@@ -32,6 +32,8 @@ export const messages = {
   "error.projects.approveNotWaiting": "Esta tarefa não está esperando a sua aprovação.",
   "error.projects.approveStale": "A tarefa tem commits novos desde que você a revisou. Revise-a novamente.",
   "error.projects.reasonInvalid": "Escreva o motivo para devolver a tarefa, com até 2000 caracteres.",
+  "error.projects.rulesFull":
+    "As regras do projeto estão cheias. Encurte-as em Regras e depois devolva a tarefa novamente.",
   "error.projects.worktreeBusy": "A tarefa ainda está em execução. Aguarde o fim antes de remover a cópia de trabalho.",
   "error.projects.fileOutside": "Este arquivo não está dentro da cópia de trabalho da tarefa.",
   "error.projects.copyKept": "O BrewBot manteve a cópia de trabalho desta tarefa.",

@@ -194,6 +194,7 @@ try {
         store,
         git: gitCore,
         bot: { resume: async () => undefined },
+        rules: { instructions: () => "", save: async () => undefined },
         changed: () => undefined,
         now: () => nowIso,
       }),

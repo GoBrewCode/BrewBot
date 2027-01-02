@@ -168,6 +168,29 @@ export const Empty: Story = {
   },
 };
 
+const rememberedDraft = {
+  reason: "Add a test for the fee function.",
+  rule: "Always write a test for the fee function.",
+};
+
+export const SendBackRemembered: Story = { args: { sendBackDraft: rememberedDraft } };
+
+export const SendBackRuleTooLong: Story = {
+  args: {
+    sendBackDraft: {
+      ...rememberedDraft,
+      rule: "x".repeat(501),
+      error: "Shorten the rule to 500 characters. It is not cut for you.",
+    },
+  },
+};
+
+export const SendBackSaveFails: Story = {
+  args: {
+    sendBackDraft: { ...rememberedDraft, error: "The channel could not be saved." },
+  },
+};
+
 export const Loading: Story = { args: { review: null, status: "loading" } };
 
 export const Failed: Story = { args: { review: null, status: "error" } };
