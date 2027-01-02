@@ -29,6 +29,7 @@ import {
   createGrantCredential,
   type GenerateIntentRequest,
   type GenerateIntentResponse,
+  type GenerateIntentResponseOf,
   type IntentType,
   type Policy,
   type PolicyView,
@@ -800,7 +801,7 @@ export class NearWalletService implements NearWallet {
 
   #generate<Type extends IntentType>(
     request: Extract<GenerateIntentRequest, { type: Type }>,
-  ): Effect.Effect<GenerateIntentResponse, NearOperationError> {
+  ): Effect.Effect<GenerateIntentResponseOf<Type>, NearOperationError> {
     return Effect.gen({ self: this }, function* () {
       const api = yield* this.#partnerClient();
       return yield* nearCall((signal) => api.generateIntent<Type>(request, { idempotencyKey: newKey(), signal }));
