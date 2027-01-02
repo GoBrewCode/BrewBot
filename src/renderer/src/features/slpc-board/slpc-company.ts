@@ -48,6 +48,14 @@ export function defaultChief<T extends { title?: string | undefined }>(agents: r
   return agents.find((agent) => agent.title?.trim().toLowerCase() === title);
 }
 
+/** The bot to show as chief before a person saves one. Never used to write a role. */
+export function shownChief<T extends { name: string; title?: string | undefined }>(
+  agents: readonly T[],
+): T | undefined {
+  const names = ["chief", COMPANY_BOTS.chief.name.toLowerCase()];
+  return defaultChief(agents) ?? agents.find((agent) => names.includes(agent.name.trim().toLowerCase()));
+}
+
 export function companyBotInput(role: SlpcRole, teamName = ""): CreateAgentInput {
   const bot = COMPANY_BOTS[role];
   const name =
@@ -85,7 +93,7 @@ export async function appointCompanyRole(input: {
   for (const channel of input.channels) {
     if (channel.id === input.exceptChannelId || channel.archived) continue;
     const roles = await input.roles(channel.id);
-    if (roles.length === 0) continue;
+    if (!roles.some((entry) => input.role === "chief" || entry.role !== "chief")) continue;
     if (!roles.some((entry) => entry.role === input.role)) missing.push(channel.id);
     if (channel.members.some((member) => member.agentId === input.agentId)) continue;
     const draft = channelDraftOf(channel);

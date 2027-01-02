@@ -570,7 +570,7 @@
   cursor: pointer;
 }
 
-.factory-view-option[aria-pressed="true"] {
+.factory-view-switch .factory-view-option[aria-pressed="true"] {
   background: var(--brewbot-bg-control-active);
   color: var(--brewbot-text-primary);
 }

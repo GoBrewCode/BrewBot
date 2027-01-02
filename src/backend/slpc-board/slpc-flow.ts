@@ -1030,8 +1030,11 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
       const team = (yield* attempt(() => store.roles(input.channelId))).filter((entry) =>
         group.members.some((member) => member.agentId === entry.agentId),
       );
-      const leadRole = team.find((entry) => entry.role === "lead");
-      if (leadRole === undefined || missingSlpcRoles(team).length > 0)
+      // The project scheduler plans and reviews with the project's own bots, so a project needs a main bot, not a full team.
+      const owned = deps.projects?.owns(input.channelId) === true;
+      const leadAgentId =
+        team.find((entry) => entry.role === "lead")?.agentId ?? (owned ? group.leadAgentId : undefined);
+      if (!leadAgentId || (!owned && missingSlpcRoles(team).length > 0))
         return yield* Effect.fail(boardError("error.slpc.team"));
       const goalId = yield* attempt(() =>
         withTransaction(deps.db, () => {
@@ -1050,7 +1053,7 @@ export function createSlpcFlow(deps: SlpcFlowDependencies): SlpcFlow {
           const described = input.description?.trim()
             ? store.update(intake.item.id, { description: input.description.trim() }, actor)
             : intake.item;
-          const assigned = store.assign(described.id, { agentId: leadRole.agentId }, actor);
+          const assigned = store.assign(described.id, { agentId: leadAgentId }, actor);
           store.addIntervention(
             {
               workItemId: assigned.id,
