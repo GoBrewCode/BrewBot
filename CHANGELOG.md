@@ -6,6 +6,14 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.113.0] - 2027-01-02
+
+### Added
+
+- Edit code in the review of an Agent factory task. Press Edit, change one or more files, then press Save and check. BrewBot saves your edits in the task's own copy, runs the tests and the review again, and tells the bot to keep your changes.
+- Let an Agent factory project work on its own for 1, 2, 4 or 8 hours. In the project's Settings, choose a time under "Work without me". Plans start by themselves and stopped tasks are tried again until then. Pushes still wait for your approval.
+- Let an agent see and control an Android phone that is connected to the computer that runs BrewBot. You need Android platform-tools (adb) and USB debugging on the phone. The agent asks you in each turn before it uses the phone, and again before it taps a button such as Pay, Send or Delete. This is new and has not been tested on a real phone yet.
+
 ## [0.112.0] - 2027-01-02
 
 ### Added
