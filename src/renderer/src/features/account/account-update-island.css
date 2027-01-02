@@ -125,13 +125,6 @@
 .account-update-island__action-shell {
   position: relative;
   display: grid;
-
-  min-width: calc(
-    var(--brewbot-control-xl) +
-    var(--brewbot-control-xl) +
-    var(--brewbot-space-6) +
-    var(--brewbot-space-1)
-  );
   flex-shrink: 0;
 }
 
@@ -174,16 +167,25 @@
 }
 
 .account-update-island__action-label {
-  min-width: calc(var(--brewbot-control-xl) + var(--brewbot-space-3));
+  position: relative;
   color: var(--brewbot-text-on-light);
   font-weight: var(--brewbot-weight-semibold);
   text-align: start;
 }
 
+/* The hidden label must not widen the button: it left a gap around the percentage. */
+.account-update-island__action-label[data-state="progress"] > [data-text="action"],
+.account-update-island__action-label[data-state="action"] > [data-text="progress"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+}
+
 .account-update-island__progress-value {
   display: inline-grid;
   align-items: baseline;
-  grid-template-columns: 3ch max-content;
+  grid-template-columns: minmax(2ch, max-content) max-content;
   direction: ltr;
   font-size: var(--brewbot-text-sm);
   font-weight: var(--brewbot-weight-semibold);
@@ -233,11 +235,6 @@
 
 .account-update-island__progress-digits.is-animating .t-digit[data-stagger="2"] {
   animation-delay: calc(var(--digit-stagger) * 2);
-}
-
-.account-update-island__action-shell[data-downloading="true"] .account-update-island__action-label {
-  min-width: var(--brewbot-control-md);
-  text-align: center;
 }
 
 .account-update-island__action-shell[data-downloading="true"] .account-update-island__action.ui-button {
