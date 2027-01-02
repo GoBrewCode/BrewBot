@@ -46,13 +46,21 @@ const write = (message) => process.stdout.write(JSON.stringify(message) + "\\n")
 const reply = (threadId, turnId, text) => {
   const item = { type: "agentMessage", id: "message-" + turnId, text: "", phase: "final_answer" };
   write({ method: "item/started", params: { threadId, turnId, item } });
-  const middle = Math.ceil(text.length / 2);
-  for (const delta of [text.slice(0, middle), text.slice(middle)])
-    write({ method: "item/agentMessage/delta", params: { threadId, turnId, itemId: item.id, delta } });
-  setTimeout(() => {
-    write({ method: "item/completed", params: { threadId, turnId, item: { ...item, text } } });
-    write({ method: "turn/completed", params: { threadId, turn: { id: turnId, status: "completed" } } });
-  }, 150);
+  const step = Math.max(1, Math.ceil(text.length / 6));
+  const pieces = [];
+  for (let index = 0; index < text.length; index += step) pieces.push(text.slice(0, index + step));
+  let sent = 0;
+  const sendNext = () => {
+    if (sent >= pieces.length) {
+      write({ method: "item/completed", params: { threadId, turnId, item: { ...item, text } } });
+      write({ method: "turn/completed", params: { threadId, turn: { id: turnId, status: "completed" } } });
+      return;
+    }
+    write({ method: "item/agentMessage/delta", params: { threadId, turnId, itemId: item.id, delta: pieces[sent].slice(sent === 0 ? 0 : pieces[sent - 1].length) } });
+    sent += 1;
+    setTimeout(sendNext, 60);
+  };
+  sendNext();
 };
 const answer = (message) => {
   const params = message.params || {};
@@ -75,7 +83,27 @@ const answer = (message) => {
       const text = (params.input || []).map((item) => item.text || "").join("\\n");
       write({ id: message.id, result: { turn: { id: turnId, status: "inProgress", items: [] } } });
       write({ method: "turn/started", params: { threadId: params.threadId, turn: { id: turnId } } });
-      return reply(params.threadId, turnId, text.includes("MARKER-ONLY") ? MARKER : text.includes("SILENT-ONLY") ? "[silent]" : "All good.");
+      return reply(
+        params.threadId,
+        turnId,
+        text.includes("MARKER-ONLY")
+          ? MARKER
+          : text.includes("SILENT-ONLY")
+            ? "[silent]"
+            : text.includes("NO-UPDATES-PLAIN")
+              ? "No updates."
+              : text.includes("SILENT-PLAIN")
+                ? "Silent"
+                : text.includes("EMPTY-PLAIN")
+                  ? "Empty."
+                  : text.includes("PLACEHOLDER-ONLY")
+                    ? "No response requested."
+                    : text.includes("SHORT-NO-RESPONSE")
+                      ? "No response"
+                      : text.includes("SHORT-NO")
+                        ? "No"
+                        : "All good.",
+      );
     }
     case "turn/interrupt": {
       write({ id: message.id, result: {} });
@@ -150,6 +178,7 @@ async function check(name: string, run: () => Promise<unknown>) {
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 const database = new BrewBotDatabase(userData);
+await runCauseEffect(database.initialize());
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -244,7 +273,35 @@ async function testRoutineInChannel(leadId: string, instruction: string) {
   });
 }
 
-async function inChannel(leadId: string, name: string, start: (channelId: string) => Promise<void>) {
+async function scheduledRoutineInChannel(leadId: string, instruction: string) {
+  return inChannel(
+    leadId,
+    "routine scheduled",
+    async (channelId) => {
+      const due = new Date(Date.now() + 65_000);
+      agents.createChannelRoutine({
+        channelId,
+        name: "Scheduled check",
+        instruction,
+        active: true,
+        timezone: "UTC",
+        schedule: {
+          kind: "once",
+          date: due.toISOString().slice(0, 10),
+          time: due.toISOString().slice(11, 16),
+        },
+      });
+    },
+    150_000,
+  );
+}
+
+async function inChannel(
+  leadId: string,
+  name: string,
+  start: (channelId: string) => Promise<void>,
+  taskTimeoutMs = 20_000,
+) {
   const channelId = randomUUID();
   await runCauseEffect(
     agents.channels.command(
@@ -270,10 +327,13 @@ async function inChannel(leadId: string, name: string, start: (channelId: string
   }, 5);
   try {
     await start(channelId);
-    const task = await waitFor("the channel task to end", () =>
-      agents.channels.store
-        .tasks(channelId)
-        .find((item) => item.state === "completed" || item.state === "failed" || item.state === "paused"),
+    const task = await waitFor(
+      "the channel task to end",
+      () =>
+        agents.channels.store
+          .tasks(channelId)
+          .find((item) => item.state === "completed" || item.state === "failed" || item.state === "paused"),
+      taskTimeoutMs,
     );
     await waitFor("the lead to be idle", () => agents.listQueue(leadId).deliveries.every((d) => ended(d.status)));
     for (const entry of agents.channels.store.messages(channelId))
@@ -312,6 +372,17 @@ try {
     const outcome = await sendInChat(lead.id, "How are things?");
     assert.deepEqual(outcome.shown, ["All good."], JSON.stringify(outcome));
     assert.equal(outcome.quiet, false);
+    return outcome;
+  });
+
+  await check("a chat turn that answers only the Claude placeholder stays quiet", async () => {
+    const outcome = await sendInChat(lead.id, "PLACEHOLDER-ONLY wrap up");
+    assert.deepEqual(outcome.shown, [], `The chat shows no placeholder: ${JSON.stringify(outcome)}`);
+    assert.ok(
+      !outcome.stored.some((text) => text.trim().toLowerCase() === "no response requested."),
+      `A reload shows no placeholder: ${JSON.stringify(outcome)}`,
+    );
+    assert.equal(outcome.quiet, true, "The turn with only the placeholder ends quietly.");
     return outcome;
   });
 
@@ -358,6 +429,79 @@ try {
       `The Test run shows the answer that a scheduled run hides: ${JSON.stringify(outcome)}`,
     );
     return outcome;
+  });
+
+  await check("a plain short answer still posts in a channel", async () => {
+    for (const [instruction, expected] of [
+      ["NO-UPDATES-PLAIN what changed", "No updates."],
+      ["SILENT-PLAIN what changed", "Silent"],
+      ["EMPTY-PLAIN what changed", "Empty."],
+    ] as const) {
+      const outcome = await askInChannel(lead.id, instruction);
+      assert.equal(outcome.state, "completed", JSON.stringify(outcome));
+      assert.ok(
+        outcome.agentMessages.some((entry) => entry.text === expected),
+        `The channel shows the plain answer "${expected}": ${JSON.stringify(outcome)}`,
+      );
+    }
+    return { shown: ["No updates.", "Silent", "Empty."] };
+  });
+
+  await check("a channel turn posting the Claude placeholder streams no part of it and ends clean", async () => {
+    const outcome = await askInChannel(lead.id, "PLACEHOLDER-ONLY wrap up in the channel");
+    assert.equal(outcome.state, "completed", JSON.stringify(outcome));
+    for (const text of outcome.seen) {
+      const trimmed = text.trim().toLowerCase();
+      assert.ok(
+        trimmed === "" || !("no response requested.".startsWith(trimmed) && trimmed.length > 0),
+        `No provisional part of the placeholder was posted, got ${JSON.stringify(text)}`,
+      );
+    }
+    assert.deepEqual(
+      outcome.agentMessages.filter((entry) => entry.itemType !== "commentary"),
+      [],
+      `The finished placeholder answer is not in the channel: ${JSON.stringify(outcome.agentMessages)}`,
+    );
+    return { seen: outcome.seen.length };
+  });
+
+  await check("a scheduled run by the routine itself hides marker and placeholder", async () => {
+    const instructions = ["MARKER-ONLY scheduled work", "PLACEHOLDER-ONLY scheduled work"];
+    const outcomes = await Promise.all(
+      instructions.map((instruction) => scheduledRoutineInChannel(lead.id, instruction)),
+    );
+    for (const outcome of outcomes) {
+      assert.equal(outcome.state, "completed", JSON.stringify(outcome));
+      for (const text of outcome.seen) {
+        const trimmed = text.trim().toLowerCase();
+        assert.ok(
+          trimmed === "" ||
+            (!MARKER.toLowerCase().startsWith(trimmed) && !"no response requested.".startsWith(trimmed)),
+          `The scheduled run posted ${JSON.stringify(text)}`,
+        );
+      }
+      assert.deepEqual(
+        outcome.agentMessages.filter((entry) => entry.itemType !== "commentary"),
+        [],
+        `The scheduled run shows no answer: ${JSON.stringify(outcome)}`,
+      );
+    }
+    return { runs: outcomes.length };
+  });
+
+  await check("real short answers No and No response still show in a channel", async () => {
+    for (const [instruction, expected] of [
+      ["SHORT-NO is it done", "No"],
+      ["SHORT-NO-RESPONSE did you reply", "No response"],
+    ] as const) {
+      const outcome = await askInChannel(lead.id, instruction);
+      assert.equal(outcome.state, "completed", JSON.stringify(outcome));
+      assert.ok(
+        outcome.agentMessages.some((entry) => entry.text === expected),
+        `The channel shows the real answer "${expected}": ${JSON.stringify(outcome.agentMessages)}`,
+      );
+    }
+    return { shown: ["No", "No response"] };
   });
 
   report.passed = true;

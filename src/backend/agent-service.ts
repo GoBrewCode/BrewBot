@@ -2251,6 +2251,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         return this.#channelRoutines.skipAtLimit(task.channelId, task.requestMessageId);
       },
       quietRoutineRequest: (requestMessageId) => this.#channelRoutines.quietRun(requestMessageId),
+      routineRunSource: (requestMessageId) => this.#channelRoutines.runSource(requestMessageId),
       usageLimitBackup: (agentId) => this.#usageLimitBackup(agentId) !== undefined || this.#poolBackup(agentId),
       failedOver: (agentId) => {
         const agent = this.#store.get(agentId);

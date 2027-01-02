@@ -166,7 +166,7 @@ export function claudeTranscriptFile(threadId: string, cwd: string | undefined, 
   });
 }
 
-export const CLAUDE_NO_RESPONSE_TEXT = "No response requested.";
+const CLAUDE_NO_RESPONSE_TEXT = "No response requested.";
 
 export function isClaudeNoResponsePlaceholder(message: unknown): boolean {
   if (!isRecord(message) || message.model !== "<synthetic>" || !Array.isArray(message.content)) return false;

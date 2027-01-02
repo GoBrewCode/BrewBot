@@ -8,6 +8,7 @@ import {
   channelRunStatusForTasks,
   type DeleteChannelRoutineInput,
   type ListChannelRoutineRunsInput,
+  type RoutineRunSource,
   type TestChannelRoutineInput,
   type UpdateChannelRoutineInput,
 } from "@brewbot/contracts/ipc";
@@ -176,6 +177,10 @@ export class ChannelRoutineScheduler implements RoutineDueSource {
   quietRun(requestMessageId: string): boolean {
     const run = this.#routines.runForRequest(requestMessageId);
     return run !== null && quietRoutineRun(run);
+  }
+
+  runSource(requestMessageId: string): RoutineRunSource | null {
+    return this.#routines.runForRequest(requestMessageId)?.source ?? null;
   }
 
   skipMissed(now: Date, held?: RoutineHoldWindow): void {
