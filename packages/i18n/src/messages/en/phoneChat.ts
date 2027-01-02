@@ -28,6 +28,12 @@ export const messages = defineMessages("phoneChat", {
   "phoneChat.settings.loading": "Loading phone chat…",
 
   "phoneChat.unpaired.title": "Connect this phone",
+  "phoneChat.unpaired.stale": "The code you scanned is no longer valid. Scan the new code.",
+  "phoneChat.chatEmpty": "No messages yet. Write the first one.",
+  "phoneChat.jumpToLatest": "Jump to latest",
+  "phoneChat.pin.ios":
+    "On iPhone: tap Share, then Add to Home Screen. On iPad: open the menu of Safari, then Add to Home Screen.",
+  "phoneChat.pin.android": "Open the menu of Chrome, then Add to Home screen, then Install.",
   "phoneChat.unpaired.description":
     "On your computer, open BrewBot, then Settings > Phone chat. Scan the code there with the camera of this phone.",
   "phoneChat.loading": "Loading…",
@@ -53,7 +59,5 @@ export const messages = defineMessages("phoneChat", {
   "phoneChat.work.missing": "The Work of this project is no longer available.",
   "phoneChat.work.failed": "The work was not approved. Try again.",
   "phoneChat.pin.title": "Add to the home screen",
-  "phoneChat.pin.description":
-    "Open the menu of your browser (on iPhone: Share), then select Add to Home Screen. Select Done here when BrewBot is on your home screen.",
   "phoneChat.unread": { one: "{count} unread message", other: "{count} unread messages" },
 });

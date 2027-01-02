@@ -26,8 +26,9 @@ export function PhoneWork(props: { token: string; channelId: string; onBack: () 
   const [approveFailed, setApproveFailed] = createSignal(false);
   const [errors, setErrors] = createSignal<Readonly<Record<number, string>>>({});
 
-  const refresh = createPoll(WORK_POLL_MS, async () => {
+  const refresh = createPoll(WORK_POLL_MS, async (current) => {
     const answer = await readWork(props.token, props.channelId);
+    if (!current()) return;
     if (answer.ok) setItems(answer.value);
     else if (answer.failure === "not_paired") props.onUnpaired();
     setFailure(answer.ok ? null : answer.failure);

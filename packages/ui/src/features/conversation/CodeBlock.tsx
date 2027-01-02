@@ -6,6 +6,7 @@ import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { observeOnScreen } from "../../on-screen";
 import { useText } from "../../text";
+import { copyText } from "./copy-text";
 
 export interface MessageCodeBlock {
   type: "code";
@@ -208,13 +209,11 @@ export function CodeBlock(props: {
   });
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(props.block.code);
+    const ok = await copyText(props.block.code, "app.clipboard.copyFailed");
+    if (ok) {
       setCopied(true);
       if (copiedTimer) clearTimeout(copiedTimer);
       copiedTimer = setTimeout(() => setCopied(false), 1_500);
-    } catch {
-      setCopied(false);
     }
   };
 

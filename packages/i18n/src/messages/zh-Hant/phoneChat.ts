@@ -2,4 +2,10 @@
 import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/phoneChat";
 
-export const messages = {} as const satisfies PartialTranslation<typeof source>;
+export const messages = {
+  "phoneChat.unpaired.stale": "掃描的程式碼已失效。請掃描新程式碼。",
+  "phoneChat.chatEmpty": "還沒有訊息，來寫第一條吧。",
+  "phoneChat.jumpToLatest": "跳到最新訊息",
+  "phoneChat.pin.ios": "iPhone：點「分享」，再點「新增到主螢幕」。iPad：開啟 Safari 的選單，選「新增到主螢幕」。",
+  "phoneChat.pin.android": "開啟 Chrome 的選單，選「新增到主螢幕」，再點「安裝」。",
+} as const satisfies PartialTranslation<typeof source>;
