@@ -4,6 +4,7 @@ import type { ProjectSection } from "@brewbot/ui/features/factory/project/Factor
 import { columnOf } from "@brewbot/ui/features/factory/project/FactoryProjectView";
 import { AddProjectDialog } from "@brewbot/ui/features/factory/projects/AddProjectDialog";
 import { FactoryReviewOverlay } from "@brewbot/ui/features/factory/projects/FactoryReviewOverlay";
+import type { NeedsYouActions } from "@brewbot/ui/features/factory/projects/NeedsYouPanel";
 import {
   type FactoryView,
   ProjectsView,
@@ -347,6 +348,26 @@ export function FactoryPage(props: FactoryPageProps) {
     sectionMemory.set(channelId, next);
     setSectionVersion((value) => value + 1);
   };
+  const needsActions: NeedsYouActions = {
+    review: (channelId, itemId) => setScreen({ kind: "review", channelId, itemId }),
+    open: (channelId, itemId) => openFactoryTask(channelId, itemId),
+    resume: async (channelId, itemId) => {
+      await host.resumeTask({ channelId, itemId });
+      void factory.refreshOverview();
+    },
+    openPlan: (channelId) => {
+      changeSection(channelId, "plan");
+      setScreen({ kind: "project", channelId });
+    },
+    approve: async (channelId, shown) => {
+      // The updatedAt of the shown title makes the host refuse a task that changed since.
+      const items = shown.map(({ itemId, updatedAt }) => ({ itemId, updatedAt }));
+      const result = await desktopSlpcBoardHost(props.serverId).approve({ channelId, items });
+      void factory.refreshOverview();
+      const failed = result.items.find((outcome) => outcome.error !== null);
+      if (failed?.error) throw new Error(currentText().sourceText(failed.error));
+    },
+  };
   const [leftSection, setLeftSection] = createSignal<{ channelId: string; section: ProjectSection } | null>(null);
   createEffect(screen, (current) => {
     const left = leftSection();
@@ -589,6 +610,7 @@ export function FactoryPage(props: FactoryPageProps) {
             onQuery={setQuery}
             taskHits={taskHits()}
             onOpenTask={(channelId, itemId) => openFactoryTask(channelId, itemId)}
+            needsActions={needsActions}
             needsOnly={needsOnly()}
             onNeedsOnly={setNeedsOnly}
             overviewOf={factory.overviewOf}

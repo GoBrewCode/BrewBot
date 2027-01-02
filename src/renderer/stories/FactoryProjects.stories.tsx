@@ -1,5 +1,6 @@
 import type { ProjectOverview, ProjectSummary } from "@brewbot/contracts/ipc";
 import { AddProjectDialog } from "@brewbot/ui/features/factory/projects/AddProjectDialog";
+import type { NeedsYouActions } from "@brewbot/ui/features/factory/projects/NeedsYouPanel";
 import { type ProjectsStatus, ProjectsView } from "@brewbot/ui/features/factory/projects/ProjectsView";
 import type { ProjectForm } from "@brewbot/ui/features/factory/projects/projects-model";
 import { TextProvider } from "@brewbot/ui/text";
@@ -37,6 +38,14 @@ const PROJECTS: ProjectSummary[] = [
   project("docs", "docs", "/Users/demo/code/docs", true),
 ];
 
+const NEEDS_ACTIONS: NeedsYouActions = {
+  review: () => undefined,
+  open: () => undefined,
+  resume: async () => undefined,
+  openPlan: () => undefined,
+  approve: async () => undefined,
+};
+
 const OVERVIEWS = new Map<string, ProjectOverview>([
   [
     "shop",
@@ -48,6 +57,17 @@ const OVERVIEWS = new Map<string, ProjectOverview>([
         { agentId: "research", running: 1, needsYou: 1 },
       ],
       leadAgentId: "chief",
+      needs: [
+        { itemId: 41, title: "Add filter chips", agentId: "chief", step: "ready", reviewable: true },
+        { itemId: 44, title: "Sync cart totals", agentId: "research", step: "stopped", reviewable: false },
+      ],
+      planItems: [
+        { itemId: 51, title: "Draft chip layout", updatedAt: "2026-12-23T09:00:00.000Z" },
+        { itemId: 52, title: "Wire filter state", updatedAt: "2026-12-23T09:00:00.000Z" },
+        { itemId: 53, title: "Add empty state", updatedAt: "2026-12-23T09:00:00.000Z" },
+        { itemId: 54, title: "Write tests", updatedAt: "2026-12-23T09:00:00.000Z" },
+      ],
+      planTotal: 4,
       running: 3,
       needsYou: 2,
       doing: "Add filter chips",
@@ -63,6 +83,9 @@ const OVERVIEWS = new Map<string, ProjectOverview>([
       agentIds: ["sales"],
       agents: [{ agentId: "sales", running: 1, needsYou: 1 }],
       leadAgentId: "sales",
+      needs: [],
+      planItems: [],
+      planTotal: 0,
       running: 1,
       needsYou: 1,
       doing: "Webhook signing",
@@ -113,6 +136,7 @@ function ListStory(props: {
           onAdd={() => undefined}
           onRetry={() => undefined}
           onReattach={() => undefined}
+          needsActions={NEEDS_ACTIONS}
         />
       </div>
     </TextProvider>

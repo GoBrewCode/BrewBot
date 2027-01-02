@@ -668,6 +668,7 @@
     "./features/factory/projects/ProjectCard": "./src/features/factory/projects/ProjectCard.tsx",
     "./features/factory/projects/AddProjectDialog": "./src/features/factory/projects/AddProjectDialog.tsx",
     "./features/factory/projects/projects-model": "./src/features/factory/projects/projects-model.ts",
+    "./features/factory/projects/NeedsYouPanel": "./src/features/factory/projects/NeedsYouPanel.tsx",
     "./features/factory/projects/ProjectSettingsDialog": "./src/features/factory/projects/ProjectSettingsDialog.tsx",
     "./features/factory/projects/FactoryReviewOverlay": "./src/features/factory/projects/FactoryReviewOverlay.tsx",
     "./features/factory/projects/factory-projects.css": "./src/features/factory/projects/factory-projects.css",

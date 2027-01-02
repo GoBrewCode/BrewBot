@@ -1,6 +1,7 @@
 import type {
   ComputerUseCoveredArea,
   ComputerUseCursorPoint,
+  ComputerUseHighlightActivity,
   ComputerUseHighlightAgent,
   ComputerUseHighlightPlacement,
 } from "@brewbot/contracts/ipc";
@@ -45,6 +46,7 @@ export interface ComputerUseHighlight {
   target: ComputerUseHighlightTarget;
   cursor: ComputerUseCursorPoint | null;
   agent?: ComputerUseHighlightAgent;
+  activity?: ComputerUseHighlightActivity;
 }
 
 export interface ComputerUseHighlightControllerOptions<W extends HighlightOverlayWindow = BrowserWindow> {
@@ -224,7 +226,7 @@ export class ComputerUseHighlightController<W extends HighlightOverlayWindow = B
   #place(overlay: Overlay<W>, highlights: readonly ComputerUseHighlight[], display: Rectangle): boolean {
     const cornerRadius = this.#options.cornerRadius ?? DEFAULT_CORNER_RADIUS;
     const placements = highlights.map(
-      ({ id, target, cursor, agent }): ComputerUseHighlightPlacement => ({
+      ({ id, target, cursor, agent, activity }): ComputerUseHighlightPlacement => ({
         id,
         x: target.bounds.x - display.x,
         y: target.bounds.y - display.y,
@@ -235,6 +237,7 @@ export class ComputerUseHighlightController<W extends HighlightOverlayWindow = B
         cursor: cursorIn(cursor, display),
         covered: target.covered.map((area) => inDisplay(area, display)),
         ...(agent ? { agent } : {}),
+        ...(activity ? { activity } : {}),
       }),
     );
     const window = overlay.window;

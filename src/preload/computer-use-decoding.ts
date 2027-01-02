@@ -1,7 +1,9 @@
 import {
+  COMPUTER_USE_ACTIVITIES,
   COMPUTER_USE_STATUSES,
   type ComputerUseCoveredArea,
   type ComputerUseCursorPoint,
+  type ComputerUseHighlightActivity,
   type ComputerUseHighlightAgent,
   type ComputerUseHighlightPlacement,
   type ComputerUsePermission,
@@ -81,6 +83,7 @@ function decodeComputerUseHighlightPlacement(value: unknown): ComputerUseHighlig
     cursor: decodeComputerUseCursorPoint(value.cursor),
     covered: value.covered.map(decodeComputerUseCoveredArea),
     ...decodeComputerUseHighlightAgent(value.agent),
+    ...decodeComputerUseHighlightActivity(value.activity),
   };
 }
 
@@ -90,6 +93,14 @@ function decodeComputerUseHighlightAgent(value: unknown): { agent?: ComputerUseH
     throw new Error("Invalid Computer Use highlight placement.");
   }
   return { agent: { name: value.name, color: value.color } };
+}
+
+function decodeComputerUseHighlightActivity(value: unknown): { activity?: ComputerUseHighlightActivity } {
+  if (value === undefined) return {};
+  if (!isDynamicRecord(value) || !isOneOf(COMPUTER_USE_ACTIVITIES, value.kind) || !isString(value.app)) {
+    throw new Error("Invalid Computer Use highlight placement.");
+  }
+  return { activity: { kind: value.kind, app: value.app } };
 }
 
 function decodeComputerUseCoveredArea(value: unknown): ComputerUseCoveredArea {

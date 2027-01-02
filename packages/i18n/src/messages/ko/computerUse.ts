@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "Finder에서 애플리케이션을 표시할 수 없었어요.",
   "computerUse.help.dragFailed": "애플리케이션을 끌 수 없었어요.",
   "computerUse.highlight.working": "BrewBot이 {title}에서 작업 중이에요",
+  "computerUse.cursor.click": "{app}에서 클릭 중",
+  "computerUse.cursor.type": "{app}에 입력 중",
+  "computerUse.cursor.press": "{app}에서 키 입력 중",
+  "computerUse.cursor.scroll": "{app}에서 스크롤 중",
+  "computerUse.cursor.drag": "{app}에서 드래그 중",
+  "computerUse.cursor.look": "{app} 보는 중",
 } as const satisfies PartialTranslation<typeof source>;

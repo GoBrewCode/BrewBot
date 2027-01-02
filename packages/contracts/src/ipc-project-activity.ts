@@ -2,6 +2,8 @@ import { isIdentifier } from "./ipc-bounded-values";
 import { isDynamicRecord, isNumber, isOneOf, isString } from "./runtime-values";
 
 export const PROJECT_CELL_LIMIT = 600;
+export const PROJECT_NEED_LIMIT = 20;
+export const PROJECT_PLAN_ITEM_LIMIT = 20;
 export const PROJECT_CELL_KINDS = ["commit", "running", "open", "error"] as const;
 export type ProjectCellKind = (typeof PROJECT_CELL_KINDS)[number];
 
@@ -47,6 +49,20 @@ export interface ProjectAgentLoad {
   needsYou: number;
 }
 
+export interface ProjectNeed {
+  itemId: number;
+  title: string;
+  agentId: string | null;
+  step: ProjectTaskStep;
+  reviewable: boolean;
+}
+
+export interface ProjectPlanItem {
+  itemId: number;
+  title: string;
+  updatedAt: string;
+}
+
 export interface ProjectOverview {
   channelId: string;
   agentIds: string[];
@@ -54,6 +70,9 @@ export interface ProjectOverview {
   running: number;
   needsYou: number;
   agents: ProjectAgentLoad[];
+  needs: ProjectNeed[];
+  planItems: ProjectPlanItem[];
+  planTotal: number;
   doing: string | null;
   commitsToday: number | null;
   doneToday: number | null;
@@ -206,6 +225,21 @@ function isAgentLoad(value: unknown): value is ProjectAgentLoad {
   return isDynamicRecord(value) && isString(value.agentId) && isNumber(value.running) && isNumber(value.needsYou);
 }
 
+function isProjectNeed(value: unknown): value is ProjectNeed {
+  return (
+    isDynamicRecord(value) &&
+    isNumber(value.itemId) &&
+    isString(value.title) &&
+    isText(value.agentId) &&
+    isOneOf(PROJECT_TASK_STEPS, value.step) &&
+    isFlag(value.reviewable)
+  );
+}
+
+function isPlanItem(value: unknown): value is ProjectPlanItem {
+  return isDynamicRecord(value) && isNumber(value.itemId) && isString(value.title) && isString(value.updatedAt);
+}
+
 function isProjectTask(value: unknown): value is ProjectTaskProgress {
   return (
     isDynamicRecord(value) &&
@@ -232,6 +266,11 @@ export function isProjectOverview(value: unknown): value is ProjectOverview {
     isNumber(value.running) &&
     isNumber(value.needsYou) &&
     listOf(isAgentLoad)(value.agents) &&
+    listOf(isProjectNeed)(value.needs) &&
+    value.needs.length <= PROJECT_NEED_LIMIT &&
+    listOf(isPlanItem)(value.planItems) &&
+    value.planItems.length <= PROJECT_PLAN_ITEM_LIMIT &&
+    isNumber(value.planTotal) &&
     isText(value.doing) &&
     isCount(value.commitsToday) &&
     isCount(value.doneToday) &&

@@ -8,6 +8,7 @@ import type {
 
 import type { MockChannelSeed } from "./mock-channels";
 import { emptyProjectActivity, mockProjectActivity } from "./mock-project-activity";
+import { approvedPreviewIds } from "./mock-slpc-board";
 
 // Sample report from the pinned checker on a sample project. Preview data only.
 const CRITERIA_ROWS = [
@@ -165,6 +166,9 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
               channelId: project.channelId,
               agentIds: [],
               agents: [],
+              needs: [],
+              planItems: [],
+              planTotal: 0,
               leadAgentId: null,
               running: 0,
               needsYou: 0,
@@ -180,6 +184,8 @@ export function mockProjects(options: MockProjectsOptions = {}): BrewBotDesktopA
               agentIds: members,
               agents: row.agents.filter((agent) => members.includes(agent.agentId)),
               criteria: checked.get(project.channelId) ?? row.criteria,
+              planItems: row.planItems.filter((plan) => !approvedPreviewIds.has(plan.itemId)),
+              planTotal: row.planItems.filter((plan) => !approvedPreviewIds.has(plan.itemId)).length,
             };
           }),
         ),

@@ -53,4 +53,10 @@ export const messages = defineMessages("computerUse", {
   "computerUse.help.revealFailed": "The application could not be shown in Finder.",
   "computerUse.help.dragFailed": "The application could not be dragged.",
   "computerUse.highlight.working": "BrewBot is working in {title}",
+  "computerUse.cursor.click": "Clicking in {app}",
+  "computerUse.cursor.type": "Typing in {app}",
+  "computerUse.cursor.press": "Pressing keys in {app}",
+  "computerUse.cursor.scroll": "Scrolling in {app}",
+  "computerUse.cursor.drag": "Dragging in {app}",
+  "computerUse.cursor.look": "Looking at {app}",
 });

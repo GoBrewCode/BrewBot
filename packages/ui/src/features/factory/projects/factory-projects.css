@@ -604,3 +604,81 @@
 .factory-settings-remove {
   padding-inline: 0;
 }
+
+.factory-needs-panel {
+  margin: var(--brewbot-space-3) var(--brewbot-space-4) 0;
+  border: 1px solid var(--brewbot-border);
+  border-radius: var(--brewbot-radius-md);
+  background: var(--brewbot-bg-surface);
+}
+
+.factory-needs-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--brewbot-space-2);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+}
+
+.factory-needs-panel > .factory-needs-list,
+.factory-needs-panel > .factory-link {
+  margin-inline: var(--brewbot-space-3);
+}
+
+.factory-needs-list > li.factory-needs-row {
+  display: grid;
+  gap: var(--brewbot-space-3);
+  align-items: center;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.factory-needs-list > li.factory-needs-plan {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+}
+
+.factory-needs-list > li.factory-needs-row > .factory-notice {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.factory-needs-meta {
+  display: block;
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-xs);
+}
+
+.factory-needs-panel > .factory-needs-list {
+  margin-bottom: var(--brewbot-space-3);
+}
+
+.factory-needs-unlisted {
+  margin: 0 var(--brewbot-space-3) var(--brewbot-space-3);
+}
+
+.factory-needs-meta > .factory-link {
+  margin-inline-end: var(--brewbot-space-1);
+}
+
+.factory-needs-plan-list {
+  margin: var(--brewbot-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--brewbot-text-sm);
+}
+
+/* Each title on its own line; overrides the inline-flex rule of .factory-unassigned-list li. */
+.factory-needs-plan-list > li {
+  display: block;
+}
+
+.factory-needs-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--brewbot-space-3);
+  padding: var(--brewbot-space-2) var(--brewbot-space-3);
+  border-top: 1px solid var(--brewbot-border);
+  color: var(--brewbot-text-secondary);
+  font-size: var(--brewbot-text-xs);
+}

@@ -52,4 +52,10 @@ export const messages = {
   "computerUse.help.revealFailed": "Finder'da uygulama gösterilemedi.",
   "computerUse.help.dragFailed": "Uygulamayı sürükleme başarısız oldu.",
   "computerUse.highlight.working": "BrewBot şu anda {title} üzerinde çalışıyor",
+  "computerUse.cursor.click": "{app} içinde tıklıyor",
+  "computerUse.cursor.type": "{app} içinde yazıyor",
+  "computerUse.cursor.press": "{app} içinde tuşlara basıyor",
+  "computerUse.cursor.scroll": "{app} içinde kaydırıyor",
+  "computerUse.cursor.drag": "{app} içinde sürüklüyor",
+  "computerUse.cursor.look": "{app} ekranına bakıyor",
 } as const satisfies PartialTranslation<typeof source>;

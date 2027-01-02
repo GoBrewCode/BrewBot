@@ -429,6 +429,36 @@ async function run(): Promise<void> {
         return "the bot titled Chief of staff leads by default, the team is listed, and the new chief takes the top";
       },
     );
+    await scenario(
+      browser,
+      "needs you: a waiting task opens its review; plan Approve stays off until all titles are shown, then removes the row",
+      PLAYGROUND,
+      async (page, shot) => {
+        await page.getByRole("button", { name: "Agent factory" }).first().click();
+        await page.getByRole("region", { name: "Agent factory" }).waitFor();
+        await page.getByRole("heading", { name: "Needs you" }).waitFor();
+        const task = page.getByRole("listitem").filter({ hasText: "#101 Add the export button" });
+        await task.waitFor();
+        await shot("needs");
+        const planRow = page.getByRole("listitem").filter({ hasText: "tasks wait for plan approval" });
+        await planRow.waitFor();
+        await task.getByRole("button", { name: "Review", exact: true }).click();
+        const review = page.getByRole("dialog", { name: "Review" });
+        await review.waitFor();
+        await page.keyboard.press("Escape");
+        await review.waitFor({ state: "detached" });
+        // Closing the review returns to the project page, as it always has; go back to the list.
+        await page.getByRole("button", { name: "Back to projects", exact: true }).click();
+        await planRow.waitFor();
+        const approve = planRow.getByRole("button", { name: "Approve", exact: true });
+        assert.equal(await approve.isDisabled(), true, "Approve waits while 1 title is hidden");
+        await planRow.getByRole("button", { name: "Show all tasks" }).click();
+        await approve.click();
+        await planRow.waitFor({ state: "detached" });
+        await shot("approved");
+        return "#101 is listed with Review; Review opens the review dialog; Approve is off until expanded, then removes the plan row";
+      },
+    );
   } finally {
     await browser.close();
     const ok = results.every((result) => result.ok);

@@ -349,6 +349,12 @@ rim and shows no name there. The cursor always looks like the agent cursor of th
 selection: the same arrow image in the agent color (`agentPointerImage`), and the agent name in a tag
 18 px below and to the right of the tip, which goes to the other side near a screen edge.
 
+Each agent cursor also shows its activity after the agent name: the `activity` of a placement is the
+kind of its newest action (`click`, `type`, `press`, `scroll`, `drag` or `look`, from the tool name;
+`get_window_state` is `look`) and the app name of its window. A tool not in that list has no
+activity, and neither does an empty app name. The tap sends no typed text, window title or other
+argument.
+
 The cursor moves on a minimum-jerk path with a small bow (`agent-cursor-motion.ts`). The time of a
 move grows with the log of its distance (Fitts' law), from 160 ms to 950 ms. When the target changes
 during a move, the next move starts with the current speed and direction, so the cursor turns and

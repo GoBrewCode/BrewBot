@@ -266,7 +266,24 @@
 .computer-use-agent-cursor-name {
   top: var(--computer-use-name-offset);
   left: var(--computer-use-name-offset);
-  max-width: min(40vw, 12em);
+  display: flex;
+  gap: var(--brewbot-space-1);
+  max-width: min(40vw, 24em);
+}
+
+.computer-use-agent-cursor-name-text {
+  flex: none;
+  max-width: 12em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.computer-use-agent-cursor-activity {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--brewbot-weight-regular);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .computer-use-agent-cursor[data-flip-x] {

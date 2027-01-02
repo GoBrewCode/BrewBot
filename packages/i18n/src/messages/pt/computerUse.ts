@@ -51,4 +51,10 @@ export const messages = {
   "computerUse.help.revealFailed": "Falha ao mostrar o aplicativo no Finder.",
   "computerUse.help.dragFailed": "Falha ao arrastar o aplicativo.",
   "computerUse.highlight.working": "O BrewBot trabalha em {title}",
+  "computerUse.cursor.click": "Clicando em {app}",
+  "computerUse.cursor.type": "Digitando em {app}",
+  "computerUse.cursor.press": "Pressionando teclas em {app}",
+  "computerUse.cursor.scroll": "Rolando em {app}",
+  "computerUse.cursor.drag": "Arrastando em {app}",
+  "computerUse.cursor.look": "Olhando {app}",
 } as const satisfies PartialTranslation<typeof source>;

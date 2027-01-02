@@ -381,6 +381,15 @@ export interface ComputerUsePermissionApp {
   iconDataUrl: string | null;
 }
 
+export const COMPUTER_USE_ACTIVITIES = ["click", "type", "press", "scroll", "drag", "look"] as const;
+
+export type ComputerUseActivity = (typeof COMPUTER_USE_ACTIVITIES)[number];
+
+export interface ComputerUseHighlightActivity {
+  kind: ComputerUseActivity;
+  app: string;
+}
+
 export interface ComputerUseHighlightPlacement {
   id: string;
   x: number;
@@ -392,6 +401,7 @@ export interface ComputerUseHighlightPlacement {
   cursor: ComputerUseCursorPoint | null;
   covered: readonly ComputerUseCoveredArea[];
   agent?: ComputerUseHighlightAgent;
+  activity?: ComputerUseHighlightActivity;
 }
 
 export interface ComputerUseHighlightAgent {
