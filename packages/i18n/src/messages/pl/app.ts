@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "Pokaż {name}",
   "app.rail.itemHidden": "Ukryto: {name}",
   "app.rail.itemHiddenHint": "Kliknij pasek prawym przyciskiem myszy, aby pokazać go ponownie.",
+  "app.rail.serverResources": "Użycie serwera",
   "app.rail.serverResourcesAlways": "Zawsze pokazuj użycie serwera",
   "app.rail.serverResourcesWhenHigh": "Pokazuj użycie serwera tylko, gdy jest wysokie",
   "app.rail.serverResourcesPin": "Zawsze pokazuj na pasku",

@@ -39,6 +39,7 @@ export function HelpMenu(props: HelpMenuProps) {
       <MotionTooltip content={t("app.help.label")} suppressed={open()}>
         <DropdownMenu.Trigger class={props.triggerClass} aria-label={t("app.help.label")}>
           <RailIcon name="help" />
+          <span class="window-rail-label">{t("app.help.label")}</span>
         </DropdownMenu.Trigger>
       </MotionTooltip>
       <DropdownMenu.Portal>

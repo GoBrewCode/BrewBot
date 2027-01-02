@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "{name} tonen",
   "app.rail.itemHidden": "{name} is verborgen",
   "app.rail.itemHiddenHint": "Klik met de rechtermuisknop op de balk om het weer te tonen.",
+  "app.rail.serverResources": "Servergebruik",
   "app.rail.serverResourcesAlways": "Servergebruik altijd tonen",
   "app.rail.serverResourcesWhenHigh": "Servergebruik alleen tonen als het hoog is",
   "app.rail.serverResourcesPin": "Altijd in de balk tonen",

@@ -195,11 +195,16 @@ export function ServerMenu(props: ServerMenuProps) {
       <Show
         when={!rail}
         fallback={
-          <Show when={activeSleep()}>
-            {(sleep) => (
-              <span class="server-menu-sleep window-rail-server-sleep" data-state={sleep()} aria-hidden="true" />
-            )}
-          </Show>
+          <>
+            <Show when={activeSleep()}>
+              {(sleep) => (
+                <span class="server-menu-sleep window-rail-server-sleep" data-state={sleep()} aria-hidden="true" />
+              )}
+            </Show>
+            <span class="window-rail-label" dir="auto">
+              {props.serverName}
+            </span>
+          </>
         }
       >
         <SwapLabel class="sidebar-server-name-label" text={props.serverName} from={shownBefore?.name} dir="auto" />

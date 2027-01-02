@@ -60,6 +60,7 @@ function RailContextMenu(props: {
 
 function RailButton(props: {
   label: string;
+  name?: string;
   suppressTooltip?: boolean;
   card?: () => JSX.Element;
   current?: boolean;
@@ -82,7 +83,7 @@ function RailButton(props: {
       onClick={(event) => props.onClick(event.currentTarget)}
     >
       {props.children}
-      <span class="window-rail-label">{props.label}</span>
+      <span class="window-rail-label">{props.name ?? props.label}</span>
     </Button>
   );
   const button = () => (
@@ -107,7 +108,7 @@ function RailButton(props: {
               }}
             >
               {props.children}
-              <span class="window-rail-label">{props.label}</span>
+              <span class="window-rail-label">{props.name ?? props.label}</span>
             </ContextMenu.Trigger>
             <RailContextMenu label={props.label} items={items()} button={() => element} />
           </ContextMenu.Root>
@@ -158,6 +159,7 @@ function CustomAgentUsageButton(props: { row: CustomAgentUsageRailRow; onOpen: (
   return (
     <RailButton
       label={t("app.rail.customAgentUsage", { name: props.row.name })}
+      name={props.row.name}
       card={() => (
         <div class="window-rail-agent-usage">
           <h2 class="account-usage-popover-title">{props.row.name}</h2>
@@ -204,6 +206,7 @@ function MediaCreditsButton(props: { row: MediaCreditsRailRow; onOpen: (button: 
   return (
     <RailButton
       label={label()}
+      name={props.row.name}
       card={() => (
         <ul class="account-usage-providers" aria-label={props.row.name}>
           <li class="account-usage-provider">

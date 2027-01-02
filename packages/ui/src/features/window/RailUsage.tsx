@@ -470,6 +470,9 @@ export function RailUsage(props: UsageActions & { groups: ProviderUsage[]; overf
         >
           {(group) => <UsageRing group={group()} pace={props.pace} now={now()} />}
         </Show>
+        <span class="window-rail-label">
+          {props.overflow || !props.groups[0] ? t("app.rail.usage") : agentProviderName(props.groups[0].provider)}
+        </span>
       </Button>
       <RailHoverCardPopover
         card={card}

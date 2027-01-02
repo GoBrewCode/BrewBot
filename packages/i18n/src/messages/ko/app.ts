@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "{name} 표시",
   "app.rail.itemHidden": "{name}을(를) 숨겼어요",
   "app.rail.itemHiddenHint": "다시 표시하려면 레일을 마우스 오른쪽 버튼으로 클릭하세요.",
+  "app.rail.serverResources": "서버 사용량",
   "app.rail.serverResourcesAlways": "서버 사용량 항상 표시",
   "app.rail.serverResourcesWhenHigh": "서버 사용량이 높을 때만 표시",
   "app.rail.serverResourcesPin": "레일에 항상 표시",

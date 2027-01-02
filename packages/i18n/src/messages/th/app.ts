@@ -66,6 +66,7 @@ export const messages = {
   "app.rail.showItem": "แสดง {name}",
   "app.rail.itemHidden": "ซ่อน {name} แล้ว",
   "app.rail.itemHiddenHint": "คลิกขวาที่แถบเพื่อแสดงอีกครั้ง",
+  "app.rail.serverResources": "การใช้งานเซิร์ฟเวอร์",
   "app.rail.serverResourcesAlways": "แสดงการใช้งานเซิร์ฟเวอร์เสมอ",
   "app.rail.serverResourcesWhenHigh": "แสดงการใช้งานเซิร์ฟเวอร์เมื่อสูงเท่านั้น",
   "app.rail.serverResourcesPin": "แสดงในแถบเสมอ",
